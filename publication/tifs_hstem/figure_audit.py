@@ -48,5 +48,8 @@ def main():
                 note='Mathematical subscripts can be smaller than ordinary labels. Visual inspection is required in addition to these checks.')
     output=HERE/'output/final_redesign/vector_audit.json';output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print('Nine manifest-defined single/double-column figures checked; 12-page main and 6-page supplement verified.')
+    if (HERE/'output/clarity_refinement/baseline.json').exists():
+        from typography_audit import main as audit_typography
+        audit_typography()
 
 if __name__=='__main__':main()

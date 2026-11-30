@@ -1,0 +1,20 @@
+% Source: configs/protocol.json, 26-long-patch-control/registration.json,
+% and the immutable S43 cost session. No training configuration is modified.
+\begin{tabularx}{\columnwidth}{@{}llX@{}}\toprule
+Group & Setting & Value\\\midrule
+Data & Sample rate / bandwidth & 1 MHz / 125 kHz\\
+& Window / TXs & 8,192 complex samples / 10\\
+& RXs per fold & 5 source, 5 held\\
+& Fit / validation & 160 / 40 packets per TX--RX\\\midrule
+Model & Views / shared CNN & 5 / kernels 7, 5; 32 channels\\
+& HStem output & $32\times64$ tokens\\
+& Attention & 2 MHA blocks; 4 heads; 16D/head\\\midrule
+Training & Objective / optimizer & TX cross-entropy / AdamW~\cite{loshchilov2019adamw}\\
+& Rate / weight decay & $10^{-3}$ / $5\times10^{-4}$\\
+& Epochs / batch & 200 / 64; 5-epoch warmup, cosine\\
+& Seeds per fold & 201, 202, 203\\
+& Augmentation & AWGN; uniform SNR 0--50 dB\\
+& Selection & Minimum clean source RX-equal CE\\\midrule
+Platform & Native cost session & RTX 4060 Laptop GPU; PyTorch 2.5\\
+& Cost precision & FP32 network; AMP/TF32 off\\\bottomrule
+\end{tabularx}

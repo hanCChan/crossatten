@@ -3,11 +3,23 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 import math
 import numpy as np
-from reconstruct_schematics import text,rect,line,path,circle,group,mathsvg,block,trace
+from reconstruct_schematics import text as base_text,rect,line,path,circle,group,mathsvg,trace
 from paper_style import INK,GRAY
 
 RF='#C7DFF0';HS='#D5E8BD';AT='#F6D2A9';NM='#F6E7AB';PJ='#DDD3ED';PINK='#F1CDD4'
 GREEN='#517937';BLUE='#2877A9';ORANGE='#B66126';RULE='#aeb6bc'
+
+# 720 SVG units map to 511.2 PDF pt. A 13.5-unit module label
+# therefore prints at 9.59 pt before the small IEEEtran inclusion scale.
+def text(x,y,s,size=12,anchor='middle',color=INK,weight='normal'):
+    return base_text(x,y,s,max(11.5,size),anchor,color,weight)
+
+def block(x,y,w,h,label,fill,sub=None,size=13.5):
+    p=[rect(x,y,w,h,fill)]
+    if sub:
+        p += [text(x+w/2,y+h/2-3,label,max(size,13.5),weight='bold' if label=='HStem' else 'normal'),text(x+w/2,y+h/2+12,sub,12.7)]
+    else:p += [text(x+w/2,y+h/2+4.5,label,max(size,13.5))]
+    return p
 
 def write(file,w,h,title,description,layers):
     width=7.10 if w==720 else 3.475
@@ -20,7 +32,7 @@ def write(file,w,h,title,description,layers):
       <pattern id="padding" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="{GRAY}" stroke-width=".6"/></pattern></defs>
       <rect width="{w}" height="{h}" fill="white"/>{groups}</svg>''',encoding='utf-8',newline='\n')
 
-def heading(x,y,label,right):return [text(x,y,label,13,'start'),line(x,y+6,right,y+6,stroke=RULE,sw=.6)]
+def heading(x,y,label,right):return [text(x,y,label,14.1,'start'),line(x,y+6,right,y+6,stroke=RULE,sw=.75)]
 
 def tensor(x,y,w,h,color=HS,n=8,focus=True):
     p=[path(f'M{x} {y} l7 -6 h{w} l-7 6',sw=.65,fill='white'),
@@ -30,14 +42,14 @@ def tensor(x,y,w,h,color=HS,n=8,focus=True):
     return p
 
 def board(x,y,scale=1):
-    p=[path('M6 10 V-3 L13 -10',stroke=BLUE,sw=1.3),rect(0,10,34,27,RF,INK,.8),rect(9,16,17,13,'white',INK,.65)]
+    p=[path('M6 10 V-3 L13 -10',stroke=BLUE,sw=1.5),rect(0,10,34,27,RF,INK,1.2),rect(9,16,17,13,'white',INK,1)]
     p += [line(v,37,v,42,stroke=ORANGE,sw=1) for v in (5,11,17,23,29)]
     return group(p,x,y,scale)
 
 def receiver(x,y,scale=1):
-    return group([path('M5 6 V-8 L11 -14',sw=1),path('M0 7 L6 2 H37 L31 7 Z',sw=.7,fill=RF),
-      rect(0,7,31,22,'white',INK,.8),path('M31 7 L37 2 V24 L31 29Z',sw=.65,fill=RF),circle(6,15,2,RF),
-      line(12,13,26,13,sw=.7),line(12,17,26,17,sw=.7)],x,y,scale)
+    return group([path('M5 6 V-8 L11 -14',sw=1.3),path('M0 7 L6 2 H37 L31 7 Z',sw=1.1,fill=RF),
+      rect(0,7,31,22,'white',INK,1.2),path('M31 7 L37 2 V24 L31 29Z',sw=1,fill=RF),circle(6,15,2,RF),
+      line(12,13,26,13,sw=1),line(12,17,26,17,sw=1)],x,y,scale)
 
 def database(x,y):
     return group([path('M0 4 V27 C0 34 35 34 35 27 V4',sw=.8,fill=RF),
@@ -49,21 +61,20 @@ def net_icon(x,y):return group(tensor(0,8,13,24,HS,3,False)+tensor(18,3,9,29,HS,
 def system(file,alternative=False):
     p=heading(8,15,'(a) Source training and selection',350)
     p+=heading(98,156,'(b) Held-receiver inference',350)
-    p += [board(10,44,.65),board(19,55,.68),board(29,66,.72),text(44,113,'10 enrolled',11),text(44,126,'LoRa TXs',11)]
-    p += [receiver(111,45,.8),receiver(124,52,.8),text(134,93,'5 source RXs',11),database(202,48),text(220,99,'Labeled data',11),net_icon(297,47)]
+    p += [board(10,44,.65),board(19,55,.68),board(29,66,.72),text(44,113,'10 enrolled',13),text(44,128,'LoRa TXs',13)]
+    p += [receiver(111,45,.8),receiver(124,52,.8),text(134,93,'5 source RXs',13),database(202,48),text(220,99,'Labeled data',13),net_icon(297,47)]
     p += [path('M57 75 Q80 26 111 40',arrow=True),line(157,64,193,64,True),line(241,64,291,64,True),
-          text(310,101,'Fit HStem',11),text(218,121,'Source validation selects the checkpoint',11)]
+          text(310,101,'Fit HStem',13)]
     # Shared TX set has its own explicit branch into held-receiver acquisition.
-    p += [path('M58 89 H84 V171 Q84 190 111 190',arrow=True),receiver(115,192,.9),text(132,238,'Held RX',11)]
+    p += [path('M58 89 H84 V171 Q84 190 111 190',arrow=True),receiver(115,192,.9),text(132,238,'Held RX',13)]
     n=np.arange(96);z=np.exp(1j*(n*n*.004-n*.35))
     p += trace(z.real,180,198,65,7,BLUE)+trace(z.imag,180,217,65,7,ORANGE)
     p += [text(211,239,'IQ schematic',11),line(156,207,176,207,True),line(249,207,290,207,True),net_icon(297,190),
-          text(311,238,'Frozen model',11),path('M312 106 V180',arrow=True,dash='4 3'),
-          text(316,145,'Weights',10.5,'start'),line(316,224,316,250,True),text(310,266,'TX identity',12),
-          text(175,285,'Held RX does not enter fitting or model selection.',10.5)]
-    write(file,360,293,'Cross-receiver LoRa fingerprint identification','Solid links carry data; dashed link transfers selected weights. Device icons are schematic.',[('Physical system and fold separation',p)])
+          text(311,238,'Frozen model',13),path('M312 106 V180',arrow=True,dash='4 3'),
+          text(316,145,'Weights',11.5,'start'),line(316,224,316,250,True),text(310,266,'TX identity',13.5)]
+    write(file,360,275,'Cross-receiver LoRa fingerprint identification','Solid links carry data; dashed link transfers selected weights. Selection and held-RX exclusions are stated in the caption. Device icons are schematic.',[('Physical system and fold separation',p)])
 
-def stage_detail(x=550,y=118):
+def stage_detail(x=550,y=131):
     p=heading(x,y,'(c) Local stage',x+160)
     # Two true, overlapping windows, each eight taps wide and shifted by four.
     for i in range(12):p.append(rect(x+3+12.2*i,y+140,10,10,'white',RULE,.5))
@@ -79,17 +90,18 @@ def stage_detail(x=550,y=118):
 
 def backbone():
     p=[rect(10,114,522,182,'#f8fbf5',GREEN,.8)]
-    p += [text(22,131,'(b) Hierarchical RF tokenizer',13,'start',color=GREEN),text(520,131,'positions × channels',10.5,'end',color=GRAY)]
+    p += [text(22,131,'(b) Hierarchical RF tokenizer',14.1,'start',weight='bold'),text(520,131,'positions × channels',11.5,'end')]
     nodes=[(21,102,24,8192,32),(152,84,32,2048,48),(269,70,38,512,64),(374,54,38,128,64),(462,40,38,32,64)]
     for i,(x,w,h,n,c) in enumerate(nodes):
         p += tensor(x,160,w,h,RF if i==0 else PJ if i==4 else HS,max(3,10-i*2),i<4)
-        p += [text(x+w/2,217,f'{n:,} × {c}',12)]
+        p += [text(x+w/2,217,f'{n:,} × {c}',12.7)]
         if i:
             px,pw,ph,_,_=nodes[i-1]
             p += [path(f'M{px+pw+7} 159 L{x} 160 L{x} {160+h} L{px+pw+7} {160+ph-6}Z',stroke=GREEN,sw=.5,fill='#eaf3e2'),
-                  line(px+pw+9,176,x-2,176,True),text(x+w/2,239,f'Stage {i}',12),
-                  text(x+w/2,255,'8 / 4 / 2' if i<4 else '4 / 4 / 0',11),text(x+w/2,275,'R = '+str([18,46,158,350][i-1]),11,color=GREEN)]
-    p += [text(71,239,'Shared-CNN',11),text(71,255,'features',11),text(71,275,'R = 11',11,color=GRAY)]
+                  line(px+pw+9,176,x-2,176,True),text(x+w/2,239,f'Stage {i}',13.5),
+                  text(x+w/2,255,'k=8, s=4, p=2' if i<4 else 'k=4, s=4, p=0',11.5),
+                  mathsvg(x+w/2,266,rf'R_{{{i}}}={ [18,46,158,350][i-1] }',12.7)]
+    p += [text(71,239,'Shared-CNN',12.7),text(71,255,'features',12),mathsvg(71,266,r'R_0=11',12.7)]
     return p
 
 def architecture(file,data=None,alternative=False):
@@ -97,22 +109,19 @@ def architecture(file,data=None,alternative=False):
     p=heading(10,15,'(a) Overall HStem identification pathway',710)
     n=np.arange(80);z=np.exp(1j*(n*n*.004-n*.3))
     p += trace(z.real,12,48,59,6,BLUE)+trace(z.imag,12,66,59,6,ORANGE)
-    p += [text(42,89,'Aligned IQ',11),line(75,56,87,56,True)]
+    p += [text(42,93,'Aligned IQ',12.7),line(75,56,87,56,True)]
     p += block(90,34,111,45,'Fixed RF views',RF,'8,192 × 5')
     p += [line(203,56,215,56,True)]+block(219,34,88,45,'Shared CNN',RF,'k = 7, 5')
-    p += [line(309,56,323,56,True)]+block(327,34,88,45,'HStem',HS,'32 × 64 tokens')
-    p += [line(417,56,431,56,True),rect(435,29,193,62,AT)]
-    p += [text(531.5,45,'Linear + position + input LN',11),text(531.5,64,'2 × (4-head MHA + Add + LN)',11),
-          text(531.5,83,'Final LN → mean pool → linear',11),line(630,56,644,56,True)]
-    p += [rect(650+5*i,40,4,31-((i*7)%16),PINK,INK,.55) for i in range(10)]
-    p += [text(677,89,'10 TX logits',11),path('M371 81 V105 H271 V112',stroke=GRAY,dash='3 3'),
-          text(10,315,'Fixed representation: RMS → FFT → TrueIB mask → IFFT → I, Q, S, A, φ.',11,'start'),
-          text(10,333,'I, Q, A, φ use sample index n; S uses shifted frequency-bin index k*. IQ is schematic.',11,'start',color=GRAY),
-          text(10,351,'Stages 1–3: Conv1D → BN → GELU. Stage 4: affine Conv1D. MHA blocks have independent weights.',11,'start')]
-    p += [text(624,310,'Stage 4 is affine only.',11),text(626,329,'k / s / p shown at left.',10.5,color=GRAY)]
-    # Move the stage-4 note away from the full-width representation footnotes.
-    p=p[:-2]
-    write(file,720,360,'HStem overview with a hierarchical backbone and a local-stage expansion',
+    p += [line(309,56,323,56,True)]+block(327,34,88,45,'HStem',HS,'32 × 64')
+    p += [path('M417 56 H425 V34 H433',arrow=True)]
+    for yy,label in [(23,'Linear + position + LN'),(54,'2 × (4-head MHA + Add + LN)'),(85,'Final LN → mean → Linear')]:
+        p += block(435,yy,193,22,label,AT)
+        if yy<85:p += [line(531.5,yy+22,531.5,yy+29,True)]
+    p += [line(630,96,644,96,True)]
+    p += [rect(650+5*i,70,4,31-((i*7)%16),PINK,INK,.75) for i in range(10)]
+    p += [text(677,116,'10 logits',12.7),path('M371 81 V105 H271 V112',stroke=GRAY,dash='3 3'),
+          text(10,318,'Stages 1–3: Conv1D → BN → GELU. Stage 4: affine Conv1D.',12,'start')]
+    write(file,720,330,'HStem overview with a hierarchical backbone and a local-stage expansion',
           'The larger lower panel emphasizes progressive token formation. Tensor geometry is schematic; dimension labels are exact.',
           [('Global signal and readout',p),('HStem feature tensors',backbone()),('Local overlapping convolution',stage_detail())])
 
@@ -144,7 +153,7 @@ def matched(file,data,alternative=False):
     p=heading(10,15,'(a) Direct long projection',207)+heading(233,15,'(b) Progressive local aggregation',710)
     p += block(15,35,183,23,'32 × 64 tokens',RF)+block(247,35,187,23,'32 × 64 tokens',RF)
     p += block(15,80,183,28,'Pointwise channel mixing',PJ,'64 → 64 · k = 1')
-    p += [line(106.5,80,106.5,60,True),rect(15,134,183,54,PJ),text(106.5,149,'Grouped Conv1D · 8 groups',11.5),
+    p += [line(106.5,80,106.5,60,True),rect(15,134,183,54,PJ),text(106.5,149,'Grouped Conv1D · 8 groups',13.5),
           text(106.5,164,'k = 340 · s = 256 · p = 42',11),mathsvg(106.5,171,r'z_{\rm LP}=W_{\rm LP}h_0+b_{\rm LP}',11),line(106.5,134,106.5,110,True)]
     for i in range(4):
         yy=164-32*i
@@ -153,18 +162,18 @@ def matched(file,data,alternative=False):
     p += block(15,205,695,23,'Shared RF features h₀ · 8,192 × 32',RF)
     p += [path('M220 205 V198 H106.5 V190',arrow=True),path('M220 198 H340.5 V190',arrow=True)]
     # True dependency intervals, on the original feature-grid coordinate system.
-    x=lambda v:510+(v-208)/351*153
+    x=lambda v:535+(v-208)/351*145
     coords=[(0,214,553,0,1,11),(1,54,137,1.5,4,18),(2,14,33,7.5,16,46),(3,4,7,31.5,64,158),(4,1,1,127.5,256,350)]
     for level,lo,hi,c,j,r in coords:
         yy=190-32*level
-        p += [line(x(c+lo*j),yy,x(c+hi*j),yy,stroke=GREEN,sw=.8),text(505,yy-4,f'h{level} [{lo}' + (f':{hi}]' if lo!=hi else ']'),10.5,'end'),text(711,yy+4,f'R={r}',10.5,'end')]
+        p += [line(x(c+lo*j),yy,x(c+hi*j),yy,stroke=GREEN,sw=1),text(530,yy+4,f'h{level} [{lo}' + (f':{hi}]' if lo!=hi else ']'),12,'end'),text(711,yy-5,f'R={r}',12,'end')]
         indices=range(lo,hi+1) if hi-lo<20 else sorted({lo,hi,*range(lo,hi+1,math.ceil((hi-lo+1)/12))})
-        p += [circle(x(c+k*j),yy,1.5,'white',GREEN) for k in indices]
+        p += [circle(x(c+k*j),yy,1.9,'white',GREEN) for k in indices]
     for lev in range(1,5):
         c=coords[lev];prev=coords[lev-1];parent=c[1];kernel=4 if lev==4 else 8;pad=0 if lev==4 else 2
-        for k in range(4*parent-pad,4*parent-pad+kernel):p.append(line(x(prev[3]+k*prev[4]),190-32*(lev-1)-2,x(c[3]+parent*c[4]),190-32*lev+2,stroke=GREEN,sw=.5))
-    p += [text(108,246,'94.500% · 138,346 parameters',12,color=BLUE),text(434,246,'97.335% · 133,690 parameters',12,color=GREEN),
-          text(692,246,'+2.835 pp',12,'end',color=GREEN),text(585,261,'Selected valid fan-ins; other paths omitted.',10.5,color=GRAY)]
+        for k in range(4*parent-pad,4*parent-pad+kernel):p.append(line(x(prev[3]+k*prev[4]),190-32*(lev-1)-2,x(c[3]+parent*c[4]),190-32*lev+2,stroke=GREEN,sw=.85))
+    p += [text(108,246,'94.500% · 138,346 parameters',13.2),text(434,246,'97.335% · 133,690 parameters',13.2,color=BLUE,weight='bold'),
+          text(692,246,'+2.835 pp',13.8,'end',color=BLUE,weight='bold'),text(585,261,'Selected valid fan-ins; other paths omitted.',11.5)]
     p += heading(10,278,'(c) Matched nominal convolution-path support',710)
     xx=lambda v:80+(v+64)*.81
     for token,yy,color in [(0,299,HS),(1,321,RF)]:
@@ -173,9 +182,9 @@ def matched(file,data,alternative=False):
         if token==0:p += [rect(xx(-47.5),yy,47*.81,12,'url(#padding)',INK,.5)]
         p += [rect(xx(208.5),yy,94*.81,12,'none',ORANGE,1.2)]
     p += [line(xx(-.5),294,xx(-.5),343,stroke=GRAY,sw=.6,dash='3 2'),text(xx(255.5),294,'94 shared positions',11,color=ORANGE)]
-    for v in (-47,0,127.5,209,302,383.5,558):p.append(text(xx(v),349,f'{v:g}',10.5))
+    for v in (-47,0,127.5,209,302,383.5,558):p.append(text(xx(v),349,f'{v:g}',12))
     p += [text(678,308,'Support 350',11,'end'),text(678,330,'Stride 256',11,'end'),
-          text(360,370,'BN frozen; five-view coordinates. First center 127.5. Hatching marks padding.',11,color=GRAY)]
+          text(360,370,'BN frozen; five-view coordinates. First center 127.5. Hatching marks padding.',12)]
     write(file,720,379,'Direct versus hierarchical RF token formation at matched support',
           'Both tokenizers compute upward from the same input. Geometric supports are inclusive; they are not physical end-to-end IQ supports.',[('Matched operators, true local paths and support geometry',p)])
 
