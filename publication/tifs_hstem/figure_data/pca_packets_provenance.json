@@ -1,0 +1,30 @@
+{
+  "selection": "First registered fold 0 seed 201 for both models; all 2000 source-validation packets each",
+  "transforms": "Previously frozen export: per-packet L2 normalization, mean centering, top-two eigh basis, largest-loading-positive signs",
+  "coordinate_systems": "Independent per model, not directly comparable distances",
+  "records": [
+    {
+      "arm": "P0",
+      "fold": 0,
+      "seed": 201,
+      "pc12_explained_variance": 0.5083141135196254,
+      "feature_sha256": "efc8da7aaabe9ba74813057d6e3cedd23f60f850bbb5b06cf22ce2add8508299"
+    },
+    {
+      "arm": "H0",
+      "fold": 0,
+      "seed": 201,
+      "pc12_explained_variance": 0.49365328111515644,
+      "feature_sha256": "c72f5c7ef99f8757c9b1769f956e8d4ad0461167fc853c62173e8c5294592c99"
+    }
+  ],
+  "source_csv_sha256": "aae13e1def6aec868de2f11aa4595127d84405219da993dbd78caa50b7e10277",
+  "exported_csv_sha256": "f3dc5d78651e7adb7be42296a715b0027d462a4cb3b734d02eec87b7c4da5ae6",
+  "pca_ledger": {
+    "commit": "308bb6ff9ec33f4ed70e4bb0e58cc831366a8f18",
+    "path": "25-tifs-integration/PCA_PROVENANCE.json",
+    "sha256": "15dcf2936a57a91ab376559a9779f6d97d9e77de310cbeb1a05385065263c4b0"
+  },
+  "new_inference": 0,
+  "new_training": 0
+}

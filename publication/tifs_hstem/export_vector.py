@@ -7,6 +7,7 @@ import subprocess
 
 from build_tables import HERE
 from draw_schematics import STEMS, generate
+from figure_policy import can_generate
 
 
 def find_inkscape():
@@ -22,6 +23,8 @@ def find_inkscape():
 
 def export(inkscape, folder):
     for stem in STEMS:
+        if folder == HERE / 'figures' and not can_generate(stem):
+            continue
         subprocess.run([inkscape, str(folder / f"{stem}.svg"), "--export-type=pdf",
                         f"--export-filename={folder / (stem + '.pdf')}"], check=True)
 

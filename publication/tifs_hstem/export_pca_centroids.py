@@ -48,8 +48,14 @@ def export(source):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="Registered frozen source-validation feature NPZ")
+    parser.add_argument("source", type=Path, nargs='?', help="Registered frozen source-validation feature NPZ")
+    parser.add_argument('--packet-comparison',action='store_true',help='Export all fixed P0/H0 fold-0 seed-201 packet coordinates from the verified handoff')
     args = parser.parse_args()
+    if args.packet_comparison:
+        from export_feature_visualization import main
+        main()
+        raise SystemExit(0)
+    if args.source is None:parser.error('source or --packet-comparison is required')
     target = HERE / "figure_data/pca_hstem_f0_s201.json"
     target.parent.mkdir(exist_ok=True)
     target.write_text(json.dumps(export(args.source), indent=2) + "\n", encoding="utf-8", newline="\n")
