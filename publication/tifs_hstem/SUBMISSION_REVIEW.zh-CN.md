@@ -9,7 +9,7 @@
 | 额外对照 | Native/Strict-IB 分开。参数化、支持扩张、BN×GELU 和 WiSig 结果保留对应条件区间。WiSig 两套视图的样本数和相同内容的时间位移对照写入正文与补充材料。 |
 | 冻结边界 | 本次只读模型实现、论文和冻结汇总。模型训练 0 次，封存目标波形访问 0 次。未改模型、权重、协议和实验记录。 |
 | 关联工作 | TrueIB、五视图、共享 CNN 和 token 接口明确归属于关联 OOB 工作。贡献定位为渐进式 token 构造、同支持对照和效率。见 [重叠披露](PRIOR_WORK_DISCLOSURE.md)。 |
-| 文献与插图 | 六篇全文完成下载、文本核阅与渲染。Wang 的 IB-RFF 按官方出版及作者材料核对元数据，全文标为未取得。见 [文献调研](TIFS_REFERENCE_REVIEW.zh-CN.md)、[图稿审阅](FIGURE_REVIEW.zh-CN.md)。 |
+| 文献与插图 | 构图调研覆核了 Ma、两篇 Shen、两篇 ICCV 和四篇补充论文的实际图页。前三图含两种布局，五张定量图来自冻结汇总，PCA 使用固定 fold 0 / seed 201。八图均有高分辨率审阅版本与新旧并排对照。见 [原文图形审阅](FIGURE_REFERENCE_REVIEW.zh-CN.md) 和 [视觉审阅](FIGURE_VISUAL_AUDIT.zh-CN.md)。 |
 
 ## 投稿文件
 

@@ -1,8 +1,12 @@
-# HStem figure style
+# HStem artwork
 
-- Use a white canvas and square-corner geometry. Distinguish processing operators, feature tensors, receiver roles and measured metrics by shape and labeling. Tensor sizes are positions × channels and diagrams are schematic unless they have numerical axes.
-- Use DejaVu Sans for the artwork, with embedded TrueType text in PDFs and editable text in SVGs. Design for a 7.10 in double-column width with 8–9 pt labels, 0.65–1.2 pt rules and restrained grid lines.
-- HStem uses deep teal (#145C57) and filled circles. Direct Long-Patch uses slate blue (#355E9B) and triangles. Patch-Lite uses graphite (#4F5962) and squares. In the external comparison, Spec+Siamese uses ochre (#A45014), Shen-DANN uses slate blue and Shen-CE uses graphite. Retain distinct markers and line styles in grayscale. Pale fills encode processing regions and never carry a data value on their own.
-- Show every receiver in its assigned evaluation fold. Use percentage points for differences, log coordinates only where marked, and 95% intervals only for the conditional paired receiver summaries. Plot individual fit values or explicitly identified sample SD where the axis describes fit variation.
-- Label panels (a), (b) and (c) where the caption references a comparison. Use tabular quantities or short captions for precision that does not fit a plot. Draw padding outside the valid range with hatching and distinguish the spacing between centers from support overlap.
-- Export the main figures as PDF for IEEEtran and SVG for editing. Build from the pinned aggregate evidence and data-free architecture description. Keep the analytic chirp illustration and experimental marks visibly distinct.
+The main artwork is 7.10 in wide. Heights follow the information in each figure. Use Times New Roman for text and STIX for statistical and mathematical symbols. Times New Roman resolved to the Windows `times.ttf` in this revision. TeX Gyre Termes and Liberation Serif are portable alternatives. Keep plot labels near 8–9 pt and use restrained roman panel headings.
+
+- **System scene.** Use recognizable, generic radio and antenna geometry. A data cylinder represents the labeled source collection. A tensor stack represents HStem. Distinguish over-the-air paths from the selected-weight transfer by geometry and line style.
+- **Network architecture.** Represent actual signal operations, feature arrays, and learned stages as different objects. Show the sample-index and DFT-bin views without implying a shared physical axis. Use analytic signals with a caption that states their provenance. Axonometric depth denotes channels and the longitudinal direction denotes positions. Shapes are schematic and dimensions are explicit.
+- **Mechanism.** Use one feature-coordinate scale for the matched supports. A dependency fan traces convolution indices from an interior output. Identify any omitted branches and retain exact inclusive ranges. Mark edge padding and the two center locations.
+- **Experiments.** Read only immutable evidence. Use zero-based length for bars, true logarithmic parameter and scatter axes where relevant, and shapes, hatches or dashes in addition to color. Separate individual fits from conditional receiver intervals. Treat independently fit PCA bases as distinct coordinates.
+
+Use white space to group scientific content. Teal marks HStem, slate blue marks Long-Patch or Shen-DANN, ochre marks Ma or the designated secondary condition, and graphite marks reference arms. Thin outlines keep data marks readable in grayscale.
+
+Edit the three authored SVGs in Inkscape or revise their canonical layouts in `draw_schematics.py`. Inkscape exports their vector PDF. Matplotlib exports PDF plus SVG for results. Font embedding, raster counts and page sizes are checked with Poppler. Inspect the final PDFs at manuscript width and at 200% zoom, then inspect grayscale proofs and 600-dpi PNGs.

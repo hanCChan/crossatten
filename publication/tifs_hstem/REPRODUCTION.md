@@ -4,17 +4,19 @@ HStem identifies ten enrolled LoRa transmitters from aligned windows. Native ret
 
 ## Rebuild the submission package
 
-From the submission source directory, use Python 3 with NumPy and Matplotlib, TeX Live with IEEEtran, latexmk, LuaLaTeX and the Markdown package, plus the Poppler utilities.
+From the submission source directory, use Python 3 with NumPy and Matplotlib, Inkscape, TeX Live with IEEEtran, latexmk, LuaLaTeX and the Markdown package, plus the Poppler utilities.
 
     python build_tables.py --check
+    python export_vector.py --alternatives
     python build_figures.py
     python build_pdfs.py
 
-The evidence ledger records the Git object and SHA-256 of each aggregate input. Fetch the named historical branches if those objects are absent. Main figures export editable SVG and embedded-font vector PDF; the architecture diagrams use the frozen method derivation. The only waveform illustration is analytic. All experimental marks derive from frozen aggregate evidence. The commands use no model or waveform I/O. The optional comparison build uses Pillow and PyMuPDF and renders both revisions at 115 dpi.
+The ledger pins aggregate inputs by Git object and SHA-256. Inkscape exports the three schematics and Matplotlib exports the five Times/STIX plots. The LoRa traces are analytic. Figure 8 consumes a hashed-source export of 50 PCA centroids from the first registered HStem fit. Optional visual review uses Pillow and PyMuPDF.
 
     python build_review.py
+    python audit_figures.py
 
-The four submission PDFs and the comparison PDF are in output/pdf. Populate an author_metadata.tex file using the example once the metadata are confirmed.
+The manuscript package is in output/pdf. Alternative layouts, 600-dpi figures and vector audits are in output/figure_review. Fill author_metadata.tex from the example after confirming authorship.
 
 ## Trace the LoRa and WiSig results
 

@@ -38,7 +38,7 @@ The contributions are as follows.
 
 \begin{figure*}[!t]\centering
 \includegraphics[width=\textwidth]{cross_receiver_system.pdf}
-\caption{Closed-set cross-receiver LoRa identification. Each fold uses five source receivers for labeled training and validation. The selected HStem model then maps each aligned packet from a held receiver to one of the same ten enrolled transmitters. Held-RX packets do not enter fitting, checkpoint selection, or adaptation for that fold.}
+\caption{Closed-set cross-receiver LoRa identification. Each fold uses five source receivers for labeled training and validation. The dashed link carries selected weights. Analytic IQ traces illustrate the input. The frozen model maps each aligned packet from a held receiver to one of the same ten enrolled transmitters. Held-RX packets do not enter fitting, checkpoint selection, or adaptation for that fold.}
 \label{fig:system}
 \end{figure*}
 
@@ -88,7 +88,7 @@ The companion study diagnoses receiver-sensitive out-of-band dependence through 
 
 \begin{figure*}[!t]\centering
 \includegraphics[width=\textwidth]{identification_pipeline.pdf}
-\caption{HStem identification pipeline. The IQ illustration and feature grids are schematic. After the fixed RMS and TrueIB operations, the shared CNN lifts the five views to 32 channels. HStem uses four stages to form 32 tokens of width 64. Inset shows one residual, four-head MHA block. The same block architecture is used twice. Tensor sizes are positions by channels.}
+\caption{HStem identification pipeline. (a) Analytic LoRa examples show the four sample-indexed views and the frequency-indexed spectrum. (b) The three nonlinear stages and one affine stage of HStem form 32 tokens of width 64. Tensor sizes are positions by channels. (c) The inset shows one of two four-head MHA blocks.}
 \label{fig:architecture}
 \end{figure*}
 
@@ -153,7 +153,7 @@ Patch-Lite uses kernel 256, stride 256, no tokenizer padding, and eight groups, 
 
 \begin{figure*}[!t]\centering
 \includegraphics[width=\textwidth]{matched_tokenizers.pdf}
-\caption{Direct and progressive token formation at matched support. (a) Long-Patch uses a grouped long projection followed by channel mixing. (b) HStem aggregates local features across four resolutions. Accuracy and full-model parameters refer to the same-support GPU evaluation. (c) Both tokenize the shared feature grid with 350 nominal positions of support, 256 positions between centers, and 94 positions of overlap. The axis covers the first two output centers.}
+\caption{Direct and progressive token formation at matched support. (a) Long-Patch uses a grouped long projection followed by channel mixing. (b) Backward dependency tree for interior token 1, using zero-based indices and selected branches. Each row gives the full participating index interval and support per position. Accuracy and parameters use the matched GPU evaluation. (c) Adjacent tokens of either tokenizer share 94 of 350 nominal feature coordinates, with centers 256 apart.}
 \label{fig:matched-tokenizers}
 \end{figure*}
 
@@ -266,7 +266,7 @@ The Strict-IB comparison also shows why it is useful to retain the receiver-leve
 
 \begin{figure*}[!t]\centering
 \includegraphics[width=\textwidth]{receiver_performance.pdf}
-\caption{Native accuracy on all ten held receivers. (a) Each point averages three seeds for that receiver in its evaluation fold. (b) Corresponding paired HStem minus Ma Spec+Siamese differences, in pp. The dashed vertical rule marks the fold boundary.}
+\caption{Native accuracy on all ten held receivers. (a) Each bar averages three seeds for that receiver in its evaluation fold. (b) Corresponding paired HStem minus Ma Spec+Siamese differences, in pp. The dashed vertical rule marks the fold boundary.}
 \label{fig:receivers}
 \end{figure*}
 
@@ -275,18 +275,18 @@ Figure~\ref{fig:efficiency}(a) places Native accuracy against the number of stor
 
 HStem processes 8,451 packets/s at batch 128, versus 4,320 for Spec+Siamese and 5,590 for Shen-DANN, in the shared session [Fig.~\ref{fig:efficiency}(b)]. This measurement fixes model input and output boundaries at GPU-resident IQ and TX logits. Throughput is \(128{,}000/t_{128}\) when the synchronized median batch latency \(t_{128}\) is expressed in milliseconds. It measures sustained classification capacity when packets are already accumulated on the device, as in a batch review of gateway traffic. A real-time single-packet loop has a different operating point. At batch 1, HStem's 1.865\,ms median exceeds Spec+Siamese's 1.164\,ms and Shen-DANN's 1.086\,ms. Intermediate operations and work across thousands of positions contribute to runtime even for a compact checkpoint.
 
-\begin{figure*}[!t]\centering
-\includegraphics[width=\textwidth]{native_efficiency.pdf}
-\caption{Native accuracy versus (a) full checkpoint parameters on a log axis and (b) batch-128 throughput. Panel (b) includes models measured together on an NVIDIA GeForce RTX 4060 Laptop GPU with FP32 network inference and TF32 disabled. The Shen-CE parameter count is available from its Native checkpoint.}
-\label{fig:efficiency}
-\end{figure*}
-
 \begin{table*}[!t]\centering
 \caption{Native IQ-to-logits costs on the shared RTX 4060 Laptop GPU. Accuracy is the six-fit receiver-equal mean. Costs use the first fold and seed and identical GPU-resident IQ. Batch times are p50/p95. Throughput uses B128 p50. MiB is peak live PyTorch CUDA allocation.}
 \label{tab:costs}\input{tables/native_cost.tex}
 \end{table*}
 
 Table~\ref{tab:costs} shows that peak memory depends on more than model weights. HStem's B128 peak allocation is 356.6\,MiB, lower than Spec+Siamese's 382.9\,MiB and higher than Shen-DANN's 328.5\,MiB. These GPU measurements include the native feature computations and exclude packet detection, host-to-device transfer, and queueing. Because batched processing may introduce wait time at the gateway, the single-packet and grouped-packet entries should be interpreted together. The supplement reports the matched models' end-to-end timing session.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{native_efficiency.pdf}
+\caption{Native accuracy versus (a) full checkpoint parameters on a log axis and (b) batch-128 throughput. Panel (b) includes models measured together on an NVIDIA GeForce RTX 4060 Laptop GPU with FP32 network inference and TF32 disabled. The Shen-CE parameter count is available from its Native checkpoint.}
+\label{fig:efficiency}
+\end{figure*}
 
 \section{Ablation and Mechanism Analysis}
 \label{sec:ablation}
@@ -295,7 +295,7 @@ We first test how much the choice of tokenizer matters at a fixed feature interf
 
 \begin{figure*}[!t]\centering
 \includegraphics[width=\textwidth]{paired_tokenizers.pdf}
-\caption{Matched tokenizer evaluation. (a) Receiver-equal means with full model parameter counts below the model names. (b) Six paired fold--seed differences. The RX mean marker and line show the paired average and its conditional 95\% receiver-bootstrap interval.}
+\caption{Matched tokenizer evaluation. (a) Lines connect matched fold--seed fits, with solid markers showing means. Labels give the full parameter counts. (b) Six paired fold--seed differences. The RX mean marker and line show the paired average and its conditional 95\% receiver-bootstrap interval.}
 \label{fig:pairs}
 \end{figure*}
 
@@ -329,7 +329,7 @@ The separate BN removal control with GELU active costs 1.190\,pp relative to HSt
 
 \begin{figure*}[!t]\centering
 \includegraphics[width=\textwidth]{representation_geometry.pdf}
-\caption{Layerwise geometry on source validation. (a) TX separation relative to total within-TX scatter, \(J_w\). (b) TX separation relative to conditional RX scatter, \(J_c\). (c) Conditional RX scatter on a logarithmic scale. Each point averages six fits. The supplement displays PCA for every fold and seed.}
+\caption{Layerwise geometry on source validation. (a) TX separation relative to total within-TX scatter, \(J_w\). (b) TX separation relative to conditional RX scatter, \(J_c\). (c) Conditional RX scatter on a logarithmic scale. Curves average six fits. (d) HStem PCA from the first registered fit (fold 0, seed 201) shows all 50 TX--RX centroids of the final source-validation embedding. The supplement displays separate model-specific projections for all fits.}
 \label{fig:geometry}
 \end{figure*}
 
