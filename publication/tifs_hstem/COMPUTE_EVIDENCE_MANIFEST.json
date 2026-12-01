@@ -1,0 +1,221 @@
+{
+  "frozen_commit": "8acda900df794283919399ad922fea75c002dcd1",
+  "source_sha256": {
+    "research/hstem_evidence_round3/S46C_RESULTS.json": "a9219072806c6a62d418a5541155f1cae25f2b4c8fc0fc40c49773626e8c8920",
+    "research/hstem_evidence_round3/S46C_PER_FIT.csv": "66c012c2dc903f9fa33c22e92ac5aff214ef3205e593bc25ab63d2e12c400e17",
+    "research/s46b_compute_matched_fr/S46B_ENGINEERING_GATE.json": "ef3b7eb5ed9aeb6e6d6c2162689a49c2cb4c1a09076e1c9c270975b9d2677bd6",
+    "research/hstem_evidence_round3/S46C_PROTOCOL.json": "d4ec627ae1d52d5270d93f951c57ba037dfd1b88fee1cc3ab164ffa86171e3e2",
+    "research/hstem_evidence_round3/S46C_SEAL.json": "1b269111a52997d51e227c97956956acb1de973724730a98e8fe487e0e7dff4a",
+    "24-lora-external-audit/HISTORY_AUDIT.json": "06a34a8c1a4a26d1b8302523a69e367ee02da5be4ae41d6ada1fcb30b01bc2e4",
+    "24-lora-external-audit/phase2/budget_update/EVALUATION_baseline48.json": "65337374e44306676de10ae3a27637d41ba91ba1c1f938979ac51157cc0274f0",
+    "research/hstem_evidence_round3/S48A_FROZEN.json": "c9b97e031cb16f3fd63a913535333600089b7fa106297e087c235c9427218f6f",
+    "research/hstem_evidence_round3/S48B_EXECUTION.json": "b01e13641f984ed9838de59bb7c45366e44d4925ffb51306135797b4c004382a",
+    "research/hstem_evidence_round3/S48B_PRIMARY_SUMMARY.csv": "84e54b0da558e59e0396a2083394a7588209175dd1421ff8a1fe84c468e0ccf9",
+    "research/hstem_evidence_round3/S46C_EXECUTION_AUDIT.json": "043f49f4a996863607186ca90dd2a860b25b4fa87b71cee4ae199d1836d9e8a0",
+    "research/hstem_evidence_round3/S48B_FEATURES.csv": "506f5237f93914916feee1a3a1948866d6ce6588830e2884495c1268e5afedf1",
+    "research/hstem_evidence_round3/S48B_DECISIONS.csv": "0e4aa280413f94ecd1e3d2482f102e2d0bf8677d89d042df04b9768fa434b2c0",
+    "research/hstem_evidence_round3/S48B_DECOMPOSITION.csv": "c2390fb264a5709eb305d304da288ba24dc5bd57e82cfecb78444f2af2697a22",
+    "research/hstem_evidence_round3/S48B_PAIR_FLIPS.csv": "f350940f5cba394213ba3713f927bc92f58efd9d503ad1b20620ca6c8d827055",
+    "research/s48_feature_stability/metrics.py": "79a5c8db68691b4fc962e696482c1ecfe96b72f0da2f0d7c8e0c202f71eba977",
+    "research/s48_feature_stability/perturbations.py": "3300a01fd655612b8acd1c03b31bbd840969cf2cb756464e908bbc1457877797",
+    "publication/tifs_hstem/figure_data/confusion_native_per_rx.csv": "cde52375bc052b09c4fc29ff8ae2cf603e0d9ff0793864860d67b3d57485d548",
+    "24-lora-external-audit/phase2/budget_update/PER_RX.csv": "5bddc8c806b1da59adb132822b1e862a1f3842dd89e2f0cc91b4be8e8f09e36a"
+  },
+  "artifacts": {
+    "s46_allocation": [
+      "S46B_ENGINEERING_GATE.json::checks[0].conv_layers",
+      "S46C_RESULTS.json::tokenizer_conv_macs",
+      "HStem and LP layer shapes in main.tex"
+    ],
+    "s46_receivers": [
+      "S46C_RESULTS.json::comparisons[*].per_rx_delta_pp"
+    ],
+    "s46_efficiency": [
+      "S46C_RESULTS.json::summaries,costs,tokenizer_conv_macs",
+      "S46B_ENGINEERING_GATE.json::checks[0].whole_model_parameters"
+    ],
+    "s46_summary.tex": [
+      "S46C_RESULTS.json::summaries,tokenizer_conv_macs",
+      "registered model sizes"
+    ],
+    "s46_fits.tex": [
+      "S46C_PER_FIT.csv::arm,fold,seed,accuracy_pct"
+    ],
+    "s46_cost.tex": [
+      "S46C_RESULTS.json::costs.measurements"
+    ],
+    "s48_perturbations": [
+      "S48B_PRIMARY_SUMMARY.csv::family,strength,reference,pair and plotted metric columns"
+    ],
+    "s48_interventions.tex": [
+      "S48B_PRIMARY_SUMMARY.csv::log terms, margin losses, and pair-specific flip rates"
+    ]
+  },
+  "native_correct": {
+    "b200_mini_1": 5832,
+    "b210_1": 5876,
+    "pluto_1": 5621,
+    "rtl_1": 5856,
+    "rtl_2": 5852,
+    "rtl_3": 5818,
+    "rtl_5": 5864,
+    "rtl_6": 5850,
+    "rtl_7": 5918,
+    "rtl_9": 5913
+  },
+  "common_correct": {
+    "b200_mini_1": 5832,
+    "b210_1": 5876,
+    "pluto_1": 5620,
+    "rtl_1": 5857,
+    "rtl_2": 5852,
+    "rtl_3": 5818,
+    "rtl_5": 5864,
+    "rtl_6": 5850,
+    "rtl_7": 5919,
+    "rtl_9": 5913
+  },
+  "changed_receiver_net_correct": {
+    "pluto_1": -1,
+    "rtl_1": 1,
+    "rtl_7": 1
+  },
+  "changed_fit_receiver_rows": [
+    {
+      "fold": 0,
+      "seed": 201,
+      "rx": "pluto_1",
+      "native_correct": 1811,
+      "common_correct": 1810
+    },
+    {
+      "fold": 0,
+      "seed": 201,
+      "rx": "rtl_2",
+      "native_correct": 1955,
+      "common_correct": 1956
+    },
+    {
+      "fold": 0,
+      "seed": 202,
+      "rx": "rtl_2",
+      "native_correct": 1950,
+      "common_correct": 1949
+    },
+    {
+      "fold": 0,
+      "seed": 202,
+      "rx": "rtl_7",
+      "native_correct": 1972,
+      "common_correct": 1973
+    },
+    {
+      "fold": 1,
+      "seed": 203,
+      "rx": "rtl_1",
+      "native_correct": 1949,
+      "common_correct": 1950
+    }
+  ],
+  "perturbation_nonzero_level_means": {
+    "Timing": {
+      "accuracy_pct": {
+        "H0": 41.13333333333333,
+        "FR": 36.56666666666667,
+        "LP": 36.43333333333334
+      },
+      "pairs": {
+        "H0/FR": {
+          "log_drift_contribution": 0.12640448652184683,
+          "log_separation_contribution": 0.0494781336854624,
+          "log_ratio_advantage": 0.17588262020730927,
+          "first_pair_flip_rate": 0.552014294259963,
+          "second_pair_flip_rate": 0.6035420955009193,
+          "first_normalized_margin_loss": 1.1994446842974542,
+          "second_normalized_margin_loss": 1.0255294631942071,
+          "first_drop_pp": 40.21111111111111,
+          "second_drop_pp": 39.82222222222222
+        },
+        "H0/LP": {
+          "log_drift_contribution": 0.07807981248179163,
+          "log_separation_contribution": 0.029407538908872505,
+          "log_ratio_advantage": 0.10748735139066416,
+          "first_pair_flip_rate": 0.5626215122570044,
+          "second_pair_flip_rate": 0.6190141384331594,
+          "first_normalized_margin_loss": 1.1994446842974542,
+          "second_normalized_margin_loss": 1.0668119573001038,
+          "first_drop_pp": 40.21111111111111,
+          "second_drop_pp": 39.82222222222222
+        },
+        "FR/LP": {
+          "log_drift_contribution": -0.048324674040055214,
+          "log_separation_contribution": -0.020070594776589904,
+          "log_ratio_advantage": -0.0683952688166451,
+          "first_pair_flip_rate": 0.6135875755640822,
+          "second_pair_flip_rate": 0.6167233267590531,
+          "first_normalized_margin_loss": 1.0255294631942071,
+          "second_normalized_margin_loss": 1.0668119573001038,
+          "first_drop_pp": 39.82222222222222,
+          "second_drop_pp": 39.82222222222222
+        }
+      },
+      "H0_wins_over_FR": 6
+    },
+    "CFO": {
+      "accuracy_pct": {
+        "H0": 27.65,
+        "FR": 29.391666666666666,
+        "LP": 28.225
+      },
+      "pairs": {
+        "H0/FR": {
+          "log_drift_contribution": -0.016517734258619847,
+          "log_separation_contribution": 0.05220764843737202,
+          "log_ratio_advantage": 0.035689914178752204,
+          "first_pair_flip_rate": 0.7213025663178567,
+          "second_pair_flip_rate": 0.7022052036869536,
+          "first_normalized_margin_loss": 1.763613540667187,
+          "second_normalized_margin_loss": 1.4955525715105613,
+          "first_drop_pp": 70.21666666666667,
+          "second_drop_pp": 65.47500000000001
+        },
+        "H0/LP": {
+          "log_drift_contribution": -0.0005792983589141263,
+          "log_separation_contribution": 0.02985551351965738,
+          "log_ratio_advantage": 0.02927621516074327,
+          "first_pair_flip_rate": 0.7205672938306662,
+          "second_pair_flip_rate": 0.7144196384025351,
+          "first_normalized_margin_loss": 1.763613540667187,
+          "second_normalized_margin_loss": 1.4344938951106088,
+          "first_drop_pp": 70.21666666666667,
+          "second_drop_pp": 67.975
+        },
+        "FR/LP": {
+          "log_drift_contribution": 0.015938435899705714,
+          "log_separation_contribution": -0.022352134917714626,
+          "log_ratio_advantage": -0.006413699018008943,
+          "first_pair_flip_rate": 0.7020566576199294,
+          "second_pair_flip_rate": 0.712996012183958,
+          "first_normalized_margin_loss": 1.4955525715105613,
+          "second_normalized_margin_loss": 1.4344938951106088,
+          "first_drop_pp": 65.47500000000001,
+          "second_drop_pp": 67.975
+        }
+      },
+      "H0_wins_over_FR": 2
+    }
+  },
+  "parameter_counts": {
+    "H0": 133690,
+    "FR": 134190,
+    "LP": 138346
+  },
+  "H0_reference_checkpoint_sha256": {
+    "H0/f0/s201": "be14533e73c5b83c3534e09a5837dc013f5e5b001b95396984c8f6d4e8ec6833",
+    "H0/f0/s202": "abf47db65b28d02f51bde927ba9a0a5473f445df4cbb53a5f0f26938af7334ca",
+    "H0/f0/s203": "8abe846f047a4b215aeb1f5c57baad2e25b21614cb329b27e12f1a4e9e11e7cb",
+    "H0/f1/s201": "0996333761c13f30703acb0e3051ff676ea1f5dfa6fb1f0b04b4ccc3a7a48119",
+    "H0/f1/s202": "75b252c7984d013eba842b0691b44a7f3af96bbb830aba3617823d4f0c4048c9",
+    "H0/f1/s203": "fec5bfade4d1d90faf89dc6f5b42dec243e3a7e3f2cb06b15cd255bd79f17314"
+  }
+}

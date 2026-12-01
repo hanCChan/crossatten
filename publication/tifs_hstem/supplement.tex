@@ -9,12 +9,12 @@
 \title{Supplementary Evidence for Hierarchical RF Tokenization}
 \InputIfFileExists{author_metadata.tex}{}{\author{}}
 \maketitle
-\setcounter{figure}{9}
+\setcounter{figure}{6}
 \setcounter{table}{8}
 
 \section{LoRa Cohorts and Baseline Reproduction}
 \subsection{Common Packet and Receiver Protocol}
-Packet selection uses seed 20261012: the first 160 of 200 fixed rows per TX--RX train, the remaining 40 validate, and held RXs use all 200. Each fold uses seeds 201/202/203. Training uses BN epsilon \(10^{-5}\), momentum 0.1, LN epsilon \(10^{-5}\), LeakyReLU slope 0.01, and no dropout. Conv/linear weights and biases use PyTorch defaults, with uniform bounds \(\pm1/\sqrt{f_{\rm in}}\), where \(f_{\rm in}\) is fan-in; normalization scales/biases start at one/zero and positions at zero. AdamW decays all parameters, including biases and normalization parameters. AWGN precedes RMS normalization and in-band reconstruction. The 200-epoch budget is fixed; checkpoint selection does not stop training. HStem, Shen, FAN and IB external reporting used CPU FP32; ASKNet and Spec+Siamese used CUDA FP32. Matched tokenizer inference used CUDA FP32, matmul TF32 off, cuDNN TF32 on, batch 128; HStem is 97.333\% Native and 97.335\% in that pass. Bootstrap seeds are 24016 (external) and 26026 (same-support).
+Packet selection uses seed 20261012: the first 160 of 200 fixed rows per TX--RX train, the remaining 40 validate, and held RXs use all 200. Each fold uses seeds 201/202/203. Training uses BN epsilon \(10^{-5}\), momentum 0.1, LN epsilon \(10^{-5}\), LeakyReLU slope 0.01, and no dropout. Conv/linear weights and biases use PyTorch defaults, with uniform bounds \(\pm1/\sqrt{f_{\rm in}}\), where \(f_{\rm in}\) is fan-in; normalization scales/biases start at one/zero and positions at zero. AdamW decays all parameters, including biases and normalization parameters. AWGN precedes RMS normalization and in-band reconstruction. The 200-epoch budget is fixed; checkpoint selection does not stop training. HStem, Shen, FAN and IB external reporting used CPU FP32; ASKNet and Spec+Siamese used CUDA FP32. Matched tokenizer inference used CUDA FP32, matmul TF32 off, cuDNN TF32 on, batch 128; HStem is 97.333\% Native and 97.335\% in that pass. Bootstrap seeds are 24016 (external) and 26026 (matched tokenizers).
 
 Table~\ref{tab:protocol-context} records the original LoRa contexts. The Triad-GAN numbers summarize vector bar heights after removing the source receivers in each training condition \cite{wang2026triad}. The heterogeneous mean uses 15 receivers, omitting RTL-1, Pluto-1, B200-1, B200-mini-1, and B210-1. The corresponding homogeneous mean is approximately 84.4\%. RIFLE reports a cross-receiver mean for partial TX--RX coverage \cite{zhang2026rifle}. The companion CIS and RA results use its 14-to-6 receiver split \cite{oobcompanion}. The main-paper accuracy comparison uses a common packet protocol and cohort.
 
@@ -62,36 +62,41 @@ The round-trip kernel transform has rank 256. Its coefficients can be materializ
 \label{tab:source-geometry}\input{tables/source_geometry.tex}
 \end{table}
 
-The effective-kernel energy at 0.25--0.5 cycles per front-end position is 21.808/7.692/4.043\% for P0/S1/H1. In the frozen 18-model join, Spearman correlations with final \(J_w\) and conditional RX scatter are \(-.556\) and \(+.410\). Fig.~\ref{fig:kernels} visualizes the frozen measurements. These descriptive associations combine kernels from different interventions and operate in feature coordinates. Table~\ref{tab:source-geometry} adds total between-TX scatter and source accuracy. Centering archived SNR and CFO metadata within TX-by-RX cells yields small SNR--margin and absolute-CFO--margin rank correlations, approximately \([-.028,.058]\) and \([-.057,.032]\) across 24 models. This clarifies why marginal metadata associations cannot identify a single physical cause for held-RX errors. The \href{https://github.com/hanCChan/crossatten/tree/308bb6f/25-tifs-integration}{source geometry analyses} provide layerwise and per-fit statistics.
-
-\begin{figure*}[!t]\centering
-\includegraphics[width=.94\textwidth]{fig04_mechanism_B.pdf}
-\caption{Frozen effective-kernel energy and the descriptive relationship to final $J_w$. The spectral bins refer to the shared front-end coordinates.}
-\label{fig:kernels}
-\end{figure*}
+The effective-kernel energy at 0.25--0.5 cycles per front-end position is 21.808/7.692/4.043\% for P0/S1/H1. The \href{https://github.com/hanCChan/crossatten/tree/308bb6f/25-tifs-integration}{frozen analyses} provide the energy correlations, within-cell metadata checks, and all layerwise and per-fit geometry.
 
 \subsection{Receiver and Synchronization Diagnostics}
 HStem's Native mean exceeds Ma's on seven RTL receivers. Ma leads on B200-mini-1, Pluto-1, and B210-1. The archived HStem--DANN Native contrast is negative at B200-mini-1 and B210-1 by 2.017 and 1.217 pp and close to zero on RTL-6. Pluto-1 contributes about 82\% of the 2.632\,pp HStem--Shen-CE Strict-IB difference. The other nine receivers average 0.531 pp. Under Strict-IB, Shen-CE's Pluto-1 recalls on TX32/34/35/39 are 53.833/34.500/10.833/24.333\%, versus 94.500/79.167/82.500/88.333\% for HStem. Largest Shen-CE confusions include TX35-to-32, TX39-to-38, TX34-to-33 and TX32-to-31.
 
-The source circular-shift test reduces HStem from 98.175\% to 21.858/17.775\% at shifts \(-4/+4\). Patch-Lite falls to 22.567/16.983\%. The shift sensitivity remains when the original FFT magnitude is held fixed. Fig.~\ref{fig:limits} retains the archived shift curve and the full set of Pluto-1 TXs. These are separate diagnostic cohorts.
+The source circular-shift test reduces HStem from 98.175\% to 21.858/17.775\% at shifts \(-4/+4\). Patch-Lite falls to 22.567/16.983\%. The shift sensitivity remains when the original FFT magnitude is held fixed. The \href{https://github.com/hanCChan/crossatten/blob/8acda90/publication/tifs_hstem/figures/fig07_limits.pdf}{archived plot} shows both diagnostics. These are separate diagnostic cohorts.
 
-\begin{figure*}[!t]\centering
-\includegraphics[width=\textwidth]{fig07_limits.pdf}
-\caption{Circular-shift sensitivity on source-validation windows (left) and per-TX Pluto-1 accuracy in the archived external evaluation (right).}
-\label{fig:limits}
-\end{figure*}
+
+
+\section{Matched-Budget Training and Perturbation Protocols}
+\begin{table}[!t]\centering
+\caption{Source-validation perturbation diagnostics averaged over six fits and nonzero levels. The flip rates share the reference-correct cohort for each pair. H/FR/LP denote HStem, CM-LP-FR and Long-Patch. Sep. denotes TX separation.}
+\label{tab:matched-perturbation}\setlength{\tabcolsep}{1.25pt}\input{tables/s48_interventions.tex}
+\end{table}
+
+\subsection{Checkpoint and Evaluation Parity}
+The registered CM-LP-FR fits use the same model-selection rule, optimizer schedule, examples, and augmentations as Long-Patch. All six complete source histories and selected weights were SHA-256 sealed before held-RX access. The execution audit verifies the shared initialization and first augmented IQ batch against the archive. All 60 re-evaluated HStem/Long-Patch RX--seed confusion matrices match the prior matched CUDA evaluation exactly. The CPU Native evaluation and common CUDA evaluation use identical HStem checkpoint hashes. At Pluto-1, the Native/common counts are 5,621/5,620 correct out of 6,000. RTL-1 and RTL-7 each gain one net correct prediction. Opposite changes at RTL-2 in fold 0, seeds 201 and 202, cancel. Batch size and execution backend also differ across the two passes (64 on CPU; 128 on CUDA).
+
+The matched tokenizer counts convolution MACs per window. In the CM-LP-FR stem the two \(1\times1\) layers each cost 19,922,944 MACs and each grouped branch costs 1,310,720. Paired fit and RX statistics are archived with confusion matrices and checkpoint hashes. The common cost run uses fold 0, seed 201, and identical seeded IQ per batch size. The 30 latency observations per case are consecutive measurements on one GPU. Tail estimates describe that session.
+
+\subsection{Common-Content Interventions}
+For each fold, the fixed manifest selects five packets per source TX--RX cell from source validation across ten TXs and five RXs. Each seed reuses the same 250 packets per fold. For shift \(+k\), the first \(8192-k\) observed samples occupy positions \(k\) through \(8191\) in the shifted window and positions \(0\) through \(8191-k\) in the reference. For shift \(-k\), the last \(8192-k\) samples occupy the earlier positions in the shifted window and their original positions in the reference. Other positions are zero in both windows. The reference includes the same observed samples and the same number of zeros. Test levels are \(\{-9,-4,-1,1,4,9\}\) samples. Offsets \(\{-4000,-1000,-500,-100,100,500,1000,4000\}\) Hz apply \(x[n]\exp(\mathrm j2\pi \nu n/f_s)\) to the raw window, with \(f_s=10^6\) Hz and an unmodified reference.
+
+The flip rate for each model is the error fraction on the intersection of reference-correct packet rows for that pair, computed separately by level and fit before averaging. The normalized margin is the correct-class logit minus the largest other logit, divided by the clean per-checkpoint RMS of logits centered over classes. Accuracy and drift use equal TX and RX weights. The pooled representation has 64 dimensions. For TX \(y\), its feature centroid averages the TX--RX cell means. \(B\) averages squared distances over distinct TX pairs, and \(D\) averages squared paired displacements under the same condition and reference. Log terms are evaluated per fit and level with valid positive \(D\) and \(B\); the identity has zero drift and is excluded from those means. The aggregate summaries retain the mask-only, crop-plus-placement, constant phase, IQ imbalance, and selective FIR controls where registered.
+
+
+
+The \href{https://github.com/hanCChan/crossatten/tree/8acda90/research/hstem_evidence_round3}{frozen records} provide per-fit and per-RX results. The \href{https://github.com/hanCChan/crossatten/tree/8acda90/publication/tifs_hstem}{historical archive} retains native RX/TX matrices, layerwise geometry, and timing.
+
+
 
 \section{Cost and Cross-Waveform Evaluation}
 Native costs use a shared RTX 4060 Laptop GPU, PyTorch 2.5.0, and CUDA 12.4. Synthetic IQ is GPU-resident; networks use FP32 with automatic mixed precision (AMP) and TensorFloat-32 (TF32) disabled. Shen's CIS retains double-precision arithmetic. Each model/batch has 12 warmups and 72 timed forwards in 24 balanced orders. CUDA peaks include weights, buffers, inputs, and temporary tensors. The \href{https://github.com/hanCChan/crossatten/tree/2fe246263f75/research/s43_gul_federated/evidence}{raw timing record} includes Gul's B1 median 1.187 ms and B128 throughput 3,823 packets/s.
 
-\begin{table}[!t]\centering
-\caption{Separate matched tokenizer timing. Batch latencies are p50/p95 in ms}
-\label{tab:structure-timing}
-\setlength{\tabcolsep}{2.5pt}
-\input{tables/structure_timing.tex}
-\end{table}
-
-The matched tokenizer timing session uses the same type of GPU, three warmups and 15 samples, with matmul TF32 off and cuDNN TF32 on (Table~\ref{tab:structure-timing}). The partial operation counts are 95.028M, 55.346M, and 55.477M MACs for HStem, Patch-Lite, and Long-Patch and omit operations such as FFT. Other timing sessions, including the historical Strict-IB timings and the larger literal LoRa ASKNet, remain in the \href{https://github.com/hanCChan/crossatten/tree/bd671cd/publication/tifs_hstem/tables}{archived timing tables}. The literal ASKNet variant has 74,153,872 complex/real elements, or 141,246,353 real degrees of freedom.
+The \href{https://github.com/hanCChan/crossatten/tree/8acda90/publication/tifs_hstem/tables}{archived tables} retain separate historical tokenizer and Strict-IB timing. The literal ASKNet variant has 74,153,872 complex/real elements (141,246,353 real degrees of freedom).
 
 Both WiSig RX splits use Days 1 and 2 at 25 MHz, with seeds 0 and 1. V0 holds out \{8-8, 24-16, 7-7, 24-6, 7-14, 23-3\}; V1 holds out \{13-14, 23-6, 13-7, 24-5, 24-13, 8-14\}. Each trains on the other split's held-out group plus \{8-7, 14-7, 18-2, 18-19, 23-5, 23-7\}, giving 12 training RXs. Training/validation/evaluation counts are 16,246/6,954/11,468 for V0 and 16,173/6,995/11,500 for V1. These are source-pool RX splits, not an evaluation on new dates or the outer target receivers.
 
@@ -115,7 +120,7 @@ Fig.~\ref{fig:pca-fold0} and Fig.~\ref{fig:pca-fold1} retain all six PCA centroi
 \includegraphics[width=.94\textwidth]{supp_pca_f1_s201.pdf}\par
 \includegraphics[width=.94\textwidth]{supp_pca_f1_s202.pdf}\par
 \includegraphics[width=.94\textwidth]{supp_pca_f1_s203.pdf}
-\caption{All fold-1 PCA cohorts, seeds 201--203 top to bottom, with the same definitions as the preceding figure. Main-paper packet projections use fold 0/seed 201; original-dimensional results include all six cohorts.}
+\caption{All fold-1 PCA cohorts, seeds 201--203 top to bottom, with the same definitions as the preceding figure. Original-dimensional results include all six cohorts.}
 \label{fig:pca-fold1}
 \end{figure*}
 \end{document}
