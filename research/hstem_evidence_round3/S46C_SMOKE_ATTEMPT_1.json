@@ -1,0 +1,8 @@
+[
+  {
+    "phase": "full",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\hstem_evidence_round3\\s46c.py\", line 308, in <module>\n    print(smoke_worker(args.worker),flush=True)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\hstem_evidence_round3\\s46c.py\", line 232, in smoke_worker\n    return fit(location,0,201,tr,va,recipe,{'synthetic':True,'protocol_sha256':sha(REG)},\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\hstem_evidence_round3\\s46c.py\", line 172, in fit\n    loss = F.cross_entropy(logits,y)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\crossatten\\.venv\\Lib\\site-packages\\torch\\nn\\functional.py\", line 3479, in cross_entropy\n    return torch._C._nn.cross_entropy_loss(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: \"nll_loss_forward_reduce_cuda_kernel_2d_index\" not implemented for 'Int'\n"
+  }
+]

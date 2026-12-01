@@ -1,0 +1,49 @@
+{
+  "status": "STOP_STRICT_S47_EVENT_ISOLATION_UNESTABLISHED",
+  "date": "2026-12-01",
+  "rx2_source_windows": 75,
+  "rx2_source_complex_samples": 1094400,
+  "target_iq_reads": 0,
+  "formal_fits": 0,
+  "consistency_pass": 75,
+  "cfo_hz_range": [
+    -3765.0471013769024,
+    -1562.912659338463
+  ],
+  "retained_energy_range": [
+    0.9862161106887531,
+    0.9906361381535197
+  ],
+  "retained_energy_median": 0.9875951722489033,
+  "records_with_absolute_time": 0,
+  "records_with_packet_ids": 0,
+  "timestamps_verified": false,
+  "packet_ledger_role": "Archived accepted crops, candidate only",
+  "candidate_packet_counts": {
+    "RX1": {
+      "train": 874,
+      "validation": 303,
+      "test": 436
+    },
+    "RX2": {
+      "train": 874,
+      "validation": 302,
+      "test": 435
+    }
+  },
+  "metadata_artifacts_review": [
+    "inventory\\archive_members.json",
+    "scripts\\analyze_receiver_spectrum_stats.py",
+    "scripts\\audit_cross_receiver_data.py",
+    "scripts\\generate_manifest_receivers.py",
+    "inventory\\bundle_checksums.json",
+    "scripts\\paper\\generate_paper_manifests.py",
+    "inventory\\excluded_files.json",
+    "inventory\\source_inventory.json"
+  ],
+  "manifest_sha256": "7c99441e7a7cbe01aa1e79be998b1892a58e79f7e2f679a044f420d11ec34ee5",
+  "access_log_sha256": "2d9829da26cc7ce73f9daae9aeeea4d87052f7789b11d9dd5993a807aff17bdd",
+  "rate_hz": 1000000,
+  "cfo_correction": "none",
+  "shen_ce_preprocessing": "Use RMS normalization then the common 62500 Hz half-band FFT mask, followed by native CIS and the 25-class residual encoder. HStem family applies the shared prefix internally exactly once."
+}

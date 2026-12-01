@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "protocol_sha256": "d4ec627ae1d52d5270d93f951c57ba037dfd1b88fee1cc3ab164ffa86171e3e2",
+  "new_fits": 0,
+  "interrupted_after_update": 23,
+  "recovered_epoch": 6,
+  "recovered_cursor": 3,
+  "total_fixture_updates_each_trajectory": 28,
+  "scheduler_warmup_and_cosine_exercised": true,
+  "cuda_rng_and_order_noise_exact": true,
+  "model_and_optimizer_exact": true,
+  "batch_cursor_and_history_exact": true,
+  "selected_checkpoint_exact": true,
+  "denied_before_io": [
+    "0/rtl_2/source_train",
+    "0/b200_2/source_train",
+    "0/b200_1/source_validation",
+    "0/b210_1/dev_report_only"
+  ],
+  "scientific_waveform_reads": 0,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

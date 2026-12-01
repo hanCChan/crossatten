@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-01",
+  "status": "READY_FOR_AUTHOR_AUTHORIZATION",
+  "baseline_commit": "80dafc4d3079229c99b1c71bf7df8a4ba199778e",
+  "candidate": "CM-LP-FR",
+  "jobs": [
+    [
+      0,
+      201
+    ],
+    [
+      0,
+      202
+    ],
+    [
+      0,
+      203
+    ],
+    [
+      1,
+      201
+    ],
+    [
+      1,
+      202
+    ],
+    [
+      1,
+      203
+    ]
+  ],
+  "recipe": {
+    "epochs": 200,
+    "batch": 64,
+    "steps_per_epoch": 125,
+    "train_packets": 8000,
+    "validation_packets": 2000,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 5,
+    "remaining_schedule": "S26 cosine by zero-based global update",
+    "awgn_snr_db": [
+      0,
+      50
+    ],
+    "evaluation_batch": 128,
+    "precision": "CUDA FP32, matmul TF32 off, cuDNN TF32 on",
+    "selection": "Earliest minimum clean source RX-equal cross entropy",
+    "fit_count": 6,
+    "update_budget": 150000,
+    "snapshot_interval_updates": 25
+  },
+  "bootstrap": {
+    "seed": 26026,
+    "replicates": 10000,
+    "unit": "10 fixed receiver means across seeds"
+  },
+  "criteria": {
+    "mean_pp_at_least": 0.5,
+    "both_fold_means_positive": true,
+    "positive_fit_pairs_at_least": 5,
+    "conditional_rx_ci_lower_above_zero": true
+  },
+  "registration_draft_sha256": "ef908ca4af6279755e9c404318ff2008aca21d56d0383a63ee3cb352ad160fc1",
+  "code_sha256": {
+    "research/hstem_evidence_round3/s46c.py": "3c4d0bdb805f3dd7ea5e2a27941c8fce4f7eefb8d28b865de02e60b7c4e1097b",
+    "research/hstem_evidence_round3/common.py": "b6e79d55cd7e027b401bdb0db8c95b3feb8b2f391564ec9b4ab5dc2a94fb87a6",
+    "research/hstem_evidence_round3/s46c_report.py": "f0a515ffd76394f086ffa0c76acb96769bad54c0cad14c8797b3b2e4d8148035",
+    "research/s46b_compute_matched_fr/cm_lp_fr.py": "886862e1a07e3637344f71377630910282fa2e5d6838d5c9dcfe6a5364159271",
+    "26-long-patch-control/s26_training.py": "6cf912b572dfbd5a272bdfc20242bc36ced91b8d25aa2dbbb9289f29e6c61db3",
+    "26-long-patch-control/registration.json": "51477d37d2df63f1ddfb9f665bc1d8b3e8f6ff3d5ff19bd5847a2115691608e0",
+    "26-long-patch-control/EVALUATION.json": "48b10abf8805cfdb54335f444723e2aabd2e7782671e2aec22468d8a582d774f",
+    "configs/protocol.json": "913d38626d9bcaa285b0ba7816bd8e863a91778f1fc62e4dd7d27c70415a119a"
+  },
+  "historical_reference_digests": {
+    "H0/f0/s201": "be14533e73c5b83c3534e09a5837dc013f5e5b001b95396984c8f6d4e8ec6833",
+    "LP/f0/s201": "ecd905c876fe47de8bdd8387602c421db3c0a6533909f53dc2696a4c93903f3a",
+    "H0/f0/s202": "abf47db65b28d02f51bde927ba9a0a5473f445df4cbb53a5f0f26938af7334ca",
+    "LP/f0/s202": "bde91e8e6f4fdb9ef8adb19c5cf5c2077b113b0232ec4d0ce1db40f266ac0eb7",
+    "H0/f0/s203": "8abe846f047a4b215aeb1f5c57baad2e25b21614cb329b27e12f1a4e9e11e7cb",
+    "LP/f0/s203": "5b5738a2b82f7c13a33bb51d9fb8a4f8462f8e9ad6deaa793dd94cf185ea48a5",
+    "H0/f1/s201": "0996333761c13f30703acb0e3051ff676ea1f5dfa6fb1f0b04b4ccc3a7a48119",
+    "LP/f1/s201": "125aa9f5da31ffe07e7fd4d0ea5a606d389f1fa16c234081505566c005f3624c",
+    "H0/f1/s202": "75b252c7984d013eba842b0691b44a7f3af96bbb830aba3617823d4f0c4048c9",
+    "LP/f1/s202": "ba7fbe36a8bef069d260d9a7f4cd69738af2dc56f70326dfcca37725323f36e7",
+    "H0/f1/s203": "fec5bfade4d1d90faf89dc6f5b42dec243e3a7e3f2cb06b15cd255bd79f17314",
+    "LP/f1/s203": "98aa938db889da416342f1035cadeca781908a9c75b56fd5327f50ec2138a485"
+  },
+  "report_only_access": "All six selected checkpoints, source histories and run records sealed and SHA-verified first"
+}
