@@ -1,0 +1,38 @@
+{
+  "status": "COMPLETE",
+  "binding": {
+    "s48a_registration_sha256": "c9b97e031cb16f3fd63a913535333600089b7fa106297e087c235c9427218f6f",
+    "s48a_execution_sha256": "4fd3ba98b54357a598e5d7c7d1b2ca261e8e2a7c4201a5c7cc2109eb5af91098",
+    "s46c_seal_sha256": "1b269111a52997d51e227c97956956acb1de973724730a98e8fe487e0e7dff4a",
+    "s46c_results_sha256": "a9219072806c6a62d418a5541155f1cae25f2b4c8fc0fc40c49773626e8c8920",
+    "code_sha256": "cb389b5bf88a3b14ac99ea770af8ae55a27cb32d5fc9fad1ac8dd7bd0811291d",
+    "archived_table_sha256": {
+      "S48A_FEATURES.csv": "8a63637f69b0fa76af348ddc7c3843979e345b81b15343bc3390b7c2ae5642e9",
+      "S48A_DECOMPOSITION.csv": "5023953d33fb8084fff2dccb410f5eff33fea521c3b590cf4ef22a45b0f43cf9",
+      "S48A_DECISIONS.csv": "99d960880258ec4ef98731a6a1ceba1e5639091269941dac8c1ee76ffdaf2f2e"
+    }
+  },
+  "source_packets": 500,
+  "target_reads": 0,
+  "new_fits": 0,
+  "arms": [
+    "H0",
+    "LP",
+    "FR"
+  ],
+  "paired_fit_count": 6,
+  "rows": {
+    "FEATURES": 5310,
+    "DECISIONS": 1062,
+    "PAIR_FLIPS": 2124,
+    "DECOMPOSITION": 4248
+  },
+  "new_packet_margin_sha256": {
+    "f0_s201_packets.csv": "7048276f1a44a2665260a2a833f1a74a1464513bffca4166d2a2b66a0f6f858c",
+    "f0_s202_packets.csv": "0b23c7c942f5c248bed5482c6c9968353eb953dab88c81790c6bbf98d4f3891d",
+    "f0_s203_packets.csv": "7070b46ef3f0b348e1f62f40413aaceec9e2fbd101a31952199417732388c6d9",
+    "f1_s201_packets.csv": "731ac2ddcd3ad17b87012c3f5946e0189509771499663363cd98323e9ddaf5ab",
+    "f1_s202_packets.csv": "e7d08337a1561c2644ee63b3b876a5766fac0b1d06795e32dca879524270264a",
+    "f1_s203_packets.csv": "6a3ce12ed622eeba40307054504ac998f83aa89814cdfd5301e81dc4b6c0a58c"
+  }
+}

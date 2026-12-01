@@ -1,0 +1,34 @@
+{
+  "fold": 0,
+  "seed_label": 201,
+  "data_seed": 2808879044,
+  "recipe": {
+    "epochs": 200,
+    "batch": 64,
+    "steps_per_epoch": 125,
+    "train_packets": 8000,
+    "validation_packets": 2000,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 5,
+    "remaining_schedule": "S26 cosine by zero-based global update",
+    "awgn_snr_db": [
+      0,
+      50
+    ],
+    "evaluation_batch": 128,
+    "precision": "CUDA FP32, matmul TF32 off, cuDNN TF32 on",
+    "selection": "Earliest minimum clean source RX-equal cross entropy",
+    "fit_count": 6,
+    "update_budget": 150000,
+    "snapshot_interval_updates": 25
+  },
+  "initial_shared_sha256": "4e1eea3226e8ee0faf21468bf4616e85dbd50b8cc17bb39ff54ad24e8a02f0b3",
+  "provenance": {
+    "protocol_sha256": "d4ec627ae1d52d5270d93f951c57ba037dfd1b88fee1cc3ab164ffa86171e3e2",
+    "authorization_sha256": "f666b332a029c3513396bee3195da2654fa68f999df9c681ad702e87df34f5cb"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.5.0+cu124"
+}
