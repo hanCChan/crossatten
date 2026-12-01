@@ -1,5 +1,5 @@
 ﻿number,latex,review,note
-1,"s_{\uparrow}(t)=\exp\!\left(j2\pi
+1,"s_{\uparrow}(t)=\exp\!\left(\mathrm{j}2\pi
  \left[-\frac{B}{2}t+\frac{B}{2T_s}t^2\right]\right),
  \quad 0\leq t<T_s .
  \label{eq:chirp}",checked,"Definitions, dimensions and punctuation reviewed"
@@ -8,36 +8,35 @@
 4,"x_{yr}[n]&=\mathcal R_r[v_{yr}](t_0+n/f_s)+e[n],
  \quad 0\le n<N .
  \label{eq:receive}",checked,"Definitions, dimensions and punctuation reviewed"
-5,"\tilde{x}[n]&=\frac{x[n]}{\sqrt{N^{-1}\sum_m|x[m]|^2+\epsilon}},",checked,"Definitions, dimensions and punctuation reviewed"
-6,"x_{\rm IB}&=\mathcal F^{-1}\!\left(M\odot\mathcal F(\tilde x)\right).
+5,"\tilde{x}[n]&=\frac{x[n]}{\sqrt{N^{-1}\sum_{m=0}^{N-1}|x[m]|^2+\epsilon}},",checked,"Definitions, dimensions and punctuation reviewed"
+6,"\mathbf x_{\mathrm{IB}}&=\mathcal F^{-1}\!\left(\mathbf M\odot\mathcal F(\tilde{\mathbf x})\right).
  \label{eq:trueib}",checked,"Definitions, dimensions and punctuation reviewed"
-7,"g[i]&=\log\!\left(1+\big|\mathcal F(x_{\rm IB})[k^*(i)]\big|\right),",checked,"Definitions, dimensions and punctuation reviewed"
-8,"S[i]&=\frac{g[i]-\overline g}{\max(\operatorname{sd}(g),\epsilon)},",checked,"Definitions, dimensions and punctuation reviewed"
+7,"g[i]&=\log\!\left(1+\big|\mathcal F(\mathbf x_{\mathrm{IB}})[k^*(i)]\big|\right),",checked,"Definitions, dimensions and punctuation reviewed"
+8,"S[i]&=\frac{g[i]-\overline g}{\max(s_g,\epsilon)},",checked,"Definitions, dimensions and punctuation reviewed"
 9,"A[i]&=\log\!\left(1+\sqrt{I[i]^2+Q[i]^2+\epsilon}\right),",checked,"Definitions, dimensions and punctuation reviewed"
 10,"\phi[i]&=\operatorname{atan2}\!\left(Q[i],I[i]\right)/\pi .",checked,"Definitions, dimensions and punctuation reviewed"
-11,"a_l&=\mathrm{BN}_l(K_l h_{l-1}+b_l),",checked,"Definitions, dimensions and punctuation reviewed"
-12,"h_l&=\sigma(a_l),\qquad l=1,2,3 .
+11,"\mathbf A_l&=\mathrm{BN}_l(\mathcal K_l(\mathbf H_{l-1})+\mathbf b_l),",checked,"Definitions, dimensions and punctuation reviewed"
+12,"\mathbf H_l&=\sigma(\mathbf A_l),\qquad l=1,2,3.
  \label{eq:stem}",checked,"Definitions, dimensions and punctuation reviewed"
 13,"N_l&=\left\lfloor\frac{N_{l-1}+2p_l-k_l}{s_l}\right\rfloor+1,",checked,"Definitions, dimensions and punctuation reviewed"
 14,"J_l&=s_lJ_{l-1},\qquad R_l=R_{l-1}+(k_l-1)J_{l-1},\label{eq:jump-support}",checked,"Definitions, dimensions and punctuation reviewed"
 15,"c_l&=c_{l-1}+\left(\frac{k_l-1}{2}-p_l\right)J_{l-1}.
  \label{eq:center}",checked,"Definitions, dimensions and punctuation reviewed"
-16,"w_{j,g}&=b_g+\sum_{d=0}^{339} V_{g,d}\,h_{0,g}[256j-42+d],",checked,"Definitions, dimensions and punctuation reviewed"
-17,"z_{{\rm LP},j}&=P\,\operatorname{concat}_{g=1}^{8}(w_{j,g})+b_P .",checked,"Definitions, dimensions and punctuation reviewed"
-18,"J_H(h_0)=K_4D_3(h_0)B_3K_3D_2(h_0)B_2K_2D_1(h_0)B_1K_1.
+16,"\mathbf w_{j,g}&=\mathbf b_g+\sum_{d=0}^{339}V_{g,d}\mathbf H_{0,g}[256j-42+d],",checked,"Definitions, dimensions and punctuation reviewed"
+17,"\mathbf z_{\mathrm{LP},j}&=P\operatorname{concat}_{g=1}^{8}(\mathbf w_{j,g})+\mathbf b_P.",checked,"Definitions, dimensions and punctuation reviewed"
+18,"J_{\mathrm H}(\mathbf u)=K_4D_3B_3K_3D_2B_2K_2D_1B_1K_1.
  \label{eq:jac}",checked,"Definitions, dimensions and punctuation reviewed"
-19,"z_H(h_0+\delta h)-z_H(h_0)&=J_H(h_0)\delta h
-                  +o(\|\delta h\|),",checked,"Definitions, dimensions and punctuation reviewed"
-20,z_{\rm LP}(h_0+\delta h)-z_{\rm LP}(h_0)&=W_{\rm LP}\delta h .,checked,"Definitions, dimensions and punctuation reviewed"
-21,"H_{m,a}&=\operatorname{softmax}_{\rm row}(Q_{m,a}K_{m,a}^\top/\sqrt{16})V_{m,a},",checked,Layer-indexed Q/K/V/output and LN; mathematically equivalent scaling sqrt(16)=4
-22,U_m&=\operatorname{LN}_m(U_{m-1}+O_m).,checked,Layer-indexed Q/K/V/output and LN; mathematically equivalent scaling sqrt(16)=4
-23,"{\cal L}(\theta)=-\frac{1}{|\mathcal D_{\rm tr}|}
- \sum_{(x,y)\in\mathcal D_{\rm tr}}
- \log \operatorname{softmax}(f_\theta(x))_y .",checked,"Definitions, dimensions and punctuation reviewed"
+19,"\Delta\mathbf z_{\mathrm H}&=J_{\mathrm H}(\mathbf u)\delta\mathbf u+o(\|\delta\mathbf u\|),",checked,"Definitions, dimensions and punctuation reviewed"
+20,\Delta\mathbf z_{\mathrm{LP}}&=W_{\mathrm{LP}}\delta\mathbf u.,checked,"Definitions, dimensions and punctuation reviewed"
+21,"\mathbf H_{m,a}&=\operatorname{softmax}_{\mathrm{row}}\!\left(\frac{\mathbf Q_{m,a}\mathbf K_{m,a}^\top}{\sqrt{d_h}}\right)\mathbf V_{m,a},",checked,Layer-indexed Q/K/V/output and LN; mathematically equivalent scaling sqrt(16)=4
+22,\mathbf U_m&=\operatorname{LN}_m(\mathbf U_{m-1}+\mathbf O_m).,checked,Layer-indexed Q/K/V/output and LN; mathematically equivalent scaling sqrt(16)=4
+23,"\mathcal L(\theta)=-\frac{1}{|\mathcal D_{\mathrm{tr}}|}
+ \sum_{(\mathbf x,y)\in\mathcal D_{\mathrm{tr}}}
+ \log[\operatorname{softmax}(f_\theta(\mathbf x))]_y.",checked,"Definitions, dimensions and punctuation reviewed"
 24,"P_{\rm patch}=47{,}082+32mk/g+m+64m+64.",checked,"Definitions, dimensions and punctuation reviewed"
 25,\Delta_{\rm int}=(A_{11}-A_{10})-(A_{01}-A_{00}).,checked,"Definitions, dimensions and punctuation reviewed"
-26,"B_{\rm TX}&=\frac{1}{T}\sum_y\|\mu_y-\mu\|^2,",checked,"Definitions, dimensions and punctuation reviewed"
-27,"D_{\rm RX|TX}&=\frac{1}{TR}\sum_{y,r}\|\mu_{yr}-\mu_y\|^2,",checked,"Definitions, dimensions and punctuation reviewed"
-28,"W&=\frac{1}{TRn}\sum_{y,r,i}\|z_{yri}-\mu_{yr}\|^2 .",checked,"Definitions, dimensions and punctuation reviewed"
+26,"B_{\rm TX}&=\frac{1}{T}\sum_y\|\boldsymbol\mu_y-\boldsymbol\mu\|^2,",checked,"Definitions, dimensions and punctuation reviewed"
+27,"D_{\rm RX|TX}&=\frac{1}{TR}\sum_{y,r}\|\boldsymbol\mu_{yr}-\boldsymbol\mu_y\|^2,",checked,"Definitions, dimensions and punctuation reviewed"
+28,"W&=\frac{1}{TRn}\sum_{y,r,i}\|\mathbf z_{yri}-\boldsymbol\mu_{yr}\|^2 .",checked,"Definitions, dimensions and punctuation reviewed"
 29,"J_c=\frac{B_{\rm TX}}{D_{\rm RX|TX}+\epsilon_s},\qquad
  J_w=\frac{B_{\rm TX}}{D_{\rm RX|TX}+W+\epsilon_s} .",checked,"Definitions, dimensions and punctuation reviewed"

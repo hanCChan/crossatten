@@ -6,7 +6,7 @@
 
 - 主稿 **13 页**，补充材料 **6 页**；US Letter、IEEEtran 10 pt、双栏。没有缩小正文，没有负 vspace 或压缩浮动体间距。
 - 依 [SPS Information for Authors](https://signalprocessingsociety.org/publications-resources/information-authors) 使用左右 1 英寸版芯并将页眉计入顶边距。底边留 1.05 英寸，以容纳最后一行字形的下伸部；两份 PDF 的实际文字边界记录在 MANUSCRIPT_CONSISTENCY_REPORT.json。
-- 摘要 **194 词**，可独立阅读；重新提出问题、方法、匹配结构增益、准确率/效率和受控跨波形结果。
+- 摘要 **179 词**，可独立阅读；重新提出问题、方法、匹配结构增益、准确率/效率和受控跨波形结果。
 - 所有字体嵌入，无 Type 3，两份 PDF 栅格图片均为 0。数学上下标与表格小型大写按正常模板处理。
 - 现稿可交导师审阅，**尚不标为可正式提交**：未收到 HStem 作者顺序、单位、通信邮箱、基金，以及 OOB 关联稿件的当前投稿/公开状态。不能把另一份 OOB 论文的署名直接认定为 HStem 的作者顺序。正文不填虚构名字或 `Anonymous working draft`。
 

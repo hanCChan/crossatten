@@ -203,12 +203,12 @@ def generate():
     result['external_adaptations.tex']='\n'.join([r'% Generated from the submission evidence ledger.',r'\begin{tabular}{lrrrrrr}',r'\toprule',
         *headings,*[' & '.join(row)+r'\\' for row in adaptation_rows],r'\bottomrule',r'\end{tabular}'])+'\n'
     result["long_patch.tex"] = table(
-        "lrrrrrr", ["Tokenizer", "Params", "Support", "BN layers", r"Acc. $\pm$ SD", "macro-F1", "Worst-RX"],
+        "lrrrrrr", ["Tokenizer", "Params", "Support", "Total BN", r"Acc. $\pm$ SD", "macro-F1", "Worst-RX"],
         structure(inputs["structure"], inputs["structure_cost"]))
     result["paired_accuracy.tex"] = table(
-        "lrr", ["Contrast", "Mean (pp)", "95\\% interval (pp)"], paired_rows(inputs))
+        "lrr", ["Contrast", "Mean (pp)", "95\\% CI (pp)"], paired_rows(inputs))
     result["paired_gul.tex"] = table(
-        "lrr", ["Contrast", "Mean (pp)", "95\\% interval (pp)"], gul_paired_rows(gul_report))
+        "lrr", ["Contrast", "Mean (pp)", "95\\% CI (pp)"], gul_paired_rows(gul_report))
     result['paired_gul.tex']=result['paired_gul.tex'].replace(r'\begin{tabular}{lrr}',r'\begin{tabularx}{\columnwidth}{@{}Xrr@{}}').replace(r'\end{tabular}',r'\end{tabularx}')
     cost_headers = ["Method", "Parameters", "B1 (ms)", "B128 (ms)", "B128 packets/s"]
     native = {r["method"]: r for r in inputs["external_cost"]["rows"] if r["view"] == "native"}
@@ -233,7 +233,7 @@ def generate():
         native_cost_rows(inputs["gul_cost"], inputs["external"], inputs["ma"], gul_data))
     session = native_cost_rows(inputs["gul_cost"], inputs["external"], inputs["ma"])
     result["native_cost.tex"] = table("lrrrrrr", native_cost_headers, session)
-    result["wisig.tex"] = table("lrr", ["Endpoint", "Diff.", "95\\% interval"], stress_rows(inputs["stress"]))
+    result["wisig.tex"] = table("lrr", ["Endpoint", "Diff.", "95\\% CI"], stress_rows(inputs["stress"]))
     arms = {x["arm"]: x for x in inputs["factorial"]["A"]["dev_summary"]}
     result["bn_gelu.tex"] = table("ccrr", ["BN", "GELU", "Acc.", "macro-F1"], [
         [bn, gelu, f'{arms[key]["accuracy_pct"]:.3f}', f'{arms[key]["macro_f1_pct"]:.3f}']

@@ -19,7 +19,7 @@ For each transmitter--receiver cell, packet selection uses seed 20261012. The fi
 Table~\ref{tab:protocol-context} records the original LoRa contexts. The Triad-GAN numbers summarize vector bar heights after removing the source receivers in each training condition \cite{wang2026triad}. The heterogeneous mean uses 15 receivers, omitting RTL-1, Pluto-1, B200-1, B200-mini-1, and B210-1. The corresponding homogeneous mean is approximately 84.4\%. RIFLE reports a cross-receiver mean for partial TX--RX coverage \cite{zhang2026rifle}. The companion CIS and RA results use its 14-to-6 receiver split \cite{oobcompanion}. The main-paper accuracy comparison uses a common packet protocol and cohort.
 
 \begin{table*}[!t]\centering
-\caption{Published and historical LoRa protocol context. Each score is tied to its own data availability and exposure.}
+\caption{Published and historical LoRa protocol context. Each score is tied to its own data availability and exposure}
 \label{tab:protocol-context}\input{tables/lora_protocol_context.tex}
 \end{table*}
 
@@ -31,19 +31,15 @@ Table~\ref{tab:protocol-context} records the original LoRa contexts. The Triad-G
 Adam starts at $3\times10^{-4}$, halves after ten stalled validation epochs, and stops after 30 unimproved epochs or 160 total epochs. Training uses bfloat16 (BF16) autocast; validation and inference use 32-bit floating-point (FP32). Source accuracy is 99.05--99.45\%; one run stops at epoch 156 and five reach 160, totaling 239,000 updates. The published pretrained variant uses additional data; our comparison uses the from-scratch variant.
 
 \subsection{Additional Adaptations}
-Table~\ref{tab:adaptations} retains the complete Native and available Strict-IB summaries. \textit{FAN and IB-RFF} use the released frequency-aware backbone adapted to length 8192, with patch 512, stride 256 and 31 tokens of width 128. FAN and the second-stage IB-RFF use Adam at \(10^{-3}\), batch 128, a 200-epoch cap, and source-validation early stopping. IB starts from the matching FAN checkpoint and uses CPU normalized Hilbert--Schmidt independence criterion (HSIC) with the previously fixed .004 coefficient. Stage 2 minus stage 1 is \(+0.978\) pp in Native and \(+3.983\) pp in Strict-IB with conditional intervals \([-0.037,2.195]\) and \([3.373,4.582]\). The \href{https://github.com/BeechburgPieStar/IB-RFF/tree/5a03a04da86c4bbf5cf90f41a55c268bf2152203}{public IB-RFF release} supplies WiSig code, logs and weights. The exact recipe and checkpoint for the published LoRa receiver-and-day result are unavailable in that release \cite{wang2026ib}.
-
-\begin{table*}[!t]\centering
-\caption{Additional P-H5\(\times\)160 adaptations. Accuracies, F1 and worst-RX means are percentages. The \(\pm\) terms are sample fit SDs in pp.}
-\label{tab:adaptations}\input{tables/external_adaptations.tex}
-\end{table*}
+The main comparison table reports all Native and available Strict-IB summaries. \textit{FAN and IB-RFF} use the released frequency-aware backbone adapted to length 8192, with patch 512, stride 256 and 31 tokens of width 128. Both use Adam at \(10^{-3}\), batch 128, a 200-epoch cap, and source-validation early stopping. IB starts from the matching FAN checkpoint and uses CPU normalized Hilbert--Schmidt independence criterion (HSIC) with the fixed .004 coefficient. Stage 2 minus stage 1 is \(+0.978\) pp in Native and \(+3.983\) pp in Strict-IB with conditional intervals \([-0.037,2.195]\) and \([3.373,4.582]\). The \href{https://github.com/BeechburgPieStar/IB-RFF/tree/5a03a04da86c4bbf5cf90f41a55c268bf2152203}{public IB-RFF release} supplies WiSig code, logs and weights, but not the exact recipe and checkpoint for the published LoRa receiver-and-day result \cite{wang2026ib}.
 
 \textit{ASKNet.} Six common-protocol runs use the released default cutoff candidates, 8191 complex modes, batch 128, Adam at $10^{-3}$, a 200-epoch cap, and patience 20 \cite{liu2026ask}. Held accuracies are 87.220/40.670/74.520/87.130/89.320/11.690\%; the last run selects epoch 1. Weak training/validation performance contributes to the large dispersion. Separately, the \href{https://github.com/BeechburgPieStar/ASKNet-RFF}{author implementation} uses eight cutoff candidates and 4095 modes on the original receiver-drift protocol. Our source-selected, single-seed rerun reaches 95.48\% on RTL-6 Days 2--4, versus 84.52\% in the author log (Table~\ref{tab:protocol-context}). This result is distinct from the 65.092\% Native adaptation; \href{https://github.com/hanCChan/crossatten/blob/59c44e1/research/s44_baseline_verification/RESULTS.zh-CN.md}{the verification record} retains configurations and correct counts.
 
 \textit{Gul Federated.} Each source receiver is a client \cite{gul2026federated}. A $52\times126$ CIS feeds residual widths 32/32/64/64, a 512-dimensional embedding, TX classification, and a reversed RX head. Each of 200 all-client rounds uses five local SGD epochs, batch 64, rate $10^{-3}$, and reversal weight .01; averaging is weighted by packet count. Six runs use 125,000 updates each and source-only selection, with source accuracies of 34.600--44.250\%. The paper's five-client setting uses 720 training segments per TX/RX and peak test accuracy, whereas this adaptation uses 160 and source validation. The \href{https://github.com/hanCChan/crossatten/tree/2fe246263f75/research/s43_gul_federated}{experiment record} contains full trajectories and the source-only momentum diagnostic.
 
+Table~\ref{tab:paired-gul} gives the paired Gul accuracy contrasts.
 \begin{table}[!t]\centering
-\caption{Gul adaptation contrasts on Native, in pp. Intervals are conditional on receivers and fits.}
+\caption{Gul adaptation contrasts on Native, in pp. Intervals are conditional on receivers and fits}
 \label{tab:paired-gul}\input{tables/paired_gul.tex}
 \end{table}
 
@@ -52,7 +48,7 @@ Table~\ref{tab:adaptations} retains the complete Native and available Strict-IB 
 Patch-Lite has 134,266 parameters (0.43\% above HStem); the full Patch has 571,434. The \href{https://github.com/hanCChan/crossatten/tree/ad5443e/26-long-patch-control}{paired experiment record} contains all six source-selected checkpoints, accuracies, and timing traces. Control IDs are S1 (round-trip kernel), H1 (expanded kernel), H0 (HStem), LA (no GELU), H2 (no BN), and H2\_LA (neither BN nor GELU).
 
 \begin{table}[!t]\centering
-\caption{Four BN--GELU configurations. Accuracies and macro-F1 are held-RX-equal percentages.}
+\caption{Four BN--GELU configurations. Accuracies and macro-F1 are held-RX-equal percentages}
 \label{tab:factorial}\input{tables/bn_gelu.tex}
 \end{table}
 
@@ -62,11 +58,11 @@ The three intermediate BNs account for 352 affine parameters. The factorial shar
 The round-trip kernel transform has rank 256. Its coefficients can be materialized as a standard inference convolution. Six S1 checkpoints had bit-identical logits on 12,000 source predictions after materialization. BN folding also agrees at a fixed \(10^{-4}\) logit tolerance in all six arms when TF32 is off (maximum \(5.39\times10^{-5}\)). TF32-enabled execution exceeds that tolerance (maximum approximately .01957), with classification agreement. These execution checks use the registered inputs and frozen models.
 
 \begin{table}[!t]\centering
-\caption{Source-validation final geometry. Each statistic is averaged across six fits.}
+\caption{Source-validation final geometry. Each statistic is averaged across six fits}
 \label{tab:source-geometry}\input{tables/source_geometry.tex}
 \end{table}
 
-The effective-kernel energy at 0.25--0.5 cycles per front-end position is 21.808/7.692/4.043\% for P0/S1/H1. In the frozen 18-model join, Spearman correlations with final \(J_w\) and conditional RX scatter are \(-.556\) and \(+.410\). Figure~\ref{fig:kernels} visualizes the frozen measurements. These descriptive associations combine kernels from different interventions and operate in feature coordinates. Table~\ref{tab:source-geometry} adds total between-TX scatter and source accuracy. Centering archived SNR and CFO metadata within TX-by-RX cells yields small SNR--margin and absolute-CFO--margin rank correlations, approximately \([-.028,.058]\) and \([-.057,.032]\) across 24 models. This clarifies why marginal metadata associations cannot identify a single physical cause for held-RX errors. The \href{https://github.com/hanCChan/crossatten/tree/308bb6f/25-tifs-integration}{source geometry analyses} provide layerwise and per-fit statistics.
+The effective-kernel energy at 0.25--0.5 cycles per front-end position is 21.808/7.692/4.043\% for P0/S1/H1. In the frozen 18-model join, Spearman correlations with final \(J_w\) and conditional RX scatter are \(-.556\) and \(+.410\). Fig.~\ref{fig:kernels} visualizes the frozen measurements. These descriptive associations combine kernels from different interventions and operate in feature coordinates. Table~\ref{tab:source-geometry} adds total between-TX scatter and source accuracy. Centering archived SNR and CFO metadata within TX-by-RX cells yields small SNR--margin and absolute-CFO--margin rank correlations, approximately \([-.028,.058]\) and \([-.057,.032]\) across 24 models. This clarifies why marginal metadata associations cannot identify a single physical cause for held-RX errors. The \href{https://github.com/hanCChan/crossatten/tree/308bb6f/25-tifs-integration}{source geometry analyses} provide layerwise and per-fit statistics.
 
 \begin{figure*}[!t]\centering
 \includegraphics[width=.94\textwidth]{fig04_mechanism_B.pdf}
@@ -77,7 +73,7 @@ The effective-kernel energy at 0.25--0.5 cycles per front-end position is 21.808
 \subsection{Receiver and Synchronization Diagnostics}
 HStem's Native mean exceeds Ma's on seven RTL receivers. Ma leads on B200-mini-1, Pluto-1, and B210-1. The archived HStem--DANN Native contrast is negative at B200-mini-1 and B210-1 by 2.017 and 1.217 pp and close to zero on RTL-6. Pluto-1 contributes about 82\% of the 2.632\,pp HStem--Shen-CE Strict-IB difference. The other nine receivers average 0.531 pp. Under Strict-IB, Shen-CE's Pluto-1 recalls on TX32/34/35/39 are 53.833/34.500/10.833/24.333\%, versus 94.500/79.167/82.500/88.333\% for HStem. Largest Shen-CE confusions include TX35-to-32, TX39-to-38, TX34-to-33 and TX32-to-31.
 
-The source circular-shift test reduces HStem from 98.175\% to 21.858/17.775\% at shifts \(-4/+4\). Patch-Lite falls to 22.567/16.983\%. The shift sensitivity remains when the original FFT magnitude is held fixed. Figure~\ref{fig:limits} retains the archived shift curve and the full set of Pluto-1 TXs. These are separate diagnostic cohorts.
+The source circular-shift test reduces HStem from 98.175\% to 21.858/17.775\% at shifts \(-4/+4\). Patch-Lite falls to 22.567/16.983\%. The shift sensitivity remains when the original FFT magnitude is held fixed. Fig.~\ref{fig:limits} retains the archived shift curve and the full set of Pluto-1 TXs. These are separate diagnostic cohorts.
 
 \begin{figure*}[!t]\centering
 \includegraphics[width=\textwidth]{fig07_limits.pdf}
@@ -89,7 +85,7 @@ The source circular-shift test reduces HStem from 98.175\% to 21.858/17.775\% at
 Native costs use a shared RTX 4060 Laptop GPU, PyTorch 2.5.0, and CUDA 12.4. Synthetic IQ is GPU-resident; networks use FP32 with automatic mixed precision (AMP) and TensorFloat-32 (TF32) disabled. Shen's CIS retains double-precision arithmetic. Each model/batch has 12 warmups and 72 timed forwards in 24 balanced orders. CUDA peaks include weights, buffers, inputs, and temporary tensors. The \href{https://github.com/hanCChan/crossatten/tree/2fe246263f75/research/s43_gul_federated/evidence}{raw timing record} includes Gul's B1 median 1.187 ms and B128 throughput 3,823 packets/s.
 
 \begin{table}[!t]\centering
-\caption{Separate matched tokenizer timing. Batch latencies are p50/p95 in ms.}
+\caption{Separate matched tokenizer timing. Batch latencies are p50/p95 in ms}
 \label{tab:structure-timing}
 \setlength{\tabcolsep}{2.5pt}
 \input{tables/structure_timing.tex}
@@ -97,7 +93,11 @@ Native costs use a shared RTX 4060 Laptop GPU, PyTorch 2.5.0, and CUDA 12.4. Syn
 
 The matched tokenizer timing session uses the same type of GPU, three warmups and 15 samples, with matmul TF32 off and cuDNN TF32 on (Table~\ref{tab:structure-timing}). The partial operation counts are 95.028M, 55.346M, and 55.477M MACs for HStem, Patch-Lite, and Long-Patch and omit operations such as FFT. Other timing sessions, including the historical Strict-IB timings and the larger literal LoRa ASKNet, remain in the \href{https://github.com/hanCChan/crossatten/tree/bd671cd/publication/tifs_hstem/tables}{archived timing tables}. The literal ASKNet variant has 74,153,872 complex/real elements, or 141,246,353 real degrees of freedom.
 
-On WiSig \cite{hanna2022wisig}, HStem/Long-Patch achieve 84.46/83.60\% natural accuracy. Their \(\pm10\) kHz carrier-frequency-offset (CFO) losses are 22.61/27.66 pp, and equal-content \(\pm9\)-sample losses are 0.77/4.28 pp. Bootstrap draws resample receivers within each day view. The CFO advantage is negative in one of four paired runs; the placement advantage is positive in all four. The \href{https://github.com/hanCChan/crossatten/tree/b170624/research/s29_wisig}{WiSig record} provides input identities and the content control.
+Both WiSig RX splits use Days 1 and 2 at 25 MHz, with seeds 0 and 1. V0 holds out \{8-8, 24-16, 7-7, 24-6, 7-14, 23-3\}; V1 holds out \{13-14, 23-6, 13-7, 24-5, 24-13, 8-14\}. Each trains on the other split's held-out group plus \{8-7, 14-7, 18-2, 18-19, 23-5, 23-7\}, giving 12 training RXs. Training/validation/evaluation counts are 16,246/6,954/11,468 for V0 and 16,173/6,995/11,500 for V1. These are source-pool RX splits, not an evaluation on new dates or the outer target receivers.
+
+On WiSig \cite{hanna2022wisig}, HStem/Long-Patch achieve 84.46/83.60\% unperturbed accuracy. Their \(\pm10\) kHz carrier-frequency-offset (CFO) losses are 22.61/27.66 pp, and equal-content \(\pm9\)-sample losses are 0.77/4.28 pp. For positive shifts, zero the trailing nine samples and shift right; for negative shifts, zero the leading nine and shift left. Compare each with its unshifted masked input. Receiver-bootstrap CIs use 10,000 within-view draws after averaging two seeds. The CFO advantage is negative in one of four runs; the placement advantage is positive in all four. The \href{https://github.com/hanCChan/crossatten/tree/b170624/research/s29_wisig}{WiSig record} provides the frozen split and perturbation implementation.
+
+Fig.~\ref{fig:pca-fold0} and Fig.~\ref{fig:pca-fold1} retain all six PCA centroid cohorts.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
@@ -109,11 +109,13 @@ On WiSig \cite{hanna2022wisig}, HStem/Long-Patch achieve 84.46/83.60\% natural a
 \includegraphics[width=.94\textwidth]{supp_pca_f0_s202.pdf}\par
 \includegraphics[width=.94\textwidth]{supp_pca_f0_s203.pdf}
 \caption{All fold-0 PCA cohorts, seeds 201--203 top to bottom. Each row shows Patch-Lite, round-trip kernel (S1), expanded kernel (H1), and HStem. Each model has an independent top-two basis fitted to per-packet $\ell_2$-normalized final embeddings. The 50 TX--RX centroids use TX colors and source-RX markers. Cross-model distances are incomparable.}
+\label{fig:pca-fold0}
 \end{figure*}
 \begin{figure*}[p]\centering
 \includegraphics[width=.94\textwidth]{supp_pca_f1_s201.pdf}\par
 \includegraphics[width=.94\textwidth]{supp_pca_f1_s202.pdf}\par
 \includegraphics[width=.94\textwidth]{supp_pca_f1_s203.pdf}
 \caption{All fold-1 PCA cohorts, seeds 201--203 top to bottom, with the same definitions as the preceding figure. Main-paper packet projections use fold 0/seed 201; original-dimensional results include all six cohorts.}
+\label{fig:pca-fold1}
 \end{figure*}
 \end{document}

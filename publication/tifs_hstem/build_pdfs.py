@@ -23,7 +23,7 @@ def build(stem, filename, engine="-pdf"):
     log = (temporary / f"{stem}.log").read_text(encoding="utf-8", errors="replace")
     if re.search(r"undefined (?:references|citations)|(?:Reference|Citation).*undefined", log):
         raise SystemExit(f"Unresolved LaTeX reference: {stem}")
-    info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
+    info = subprocess.check_output(["pdfinfo", str(pdf)], text=True, errors="replace")
     count = int(re.search(r"(?m)^Pages:\s+(\d+)", info).group(1))
     if stem == "main" and count > 13:
         raise SystemExit(f"Manuscript has {count} pages; SPS initial submissions permit at most 13")

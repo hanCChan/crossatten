@@ -124,7 +124,7 @@ def paired_tokenizers(data):
     right.errorbar(mean,7,xerr=[[mean-low],[high-mean]],fmt='D',c=TEAL,capsize=3,ms=5,lw=1.2)
     right.text(5.65,7,f'+{mean:.3f} pp',ha='right',va='center',color=TEAL,fontsize=8.5)
     right.set(ylim=(8.0,-.65),xlim=(-.25,5.9),yticks=[0,1,2,3,4,5,7],yticklabels=['F0 / 201','F0 / 202','F0 / 203','F1 / 201','F1 / 202','F1 / 203','RX mean'],xticks=[0,1,2,3,4,5])
-    axes(right,'HStem − Long-Patch (pp)');panel(left,'(a) Six paired training runs');panel(right,'(b) Conditional 95% RX interval')
+    axes(right,'HStem − Long-Patch (pp)');panel(left,'(a) Six paired training runs');panel(right,'(b) 95% receiver-bootstrap CI')
     export(fig,'paired_tokenizers')
 
 def mechanism(data):

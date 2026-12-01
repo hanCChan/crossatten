@@ -4,9 +4,12 @@ import csv,hashlib,json,re,shutil,subprocess,tempfile,zipfile
 import pymupdf as fitz
 from PIL import Image,ImageDraw
 from build_tables import HERE
-from manuscript_editorial_audit import main as audit,sha,write
+from manuscript_editorial_audit import sha,write
+from figure_audit import main as audit
 
 OUT=HERE/'output/editorial_audit';DELIVERY=Path('D:/crossatten/outputs')
+NOTATION=(HERE/'output/notation_audit/baseline.json').exists()
+EDITION='Notation' if NOTATION else 'Editorial'
 
 def review():
     audit();result=json.loads((HERE/'MANUSCRIPT_CONSISTENCY_REPORT.json').read_text(encoding='utf-8'))
@@ -135,6 +138,9 @@ def overleaf():
         '填入 author_metadata.tex 后重新验证页数。已有 author_metadata.example.tex 供填写。\n'
         '正文为 10 pt；左右一英寸，底边 1.05 英寸，页眉在顶边距内。全部插图直接使用矢量 PDF。\n'
         '已经从独立 ZIP 解压目录本地编译并验证；未上传 Overleaf 服务或向期刊提交。\n',encoding='utf-8',newline='\n')
+    if NOTATION:
+        readme=project/'README_OVERLEAF.txt'
+        readme.write_text('本包包含本轮数学记号、图表引用与 IEEE 格式复审修订。\n'+readme.read_text(encoding='utf-8'),encoding='utf-8',newline='\n')
     initial=run/'project.zip';zip_folder(project,initial)
     extracted=run/'extracted';extracted.mkdir()
     with zipfile.ZipFile(initial) as z:
@@ -164,7 +170,7 @@ def overleaf():
     write(project/'BUILD_VERIFICATION.json',verification);write(OUT/'overleaf_build_verification.json',verification)
     manifest={p.relative_to(project).as_posix():dict(sha256=sha(p),bytes=p.stat().st_size) for p in project.rglob('*') if p.is_file()}
     write(project/'MANIFEST.json',manifest)
-    path=DELIVERY/'HStem_TIFS_Overleaf_Editorial.zip';zip_folder(project,path)
+    path=DELIVERY/f'HStem_TIFS_Overleaf_{EDITION}.zip';zip_folder(project,path)
     with zipfile.ZipFile(path) as z:assert z.testzip() is None
     print('Clean Overleaf ZIP compiled: 13/6 pages; text and pixels match all delivered pages.')
     return path
@@ -190,12 +196,19 @@ def package(overleaf_path):
         files += [p for p in (HERE/folder).iterdir() if p.suffix in ('.pdf','.svg','.tex','.csv','.json')]
     files += [p for p in OUT.iterdir() if p.is_file() and p.suffix in ('.json','.csv','.diff','.txt','.jpg') and p.name!='editorial_changes.csv']
     files += [OUT/'before'/n for n in ('main.tex','supplement.tex','references.bib')]
+    if NOTATION:
+        files += [HERE/n for n in ('IEEE_FORMAT_AUDIT.md','NOTATION_AUDIT.csv','GRAMMAR_CORRECTIONS.csv','FIGURE_TABLE_CALLOUT_AUDIT.md','README_NOTATION.zh-CN.md')]
+        notation=HERE/'output/notation_audit'
+        files += [p for p in notation.iterdir() if p.is_file() and p.name not in ('official_reference_guide.txt','changes.csv') and p.suffix in ('.json','.csv','.diff','.txt','.md','.ini')]
+        files += [notation/'before'/n for n in ('main.tex','supplement.tex','algorithm_hstem.tex','references.bib')]
+        files += [notation/'before/output/pdf'/n for n in ('hstem_tifs_manuscript.pdf','hstem_tifs_supplement.pdf')]
+        files += [p for p in (notation/'styles').rglob('*') if p.is_file()]
     for name in ('main_pages','supplement_pages','final_figure_crops','pdf_checks'):
         files += [p for p in (OUT/name).rglob('*') if p.is_file()]
     files += [HERE/'output/pdf'/n for n in ('hstem_tifs_manuscript.pdf','hstem_tifs_supplement.pdf')]
     files=sorted({p for p in files if p.is_file()})
     manifest={p.relative_to(HERE).as_posix():dict(sha256=sha(p),bytes=p.stat().st_size) for p in files}
-    path=DELIVERY/'HStem_TIFS_Editorial_Audit.zip'
+    path=DELIVERY/f'HStem_TIFS_{EDITION}_Audit.zip'
     with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for p in files:z.write(p,p.relative_to(HERE).as_posix())
         z.write(overleaf_path,overleaf_path.name)
@@ -204,11 +217,14 @@ def package(overleaf_path):
     with zipfile.ZipFile(path) as z:
         assert z.testzip() is None
         assert all(hashlib.sha256(z.read(n)).hexdigest()==r['sha256'] for n,r in manifest.items())
-    for source,name in [(HERE/'output/pdf/hstem_tifs_manuscript.pdf','HStem_TIFS_Editorial_Review.pdf'),
-                        (HERE/'output/pdf/hstem_tifs_supplement.pdf','HStem_TIFS_Supplement_Editorial.pdf')]:shutil.copy2(source,DELIVERY/name)
+    for source,name in [(HERE/'output/pdf/hstem_tifs_manuscript.pdf',f'HStem_TIFS_{EDITION}_Review.pdf'),
+                        (HERE/'output/pdf/hstem_tifs_supplement.pdf',f'HStem_TIFS_Supplement_{EDITION}.pdf')]:shutil.copy2(source,DELIVERY/name)
     for name in ('MANUSCRIPT_EDITORIAL_AUDIT.zh-CN.md','BASELINE_PRESENTATION_AUDIT.md','RELATED_MANUSCRIPT_DISCLOSURE.zh-CN.md',
                  'REFERENCE_AUDIT.csv','ACRONYM_AUDIT.csv','EQUATION_REFERENCE_AUDIT.csv','ENGLISH_BEFORE_AFTER.csv','MANUSCRIPT_CONSISTENCY_REPORT.json'):
         shutil.copy2(HERE/name,DELIVERY/name)
+    if NOTATION:
+        for name in ('IEEE_FORMAT_AUDIT.md','NOTATION_AUDIT.csv','GRAMMAR_CORRECTIONS.csv','FIGURE_TABLE_CALLOUT_AUDIT.md','NOTATION_CONSISTENCY_REPORT.json'):
+            shutil.copy2(HERE/name,DELIVERY/name)
     for p in (path,overleaf_path):p.with_suffix('.zip.sha256').write_text(sha(p)+'  '+p.name+'\n',encoding='ascii')
     print(f'{path}: {path.stat().st_size/2**20:.2f} MiB; {len(files)} verified project/review files.')
 

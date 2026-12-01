@@ -1,0 +1,159 @@
+{
+  "sources": [
+    {
+      "commit": "dde0ef925f2e67c6b4c78cb0a93f5a3e75b1c4c1",
+      "path": "24-lora-external-audit/phase2/budget_update/inference.py",
+      "sha256": "810ff6f6f90227ccb8991dc39bd4b7e07b71e82a694867e3a7ca855017825efc"
+    },
+    {
+      "commit": "dde0ef925f2e67c6b4c78cb0a93f5a3e75b1c4c1",
+      "path": "24-lora-external-audit/phase2/budget_update/summarize.py",
+      "sha256": "04432350d16fe38b05ddf2bf0d727d5eb65b87d4e9aa5c42e744c2cca31ee738"
+    },
+    {
+      "commit": "ad5443e5a3242208fe0474441a21df3fa3536fd0",
+      "path": "lib/xa/data.py",
+      "sha256": "b5a2ea4351bf7a87556d72a87b47d8260a2e70c5c02dcb7b16a55848be9bcf51"
+    },
+    {
+      "commit": "ad5443e5a3242208fe0474441a21df3fa3536fd0",
+      "path": "lib/legacy_rfhstu/features.py",
+      "sha256": "c994e56497bebf015a98b469469ecb8838bbae6e9be26aa43ba95f0ba19a933d"
+    },
+    {
+      "commit": "ad5443e5a3242208fe0474441a21df3fa3536fd0",
+      "path": "26-long-patch-control/s26_models.py",
+      "sha256": "0169704cc80d03cbe04be1e68a6d76ae033aa38b0fb53549c9a687960b961cc7"
+    },
+    {
+      "commit": "ad5443e5a3242208fe0474441a21df3fa3536fd0",
+      "path": "13-mixer-cfo-mechanisms/models.py",
+      "sha256": "606243ff9462358f53a86d2908130c47f69c5dd9d1cfee669cbaf10c7b76e5a1"
+    },
+    {
+      "commit": "ad5443e5a3242208fe0474441a21df3fa3536fd0",
+      "path": "lib/xa/models3.py",
+      "sha256": "5d0d11cd540c724571db8c25984c988e817b55013328a11399731dc9b33285a3"
+    },
+    {
+      "commit": "ad5443e5a3242208fe0474441a21df3fa3536fd0",
+      "path": "lib/legacy_rfhstu/models.py",
+      "sha256": "28d865b46f8072d43778f440e51641b7b9b39c17d44820e418ab3d5f7fee3b0b"
+    },
+    {
+      "commit": "b17062439315f0b651e1d7b348a974a5c6216fed",
+      "path": "research/s29_wisig/physics.py",
+      "sha256": "2df3e8ad28a1dbda526ff45b7afdfba524c7f58eccf1ee1c3bca5e71b72e3100"
+    },
+    {
+      "commit": "b17062439315f0b651e1d7b348a974a5c6216fed",
+      "path": "research/s29_wisig/experiment.py",
+      "sha256": "2e517e190802e0c3dc4bb12a83ce87938ea737963dcf94cb3fa766c2498cd010"
+    },
+    {
+      "commit": "b17062439315f0b651e1d7b348a974a5c6216fed",
+      "path": "research/s29_wisig/source.py",
+      "sha256": "70d9d78c0688c261f4307e81db6cd70d6095e91364767639e22def4405a4002c"
+    },
+    {
+      "commit": "308bb6ff9ec33f4ed70e4bb0e58cc831366a8f18",
+      "path": "25-tifs-integration/geometry_stats.py",
+      "sha256": "5f97cf3a53533b59ee2b86c433257d45952b41e484eb5608417e5cc503d64728"
+    }
+  ],
+  "wisig_split_source": {
+    "commit": "b170624",
+    "path": "research/standard_method_competition_c/SOURCE_PLAN.json",
+    "sha256": "0a29f462891f75fd718c61cabe89fc8682c5a4d71664e23c4d27ecf8a9f26d8b"
+  },
+  "wisig_views": [
+    {
+      "id": "V0",
+      "source_rx": [
+        "8-7",
+        "8-14",
+        "13-7",
+        "13-14",
+        "14-7",
+        "18-2",
+        "18-19",
+        "23-5",
+        "23-6",
+        "23-7",
+        "24-5",
+        "24-13"
+      ],
+      "held_rx": [
+        "8-8",
+        "24-16",
+        "7-7",
+        "24-6",
+        "7-14",
+        "23-3"
+      ],
+      "days": [
+        1,
+        2
+      ],
+      "counts": {
+        "fit_train": 16246,
+        "checkpoint_val": 6954,
+        "source_selection": 11468
+      }
+    },
+    {
+      "id": "V1",
+      "source_rx": [
+        "7-7",
+        "7-14",
+        "8-7",
+        "8-8",
+        "14-7",
+        "18-2",
+        "18-19",
+        "23-3",
+        "23-5",
+        "23-7",
+        "24-6",
+        "24-16"
+      ],
+      "held_rx": [
+        "13-14",
+        "23-6",
+        "13-7",
+        "24-5",
+        "24-13",
+        "8-14"
+      ],
+      "days": [
+        1,
+        2
+      ],
+      "counts": {
+        "fit_train": 16173,
+        "checkpoint_val": 6995,
+        "source_selection": 11500
+      }
+    }
+  ],
+  "wisig_sample_rate_hz": 25000000,
+  "wisig_seed_ids": [
+    0,
+    1
+  ],
+  "wisig_initialization_seeds": [
+    24101,
+    24102
+  ],
+  "wisig_order_seeds": [
+    24201,
+    24202
+  ],
+  "lora_class_mapping": "class_index = raw_TX_ID - 31; TX 31..40 -> 0..9",
+  "macro_f1": "Per RX/seed: ten class F1 scores; zero denominator -> zero; equal seeds then equal RXs",
+  "hstem_protocol_reuse": "Native HStem prediction rows selected for both native and strict_ib in frozen summarize.py",
+  "vectorization": "Analytical position-major ordering; equivalent permutation of PyTorch channel-first storage",
+  "new_training": 0,
+  "new_inference": 0,
+  "new_iq_reads": 0
+}

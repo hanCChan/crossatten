@@ -23,6 +23,10 @@ def check_figure(file,expected_width_in=None):
                 editable_svg_text_elements=len(texts),source_text_sizes_pt=sizes)
 
 def main():
+    if (HERE/'output/notation_audit/baseline.json').exists():
+        from notation_audit import main as notation_main
+        notation_main()
+        return
     if (HERE/'output/editorial_audit/baseline.json').exists():
         from manuscript_editorial_audit import main as editorial_audit
         editorial_audit()

@@ -2,18 +2,18 @@
 \caption{HStem training and frozen inference}
 \label{alg:hstem}
 \begin{algorithmic}[1]
-\Require Labeled source training/validation sets; aligned IQ $x$
-\Function{Logits}{$x;\theta$}
-\State $F\gets\operatorname{Views}(\operatorname{TrueIB}(\operatorname{RMS}(x)))$
-\State $Z\gets\operatorname{HStem}(\operatorname{CNN}(F))$
-\State $U\gets\operatorname{LN}_{\rm in}(ZW_{\rm in}+b_{\rm in}+E)$
+\Require Labeled source training/validation sets; aligned IQ $\mathbf x$
+\Function{Logits}{$\mathbf x;\theta$}
+\State $\mathbf F\gets\operatorname{Views}(\operatorname{TrueIB}(\operatorname{RMS}(\mathbf x)))$
+\State $\mathbf Z\gets\operatorname{HStem}(\operatorname{CNN}(\mathbf F))$
+\State $\mathbf U\gets\operatorname{LN}_{\mathrm{in}}(\mathbf ZW_{\mathrm{in}}+\mathbf b_{\mathrm{in}}+\mathbf E)$
 \For{$m=1,2$}
-\State $U\gets\operatorname{LN}_m(U+\operatorname{MHA}_m(U))$
+\State $\mathbf U\gets\operatorname{LN}_m(\mathbf U+\operatorname{MHA}_m(\mathbf U))$
 \EndFor
-\State \Return $\operatorname{Linear}(\operatorname{mean}(\operatorname{LN}_{\rm out}(U)))$
+\State \Return $\operatorname{Linear}(\operatorname{mean}(\operatorname{LN}_{\mathrm{out}}(\mathbf U)))$
 \EndFunction
 \State Train $\theta$ by TX cross-entropy on augmented source batches.
 \State Select $\theta^*$ by minimum clean source RX-equal cross-entropy.
-\State Freeze $\theta^*$; predict $\operatorname*{arg\,max}_y\Call{Logits}{x;\theta^*}_y$ on the held-out receiver.
+\State Freeze $\theta^*$; predict $\operatorname*{arg\,max}_{j\in\mathcal Y}\Call{Logits}{\mathbf x;\theta^*}_j$ on the held-out receiver.
 \end{algorithmic}
 \end{algorithm}

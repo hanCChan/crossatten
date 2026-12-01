@@ -4,38 +4,48 @@ RX,receiver,24,defined in main prose,"te{zhang2025survey}. Heterogeneous receive
 RF,radio-frequency,24,defined in main prose,\section{Introduction} Radio-frequency (RF) fingerprint identification (RFFI) recognizes transmitters (TXs) throu
 RFFI,fingerprint identification,24,defined in main prose,"Introduction} Radio-frequency (RF) fingerprint identification (RFFI) recognizes transmitters (TXs) through hardware signatures, supporti"
 IQ,in-phase and quadrature,48,defined in main prose,"{RF Representations and Attention} In-phase and quadrature (IQ), amplitude/phase, and spectra expose complementary structure \cite{sh"
-CNN,convolutional neural network,28,defined in main prose,"ical RF tokenizer, HStem. A shared convolutional neural network (CNN) produces \(8192\times32\) features. Four strided stages generate \(3"
-BN,batch normalization,28,defined in main prose,"-dimensional convolution (Conv1D), batch normalization (BN), and a Gaussian error linear unit (GELU), followed by an affine stage"
-LN,layer normalization,51,defined in main prose,"architectural ideas. BN, GELU, and layer normalization (LN) determine intermediate transformations \cite{ioffe2015batch,hendrycks"
-GELU,Gaussian error linear unit,28,defined in main prose,"), batch normalization (BN), and a Gaussian error linear unit (GELU), followed by an affine stage. Two multi-head attention (MHA) blocks"
-MHA,multi-head attention,28,defined in main prose,", followed by an affine stage. Two multi-head attention (MHA) blocks integrate the tokens. This hierarchy transforms local respons"
-FFT,fast Fourier transform,97,defined in main prose,ier transform (DFT) bin frequency; fast Fourier transform (FFT) and inverse fast Fourier transform (IFFT) implement the transforms.
-IFFT,inverse fast Fourier transform,97,defined in main prose,"; fast Fourier transform (FFT) and inverse fast Fourier transform (IFFT) implement the transforms. The spacing is \(f_s/N\approx122.07\) Hz,"
-DFT,discrete Fourier transform,97,defined in main prose,"\}}\), where \(f_k\) is the signed discrete Fourier transform (DFT) bin frequency; fast Fourier transform (FFT) and inverse fast Fourier"
+CNN,convolutional neural network,28,defined in main prose,"ical RF tokenizer, HStem. A shared convolutional neural network (CNN) produces 8,192 positions with 32 channels. Four strided stages produ"
+BN,batch normalization,28,defined in main prose,"-dimensional convolution (Conv1D), batch normalization (BN), and a Gaussian error linear unit (GELU); the fourth is affine. Two m"
+LN,layer normalization,51,defined in main prose,"hitectural controls. BN, GELU, and layer normalization (LN) determine intermediate transformations \cite{ioffe2015batch,hendrycks"
+GELU,Gaussian error linear unit,28,defined in main prose,"), batch normalization (BN), and a Gaussian error linear unit (GELU); the fourth is affine. Two multi-head attention (MHA) blocks integr"
+MHA,multi-head attention,28,defined in main prose,(GELU); the fourth is affine. Two multi-head attention (MHA) blocks integrate the tokens.  We compare HStem with a direct Long-Pa
+FFT,fast Fourier transform,97,defined in main prose,f_k\) and indicator \(\mathbf 1\). Fast Fourier transform (FFT) and inverse fast Fourier transform (IFFT) implement these operators.
+IFFT,inverse fast Fourier transform,97,defined in main prose,. Fast Fourier transform (FFT) and inverse fast Fourier transform (IFFT) implement these operators. The DFT bin spacing is \(f_s/N\approx122
+DFT,discrete Fourier transform,97,defined in main prose,"athcal F,\mathcal F^{-1}\) are the discrete Fourier transform (DFT) and its inverse, \(\odot\) is elementwise multiplication, and \(M[k]"
 GFSK,Gaussian frequency-shift keying,48,defined in main prose,"length LoRa \cite{shen2023length}, Gaussian frequency-shift keying (GFSK) \cite{herrera2026transformer}, and segmented Wi-Fi signals \cite{hu"
-SNR,signal-to-noise ratio,215,defined in main prose,ite Gaussian noise (AWGN) draws at signal-to-noise ratios (SNRs) of 0--50 dB. Minimum clean source-receiver TX cross-entropy select
+SNR,signal-to-noise ratio,213,defined in main prose,ite Gaussian noise (AWGN) draws at signal-to-noise ratios (SNRs) of 0--50 dB. Checkpoints minimize TX cross-entropy on clean source
 CE,cross-entropy,26,defined in main prose,structure \cite{shen2022scalable}. Cross-entropy (CE) classification and domain-adversarial neural network (DANN) training
 DANN,domain-adversarial neural network,26,defined in main prose,ss-entropy (CE) classification and domain-adversarial neural network (DANN) training provide receiver-robust feature learning \cite{shen2024rec
-PCA,principal component analysis,333,defined in main prose,ization removes scale differences; principal component analysis (PCA) visualizes final packet features.  For normalized \(z_{yri}\) with T
+PCA,principal component analysis,329,defined in main prose,ization removes scale differences; principal component analysis (PCA) visualizes final packet features.  Let \(\mathbf z_{yri}\in\mathbb R
 CSS,chirp spread spectrum,55,defined in main prose,"ignal and Receive Chain} LoRa uses chirp spread spectrum (CSS). With bandwidth \(B\) and spreading factor \(\mathrm{SF}\), its symb"
-OFDM,orthogonal frequency-division multiplexing,352,defined in main prose,"} WiSig ManyRx provides 256-sample orthogonal frequency-division multiplexing (OFDM) preamble windows \cite{hanna2022wisig,raychaudhuri2005orbit}, contr"
-NT-Xent,normalized temperature-scaled cross-entropy,225,defined in main prose,"ame-TX, cross-receiver pairing and normalized temperature-scaled cross-entropy (NT-Xent); we evaluate the from-scratch configuration \cite{ma2025robust}."
-AMP,automatic mixed precision,215,defined in main prose,loating-point (FP32) networks with automatic mixed precision (AMP) and TensorFloat-32 (TF32) disabled (Table~\ref{tab:train}).  \begin{
-TF32,TensorFloat-32,215,defined in main prose,utomatic mixed precision (AMP) and TensorFloat-32 (TF32) disabled (Table~\ref{tab:train}).  \begin{table}[!t]\centering \cap
-FP32,32-bit floating-point,215,defined in main prose,ghts. Native inference timing uses 32-bit floating-point (FP32) networks with automatic mixed precision (AMP) and TensorFloat-32 (T
-SD,standard deviation,106,defined in main prose,ht)/\pi . \end{align} The spectral standard deviation uses the sample convention. Rows of \(F\in\mathbb R^{8192\times5}\) are \(
-FAN,frequency-aware network,225,defined in main prose,n \cite{ma2025robust}. The \textit{frequency-aware network (FAN)} learns adaptive filtering and convolutional features; the \textit{i
-IB-RFF,information-bottleneck RF fingerprinting framework,225,defined in main prose,onvolutional features; the \textit{information-bottleneck RF fingerprinting framework (IB-RFF)} fine-tunes the matching FAN \cite{wang2026ib}. Both use the rele
+OFDM,orthogonal frequency-division multiplexing,348,defined in main prose,"ubset of WiSig provides 256-sample orthogonal frequency-division multiplexing (OFDM) preamble windows at \(f_s=25\) MHz \cite{hanna2022wisig,raychaudhur"
+NT-Xent,normalized temperature-scaled cross-entropy,223,defined in main prose,"ame-TX, cross-receiver pairing and normalized temperature-scaled cross-entropy (NT-Xent); we evaluate the from-scratch configuration \cite{ma2025robust}."
+AMP,automatic mixed precision,213,defined in main prose,loating-point (FP32) networks with automatic mixed precision (AMP) and TensorFloat-32 (TF32) disabled (Table~\ref{tab:train}).  \begin{
+TF32,TensorFloat-32,213,defined in main prose,utomatic mixed precision (AMP) and TensorFloat-32 (TF32) disabled (Table~\ref{tab:train}).  \begin{table}[!t]\centering \cap
+FP32,32-bit floating-point,213,defined in main prose,ghts. Native inference timing uses 32-bit floating-point (FP32) networks with automatic mixed precision (AMP) and TensorFloat-32 (T
+SD,standard deviation,228,defined in main prose,X accuracy is the minimum RX mean; standard deviation (SD) is the sample SD of six run means. Conditional 95\% receiver-bootstra
+FAN,frequency-aware network,223,defined in main prose,n \cite{ma2025robust}. The \textit{frequency-aware network (FAN)} learns adaptive filtering and convolutional features; the \textit{i
+IB-RFF,information-bottleneck RF fingerprinting framework,223,defined in main prose,onvolutional features; the \textit{information-bottleneck RF fingerprinting framework (IB-RFF)} fine-tunes the matching FAN \cite{wang2026ib}. Both use the rele
 CvT,convolutional vision transformer,51,defined in main prose,ion{Hierarchical Tokenization} The convolutional vision transformer (CvT) uses convolutional embeddings \cite{wu2021cvt}; the pyramid vision t
 PVT,pyramid vision transformer,51,defined in main prose,"l embeddings \cite{wu2021cvt}; the pyramid vision transformer (PVT) reduces spatial resolution \cite{wang2021pvt}, and Swin uses shifted"
-GPU,graphics processing unit,34,defined in main prose,roughput by 1.96 times on a shared graphics processing unit (GPU). Cross-waveform experiments further demonstrate robustness to contro
-RMS,root-mean-square,91,defined in main prose,"ed, complex baseband window \(x\). Root-mean-square (RMS) normalization precedes fixed in-band reconstruction (TrueIB). For \("
+GPU,graphics processing unit,34,defined in main prose,at a batch size of 128 on a shared graphics processing unit (GPU). Cross-waveform experiments further demonstrate robustness to contro
+RMS,root-mean-square,91,defined in main prose,lex baseband window \(\mathbf x\). Root-mean-square (RMS) normalization precedes fixed in-band reconstruction (TrueIB). For \(
 CSI,channel-state information,48,defined in main prose,"le,ma2025robust}. DeepCRF augments channel-state information (CSI) \cite{kong2025deepcrf}; ASKNet learns spectral dynamics \cite{liu202"
-ReLU,rectified linear unit,110,defined in main prose,tion is followed by BN and a leaky rectified linear unit (ReLU).  Let \(K_l\) denote the linear part of the stage-\(l\) convolution
-DC,direct current,97,defined in main prose,"(-512\) through \(512\), including direct current (DC) and both edges. Reconstruction preserves the sampling rate.  Let \(I="
+ReLU,rectified linear unit,110,defined in main prose,tion is followed by BN and a leaky rectified linear unit (ReLU).  Let \(\mathcal K_l\) be the linear convolution map at stage \(l\)
+DC,direct current,97,defined in main prose,"(-512\) through \(512\), including direct current (DC) and both edges.  Let \(\mathbf I=\Re\mathbf x_{\mathrm{IB}}\) and \(\"
 MAC,multiply--accumulate,32,defined in main prose,"cal response, parameter count, and multiply--accumulate (MAC) count. \item We establish a matched tokenizer comparison in which HS"
-ASKNet,adaptive spectral Koopman network,225,defined in main prose,"LoRa inputs. \textit{ASKNet}, the adaptive spectral Koopman network, learns spectral transformation modes from complex input signals \cite{liu"
+ASKNet,adaptive spectral Koopman network,223,defined in main prose,"LoRa inputs. \textit{ASKNet}, the adaptive spectral Koopman network, learns spectral transformation modes from complex input signals \cite{liu"
 Native,method-specific preprocessing on identical IQ packets,,protocol defined,Comparison Methods and Evaluation Protocols
 Strict-IB,controlled common in-band restriction,,in-band distinguished from information bottleneck,Comparison Methods and Evaluation Protocols
 P-H5x160,"five source and five held receivers, 160 training packets per TX/RX",,protocol defined,LoRa Receiver Folds and Training Budget
 TrueIB,fixed in-band signal reconstruction,,operation defined,Fixed RF Representation
+macro-F1,macro-averaged F1 score,34,defined and checked against frozen protocol,"7.333\% accuracy and 97.325\% macro-averaged F1 score (macro-F1) with 133,690 parameters. Relative to the strongest evaluat"
+Spec+Siamese,experimental shorthand for the Ma spectral Siamese configuration,223,defined and checked against frozen protocol,"iver}. \textit{Spec+Siamese}, our shorthand for the Ma configuration, combines spectral features with same-TX, cross-receiver pairing and"
+CI,conditional receiver-bootstrap confidence interval,33,defined and checked against frozen protocol,"(pp), with a conditional 95\% receiver-bootstrap confidence interval (CI) of \([2.253,3.530]\) pp and gains in all six paired training runs. Ab"
+p50/p95,50th/95th latency percentiles,268,defined and checked against frozen protocol,"128 denote batch sizes 1/128, p50/p95 are latency percentiles, and memory is in mebibytes (MiB, \(2^{20}\) bytes). Measurements spa"
+B1/B128,batch sizes one and 128,268,defined and checked against frozen protocol,"ms. In Table~\ref{tab:costs}, B1/B128 denote batch sizes 1/128, p50/p95 are latency percentiles, and memory is in mebibytes (M"
+MiB,"mebibytes, 2^20 bytes",268,defined and checked against frozen protocol,"percentiles, and memory is in mebibytes (MiB, \(2^{20}\) bytes). Measurements span GPU-resident IQ to logits, excl"
+PC1/PC2,first and second principal components,345,defined and checked against frozen protocol,on (Fig.~\ref{fig:geometry}). PC1/PC2 denote the first/second principal components; ratios use the original normal
+ManyRx,"WiSig multi-receiver subset name, not an invented acronym expansion",348,defined and checked against frozen protocol,"rm Robustness Evaluation}
+The ManyRx multi-receiver subset of WiSig provides 256-sample orthogonal frequency-division multiplexi"
+V0/V1,"WiSig RX splits, both using Days 1 and 2",348,defined and checked against frozen protocol,"ameters for HStem/Long-Patch. Views V0/V1 are distinct RX splits, both using Days 1 and 2: each trains on 12 RXs and evaluates on six,"

@@ -85,7 +85,7 @@ def stage_detail(x=550,y=131):
     # Two true, overlapping windows, each eight taps wide and shifted by four.
     for i in range(12):p.append(rect(x+3+12.2*i,y+140,10,10,'white',RULE,.5))
     p += [rect(x+1,y+137,96,16,'none',GREEN,1),rect(x+50,y+134,96,22,'none',BLUE,1),
-          text(x+77,y+173,'k = 8 · s = 4 · p = 2',10.5)]
+          text(x+77,y+173,'k = 8, s = 4, p = 2',10.5)]
     p += [path(f'M{x+12} {y+136} L{x+57} {y+118} M{x+91} {y+136} L{x+97} {y+118}',sw=.7),
           path(f'M{x+57} {y+133} L{x+57} {y+118} M{x+139} {y+133} L{x+97} {y+118}',stroke=BLUE,sw=.7)]
     p += block(x+47,y+95,61,22,'Conv1D',HS)
@@ -157,22 +157,22 @@ def matched(file,data,alternative=False):
     stages=data['method_geometry']['hierarchical_stages'];rows=dependency_rows(stages,1)
     assert rows==[(1,1),(4,7),(14,33),(54,137),(214,553)]
     p=heading(10,15,'(a) Direct long projection',207)+heading(233,15,'(b) Progressive local aggregation',710)
-    p += block(15,35,183,23,'32 × 64 tokens',RF)+block(247,35,187,23,'32 × 64 tokens',RF)
-    p += block(15,80,183,34,'Pointwise channel mixing',PJ,'64 → 64 · k = 1')
+    p += block(15,35,183,23,'32 tokens · 64 channels',RF)+block(247,35,187,23,'32 tokens · 64 channels',RF)
+    p += block(15,80,183,34,'Pointwise channel mixing',PJ,'64 → 64, k = 1')
     p += [line(106.5,80,106.5,60,True),rect(15,134,183,54,PJ),text(106.5,149,'Grouped Conv1D · 8 groups',13.5),
-          text(106.5,164,'k = 340 · s = 256 · p = 42',11),mathsvg(106.5,171,r'z_{\rm LP}=W_{\rm LP}h_0+b_{\rm LP}',11),line(106.5,134,106.5,116,True)]
+          text(106.5,164,'k = 340, s = 256, p = 42',11),mathsvg(106.5,171,r'\mathbf{z}_{\rm LP}=W_{\rm LP}\mathbf{u}+\mathbf{b}_{\rm LP}',11),line(106.5,134,106.5,116,True)]
     for i in range(4):
         yy=164-32*i
         p += block(247,yy,187,24,f'Stage {i+1}: Conv1D–BN–GELU' if i<3 else 'Stage 4: Affine Conv1D',HS if i<3 else PJ,size=11.5)
         p += [line(340.5,yy,340.5,yy-6,True)]
-    p += block(15,205,695,23,'Shared RF features h₀ · 8,192 × 32',RF)
+    p += block(15,205,695,23,'Shared RF features H₀ · 8,192 × 32',RF)
     p += [path('M220 205 V198 H106.5 V190',arrow=True),path('M220 198 H340.5 V190',arrow=True)]
     # True dependency intervals, on the original feature-grid coordinate system.
     x=lambda v:535+(v-208)/351*145
     coords=[(0,214,553,0,1,11),(1,54,137,1.5,4,18),(2,14,33,7.5,16,46),(3,4,7,31.5,64,158),(4,1,1,127.5,256,350)]
     for level,lo,hi,c,j,r in coords:
         yy=190-32*level
-        p += [line(x(c+lo*j),yy,x(c+hi*j),yy,stroke=GREEN,sw=1),text(530,yy+4,f'h{level} [{lo}' + (f':{hi}]' if lo!=hi else ']'),12,'end'),text(711,yy-5,f'R={r}',12,'end')]
+        p += [line(x(c+lo*j),yy,x(c+hi*j),yy,stroke=GREEN,sw=1),text(530,yy+4,f'H{level} [{lo}' + (f':{hi}]' if lo!=hi else ']'),12,'end'),text(711,yy-5,f'R={r}',12,'end')]
         indices=range(lo,hi+1) if hi-lo<20 else sorted({lo,hi,*range(lo,hi+1,math.ceil((hi-lo+1)/12))})
         p += [circle(x(c+k*j),yy,1.9,'white',GREEN) for k in indices]
     for lev in range(1,5):
