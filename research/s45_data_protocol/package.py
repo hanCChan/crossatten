@@ -13,7 +13,7 @@ def main():
     files={}
     for dirname in ('s45_data_protocol','s46_compute_matched','s47_independent_lora'):
         for p in (ROOT/'research'/dirname).iterdir():
-            if p.is_file() and p.suffix in ('.py','.md','.json','.csv'):files[p.relative_to(ROOT).as_posix()]=p
+            if p.is_file() and (p.suffix in ('.py','.md','.json','.csv') or p.name in ('.gitattributes','.gitignore')):files[p.relative_to(ROOT).as_posix()]=p
     for dirname in ('lib','configs','13-mixer-cfo-mechanisms','15-hstem-attribution','21-hstem-mechanisms','26-long-patch-control','24-lora-external-audit'):
         base=ROOT/dirname
         paths=base.rglob('*.py') if dirname=='lib' else base.glob('*.py')
@@ -28,7 +28,9 @@ def main():
         files['publication/tifs_hstem/'+n]=PAPER/n
     for dirname in ('s45_data_protocol','s46_compute_matched','s47_independent_lora'):
         for p in (ROOT/'research'/dirname).iterdir():
-            if p.is_file() and p.suffix in ('.md','.json','.csv'):shutil.copy2(p,OUT/p.name)
+            if p.is_file() and p.suffix in ('.md','.json','.csv'):
+                name=dirname[:3].upper()+'_REGISTRATION.draft.json' if p.name=='registration.draft.json' else p.name
+                shutil.copy2(p,OUT/name)
     shutil.copy2(PAPER/'OOB_REVIEW_RISK_MAPPING.zh-CN.md',OUT/'OOB_REVIEW_RISK_MAPPING.zh-CN.md')
     overleaf=OUT/'HStem_TIFS_Overleaf_PostReview.zip';assert overleaf.exists();files[overleaf.name]=overleaf
     manifest=dict(baseline_commit=baseline['baseline_commit'],packaged_worktree_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
