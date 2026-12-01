@@ -3,14 +3,14 @@ import base64
 from collections import defaultdict
 import csv
 import json
-import math
 import os
 from pathlib import Path
 from statistics import mean
 import subprocess
+import time
 import zipfile
 
-from common import HERE, JOBS, ROOT, csv_write, read, sha, write
+from common import HERE, HISTORICAL, JOBS, ROOT, csv_write, read, sha, write
 
 REVIEWED_COMMIT = 'cf8cdae1c4a0919706d47f527e0d397756176ddd'
 OUT = Path('D:/crossatten/outputs')
@@ -70,6 +70,25 @@ def round_report():
         raise ValueError('Both research stages must be complete')
     if s46['source_seal_sha256'] != sha(HERE/'S46C_SEAL.json'):
         raise ValueError('S46-C seal mismatch')
+    stream_audit = []
+    for fold,seed in JOBS:
+        name = f'f{fold}_s{seed}'
+        run = HERE/'runs'/name
+        historic = HISTORICAL/'evidence'/('LP_'+name)
+        recorded = read(run/'metrics.json')
+        run_config = read(run/'run_config.json')
+        stream = recorded['stream_trace'][0]
+        expected = read(historic/'streams.json')
+        pairing = read(historic/'pairing.json')
+        stream_audit.append(dict(fit=name,updates=recorded['steps'],selected_epoch=recorded['selected_epoch'],
+            data_seed_equal=run_config['data_seed']==expected['data_seed'],
+            shared_initialization_equal=run_config['initial_shared_sha256']==pairing['initial_shared_sha256'],
+            first_permutation_equal=stream['permutation_sha256']==expected['permutation_sha256'],
+            first_augmented_iq_equal=stream['noise_batch_sha256']==expected['first_augmented_batch_sha256']))
+    fields = ('data_seed_equal','shared_initialization_equal','first_permutation_equal','first_augmented_iq_equal')
+    streams_match = all(row[key] and row['updates']==25000 for row in stream_audit for key in fields)
+    write(HERE/'S46C_EXECUTION_AUDIT.json',dict(first_batch_and_shared_initialization_match=streams_match,fits=stream_audit,
+        scope='Exact first permutation and AWGN batch digests against the registered LP fits, plus shared initialization.'))
     groups = stage_primary()
     primary = next(row for row in s46['comparisons'] if (row['a'],row['b'])==('H0','FR'))
     report = ['# S46-C 与 S48-B 完整结果','',
@@ -91,6 +110,9 @@ def round_report():
     report.extend(['', '预注册联合判据' + ('全部通过。' if primary['primary_decision_met'] else '未全部通过。')])
     report.append('。'.join(f'{label}{("通过" if passed else "未通过")}' for passed,label in criteria)+'。')
     report.append('区间对十台固定评估 RX 在三种子上的平均差进行成组重采样。FR 与 HStem 具有相同 tokenizer Conv MAC，所用分组、分支求和和实际梯度覆盖仍有差异。FR 与 LP 的差值反映整套高分辨率通道处理及长卷积实现的差异。')
+    report.append('S46C_EXECUTION_AUDIT.json 记录与历史 LP 的配对流检查。'
+                  + ('六组共享初始化、首轮包顺序和首个 AWGN 批次的摘要均相同。' if streams_match
+                     else '部分配对流检查存在差异，应结合逐项记录解释对应模型对。'))
     report.extend(['','## 同口径实测成本','',
         '| 模型 | Batch | p50 ms | p95 ms | 包/秒 | Peak allocated MiB | Tokenizer Conv MAC |','|---|---:|---:|---:|---:|---:|---:|'])
     for m in s46['costs']['measurements']:
@@ -121,7 +143,7 @@ def round_report():
 def collect():
     bundle = {}
     for name in ('S46C_PROTOCOL.json','S46C_AUTHORIZATION.json','S46C_SMOKE.json','S46C_SMOKE_LOG.json',
-                 'S46C_SMOKE_ATTEMPT_1.json','S46C_SEAL.json','S46C_PER_FIT.csv','S46C_RESULTS.json',
+                 'S46C_SMOKE_ATTEMPT_1.json','S46C_SEAL.json','S46C_PER_FIT.csv','S46C_RESULTS.json','S46C_EXECUTION_AUDIT.json',
                  'S48A_FROZEN.json','S48A_EXECUTION.json','S48B_BINDING.json','S48B_EXECUTION.json',
                  'S48B_FEATURES.csv','S48B_DECISIONS.csv','S48B_PAIR_FLIPS.csv','S48B_DECOMPOSITION.csv',
                  'S48B_PRIMARY_SUMMARY.csv','S46C_S48B_REPORT.zh-CN.md',
@@ -224,7 +246,15 @@ def main():
     round_report()
     head = commit_results()
     result = package(head)
-    push_result(head)
+    for attempt in range(1, 4):
+        try:
+            push_result(head)
+            break
+        except (RuntimeError, subprocess.TimeoutExpired):
+            if attempt == 3:
+                raise
+            print(f'GitHub publish/verification failed on attempt {attempt}; retrying the same commit.',flush=True)
+            time.sleep(15 * attempt)
     write(HERE/'scratch'/'s46c_completion'/'delivery.json',dict(status='COMPLETE_REMOTE_VERIFIED',
         commit=head,package=str(result),package_sha256=sha(result)))
 
