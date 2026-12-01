@@ -1,0 +1,195 @@
+{
+  "status": "PASS_SYNTHETIC_ONLY",
+  "model_specs": {
+    "HStem-MHA": {
+      "parameters": 134665,
+      "logits_shape": [
+        2,
+        25
+      ],
+      "finite_gradients": true,
+      "conv_tokenizer_macs": 42467328,
+      "conv_tokenizer_layers": [
+        {
+          "layer": "0",
+          "input_length": 8192,
+          "output_length": 2048,
+          "input_channels": 32,
+          "output_channels": 48,
+          "kernel": 8,
+          "groups": 1,
+          "macs": 25165824
+        },
+        {
+          "layer": "3",
+          "input_length": 2048,
+          "output_length": 512,
+          "input_channels": 48,
+          "output_channels": 64,
+          "kernel": 8,
+          "groups": 1,
+          "macs": 12582912
+        },
+        {
+          "layer": "6",
+          "input_length": 512,
+          "output_length": 128,
+          "input_channels": 64,
+          "output_channels": 64,
+          "kernel": 8,
+          "groups": 1,
+          "macs": 4194304
+        },
+        {
+          "layer": "9",
+          "input_length": 128,
+          "output_length": 32,
+          "input_channels": 64,
+          "output_channels": 64,
+          "kernel": 4,
+          "groups": 1,
+          "macs": 524288
+        }
+      ]
+    },
+    "CM-LP-FR-MHA": {
+      "parameters": 135165,
+      "logits_shape": [
+        2,
+        25
+      ],
+      "finite_gradients": true,
+      "conv_tokenizer_macs": 42467328,
+      "conv_tokenizer_layers": [
+        {
+          "layer": "pre.0",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 32,
+          "output_channels": 76,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "pre.3",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 76,
+          "output_channels": 32,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "left",
+          "input_length": 8276,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        },
+        {
+          "layer": "right",
+          "input_length": 8096,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        }
+      ]
+    },
+    "Long-Patch-MHA": {
+      "parameters": 139321,
+      "logits_shape": [
+        2,
+        25
+      ],
+      "finite_gradients": true,
+      "conv_tokenizer_macs": 2916352,
+      "conv_tokenizer_layers": [
+        {
+          "layer": "0",
+          "input_length": 8192,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 340,
+          "groups": 8,
+          "macs": 2785280
+        },
+        {
+          "layer": "1",
+          "input_length": 32,
+          "output_length": 32,
+          "input_channels": 64,
+          "output_channels": 64,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 131072
+        }
+      ]
+    },
+    "Shen-CE-common-band": {
+      "parameters": 13444889,
+      "logits_shape": [
+        2,
+        25
+      ],
+      "finite_gradients": true
+    }
+  },
+  "paired_initialization": [
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5101,
+      "data_seed": 1316598801,
+      "shared_sha256": "824968759c1b426166f7441f2bed76633b35ad46b3db99968f8593334282ba24"
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5102,
+      "data_seed": 2503071163,
+      "shared_sha256": "6fa4f3196445ace634d0c56e1c0fd2ae280e6fd6e34137ec5f3e60f9d28a6c0f"
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5103,
+      "data_seed": 1461070244,
+      "shared_sha256": "9ec916af0909f2dffd23f126eeb7d73eb125a0743d52b43339734f80555f0797"
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5101,
+      "data_seed": 1457195481,
+      "shared_sha256": "739c6e1f9203e5b1ad5166be1f48dbea2231e5e0313bd0b5f9d2050f16621ea3"
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5102,
+      "data_seed": 4119490017,
+      "shared_sha256": "795f33b3b9caf3ac2300b4fb89c777ae96c27dcf431a9e693aff8dd175927e44"
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5103,
+      "data_seed": 3524635358,
+      "shared_sha256": "d680491dbd63aa8f775b6e10b9ab67fc2b296f7006bec2fa47c335af0b8323a6"
+    }
+  ],
+  "scientific_model_inference": 0,
+  "formal_fits": 0,
+  "optimizer_steps": 0,
+  "torch": "2.5.0+cu124",
+  "code_sha256": "e67b83f7d5bc99b968956169227ed84df2de0fcbabf89c897b2dc5b4586a32ab"
+}

@@ -1,0 +1,744 @@
+{
+  "status": "SOURCE_DIAGNOSTICS_ONLY",
+  "target_iq_reads": 0,
+  "code_sha256": "b6d16aee18511c1ef4eae9782c7d54fdbc7606f8a5668c50eb3a644913c9a8bb",
+  "rows": [
+    {
+      "rx": "RX1",
+      "tx": 10,
+      "diagnostic_of": "RX1/TX10",
+      "role": "train",
+      "start_sample": 0,
+      "stop_exclusive": 2000000,
+      "two_second_prefix_probes": {
+        "native": {
+          "accepted": 0,
+          "rejected": 35
+        },
+        "conjugated": {
+          "accepted": 0,
+          "rejected": 35
+        },
+        "mean_removed": {
+          "accepted": 0,
+          "rejected": 22
+        }
+      },
+      "dense_scan_of_first_periodicity_groups": [
+        {
+          "coarse_start": 11776,
+          "start": 5568,
+          "min_up_tone": 0.08279972222626167,
+          "max_shifted_down_tone": 0.02748752240492019,
+          "up_tone_spread_bins": 99
+        },
+        {
+          "coarse_start": 101632,
+          "start": 97600,
+          "min_up_tone": 0.08285979353222978,
+          "max_shifted_down_tone": 0.023314627467079182,
+          "up_tone_spread_bins": 72
+        },
+        {
+          "coarse_start": 192768,
+          "start": 188576,
+          "min_up_tone": 0.0741628319595186,
+          "max_shifted_down_tone": 0.02124694494889462,
+          "up_tone_spread_bins": 73
+        },
+        {
+          "coarse_start": 283904,
+          "start": 275744,
+          "min_up_tone": 0.0817707919663743,
+          "max_shifted_down_tone": 0.03168489264308446,
+          "up_tone_spread_bins": 111
+        },
+        {
+          "coarse_start": 375552,
+          "start": 368640,
+          "min_up_tone": 0.09232581733537076,
+          "max_shifted_down_tone": 0.03206960971513989,
+          "up_tone_spread_bins": 115
+        },
+        {
+          "coarse_start": 467200,
+          "start": 460736,
+          "min_up_tone": 0.09326195839768357,
+          "max_shifted_down_tone": 0.02928706553943002,
+          "up_tone_spread_bins": 77
+        },
+        {
+          "coarse_start": 558336,
+          "start": 550640,
+          "min_up_tone": 0.09644413562567632,
+          "max_shifted_down_tone": 0.038513886043731245,
+          "up_tone_spread_bins": 115
+        }
+      ],
+      "median_iq_power": 3.3352675927744713e-06,
+      "fs_hz": 1000000
+    },
+    {
+      "rx": "RX2",
+      "tx": 10,
+      "diagnostic_of": "RX1/TX10",
+      "role": "train",
+      "start_sample": 0,
+      "stop_exclusive": 2000000,
+      "two_second_prefix_probes": {
+        "native": {
+          "accepted": 22,
+          "rejected": 9
+        },
+        "conjugated": {
+          "accepted": 0,
+          "rejected": 44
+        },
+        "mean_removed": {
+          "accepted": 22,
+          "rejected": 7
+        }
+      },
+      "dense_scan_of_first_periodicity_groups": [
+        {
+          "coarse_start": 1536,
+          "start": 336,
+          "min_up_tone": 0.011631364959050127,
+          "max_shifted_down_tone": 0.0800067679342152,
+          "up_tone_spread_bins": 76
+        },
+        {
+          "coarse_start": 5376,
+          "start": 10240,
+          "min_up_tone": 0.8185671123582603,
+          "max_shifted_down_tone": 0.9681872282257458,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 92416,
+          "start": 84224,
+          "min_up_tone": 0.2702493709358891,
+          "max_shifted_down_tone": 0.014090370376698101,
+          "up_tone_spread_bins": 59
+        },
+        {
+          "coarse_start": 96256,
+          "start": 101248,
+          "min_up_tone": 0.7785013810895578,
+          "max_shifted_down_tone": 0.9605232842610031,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 183552,
+          "start": 176032,
+          "min_up_tone": 0.19797264614267968,
+          "max_shifted_down_tone": 0.013172095585355705,
+          "up_tone_spread_bins": 67
+        },
+        {
+          "coarse_start": 187136,
+          "start": 192240,
+          "min_up_tone": 0.8306634033873074,
+          "max_shifted_down_tone": 0.9650796430364634,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 274432,
+          "start": 266240,
+          "min_up_tone": 0.25661455358228324,
+          "max_shifted_down_tone": 0.013513389353315938,
+          "up_tone_spread_bins": 59
+        }
+      ],
+      "median_iq_power": 3.693941835081205e-05,
+      "fs_hz": 1000000
+    },
+    {
+      "rx": "RX1",
+      "tx": 10,
+      "diagnostic_of": "RX1/TX10",
+      "role": "validation",
+      "start_sample": 10500000,
+      "stop_exclusive": 12500000,
+      "two_second_prefix_probes": {
+        "native": {
+          "accepted": 0,
+          "rejected": 23
+        },
+        "conjugated": {
+          "accepted": 0,
+          "rejected": 23
+        },
+        "mean_removed": {
+          "accepted": 0,
+          "rejected": 46
+        }
+      },
+      "dense_scan_of_first_periodicity_groups": [
+        {
+          "coarse_start": 10500000,
+          "start": 10534896,
+          "min_up_tone": 0.06163857518231871,
+          "max_shifted_down_tone": 0.01967077780825904,
+          "up_tone_spread_bins": 98
+        },
+        {
+          "coarse_start": 10586784,
+          "start": 10580752,
+          "min_up_tone": 0.10280496759414769,
+          "max_shifted_down_tone": 0.12900723456583296,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 10677920,
+          "start": 10671760,
+          "min_up_tone": 0.10588987355975468,
+          "max_shifted_down_tone": 0.11846045324501865,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 10768544,
+          "start": 10762768,
+          "min_up_tone": 0.0955850578339747,
+          "max_shifted_down_tone": 0.12522188639878093,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 10860448,
+          "start": 10853760,
+          "min_up_tone": 0.10610007902971831,
+          "max_shifted_down_tone": 0.15329846735667754,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 10951840,
+          "start": 10944768,
+          "min_up_tone": 0.10392430141280312,
+          "max_shifted_down_tone": 0.1625396761249998,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 11042208,
+          "start": 11037808,
+          "min_up_tone": 0.10550678507778141,
+          "max_shifted_down_tone": 0.14219626497146406,
+          "up_tone_spread_bins": 32
+        }
+      ],
+      "median_iq_power": 3.0716882974957116e-06,
+      "fs_hz": 1000000
+    },
+    {
+      "rx": "RX2",
+      "tx": 10,
+      "diagnostic_of": "RX1/TX10",
+      "role": "validation",
+      "start_sample": 10500000,
+      "stop_exclusive": 12500000,
+      "two_second_prefix_probes": {
+        "native": {
+          "accepted": 22,
+          "rejected": 14
+        },
+        "conjugated": {
+          "accepted": 0,
+          "rejected": 44
+        },
+        "mean_removed": {
+          "accepted": 22,
+          "rejected": 16
+        }
+      },
+      "dense_scan_of_first_periodicity_groups": [
+        {
+          "coarse_start": 10557600,
+          "start": 10550048,
+          "min_up_tone": 0.1876942458067885,
+          "max_shifted_down_tone": 0.013153283972719653,
+          "up_tone_spread_bins": 67
+        },
+        {
+          "coarse_start": 10561952,
+          "start": 10566240,
+          "min_up_tone": 0.8629926221838293,
+          "max_shifted_down_tone": 0.45893769688735586,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 10648480,
+          "start": 10640288,
+          "min_up_tone": 0.21551167888374687,
+          "max_shifted_down_tone": 0.013308375633168694,
+          "up_tone_spread_bins": 59
+        },
+        {
+          "coarse_start": 10652832,
+          "start": 10657232,
+          "min_up_tone": 0.8180403679259033,
+          "max_shifted_down_tone": 0.4161224009386994,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 10739616,
+          "start": 10732048,
+          "min_up_tone": 0.2007998485473208,
+          "max_shifted_down_tone": 0.013342732351141843,
+          "up_tone_spread_bins": 67
+        },
+        {
+          "coarse_start": 10743712,
+          "start": 10748240,
+          "min_up_tone": 0.8601954334028292,
+          "max_shifted_down_tone": 0.45463144649847886,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 10830496,
+          "start": 10822304,
+          "min_up_tone": 0.1989317046607296,
+          "max_shifted_down_tone": 0.014488641681524077,
+          "up_tone_spread_bins": 59
+        }
+      ],
+      "median_iq_power": 6.281593232415617e-05,
+      "fs_hz": 1000000
+    },
+    {
+      "rx": "RX1",
+      "tx": 19,
+      "diagnostic_of": "RX1/TX19",
+      "role": "validation",
+      "start_sample": 10500000,
+      "stop_exclusive": 12500000,
+      "two_second_prefix_probes": {
+        "native": {
+          "accepted": 0,
+          "rejected": 5
+        },
+        "conjugated": {
+          "accepted": 0,
+          "rejected": 5
+        },
+        "mean_removed": {
+          "accepted": 0,
+          "rejected": 5
+        }
+      },
+      "dense_scan_of_first_periodicity_groups": [
+        {
+          "coarse_start": 10666656,
+          "start": 10659680,
+          "min_up_tone": 0.22284075819330146,
+          "max_shifted_down_tone": 0.012022186233216155,
+          "up_tone_spread_bins": 86
+        },
+        {
+          "coarse_start": 11074720,
+          "start": 11068688,
+          "min_up_tone": 0.1558960600886272,
+          "max_shifted_down_tone": 0.012889153969721163,
+          "up_tone_spread_bins": 86
+        },
+        {
+          "coarse_start": 11482272,
+          "start": 11477600,
+          "min_up_tone": 0.11231161844701448,
+          "max_shifted_down_tone": 0.012424605358116429,
+          "up_tone_spread_bins": 86
+        },
+        {
+          "coarse_start": 11892640,
+          "start": 11884624,
+          "min_up_tone": 0.14303411520405318,
+          "max_shifted_down_tone": 0.029779797817357477,
+          "up_tone_spread_bins": 105
+        },
+        {
+          "coarse_start": 12301728,
+          "start": 12293632,
+          "min_up_tone": 0.1427715627376603,
+          "max_shifted_down_tone": 0.025990124268038227,
+          "up_tone_spread_bins": 105
+        }
+      ],
+      "median_iq_power": 7.942799129523337e-06,
+      "fs_hz": 1000000
+    },
+    {
+      "rx": "RX2",
+      "tx": 19,
+      "diagnostic_of": "RX1/TX19",
+      "role": "validation",
+      "start_sample": 10500000,
+      "stop_exclusive": 12500000,
+      "two_second_prefix_probes": {
+        "native": {
+          "accepted": 4,
+          "rejected": 4
+        },
+        "conjugated": {
+          "accepted": 0,
+          "rejected": 8
+        },
+        "mean_removed": {
+          "accepted": 4,
+          "rejected": 3
+        }
+      },
+      "dense_scan_of_first_periodicity_groups": [
+        {
+          "coarse_start": 10863520,
+          "start": 10855808,
+          "min_up_tone": 0.2747598014927879,
+          "max_shifted_down_tone": 0.013041472021628274,
+          "up_tone_spread_bins": 31
+        },
+        {
+          "coarse_start": 10867616,
+          "start": 10872656,
+          "min_up_tone": 0.9665769168749371,
+          "max_shifted_down_tone": 0.4824140828306649,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 11272352,
+          "start": 11264736,
+          "min_up_tone": 0.3030691697018727,
+          "max_shifted_down_tone": 0.013084724540390533,
+          "up_tone_spread_bins": 31
+        },
+        {
+          "coarse_start": 11276448,
+          "start": 11281664,
+          "min_up_tone": 0.5776367106498277,
+          "max_shifted_down_tone": 0.9372120248285122,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 11681440,
+          "start": 11673696,
+          "min_up_tone": 0.33828344876112254,
+          "max_shifted_down_tone": 0.013524008258281957,
+          "up_tone_spread_bins": 31
+        },
+        {
+          "coarse_start": 11685536,
+          "start": 11690672,
+          "min_up_tone": 0.5612364423035074,
+          "max_shifted_down_tone": 0.9272360020979518,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 12090272,
+          "start": 12082688,
+          "min_up_tone": 0.3364138301277081,
+          "max_shifted_down_tone": 0.013613207312902397,
+          "up_tone_spread_bins": 31
+        }
+      ],
+      "median_iq_power": 0.0003400622808840126,
+      "fs_hz": 1000000
+    },
+    {
+      "rx": "RX2",
+      "tx": 18,
+      "diagnostic_of": "RX2/TX18",
+      "role": "train",
+      "start_sample": 0,
+      "stop_exclusive": 2000000,
+      "two_second_prefix_probes": {
+        "native": {
+          "accepted": 0,
+          "rejected": 22
+        },
+        "conjugated": {
+          "accepted": 0,
+          "rejected": 22
+        },
+        "mean_removed": {
+          "accepted": 0,
+          "rejected": 22
+        }
+      },
+      "dense_scan_of_first_periodicity_groups": [
+        {
+          "coarse_start": 45824,
+          "start": 37776,
+          "min_up_tone": 0.14875264597292243,
+          "max_shifted_down_tone": 0.03068234049894735,
+          "up_tone_spread_bins": 77
+        },
+        {
+          "coarse_start": 137216,
+          "start": 129744,
+          "min_up_tone": 0.141663086639791,
+          "max_shifted_down_tone": 0.02368724764263848,
+          "up_tone_spread_bins": 88
+        },
+        {
+          "coarse_start": 228096,
+          "start": 220800,
+          "min_up_tone": 0.13890384276332057,
+          "max_shifted_down_tone": 0.02980927614917375,
+          "up_tone_spread_bins": 88
+        },
+        {
+          "coarse_start": 319232,
+          "start": 311680,
+          "min_up_tone": 0.13398063059789234,
+          "max_shifted_down_tone": 0.023530125243482143,
+          "up_tone_spread_bins": 73
+        },
+        {
+          "coarse_start": 410368,
+          "start": 402688,
+          "min_up_tone": 0.15440519546781975,
+          "max_shifted_down_tone": 0.024792536851893778,
+          "up_tone_spread_bins": 73
+        },
+        {
+          "coarse_start": 500992,
+          "start": 492800,
+          "min_up_tone": 0.1546506433256587,
+          "max_shifted_down_tone": 0.03827106291992187,
+          "up_tone_spread_bins": 77
+        },
+        {
+          "coarse_start": 592384,
+          "start": 584816,
+          "min_up_tone": 0.14407690182251054,
+          "max_shifted_down_tone": 0.03177599010902323,
+          "up_tone_spread_bins": 87
+        }
+      ],
+      "median_iq_power": 1.961484031198779e-06,
+      "fs_hz": 1000000
+    },
+    {
+      "rx": "RX1",
+      "tx": 18,
+      "diagnostic_of": "RX2/TX18",
+      "role": "train",
+      "start_sample": 0,
+      "stop_exclusive": 2000000,
+      "two_second_prefix_probes": {
+        "native": {
+          "accepted": 22,
+          "rejected": 19
+        },
+        "conjugated": {
+          "accepted": 0,
+          "rejected": 44
+        },
+        "mean_removed": {
+          "accepted": 22,
+          "rejected": 20
+        }
+      },
+      "dense_scan_of_first_periodicity_groups": [
+        {
+          "coarse_start": 49408,
+          "start": 41248,
+          "min_up_tone": 0.18279183884110395,
+          "max_shifted_down_tone": 0.012507319898143774,
+          "up_tone_spread_bins": 69
+        },
+        {
+          "coarse_start": 52992,
+          "start": 58144,
+          "min_up_tone": 0.9515922063595418,
+          "max_shifted_down_tone": 0.6107036691573391,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 140544,
+          "start": 132944,
+          "min_up_tone": 0.19389536554897543,
+          "max_shifted_down_tone": 0.012041431165099531,
+          "up_tone_spread_bins": 67
+        },
+        {
+          "coarse_start": 143872,
+          "start": 149136,
+          "min_up_tone": 0.9783952108959719,
+          "max_shifted_down_tone": 0.7034516735423514,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 231424,
+          "start": 223248,
+          "min_up_tone": 0.2078056368100586,
+          "max_shifted_down_tone": 0.011842401734001386,
+          "up_tone_spread_bins": 69
+        },
+        {
+          "coarse_start": 235008,
+          "start": 240144,
+          "min_up_tone": 0.969990537445122,
+          "max_shifted_down_tone": 0.7229575623463935,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 322560,
+          "start": 314944,
+          "min_up_tone": 0.1993298647697737,
+          "max_shifted_down_tone": 0.012141419344273437,
+          "up_tone_spread_bins": 67
+        }
+      ],
+      "median_iq_power": 0.0014085178263485432,
+      "fs_hz": 1000000
+    },
+    {
+      "rx": "RX2",
+      "tx": 18,
+      "diagnostic_of": "RX2/TX18",
+      "role": "validation",
+      "start_sample": 10500000,
+      "stop_exclusive": 12500000,
+      "two_second_prefix_probes": {
+        "native": {
+          "accepted": 0,
+          "rejected": 22
+        },
+        "conjugated": {
+          "accepted": 0,
+          "rejected": 22
+        },
+        "mean_removed": {
+          "accepted": 0,
+          "rejected": 22
+        }
+      },
+      "dense_scan_of_first_periodicity_groups": [
+        {
+          "coarse_start": 10511264,
+          "start": 10503680,
+          "min_up_tone": 0.14888804486173143,
+          "max_shifted_down_tone": 0.02993261173646175,
+          "up_tone_spread_bins": 73
+        },
+        {
+          "coarse_start": 10601888,
+          "start": 10593776,
+          "min_up_tone": 0.15540399434005966,
+          "max_shifted_down_tone": 0.040731135301709624,
+          "up_tone_spread_bins": 77
+        },
+        {
+          "coarse_start": 10692768,
+          "start": 10684656,
+          "min_up_tone": 0.1146075909086143,
+          "max_shifted_down_tone": 0.03023803448624498,
+          "up_tone_spread_bins": 99
+        },
+        {
+          "coarse_start": 10783904,
+          "start": 10775840,
+          "min_up_tone": 0.10604552840814775,
+          "max_shifted_down_tone": 0.03407620390610342,
+          "up_tone_spread_bins": 77
+        },
+        {
+          "coarse_start": 10874784,
+          "start": 10866736,
+          "min_up_tone": 0.13200110311237132,
+          "max_shifted_down_tone": 0.03907577388800808,
+          "up_tone_spread_bins": 77
+        },
+        {
+          "coarse_start": 10965920,
+          "start": 10958672,
+          "min_up_tone": 0.12599459052318135,
+          "max_shifted_down_tone": 0.026423087266507512,
+          "up_tone_spread_bins": 73
+        },
+        {
+          "coarse_start": 11057312,
+          "start": 11049744,
+          "min_up_tone": 0.13636164465386702,
+          "max_shifted_down_tone": 0.028700532568962156,
+          "up_tone_spread_bins": 88
+        }
+      ],
+      "median_iq_power": 2.214819005530444e-06,
+      "fs_hz": 1000000
+    },
+    {
+      "rx": "RX1",
+      "tx": 18,
+      "diagnostic_of": "RX2/TX18",
+      "role": "validation",
+      "start_sample": 10500000,
+      "stop_exclusive": 12500000,
+      "two_second_prefix_probes": {
+        "native": {
+          "accepted": 22,
+          "rejected": 18
+        },
+        "conjugated": {
+          "accepted": 0,
+          "rejected": 44
+        },
+        "mean_removed": {
+          "accepted": 22,
+          "rejected": 19
+        }
+      },
+      "dense_scan_of_first_periodicity_groups": [
+        {
+          "coarse_start": 10514336,
+          "start": 10506144,
+          "min_up_tone": 0.2215601276397582,
+          "max_shifted_down_tone": 0.011909073631436642,
+          "up_tone_spread_bins": 59
+        },
+        {
+          "coarse_start": 10518688,
+          "start": 10523120,
+          "min_up_tone": 0.8357897673560128,
+          "max_shifted_down_tone": 0.42197627629868656,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 10605472,
+          "start": 10597920,
+          "min_up_tone": 0.17970533786727116,
+          "max_shifted_down_tone": 0.012376186611163856,
+          "up_tone_spread_bins": 67
+        },
+        {
+          "coarse_start": 10609568,
+          "start": 10614112,
+          "min_up_tone": 0.7695643193801509,
+          "max_shifted_down_tone": 0.4983527093441386,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 10696352,
+          "start": 10688160,
+          "min_up_tone": 0.20648652766326403,
+          "max_shifted_down_tone": 0.012319763131473233,
+          "up_tone_spread_bins": 59
+        },
+        {
+          "coarse_start": 10700448,
+          "start": 10705152,
+          "min_up_tone": 0.4449940393663179,
+          "max_shifted_down_tone": 0.8506000035498064,
+          "up_tone_spread_bins": 0
+        },
+        {
+          "coarse_start": 10787488,
+          "start": 10779968,
+          "min_up_tone": 0.17854583623440096,
+          "max_shifted_down_tone": 0.012213951470048086,
+          "up_tone_spread_bins": 67
+        }
+      ],
+      "median_iq_power": 0.00040691663161851466,
+      "fs_hz": 1000000
+    }
+  ],
+  "policy": "Boundary grid, conjugation and mean removal are diagnostic only. They do not alter the common detector or authorize class exclusion."
+}

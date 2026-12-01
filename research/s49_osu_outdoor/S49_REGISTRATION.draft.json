@@ -1,0 +1,430 @@
+{
+  "status": "DRAFT_GATES_UNRESOLVED",
+  "author_confirmed": false,
+  "formal_training_authorized": false,
+  "paper_anchor": "14ce3bd08a7bf84317831ea7a1b32bfdba0c1e7c",
+  "dataset": "OSU Outdoor_DiffTx",
+  "dataset_root_url": "https://research.engr.oregonstate.edu/hamdaoui/RFFP-dataset/LoRa-Dataset/Diff_Receivers_Setup/Diff_Receivers_Setup_Outdoor_DiffTx/",
+  "dataset_paper": "https://arxiv.org/abs/2201.02213",
+  "head_classes": 25,
+  "label_mapping": "official TX ID minus 1",
+  "seeds": [
+    5101,
+    5102,
+    5103
+  ],
+  "jobs": [
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5101,
+      "data_seed": 1316598801,
+      "shared_sha256": "824968759c1b426166f7441f2bed76633b35ad46b3db99968f8593334282ba24",
+      "model": "HStem-MHA",
+      "parameters": 134665,
+      "source_train_packets": 832,
+      "optimizer_updates": 2600
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5101,
+      "data_seed": 1316598801,
+      "shared_sha256": "824968759c1b426166f7441f2bed76633b35ad46b3db99968f8593334282ba24",
+      "model": "CM-LP-FR-MHA",
+      "parameters": 135165,
+      "source_train_packets": 832,
+      "optimizer_updates": 2600
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5101,
+      "data_seed": 1316598801,
+      "shared_sha256": "824968759c1b426166f7441f2bed76633b35ad46b3db99968f8593334282ba24",
+      "model": "Long-Patch-MHA",
+      "parameters": 139321,
+      "source_train_packets": 832,
+      "optimizer_updates": 2600
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5101,
+      "data_seed": 1316598801,
+      "shared_sha256": "824968759c1b426166f7441f2bed76633b35ad46b3db99968f8593334282ba24",
+      "model": "Shen-CE-common-band",
+      "parameters": 13444889,
+      "source_train_packets": 832,
+      "optimizer_updates": 2600
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5102,
+      "data_seed": 2503071163,
+      "shared_sha256": "6fa4f3196445ace634d0c56e1c0fd2ae280e6fd6e34137ec5f3e60f9d28a6c0f",
+      "model": "HStem-MHA",
+      "parameters": 134665,
+      "source_train_packets": 832,
+      "optimizer_updates": 2600
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5102,
+      "data_seed": 2503071163,
+      "shared_sha256": "6fa4f3196445ace634d0c56e1c0fd2ae280e6fd6e34137ec5f3e60f9d28a6c0f",
+      "model": "CM-LP-FR-MHA",
+      "parameters": 135165,
+      "source_train_packets": 832,
+      "optimizer_updates": 2600
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5102,
+      "data_seed": 2503071163,
+      "shared_sha256": "6fa4f3196445ace634d0c56e1c0fd2ae280e6fd6e34137ec5f3e60f9d28a6c0f",
+      "model": "Long-Patch-MHA",
+      "parameters": 139321,
+      "source_train_packets": 832,
+      "optimizer_updates": 2600
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5102,
+      "data_seed": 2503071163,
+      "shared_sha256": "6fa4f3196445ace634d0c56e1c0fd2ae280e6fd6e34137ec5f3e60f9d28a6c0f",
+      "model": "Shen-CE-common-band",
+      "parameters": 13444889,
+      "source_train_packets": 832,
+      "optimizer_updates": 2600
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5103,
+      "data_seed": 1461070244,
+      "shared_sha256": "9ec916af0909f2dffd23f126eeb7d73eb125a0743d52b43339734f80555f0797",
+      "model": "HStem-MHA",
+      "parameters": 134665,
+      "source_train_packets": 832,
+      "optimizer_updates": 2600
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5103,
+      "data_seed": 1461070244,
+      "shared_sha256": "9ec916af0909f2dffd23f126eeb7d73eb125a0743d52b43339734f80555f0797",
+      "model": "CM-LP-FR-MHA",
+      "parameters": 135165,
+      "source_train_packets": 832,
+      "optimizer_updates": 2600
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5103,
+      "data_seed": 1461070244,
+      "shared_sha256": "9ec916af0909f2dffd23f126eeb7d73eb125a0743d52b43339734f80555f0797",
+      "model": "Long-Patch-MHA",
+      "parameters": 139321,
+      "source_train_packets": 832,
+      "optimizer_updates": 2600
+    },
+    {
+      "source": "RX1",
+      "target": "RX2",
+      "seed_label": 5103,
+      "data_seed": 1461070244,
+      "shared_sha256": "9ec916af0909f2dffd23f126eeb7d73eb125a0743d52b43339734f80555f0797",
+      "model": "Shen-CE-common-band",
+      "parameters": 13444889,
+      "source_train_packets": 832,
+      "optimizer_updates": 2600
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5101,
+      "data_seed": 1457195481,
+      "shared_sha256": "739c6e1f9203e5b1ad5166be1f48dbea2231e5e0313bd0b5f9d2050f16621ea3",
+      "model": "HStem-MHA",
+      "parameters": 134665,
+      "source_train_packets": 842,
+      "optimizer_updates": 2800
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5101,
+      "data_seed": 1457195481,
+      "shared_sha256": "739c6e1f9203e5b1ad5166be1f48dbea2231e5e0313bd0b5f9d2050f16621ea3",
+      "model": "CM-LP-FR-MHA",
+      "parameters": 135165,
+      "source_train_packets": 842,
+      "optimizer_updates": 2800
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5101,
+      "data_seed": 1457195481,
+      "shared_sha256": "739c6e1f9203e5b1ad5166be1f48dbea2231e5e0313bd0b5f9d2050f16621ea3",
+      "model": "Long-Patch-MHA",
+      "parameters": 139321,
+      "source_train_packets": 842,
+      "optimizer_updates": 2800
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5101,
+      "data_seed": 1457195481,
+      "shared_sha256": "739c6e1f9203e5b1ad5166be1f48dbea2231e5e0313bd0b5f9d2050f16621ea3",
+      "model": "Shen-CE-common-band",
+      "parameters": 13444889,
+      "source_train_packets": 842,
+      "optimizer_updates": 2800
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5102,
+      "data_seed": 4119490017,
+      "shared_sha256": "795f33b3b9caf3ac2300b4fb89c777ae96c27dcf431a9e693aff8dd175927e44",
+      "model": "HStem-MHA",
+      "parameters": 134665,
+      "source_train_packets": 842,
+      "optimizer_updates": 2800
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5102,
+      "data_seed": 4119490017,
+      "shared_sha256": "795f33b3b9caf3ac2300b4fb89c777ae96c27dcf431a9e693aff8dd175927e44",
+      "model": "CM-LP-FR-MHA",
+      "parameters": 135165,
+      "source_train_packets": 842,
+      "optimizer_updates": 2800
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5102,
+      "data_seed": 4119490017,
+      "shared_sha256": "795f33b3b9caf3ac2300b4fb89c777ae96c27dcf431a9e693aff8dd175927e44",
+      "model": "Long-Patch-MHA",
+      "parameters": 139321,
+      "source_train_packets": 842,
+      "optimizer_updates": 2800
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5102,
+      "data_seed": 4119490017,
+      "shared_sha256": "795f33b3b9caf3ac2300b4fb89c777ae96c27dcf431a9e693aff8dd175927e44",
+      "model": "Shen-CE-common-band",
+      "parameters": 13444889,
+      "source_train_packets": 842,
+      "optimizer_updates": 2800
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5103,
+      "data_seed": 3524635358,
+      "shared_sha256": "d680491dbd63aa8f775b6e10b9ab67fc2b296f7006bec2fa47c335af0b8323a6",
+      "model": "HStem-MHA",
+      "parameters": 134665,
+      "source_train_packets": 842,
+      "optimizer_updates": 2800
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5103,
+      "data_seed": 3524635358,
+      "shared_sha256": "d680491dbd63aa8f775b6e10b9ab67fc2b296f7006bec2fa47c335af0b8323a6",
+      "model": "CM-LP-FR-MHA",
+      "parameters": 135165,
+      "source_train_packets": 842,
+      "optimizer_updates": 2800
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5103,
+      "data_seed": 3524635358,
+      "shared_sha256": "d680491dbd63aa8f775b6e10b9ab67fc2b296f7006bec2fa47c335af0b8323a6",
+      "model": "Long-Patch-MHA",
+      "parameters": 139321,
+      "source_train_packets": 842,
+      "optimizer_updates": 2800
+    },
+    {
+      "source": "RX2",
+      "target": "RX1",
+      "seed_label": 5103,
+      "data_seed": 3524635358,
+      "shared_sha256": "d680491dbd63aa8f775b6e10b9ab67fc2b296f7006bec2fa47c335af0b8323a6",
+      "model": "Shen-CE-common-band",
+      "parameters": 13444889,
+      "source_train_packets": 842,
+      "optimizer_updates": 2800
+    }
+  ],
+  "max_fits": 24,
+  "source_recipe": {
+    "decoder": "little-endian cf32",
+    "sample_rate_hz": 1000000,
+    "expected_nominal_bw_hz": 125000,
+    "expected_sf": 7,
+    "windows_seconds": {
+      "train": [
+        0.0,
+        10.0
+      ],
+      "validation": [
+        10.5,
+        14.0
+      ],
+      "target": [
+        15.0,
+        20.0
+      ]
+    },
+    "source_train_val_origin": "source RX only",
+    "detector": "fixed inherited S07 eight-chirp and SFD-guarded one-crop detector",
+    "common_band_half_hz": 62500,
+    "cfo_correction": "none",
+    "band_access": "one RMS and common in-band mask before method-specific views/CIS",
+    "source_class_weights": "N/(25*n_y) per example; fixed mean weighted CE",
+    "optim": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0005,
+    "epochs": 200,
+    "batch": 64,
+    "drop_last": false,
+    "schedule": "five-epoch linear warmup then the inherited S26 per-update cosine schedule",
+    "source_awgn_db": [
+      0,
+      50
+    ],
+    "selection": "minimum clean TX-equal source validation CE, ties keep earlier epoch"
+  },
+  "evaluation": {
+    "protected_suffix": "[15,20) s on both receivers until all 24 fits are sealed",
+    "guard": "entire 8192-sample crop plus 4096-sample SFD detector context within each role",
+    "manifest": "same detected and accepted target packets for all model arms; fixed detector applied after the seal",
+    "target_coverage": "report per-TX detection counts and refusals; below 8 per TX flags low coverage. A missing class makes the complete 25-class target comparison unavailable in that direction. No result-selected exclusions.",
+    "primary": "TX-equal accuracy and HStem minus CM-LP-FR in pp",
+    "secondary": [
+      "HStem minus Long-Patch",
+      "HStem minus Shen-CE-common-band",
+      "packet-equal accuracy",
+      "25-class macro-F1 (zero denominator = zero)",
+      "per-TX recall and confusion",
+      "per-fit and per-direction paired gains",
+      "minimum direction"
+    ],
+    "inference_scope": "two B210s and separate acquisition records; neither packets nor seeds are independent RXs",
+    "freeze_and_seal": "lock protocol and source manifest before training; seal source histories and all 24 checkpoints before opening the protected target suffix"
+  },
+  "computed_budget": {
+    "total_optimizer_updates": 64800,
+    "formal_fits_executed": 0,
+    "optimizer_updates_executed": 0,
+    "exact_wall_time_claim": false,
+    "estimate_only_if_gates_unresolved": true
+  },
+  "gates": {
+    "public_same_labels_same_tx_model": true,
+    "physical_id_basis": "Official IDs and matching Pycom board models; no physical serial numbers in SigMF.",
+    "separate_events_basis": "All 50 OSU metadata records describe capture of two different signals. Same acquisition date; no absolute packet event identifiers recorded.",
+    "raw_integrity_and_disjoint_from_s07": true,
+    "source_counts_inherited_plan_pass": false,
+    "each_tx_source_block_has_nominal_shape_evidence": false,
+    "source_count_failures": [
+      {
+        "rx": "RX1",
+        "tx": 10,
+        "role": "train",
+        "accepted": 0,
+        "candidate_rejections": 181,
+        "physical_probes": 0,
+        "shape_passes": 0,
+        "nominal_bw_passes": 0,
+        "cfo_consistency_passes": 0
+      },
+      {
+        "rx": "RX1",
+        "tx": 10,
+        "role": "validation",
+        "accepted": 0,
+        "candidate_rejections": 42,
+        "physical_probes": 0,
+        "shape_passes": 0,
+        "nominal_bw_passes": 0,
+        "cfo_consistency_passes": 0
+      },
+      {
+        "rx": "RX1",
+        "tx": 19,
+        "role": "validation",
+        "accepted": 0,
+        "candidate_rejections": 13,
+        "physical_probes": 0,
+        "shape_passes": 0,
+        "nominal_bw_passes": 0,
+        "cfo_consistency_passes": 0
+      },
+      {
+        "rx": "RX2",
+        "tx": 18,
+        "role": "train",
+        "accepted": 0,
+        "candidate_rejections": 110,
+        "physical_probes": 0,
+        "shape_passes": 0,
+        "nominal_bw_passes": 0,
+        "cfo_consistency_passes": 0
+      },
+      {
+        "rx": "RX2",
+        "tx": 18,
+        "role": "validation",
+        "accepted": 0,
+        "candidate_rejections": 37,
+        "physical_probes": 0,
+        "shape_passes": 0,
+        "nominal_bw_passes": 0,
+        "cfo_consistency_passes": 0
+      }
+    ],
+    "prior_exposure_search_clear_in_checked_scopes": true,
+    "all_models_synthetic_interface_verified": true,
+    "formal_runner_resume_smoke": "future execution-stage prerequisite; no optimizer launched in this audit"
+  },
+  "bound_inputs_sha256": {
+    "S49_DOWNLOAD_MANIFEST.csv": "87b5dfc1fb77d6bf84d3e0d3c85ff71bf17f42a5aea3eeef3b107ff54335b70e",
+    "S49_SOURCE_AUDIT.json": "cb76142aac22a1f662f5e1cf92f6d4a77ce35fd689af062b7af5ed733975ab0a",
+    "S49_HISTORICAL_EXPOSURE.json": "7f535ff36c07723e2623ece280367fc14cb60a371ddf396c9ed67fa35245d8d8",
+    "S49_MODEL_GATE.json": "94253034c1782596b984a0a9e64f797bdc198b03d1fcc7ffdc3080f92420493f",
+    "S49_SOURCE_PACKETS.csv": "d5bafaa692675a222dd2f93eb870747e3543167b1f18a8138e9f869ecc58e1e0"
+  },
+  "training_initialization_code_sha256": "e67b83f7d5bc99b968956169227ed84df2de0fcbabf89c897b2dc5b4586a32ab",
+  "related_frozen_recipe": {
+    "research/s47_independent_lora/registration.s46b-amendment.draft.json": "c1b9eeeedb296f90fbfd859a8774769a60dfbaf2c46abcac359432fc6f412835",
+    "26-long-patch-control/s26_training.py": "6cf912b572dfbd5a272bdfc20242bc36ced91b8d25aa2dbbb9289f29e6c61db3",
+    "research/s46b_compute_matched_fr/cm_lp_fr.py": "886862e1a07e3637344f71377630910282fa2e5d6838d5c9dcfe6a5364159271",
+    "research/hstem_evidence_round3/s47_common_band.py": "471b4b30e6373bb73f4b22bba3d0aae8f4c84ced08cd2731b228957009a7816f"
+  },
+  "phase2_frozen_prototypes": "optional; deferred, with no effect on formal dataset or training decision",
+  "stop_before_training": true
+}
