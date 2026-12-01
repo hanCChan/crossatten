@@ -2,18 +2,18 @@
 \caption{HStem training and frozen inference}
 \label{alg:hstem}
 \begin{algorithmic}[1]
-\Require Labeled source fit/validation sets; aligned IQ $x$
+\Require Labeled source training/validation sets; aligned IQ $x$
 \Function{Logits}{$x;\theta$}
 \State $F\gets\operatorname{Views}(\operatorname{TrueIB}(\operatorname{RMS}(x)))$
 \State $Z\gets\operatorname{HStem}(\operatorname{CNN}(F))$
-\State $U\gets\operatorname{LN}(ZW_{\rm in}+b_{\rm in}+E)$
+\State $U\gets\operatorname{LN}_{\rm in}(ZW_{\rm in}+b_{\rm in}+E)$
 \For{$m=1,2$}
-\State $U\gets\operatorname{LN}(U+\operatorname{MHA}_m(U))$
+\State $U\gets\operatorname{LN}_m(U+\operatorname{MHA}_m(U))$
 \EndFor
-\State \Return $\operatorname{Linear}(\operatorname{Mean}(\operatorname{LN}(U)))$
+\State \Return $\operatorname{Linear}(\operatorname{mean}(\operatorname{LN}_{\rm out}(U)))$
 \EndFunction
-\State Fit $\theta$ by TX cross-entropy on augmented source batches.
+\State Train $\theta$ by TX cross-entropy on augmented source batches.
 \State Select $\theta^*$ by minimum clean source RX-equal cross-entropy.
-\State Freeze $\theta^*$; predict $\arg\max_y\Call{Logits}{x;\theta^*}_y$ on the held RX.
+\State Freeze $\theta^*$; predict $\operatorname*{arg\,max}_y\Call{Logits}{x;\theta^*}_y$ on the held-out receiver.
 \end{algorithmic}
 \end{algorithm}

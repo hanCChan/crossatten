@@ -60,10 +60,10 @@ def receiver_performance(data):
     delta.scatter(pos,differences,c=colors,marker='D',s=20,zorder=4)
     labels=['B200-\nmini-1' if v=='B200-mini-1' else v for _,v in RECEIVERS]
     delta.set(ylim=(-10.5,12),yticks=[-6,0,6],xticks=pos,xticklabels=labels)
-    axes(delta,ylabel='Δ acc. (pp)')
+    axes(delta,ylabel='Accuracy\ndifference (pp)')
     annotations=[]
     for x,y in enumerate(differences):
-        annotations.append(delta.annotate(f'{y:+.2f}',(x,y),xytext=(0,3 if y>=0 else -3),
+        annotations.append(delta.annotate(f'{y:+.2f}'.replace('-','−'),(x,y),xytext=(0,3 if y>=0 else -3),
             textcoords='offset points',ha='center',va='bottom' if y>=0 else 'top',fontsize=8.5,color=INK))
     for ax in (top,delta):ax.axvline(4.5,color=GRAY,lw=.75,ls='--')
     delta.tick_params(axis='x',labelsize=8.5)
@@ -99,7 +99,7 @@ def efficiency(data):
     param.set(xscale='log',xlim=(8e4,4e7),ylim=(92.6,99.6),yticks=[93,95,97,99],xticks=[1e5,1e6,1e7],xticklabels=['100k','1M','10M'])
     param.xaxis.set_minor_formatter(NullFormatter());axes(param,'Full-model parameters','Accuracy (%)')
     rate.set(xlim=(3400,9300),xticks=[4000,6000,8000]);rate.xaxis.set_major_formatter(FuncFormatter(lambda x,_:f'{x/1000:g}k'))
-    axes(rate,'Batch-128 throughput (packets/s)','Accuracy (%)')
+    axes(rate,'Throughput (packets/s)','Accuracy (%)')
     param.text(.5,1.04,'(a) Ma/HStem parameters: 104×',transform=param.transAxes,ha='center',va='bottom',fontsize=9.5)
     rate.text(.5,1.04,'(b) 1.96× throughput',transform=rate.transAxes,ha='center',va='bottom',fontsize=9.5)
     export(fig,'native_efficiency')
@@ -124,7 +124,7 @@ def paired_tokenizers(data):
     right.errorbar(mean,7,xerr=[[mean-low],[high-mean]],fmt='D',c=TEAL,capsize=3,ms=5,lw=1.2)
     right.text(5.65,7,f'+{mean:.3f} pp',ha='right',va='center',color=TEAL,fontsize=8.5)
     right.set(ylim=(8.0,-.65),xlim=(-.25,5.9),yticks=[0,1,2,3,4,5,7],yticklabels=['F0 / 201','F0 / 202','F0 / 203','F1 / 201','F1 / 202','F1 / 203','RX mean'],xticks=[0,1,2,3,4,5])
-    axes(right,'HStem − Long-Patch (pp)');panel(left,'(a) Six complete paired fits');panel(right,'(b) Conditional 95% RX interval')
+    axes(right,'HStem − Long-Patch (pp)');panel(left,'(a) Six paired training runs');panel(right,'(b) Conditional 95% RX interval')
     export(fig,'paired_tokenizers')
 
 def mechanism(data):
@@ -150,7 +150,7 @@ def confusion(data=None):
     records=json.loads((HERE/'figure_data/confusion_native.json').read_text())['matrices']
     height=5.85;side=2.4
     fig=plt.figure(figsize=(WIDTH,height))
-    axs=[fig.add_axes([x,y,side/WIDTH,side/height]) for y in (.545,.06) for x in (.075,.52)]
+    axs=[fig.add_axes([x,y,side/WIDTH,side/height]) for y in (.545,.06) for x in (.073,.515)]
     im=None
     for ax,(method,label,tag) in zip(axs,[('ce','Shen-CE','a'),('dann','Shen-DANN','b'),('ma','Ma Spec+Siamese','c'),('h0','HStem','d')]):
         r=records[method];v=np.asarray(r['row_normalized_pct'])
@@ -163,16 +163,16 @@ def confusion(data=None):
         if tag in ('c','d'):ax.set_xlabel('Predicted TX',fontsize=9.5,labelpad=2)
         ax.set_ylabel('True TX',fontsize=9.5,labelpad=2)
         ax.set_title(f'({tag}) {label} · {r["accuracy_pct"]:.3f}%',fontsize=9,pad=5,fontweight='semibold')
-    cax=fig.add_axes([.89,.2,.013,.63]);bar=fig.colorbar(im,cax=cax,ticks=[0,25,50,75,100]);bar.set_label('Row-normalized predictions (%)',fontsize=9.5)
+    cax=fig.add_axes([.91,.2,.013,.63]);bar=fig.colorbar(im,cax=cax,ticks=[0,25,50,75,100]);bar.set_label('Row-normalized predictions (%)',fontsize=9.5)
     cax.tick_params(labelsize=8.5)
     bar.solids.set_rasterized(False)
     export(fig,'confusion_matrices')
 
 def geometry(data):
     rows=data['geometry']['geometry'];fig=plt.figure(figsize=(WIDTH,4.0))
-    grid=fig.add_gridspec(2,6,left=.07,right=.985,bottom=.20,top=.91,hspace=.68,wspace=1.05,height_ratios=[1,1.35])
+    grid=fig.add_gridspec(2,6,left=.08,right=.985,bottom=.20,top=.91,hspace=.68,wspace=1.05,height_ratios=[1,1.35])
     top=[fig.add_subplot(grid[0,2*i:2*i+2]) for i in range(3)]
-    styles=[('P0','Patch-Lite','s','--'),('S1','S1','D',':'),('H1','H1','^','-.'),('H0','HStem','o','-')]
+    styles=[('P0','Patch-Lite','s','--'),('S1','Round-trip kernel','D',':'),('H1','Expanded kernel','^','-.'),('H0','HStem','o','-')]
     for ax,(metric,label) in zip(top,[('tx_to_within_class_ratio',r'(a) $J_w$'),('tx_to_rx_centroid_ratio',r'(b) $J_c$'),('conditional_rx',r'(c) $D_{\mathrm{RX}|\mathrm{TX}}$')]):
         for arm,name,marker,ls in styles:
             y=[np.mean([r[metric] for r in rows if (r['arm'],r['layer'])==(arm,layer)]) for layer in ('tokens','pre_mha','final')]

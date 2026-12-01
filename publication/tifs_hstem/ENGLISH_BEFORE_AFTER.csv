@@ -1,0 +1,722 @@
+﻿change_type,before,after
+math/notation,"\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,bm,booktabs,array,tabularx,multirow,graphicx,cite,url,xcolor}
+\usepackage{xurl}
+\usepackage{algorithm,algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hierarchical RF Tokenization for Parameter-Efficient Cross-Receiver LoRa Fingerprint Identification},pdfauthor={Anonymous working draft},pdfsubject={Parameter-efficient radio-frequency fingerprint identification},pdfkeywords={LoRa, RF fingerprinting, hierarchical tokenization}}
+\graphicspath{{figures/}}
+\setlength{\tabcolsep}{4pt}
+% Keep the expanded architecture plates within the twelve-page manuscript.
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\begin{document}
+\title{Hierarchical RF Tokenization for Parameter-Efficient Cross-Receiver LoRa Fingerprint Identification}
+\InputIfFileExists{author_metadata.tex}{}{\author{Anonymous working draft}}
+\markboth{Hierarchical RF Tokenization for Cross-Receiver LoRa Identification}{Hierarchical RF Tokenization for Cross-Receiver LoRa Identification}
+\maketitle
+\begin{abstract}
+The tokenizer determines how local radio-frequency (RF) features are compressed before global attention. We study how this step affects cross-receiver fingerprint identification and develop HStem, a four-stage convolutional tokenizer that progressively combines local features. In a LoRa comparison with matched input views, token geometry, nominal convolutional support, and attention architecture, HStem improves accuracy over a direct Long-Patch projection by 2.835 percentage points and leads in all six paired fits. In the Native baseline comparison with five training receivers per fold and 160 training packets per transmitter--receiver pair, HStem achieves 97.333\% receiver-equal accuracy and 93.683\% worst-receiver accuracy with 133,690 parameters. The strongest external comparator, a Spec+Siamese reimplementation, reaches 95.890\% under the same packet and receiver protocol. HStem uses 0.96\% of its parameters and delivers 1.96 times its batch-128 throughput in a shared GPU session. A matched WiFi stress test also shows smaller accuracy losses under controlled frequency and timing perturbations.
+\end{abstract}
+\begin{IEEEkeywords}
+Radio-frequency fingerprint identification, LoRa, cross-receiver identification, tokenization, parameter efficiency, representation analysis.
+\end{IEEEkeywords}
+
+
+\section{Introduction}
+\IEEEPARstart{L}{ow}-power wireless deployments must recognize physical devices across heterogeneous gateways. A LoRa preamble can provide a supplementary identity observation for monitoring or access-control systems \cite{zhang2025survey}. We study closed-set identification among enrolled transmitters from a single aligned packet; admission, unknown-emitter rejection and spoofing decisions remain outside this classifier.
+
+RF fingerprint identification (RFFI) exploits transmitter-chain signatures, but propagation, receiver oscillators, filtering and gain also alter the samples. Receiver replacement can therefore change the associations learned from a capture population. Multiple source receivers expose the classifier to these combinations; how it encodes their observations remains important under limited packet budgets.
+
+Channel-independent spectrograms exploit preamble repetition \cite{shen2022scalable}; receiver-adversarial objectives use source-RX labels \cite{shen2024receiver}; contrastive methods pair recordings across conditions \cite{ma2025robust}. These approaches change representations or objectives. We instead isolate the construction of local tokens before attention, keeping input views, token count, width, nominal support and backend fixed.
+
+The common RF front-end produces \(8192\times32\) features and the backend accepts \(32\times64\) tokens. A long grouped convolution projects each neighborhood directly onto that grid. A hierarchy retains intermediate positions where channels and neighboring responses can interact before final decimation. Matching the interfaces makes this local construction the architectural comparison.
+
+HStem uses four strided stages: three Conv1D--batch-normalization (BN)--GELU stages and a final affine convolution, followed by two ordinary four-head self-attention blocks. Two LoRa folds and three seeds compare it with a direct projection of the same nominal support and center, and a slightly larger parameter budget. Kernel, normalization and nonlinearity controls and layerwise source features characterize the contrast.
+
+The contributions are as follows.
+\begin{enumerate}
+\item We design a four-stage RF tokenizer that progressively maps overlapping feature neighborhoods to a fixed sequence of 32 tokens. We derive its convolution-path support, input-dependent local response, and parameter and multiply-accumulate (MAC) costs.
+\item We compare tokenizers with matched nominal support, output grid, and attention architecture. HStem gains 2.835 percentage points (pp) over Long-Patch in the matched GPU evaluation, with all six fold--seed pairs favoring HStem and a conditional 95\% receiver interval of \([2.253,3.530]\) pp. Controlled changes to parameterization and intermediate operators clarify which design effects remain when other choices are fixed.
+\item We demonstrate parameter-efficient LoRa identification on the common packet and receiver protocol. In the Native evaluation, HStem achieves 97.333\% accuracy and 97.325\% macro-F1 with 133,690 parameters. Relative to the Spec+Siamese reimplementation, it reduces parameters by 99.04\% and delivers 1.96 times the batch-128 throughput in a shared GPU session.
+\end{enumerate}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{cross_receiver_system.pdf}
+\caption{Closed-set cross-receiver LoRa identification. Five source receivers provide labeled fitting data and validation for checkpoint selection. Dashed arrows transfer selected weights to a frozen model. Analytic IQ is schematic. The held receiver supplies inference packets from the same ten enrolled transmitters and does not enter fitting or selection.}
+\label{fig:system}
+\end{figure}
+
+\section{Related Work}
+\subsection{Receiver-Robust RF Fingerprint Identification}
+Shen et al.\ combine channel-independent spectrograms (CIS) and metric learning \cite{shen2022scalable}, and use gradient reversal for receiver-agnostic learning \cite{shen2024receiver,ganin2016domain}. Our common-protocol Shen-CE and Shen-DANN arms isolate source-RX supervision on the same CIS encoder; collaborative inference and fine-tuning involve different deployment information.
+
+Ma et al.\ combine time--frequency features, augmentation and contrastive pairing \cite{chen2020simclr,ma2025wcnc,ma2025robust}. Our Spec+Siamese arm follows their from-scratch configuration with same-TX pairs across source RXs. Other approaches use transmitter-conditioned generation \cite{wang2026triad}, incomplete TX--RX coverage \cite{zhang2026rifle}, federated contrastive learning or alignment \cite{shen2024federated,wang2026fedalign,gul2026federated}, or a frequency-aware information bottleneck \cite{wang2026ib}. Published resource assumptions and our reimplementations are distinguished in the supplement.
+
+\subsection{RF Representations and Attention-Based Identification}
+IQ, amplitude/phase and spectral representations expose different signal structure \cite{shen2022scalable,ma2025robust}. DeepCRF studies WiFi channel-state information with model-inspired augmentation \cite{kong2025deepcrf}; ASKNet investigates adaptive spectral dynamics \cite{liu2026ask}. We hold the representation and global transforms fixed to isolate local token formation.
+
+Attention-based RFFI accommodates variable-length LoRa \cite{shen2023length}, GFSK \cite{herrera2026transformer}, and segmented or multiscale WiFi observations \cite{hui2025cross,yang2026sinformer}. We fix token geometry and both self-attention blocks across controls, using ordinary scaled dot-product attention \cite{vaswani2017attention}.
+
+\subsection{Hierarchical Tokenization and Efficient Networks}
+CvT uses convolutional token embeddings and projections \cite{wu2021cvt}; PVT reduces spatial resolution \cite{wang2021pvt}; Swin combines hierarchy and shifted windows \cite{liu2021swin}. HStem places its hierarchy before global attention on a one-dimensional mixed-coordinate RF array, with matched front-end and backend. BN, GELU and LN determine the intermediate transformations \cite{ioffe2015batch,ba2016layer}; strided-network phase sensitivity motivates prescribed-shift tests \cite{zhang2019shift}.
+
+\section{System Model and Research Motivation}
+\subsection{LoRa Signal and Receive Chain}
+A LoRa symbol occupies a chirp interval \(T_s=2^{\mathrm{SF}}/B\), where \(B\) is the nominal occupied bandwidth and \(\mathrm{SF}\) is the spreading factor. The unshifted complex baseband upchirp on one interval can be written as
+\begin{equation}
+ s_{\uparrow}(t)=\exp\!\left(j2\pi
+ \left[-\frac{B}{2}t+\frac{B}{2T_s}t^2\right]\right),
+ \quad 0\leq t<T_s .
+ \label{eq:chirp}
+\end{equation}
+Its instantaneous frequency increases from \(-B/2\) at rate \(B/T_s\). Data symbols use cyclic shifts of the chirp, while the repeated unshifted upchirps in the preamble provide a common modulation pattern for the enrolled devices \cite{shen2022scalable,ma2025robust}. At \(\mathrm{SF}=7\) and \(B=125\) kHz, \(T_s=1.024\) ms. With the dataset's \(f_s=1\) MHz IQ sampling, one chirp interval corresponds to 1,024 samples. The aligned \(N=8192\) sample observation spans eight such intervals. These values define the input duration and illustrate its repeated structure.
+
+Let \(y\in\mathcal Y\) identify a physical transmitter and \(r\) identify a hardware receiver. Write \(\mathcal T_y\) for the transmitter RF chain and \(\mathcal R_r\) for the receiver RF chain. For channel realization \(\eta\), a local baseband model for the observed window is
+\begin{align}
+ u_y(t)&=\mathcal T_y[s](t), \\
+ v_{yr}(t)&=\big(h_{\eta}*u_y\big)(t),\\
+ x_{yr}[n]&=\mathcal R_r[v_{yr}](t_0+n/f_s)+e[n],
+ \quad 0\le n<N .
+ \label{eq:receive}
+\end{align}
+Here \(h_{\eta}\), \(t_0\), and \(e[n]\) denote the channel impulse response, aligned start, and equivalent additive noise. Transmit and receive operators include hardware-dependent gain, phase and nonlinearity. Repeated nominal chirps share modulation structure, while hardware and propagation effects remain entangled. We learn enrolled-TX discrimination across receivers without separately reconstructing these operators.
+
+
+\subsection{Identification Task}
+Let \(\mathcal Y=\{1,\ldots,10\}\) be the enrolled TXs, with disjoint source and held-RX sets \(\mathcal R_{\rm s}\) and \(\mathcal R_{\rm h}\) in each fold. Source packets supply fitting and validation; a held packet yields \(\hat y=\arg\max_{j\in\mathcal Y}f_{\hat\theta}(x)_j\) (Fig.~\ref{fig:system}). HStem uses TX supervision. RX IDs define splits and equal-weight validation, but are absent from the model input.
+
+\subsection{Why Token Formation Matters}
+Direct attention on 8,192 positions requires \(8192^2\) scores per head, versus \(32^2\) after tokenization. Compression determines which local detail reaches the backend: direct affine mixing and staged transformations can transmit different neighborhood responses even at the same final stride and width.
+
+The companion signal-path study \cite{oobcompanion} supplies the inherited TrueIB reconstruction, five-view representation, two-layer front-end and \(32\times64\) interface. Four channels are sample-indexed and one is FFT-indexed; convolutional overlap describes this representation, not an independently observed physical IQ interval.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{identification_pipeline.pdf}
+\caption{HStem identification architecture. (a) Fixed RF representation, shared CNN, hierarchical tokens, and ordinary attention readout. (b) The three nonlinear stages and affine final stage progressively reduce the feature grid. Labels give positions by channels, kernel/stride/padding, and nominal support with BN frozen; tensor geometry is schematic. (c) Two overlapping eight-tap neighborhoods illustrate the local Conv1D--BN--GELU stage. The two MHA blocks have independent weights.}
+\label{fig:architecture}
+\end{figure*}
+
+\section{Proposed Hierarchical RF Tokenization}
+\subsection{Fixed RF Representation}
+The pipeline in Fig.~\ref{fig:architecture} starts from an aligned, complex baseband window \(x\). RMS normalization precedes the in-band projection. For \(N=8192\) and \(\epsilon=10^{-6}\), define
+\begin{align}
+ \tilde{x}[n]&=\frac{x[n]}{\sqrt{N^{-1}\sum_m|x[m]|^2+\epsilon}},\\
+ x_{\rm IB}&=\mathcal F^{-1}\!\left(M\odot\mathcal F(\tilde x)\right),
+ &M[k]&=\mathbf{1}_{\{|f_k|\leq B/2\}},
+ \label{eq:trueib}
+\end{align}
+where \(f_k\) is the signed DFT-bin frequency. The bin spacing is \(f_s/N\approx122.07\) Hz. The mask retains the bins from \(-512\) to \(512\), including DC and both edge bins. The \(N\)-point inverse transform reconstructs a complex time sequence at the original sample rate. The term TrueIB refers to this fixed projection followed by feature computation on the reconstructed IQ.
+
+Let \(I=\Re x_{\rm IB}\) and \(Q=\Im x_{\rm IB}\). Write \(k^*(i)\) for the DFT bin at output index \(i\) in \(\mathrm{fftshift}\) order, and define
+\begin{align}
+ g[i]&=\log\!\left(1+\big|\mathcal F(x_{\rm IB})[k^*(i)]\big|\right),\\
+ S[i]&=\frac{g[i]-\overline g}{\max(\operatorname{sd}(g),\epsilon)},\\
+ A[i]&=\log\!\left(1+\sqrt{I[i]^2+Q[i]^2+\epsilon}\right),\\
+ \phi[i]&=\operatorname{atan2}\!\left(Q[i],I[i]\right)/\pi .
+\end{align}
+The standard deviation uses the sample convention. The view array \(F\in\mathbb R^{8192\times5}\) has rows \([I[i],Q[i],S[i],A[i],\phi[i]]\). Its spectral channel is frequency-indexed whereas the remaining channels use time-sample indices. Their shared ordering is a network input convention. TrueIB and the spectral z-score each use the full window, and remain common to all tokenizer controls.
+
+
+\subsection{Shared Front-End and Hierarchical Stages}
+The shared CNN maps \(F\) to the input of the tokenizer, \(h_0\in\mathbb R^{8192\times32}\). It applies two stride-one convolutions with kernels 7 and 5, symmetric padding 3 and 2, and 32 output channels each. A BN and a LeakyReLU follow each convolution. This stage models local combinations of the five input channels. It keeps every feature position so that later differences in decimation and intermediate width are due to the tokenizer.
+
+Let \(K_l\) be the linear part of the stage-\(l\) convolution, \(b_l\) its bias, and \(\sigma\) the GELU. In HStem the first three stages carry out the recursion
+\begin{align}
+ a_l&=\mathrm{BN}_l(K_l h_{l-1}+b_l),\\
+ h_l&=\sigma(a_l),\qquad l=1,2,3 .
+ \label{eq:stem}
+\end{align}
+Each has kernel 8, stride 4 and padding 2. Channel widths 48, 64, and 64 allow the model to increase channel capacity as the position grid contracts. The fourth stage has kernel and stride 4, padding 0, and width 64. It outputs \(Z_H=K_4h_3+b_4\) with shape \(32\times64\). Table~\ref{tab:arch} gives the dimension at each stage. The final stage performs affine aggregation over four consecutive intermediate positions. The three previous stages mix overlapping neighborhoods and can alter their channel responses before downsampling again.
+
+\subsection{Matched Convolution-Path Geometry}
+Let \(N_l,C_l\) denote length and channels after stage \(l\), and \(J_l,R_l,c_l\) its jump, nominal support, and first-center coordinate. With kernel \(k_l\), stride \(s_l\), dilation one, and symmetric padding \(p_l\),
+\begin{align}
+ N_l&=\left\lfloor\frac{N_{l-1}+2p_l-k_l}{s_l}\right\rfloor+1,\\
+ J_l&=s_lJ_{l-1},\qquad R_l=R_{l-1}+(k_l-1)J_{l-1},\\
+ c_l&=c_{l-1}+\left(\frac{k_l-1}{2}-p_l\right)J_{l-1}.
+ \label{eq:support}
+\end{align}
+The shared CNN gives \(R_0=11\), \(J_0=1\), and \(c_0=0\) with respect to the five-view array. A new kernel tap moves by \(J_{l-1}\) on that array, which explains the support increment in \eqref{eq:support}. HStem has supports \(18,46,158,350\), jumps \(4,16,64,256\), and first centers \(1.5,7.5,31.5,127.5\). It reduces the scalar dimension from \(262{,}144\) to \(2{,}048\), a factor of 128. Table~\ref{tab:arch} details the reductions.
+
+\begin{table*}[!t]\centering
+\caption{Coordinate reduction in HStem. Nominal support \(R_l\), jump \(J_l\), and first center \(c_l\) are measured on the five-view grid with BN frozen.}
+\label{tab:arch}
+\begin{tabular}{lrrrrrrrrr}\toprule
+Position & Kernel & Stride & Pad & Channels & Length & Coordinates & \(R_l\) & \(J_l\) & \(c_l\)\\\midrule
+Shared CNN output &--&--&--&32&8,192&262,144&11&1&0\\
+Stage 1&8&4&2&48&2,048&98,304&18&4&1.5\\
+Stage 2&8&4&2&64&512&32,768&46&16&7.5\\
+Stage 3&8&4&2&64&128&8,192&158&64&31.5\\
+Stage 4&4&4&0&64&32&2,048&350&256&127.5\\\bottomrule
+\end{tabular}
+\end{table*}
+
+Long-Patch uses one grouped convolution with \(k=340\), stride 256, padding 42, and eight groups, and a pointwise \(64\)-to-\(64\) layer. Equation~\eqref{eq:support} gives \(R=350\), \(J=256\), and \(c=(340-1)/2-42=127.5\). This matches HStem's grid and nominal support. In inclusive integer indices, the nominal support of token \(j\in\{0,\ldots,31\}\) is \([256j-47,\,256j+302]\), giving 94 positions of overlap between consecutive tokens. For example, the first two nominal supports overlap at indices 209 through 302. Positions outside the five-view array feature in the nominal calculation and correspond to boundary padding. The two implementations can weight paths and handle padded intermediate activations differently.
+
+Patch-Lite uses kernel 256, stride 256, no tokenizer padding, and eight groups, then mixes 80 channels down to 64. The nominal support is 266 after the shared CNN. It keeps the same center and output grid with the closer parameter budget. Comparing HStem to Patch-Lite tests a parameter-matched configuration with a shorter support. Comparing HStem to Long-Patch tests a same-support configuration. Figure~\ref{fig:matched-tokenizers} compares the two support-matched constructions. The full model includes the preceding global signal transforms and subsequent attention. The nominal support pertains to the convolution paths with frozen BN and does not delimit physical IQ dependencies.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{matched_tokenizers.pdf}
+\caption{Token formation at matched convolution-path support. (a) Grouped affine Long-Patch projection and pointwise mixing. (b) HStem stages and selected valid convolution fan-ins for token 1; row labels give all participating zero-based indices and per-position support. Other paths are omitted. Metrics use the matched GPU evaluation. (c) Adjacent nominal supports overlap in 94 of 350 five-view coordinates. Hatching denotes padding; this support does not bound the complete physical IQ dependence.}
+\label{fig:matched-tokenizers}
+\end{figure*}
+
+\subsection{Affine Projection and Local Input Response}
+For token \(j\), let \(h_{0,g}[i]\) be the four shared-CNN channels assigned to group \(g\) at position \(i\), with zero padding where required. Long-Patch calculates eight group outputs \(w_{j,g}\in\mathbb R^8\) and then projects their concatenation,
+\begin{align}
+ w_{j,g}&=b_g+\sum_{d=0}^{339} V_{g,d}\,h_{0,g}[256j-42+d],\\
+ z_{{\rm LP},j}&=P\,\operatorname{concat}_{g=1}^{8}(w_{j,g})+b_P .
+\end{align}
+The matrices \(V_{g,d}\in\mathbb R^{8\times4}\) are freely learned and \(P\in\mathbb R^{64\times64}\). The effective contribution of a group to each output channel is linear in \(h_{0,g}\) and the local slopes are constant. The pointwise projection can mix across all groups and the output rank can reach 64. Thus the comparison is against a direct projection with a full-width output, spatially unconstrained within its grouped kernel.
+
+Flattening \(h_0\) and the tokens gives \(z_{\rm LP}=W_{\rm LP}h_0+b_{\rm LP}\). For HStem, let \(B_l\) be the diagonal operator containing the BN inference scales, broadcast over positions, and \(D_l(h_0)=\operatorname{diag}(\sigma'(a_l))\) from \eqref{eq:stem}. The tokenizer Jacobian is
+\begin{equation}
+ J_H(h_0)=K_4D_3(h_0)B_3K_3D_2(h_0)B_2K_2D_1(h_0)B_1K_1.
+ \label{eq:jac}
+\end{equation}
+For a small perturbation \(\delta h\) at the tokenizer input,
+\begin{align}
+ z_H(h_0+\delta h)-z_H(h_0)&=J_H(h_0)\delta h
+                  +o(\|\delta h\|),\\
+ z_{\rm LP}(h_0+\delta h)-z_{\rm LP}(h_0)&=W_{\rm LP}\delta h .
+\end{align}
+The GELU derivatives in \eqref{eq:jac} make the local response input-dependent at several resolutions. This identifies a functional difference, without implying reduced perturbation norms or receiver invariance. Removing intermediate GELU and BN makes HStem affine while retaining its convolutional factorization; Section~\ref{sec:ablation} tests these effects.
+
+\subsection{Attention, Objective, and Inference}
+The input projection maps the 64 channels of each token to 64, adds a learned \(32\times64\) position table, and applies layer normalization (LN) \cite{ba2016layer}. Write \(U_0=\operatorname{LN}(Z W_{\rm in}+b_{\rm in}+E)\). Each MHA block forms four heads with \(Q_a,K_a,V_a\in\mathbb R^{32\times16}\) by affine projections of the same input \(U_{m-1}\). With \(m=1,2\),
+\begin{align}
+ H_a&=\operatorname{softmax}_{\rm row}(Q_aK_a^\top/4)V_a,\\
+ U_m&=\operatorname{LN}\!\left(U_{m-1}+
+        \operatorname{concat}_{a=1}^{4}(H_a)W_o+b_o\right).
+\end{align}
+The two blocks have distinct weights. Final LN and mean pooling yield a 64-dimensional embedding of the packet, and a linear layer gives ten TX logits \(f_\theta(x)\). The fixed token shape gives every control the same attention workload.
+
+On a training set \(\mathcal D_{\rm tr}\), the TX objective is
+\begin{equation}
+ {\cal L}(\theta)=-\frac{1}{|\mathcal D_{\rm tr}|}
+ \sum_{(x,y)\in\mathcal D_{\rm tr}}
+ \log \operatorname{softmax}(f_\theta(x))_y .
+\end{equation}
+Source validation chooses the checkpoint. Inference uses frozen normalization statistics, the original fixed signal operations, and the maximum-logit decision rule. No receiver-specific parameter or decision threshold is estimated at inference.","\documentclass[10pt,journal,letterpaper]{IEEEtran}
+\usepackage[letterpaper,margin=1in,bottom=1.05in,includehead]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,array,tabularx,multirow,graphicx,cite,url,xcolor}
+\usepackage{xurl}
+\usepackage{algorithm,algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hierarchical RF Tokenization for Parameter-Efficient Cross-Receiver LoRa Fingerprint Identification},pdfauthor={},pdfsubject={Parameter-efficient radio-frequency fingerprint identification},pdfkeywords={LoRa, RF fingerprinting, hierarchical tokenization}}
+\graphicspath{{figures/}}
+\setlength{\tabcolsep}{4pt}
+\begin{document}
+\title{Hierarchical RF Tokenization for Parameter-Efficient Cross-Receiver LoRa Fingerprint Identification}
+\InputIfFileExists{author_metadata.tex}{}{\author{}}
+\markboth{Hierarchical RF Tokenization for Cross-Receiver LoRa Identification}{Hierarchical RF Tokenization for Cross-Receiver LoRa Identification}
+\maketitle
+\begin{abstract}
+Radio-frequency fingerprint identification supports physical-layer device identification, but heterogeneous receiver hardware can degrade reliability across gateways. We propose HStem, a hierarchical radio-frequency tokenizer that progressively aggregates overlapping feature neighborhoods into compact, discriminative tokens before global attention. The design combines local feature processing with global sequence modeling while retaining a compact model. A controlled comparison matches the input representation, nominal convolutional support, token geometry, and attention architecture. HStem improves accuracy by 2.835 percentage points over a direct long-patch tokenizer, with gains in all six paired training runs. Under a common LoRa evaluation protocol, HStem achieves 97.333\% mean accuracy and 93.683\% worst-receiver accuracy with 133,690 parameters. Relative to the strongest evaluated external configuration, a spectral Siamese baseline, it reduces the parameter count by 99.04\% and achieves 1.96 times the batch-128 inference throughput. Architectural ablations characterize the interaction between hierarchical convolution, normalization, and nonlinearity. Layerwise feature analysis shows improved final transmitter discrimination, while intermediate representations retain receiver-dependent structure. Experiments on wireless local-area network signals further show smaller accuracy losses under controlled frequency-offset and timing perturbations. These results identify hierarchical token construction as an effective architectural choice for parameter-efficient cross-receiver fingerprint identification.
+\end{abstract}
+\begin{IEEEkeywords}
+Radio-frequency fingerprint identification, LoRa, cross-receiver identification, tokenization, parameter efficiency, representation analysis.
+\end{IEEEkeywords}
+
+
+\section{Introduction}
+\IEEEPARstart{R}{adio}-frequency (RF) fingerprint identification (RFFI) recognizes transmitters (TXs) through hardware signatures, supporting physical-layer identification \cite{zhang2025survey}. Heterogeneous receivers (RXs), propagation, filtering, and gain alter these observations. LoRa gateways therefore need discriminative representations that transfer across receiver hardware under limited training-packet budgets.
+
+Existing approaches improve signal representations or learning objectives. Channel-independent spectrograms (CIS) exploit repeated preamble structure \cite{shen2022scalable}. Cross-entropy (CE) classification and domain-adversarial neural network (DANN) training provide receiver-robust feature learning \cite{shen2024receiver,ganin2016domain}, while contrastive objectives pair signals across receivers and channel conditions \cite{ma2025robust}. A complementary architectural question is how local RF features should be assembled before global attention.
+
+We propose a hierarchical RF tokenizer, HStem. A shared convolutional neural network (CNN) produces \(8192\times32\) features. Four strided stages generate \(32\times64\) tokens: three combine one-dimensional convolution (Conv1D), batch normalization (BN), and a Gaussian error linear unit (GELU), followed by an affine stage. Two multi-head attention (MHA) blocks integrate the tokens. This hierarchy transforms local responses before successive decimation.
+
+We compare HStem with a direct Long-Patch projection at matched input views, nominal convolutional support, token geometry, and attention architecture. Ablations explain the structural differences; seven external configurations establish the common-protocol accuracy--parameter trade-off. The contributions are:
+\begin{enumerate}
+\item We introduce HStem, a lightweight hierarchical RF tokenizer that progressively aggregates overlapping neighborhoods into 32 tokens. We characterize its nominal support, input-dependent local response, parameter count, and multiply--accumulate (MAC) count.
+\item We establish a matched tokenizer comparison in which HStem improves accuracy by 2.835 percentage points (pp), with a conditional 95\% receiver interval of \([2.253,3.530]\) pp and gains in all six paired training runs. Ablations and feature analysis characterize kernel parameterization, BN--GELU interaction, and hierarchical feature construction.
+\item Under the common LoRa protocol, HStem achieves 97.333\% accuracy and 97.325\% macro-F1 with 133,690 parameters. Relative to the strongest evaluated external configuration, it reduces parameters by 99.04\% and improves batch-128 throughput by 1.96 times on a shared graphics processing unit (GPU). Cross-waveform experiments further demonstrate robustness to controlled frequency-offset and timing perturbations.
+\end{enumerate}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{cross_receiver_system.pdf}
+\caption{Cross-receiver LoRa identification. Source receivers provide labeled training and validation data; dashed arrows transfer selected weights to the frozen classifier. The held-out receiver supplies inference packets from the same enrolled transmitters. IQ waveforms are schematic.}
+\label{fig:system}
+\end{figure}
+
+\section{Related Work}
+\subsection{Receiver-Robust RF Fingerprint Identification}
+Shen et al.\ study CIS-based metric learning \cite{shen2022scalable} and receiver-adversarial training \cite{shen2024receiver,ganin2016domain}. Ma et al.\ combine spectral representations with contrastive pairing \cite{chen2020simclr,ma2025wcnc,ma2025robust}. Other methods address transmitter-conditioned generation \cite{wang2026triad}, incomplete TX--RX coverage \cite{zhang2026rifle}, federated learning \cite{shen2024federated,wang2026fedalign,gul2026federated}, and information-bottleneck regularization \cite{wang2026ib}. We compare seven external configurations using common packet selections.
+
+\subsection{RF Representations and Attention}
+In-phase and quadrature (IQ), amplitude/phase, and spectra expose complementary structure \cite{shen2022scalable,ma2025robust}. DeepCRF augments channel-state information (CSI) \cite{kong2025deepcrf}; ASKNet learns spectral dynamics \cite{liu2026ask}. Attention-based identification covers variable-length LoRa \cite{shen2023length}, Gaussian frequency-shift keying (GFSK) \cite{herrera2026transformer}, and segmented Wi-Fi signals \cite{hui2025cross,yang2026sinformer}. HStem retains scaled dot-product attention \cite{vaswani2017attention} and studies the preceding tokenizer.
+
+\subsection{Hierarchical Tokenization}
+The convolutional vision transformer (CvT) uses convolutional embeddings \cite{wu2021cvt}; the pyramid vision transformer (PVT) reduces spatial resolution \cite{wang2021pvt}, and Swin uses shifted windows \cite{liu2021swin}. Early convolutional stems improve vision-transformer optimization \cite{xiao2021early}; Tokens-to-Token ViT aggregates neighboring image tokens \cite{yuan2021t2t}. Our contribution is an RF-specific construction and a matched cross-receiver analysis of these established architectural ideas. BN, GELU, and layer normalization (LN) determine intermediate transformations \cite{ioffe2015batch,hendrycks2016gelu,ba2016layer}. Strided-network phase sensitivity motivates timing tests \cite{zhang2019shift}.
+
+\section{System Model and Research Motivation}
+\subsection{LoRa Signal and Receive Chain}
+LoRa uses chirp spread spectrum (CSS). With bandwidth \(B\) and spreading factor \(\mathrm{SF}\), its symbol interval is \(T_s=2^{\mathrm{SF}}/B\). The unshifted baseband upchirp is
+\begin{equation}
+ s_{\uparrow}(t)=\exp\!\left(j2\pi
+ \left[-\frac{B}{2}t+\frac{B}{2T_s}t^2\right]\right),
+ \quad 0\leq t<T_s .
+ \label{eq:chirp}
+\end{equation}
+The instantaneous frequency increases from \(-B/2\) at rate \(B/T_s\); data symbols cyclically shift the chirp, and the preamble repeats unshifted upchirps \cite{shen2022scalable,ma2025robust}. For \(\mathrm{SF}=7\), \(B=125\) kHz, and sampling rate \(f_s=1\) MHz, each chirp spans 1,024 samples. The aligned observation contains \(N=8192\) samples, or eight chirp intervals.
+
+Let \(y\) identify a transmitter and \(r\) a receiver, with RF-chain operators \(\mathcal T_y\) and \(\mathcal R_r\). For channel impulse response \(h_\eta\), aligned start \(t_0\), and additive noise \(e[n]\),
+\begin{align}
+ u_y(t)&=\mathcal T_y[s](t), \\
+ v_{yr}(t)&=\big(h_{\eta}*u_y\big)(t),\\
+ x_{yr}[n]&=\mathcal R_r[v_{yr}](t_0+n/f_s)+e[n],
+ \quad 0\le n<N .
+ \label{eq:receive}
+\end{align}
+The hardware operators include gain, phase, and nonlinear distortion. Repeated preambles share modulation structure while retaining hardware and propagation effects; the classifier learns transmitter discrimination across receivers.
+
+
+\subsection{Identification Task}
+The enrolled set is \(\mathcal Y=\{1,\ldots,10\}\), with disjoint source and held-out receiver sets \(\mathcal R_{\rm s}\) and \(\mathcal R_{\rm h}\). Source packets provide training and validation; inference returns \(\hat y=\operatorname*{arg\,max}_{j\in\mathcal Y}f_{\hat\theta}(x)_j\). HStem uses TX supervision; RX identities define splits and validation weights.
+
+\subsection{Why Token Formation Matters}
+Tokenization reduces attention scores per head from \(8192^2\) to \(32^2\). At the same final stride and width, direct affine mixing and staged nonlinear transformations can preserve different neighborhood responses.
+
+The companion signal-path study \cite{oobcompanion} supplies the fixed in-band reconstruction, five-view front end, and \(32\times64\) interface. We study local token construction on this shared pathway. Four channels are sample-indexed and one is frequency-indexed.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{identification_pipeline.pdf}
+\caption{HStem architecture: (a) fixed RF views, shared CNN, tokenizer, and attention; (b) hierarchical feature contraction, with positions $\times$ channels, kernel/stride/padding, and nominal support; (c) overlapping eight-tap Conv1D--BN--GELU neighborhoods. Stage 4 is affine; the two MHA blocks have independent weights.}
+\label{fig:architecture}
+\end{figure*}
+
+\section{Proposed Hierarchical RF Tokenization}
+\subsection{Fixed RF Representation}
+The pipeline in Fig.~\ref{fig:architecture} starts from an aligned, complex baseband window \(x\). Root-mean-square (RMS) normalization precedes fixed in-band reconstruction (TrueIB). For \(N=8192\) and \(\epsilon=10^{-6}\), define
+\begin{align}
+ \tilde{x}[n]&=\frac{x[n]}{\sqrt{N^{-1}\sum_m|x[m]|^2+\epsilon}},\\
+ x_{\rm IB}&=\mathcal F^{-1}\!\left(M\odot\mathcal F(\tilde x)\right).
+ \label{eq:trueib}
+\end{align}
+The mask is \(M[k]=\mathbf{1}_{\{|f_k|\leq B/2\}}\), where \(f_k\) is the signed discrete Fourier transform (DFT) bin frequency; fast Fourier transform (FFT) and inverse fast Fourier transform (IFFT) implement the transforms. The spacing is \(f_s/N\approx122.07\) Hz, retaining bins \(-512\) through \(512\), including direct current (DC) and both edges. Reconstruction preserves the sampling rate.
+
+Let \(I=\Re x_{\rm IB}\) and \(Q=\Im x_{\rm IB}\). Write \(k^*(i)\) for the DFT bin at output index \(i\) in \(\mathrm{fftshift}\) order, and define
+\begin{align}
+ g[i]&=\log\!\left(1+\big|\mathcal F(x_{\rm IB})[k^*(i)]\big|\right),\\
+ S[i]&=\frac{g[i]-\overline g}{\max(\operatorname{sd}(g),\epsilon)},\\
+ A[i]&=\log\!\left(1+\sqrt{I[i]^2+Q[i]^2+\epsilon}\right),\\
+ \phi[i]&=\operatorname{atan2}\!\left(Q[i],I[i]\right)/\pi .
+\end{align}
+The spectral standard deviation uses the sample convention. Rows of \(F\in\mathbb R^{8192\times5}\) are \([I[i],Q[i],S[i],A[i],\phi[i]]\): \(S\) is frequency-indexed and the other channels are sample-indexed. All tokenizer controls share the full-window reconstruction and spectral normalization.
+
+
+\subsection{Shared Front-End and Hierarchical Stages}
+The shared CNN produces \(h_0\in\mathbb R^{8192\times32}\) using stride-one kernels 7 and 5, padding 3 and 2, and 32 channels. Each convolution is followed by BN and a leaky rectified linear unit (ReLU).
+
+Let \(K_l\) denote the linear part of the stage-\(l\) convolution, \(b_l\) denote its bias, and \(\sigma\) denote the GELU activation. In HStem the first three stages carry out the recursion
+\begin{align}
+ a_l&=\mathrm{BN}_l(K_l h_{l-1}+b_l),\\
+ h_l&=\sigma(a_l),\qquad l=1,2,3 .
+ \label{eq:stem}
+\end{align}
+The first three stages use kernel 8, stride 4, padding 2, and widths 48/64/64. The affine fourth stage uses kernel and stride 4, no padding, and 64 channels, yielding \(Z_H=K_4h_3+b_4\in\mathbb R^{32\times64}\). Table~\ref{tab:arch} summarizes the progressive contraction.
+
+\subsection{Matched Convolution-Path Geometry}
+Let \(N_l,C_l\) denote length and channels after stage \(l\), and \(J_l,R_l,c_l\) its jump, nominal support, and first-center coordinate. With kernel \(k_l\), stride \(s_l\), dilation one, and symmetric padding \(p_l\),
+\begin{align}
+ N_l&=\left\lfloor\frac{N_{l-1}+2p_l-k_l}{s_l}\right\rfloor+1,\\
+ J_l&=s_lJ_{l-1},\qquad R_l=R_{l-1}+(k_l-1)J_{l-1},\label{eq:jump-support}\\
+ c_l&=c_{l-1}+\left(\frac{k_l-1}{2}-p_l\right)J_{l-1}.
+ \label{eq:center}
+\end{align}
+The shared CNN gives \(R_0=11\), \(J_0=1\), and \(c_0=0\). Each kernel tap advances by \(J_{l-1}\), yielding the support increment in \eqref{eq:jump-support}. HStem reaches support 350, jump 256, and center 127.5, reducing 262,144 scalar coordinates to 2,048 (Table~\ref{tab:arch}).
+
+\begin{table*}[!t]\centering
+\caption{HStem dimensions and nominal five-view support $R_l$, jump $J_l$, and first center $c_l$ with frozen BN.}
+\label{tab:arch}
+\begin{tabular}{lrrrrrrrrr}\toprule
+Position & Kernel & Stride & Pad & Channels & Length & Coordinates & \(R_l\) & \(J_l\) & \(c_l\)\\\midrule
+Shared CNN output &--&--&--&32&8,192&262,144&11&1&0\\
+Stage 1&8&4&2&48&2,048&98,304&18&4&1.5\\
+Stage 2&8&4&2&64&512&32,768&46&16&7.5\\
+Stage 3&8&4&2&64&128&8,192&158&64&31.5\\
+Stage 4&4&4&0&64&32&2,048&350&256&127.5\\\bottomrule
+\end{tabular}
+\end{table*}
+
+Long-Patch uses kernel 340, stride 256, padding 42, eight groups, and a pointwise \(64\)-to-\(64\) layer. Equations~\eqref{eq:jump-support} and \eqref{eq:center} give \(R=350\), \(J=256\), and \(c=127.5\), matching HStem. Token \(j\) has inclusive nominal support \([256j-47,256j+302]\); adjacent tokens overlap by 94 positions, including indices 209--302 for the first pair. Out-of-range indices represent zero padding.
+
+Patch-Lite uses kernel and stride 256, no padding, eight groups, and an 80-to-64 projection. Its support is 266 with the same center and output grid. Figure~\ref{fig:matched-tokenizers} contrasts the support-matched constructions. Nominal support describes convolution paths with frozen BN; the full model additionally includes global signal transforms and attention.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{matched_tokenizers.pdf}
+\caption{Matched-support token formation: (a) direct Long-Patch projection; (b) HStem and selected convolution fan-ins for token 1, labeled by zero-based indices; (c) adjacent nominal supports with 94 shared positions. Supports use five-view coordinates with frozen BN; hatching denotes padding. Accuracy uses the paired tokenizer evaluation.}
+\label{fig:matched-tokenizers}
+\end{figure*}
+
+\subsection{Affine Projection and Local Input Response}
+For token \(j\), let \(h_{0,g}[i]\) be the four shared-CNN channels assigned to group \(g\) at position \(i\), with zero padding where required. Long-Patch calculates eight group outputs \(w_{j,g}\in\mathbb R^8\) and then projects their concatenation,
+\begin{align}
+ w_{j,g}&=b_g+\sum_{d=0}^{339} V_{g,d}\,h_{0,g}[256j-42+d],\\
+ z_{{\rm LP},j}&=P\,\operatorname{concat}_{g=1}^{8}(w_{j,g})+b_P .
+\end{align}
+Here \(V_{g,d}\in\mathbb R^{8\times4}\) and \(P\in\mathbb R^{64\times64}\) are learned. The pointwise projection mixes all groups, allowing output rank 64. Each local input contribution is affine.
+
+Flattening \(h_0\) and the tokens gives \(z_{\rm LP}=W_{\rm LP}h_0+b_{\rm LP}\). For HStem, let \(B_l\) be the diagonal operator containing the BN inference scales, broadcast over positions, and \(D_l(h_0)=\operatorname{diag}(\sigma'(a_l))\) from \eqref{eq:stem}. The tokenizer Jacobian is
+\begin{equation}
+ J_H(h_0)=K_4D_3(h_0)B_3K_3D_2(h_0)B_2K_2D_1(h_0)B_1K_1.
+ \label{eq:jac}
+\end{equation}
+For a small perturbation \(\delta h\) at the tokenizer input,
+\begin{align}
+ z_H(h_0+\delta h)-z_H(h_0)&=J_H(h_0)\delta h
+                  +o(\|\delta h\|),\\
+ z_{\rm LP}(h_0+\delta h)-z_{\rm LP}(h_0)&=W_{\rm LP}\delta h .
+\end{align}
+GELU derivatives make \eqref{eq:jac} input-dependent at several resolutions. Removing intermediate BN and GELU yields an affine factorized tokenizer. Section~\ref{sec:ablation} evaluates normalization, nonlinearity, and factorization experimentally.
+
+\subsection{Attention, Objective, and Inference}
+An affine projection adds a learned position table and applies LN: \(U_0=\operatorname{LN}_{\rm in}(Z W_{\rm in}+b_{\rm in}+E)\). For block \(m\in\{1,2\}\) and head \(a\in\{1,\ldots,4\}\), define \(Q_{m,a}=U_{m-1}W^Q_{m,a}+b^Q_{m,a}\), with analogous \(32\times16\) projections for \(K_{m,a}\) and \(V_{m,a}\). Write the attention output as \(O_m=\operatorname{concat}_{a=1}^{4}(H_{m,a})W_{o,m}+b_{o,m}\), where
+\begin{align}
+ H_{m,a}&=\operatorname{softmax}_{\rm row}(Q_{m,a}K_{m,a}^\top/\sqrt{16})V_{m,a},\\
+ U_m&=\operatorname{LN}_m(U_{m-1}+O_m).
+\end{align}
+All projections and LN parameters are independent across blocks. Final LN and mean pooling produce a 64-dimensional embedding, followed by a ten-class linear TX head. All tokenizer controls share this attention architecture.
+
+On a training set \(\mathcal D_{\rm tr}\), the TX objective is
+\begin{equation}
+ {\cal L}(\theta)=-\frac{1}{|\mathcal D_{\rm tr}|}
+ \sum_{(x,y)\in\mathcal D_{\rm tr}}
+ \log \operatorname{softmax}(f_\theta(x))_y .
+\end{equation}
+Source validation selects the checkpoint. Inference uses frozen normalization statistics and the maximum-logit decision."
+caption/terminology,"\subsection{Parameter and Convolution Cost}
+For a dense convolution from \(C_{l-1}\) to \(C_l\), with bias, stage \(l\) has \(k_l C_{l-1}C_l+C_l\) parameters. The first three HStem stages have \(2C_l\) more each for BN. Applying this formula yields \(86{,}608\) parameters in the tokenizer. The shared CNN has 6,432 parameters. The input projection, learned positions, initial and final LN, two residual attention blocks and TX head together have 40,650, for 133,690 in total. For grouped projection with \(g\) groups, kernel \(k\) and intermediate width \(m\),
+\begin{equation}
+ P_{\rm patch}=47{,}082+32mk/g+m+64m+64.
+\end{equation}
+For Long-Patch, \(k=340,m=64,g=8\), giving 138,346 parameters. For Patch-Lite, \(k=256,m=80,g=8\), giving 134,266 parameters.
+
+Convolution MACs are \(\sum_l N_l k_l C_{l-1}C_l/g_l\). The shared CNN costs 51.118M; the HStem and Long-Patch tokenizers cost 42.467M and 2.916M per window. HStem trades fewer weights for reuse at finer resolutions. These counts exclude FFTs, activations, normalization and the backend, so end-to-end GPU timing is reported separately.
+
+\section{Experimental Setup}
+\subsection{LoRa Receiver Folds and Training Budget}
+The public Shen LoRa corpus provides aligned IQ windows captured at the settings of Section~III \cite{shen2024receiver}. The ten enrolled TXs correspond to physical devices 31--40. We use two complementary five-receiver subsets of the corpus. Table~\ref{tab:folds} names the subsets and shows how the roles swap. Each TX/RX cell contributes 200 packets. On source receivers, 160 packets per cell support training and 40 support validation. On held receivers all 200 packets per cell are used for evaluation. The resulting per-fit counts are 8,000 training, 2,000 validation, and 10,000 held-receiver evaluation packets. This protocol is denoted P-H5\(\times\)160.
+
+\begin{table}[!t]\centering
+\caption{Complementary LoRa receiver assignment. Source groups supply both fitting and validation. Held groups swap roles across folds.}
+\label{tab:folds}
+\begin{tabularx}{\columnwidth}{@{}cXcc@{}}\toprule
+Group & Receiver IDs & Fold 0 & Fold 1\\\midrule
+A & B210-1, RTL-1, RTL-3, RTL-6, RTL-9 & Source & Held\\
+B & B200-mini-1, Pluto-1, RTL-2, RTL-5, RTL-7 & Held & Source\\\bottomrule
+\end{tabularx}
+\end{table}
+
+For each architecture, three seeds on each fold give six fits. For a paired comparison, the shared front-end and backend start from the same parameters. Data permutations and additive white Gaussian noise (AWGN) draws are matched, and the same model-selection rule is applied. The selected epoch minimizes mean TX cross-entropy over the five clean source receivers, with equal receiver weights. The test set is evaluated with a frozen selected checkpoint. Table~\ref{tab:train} records the common HStem and tokenizer control training settings. The ten receivers have prior development history in this corpus. The companion study's six blind receivers are outside the present experiment.","\subsection{Parameter and Convolution Cost}
+A biased stage has \(k_lC_{l-1}C_l+C_l\) parameters, plus \(2C_l\) for BN in the first three stages. HStem's tokenizer, shared CNN, and remaining layers contain 86,608, 6,432, and 40,650 parameters, totaling 133,690. For grouped projection with \(g\) groups and intermediate width \(m\),
+\begin{equation}
+ P_{\rm patch}=47{,}082+32mk/g+m+64m+64.
+\end{equation}
+For Long-Patch, \(k=340,m=64,g=8\), giving 138,346 parameters. For Patch-Lite, \(k=256,m=80,g=8\), giving 134,266 parameters.
+
+Convolution MACs are \(\sum_lN_lk_lC_{l-1}C_l/g_l\). The shared CNN costs 51.118M; HStem and Long-Patch tokenizers cost 42.467M and 2.916M per window. End-to-end timing additionally accounts for global transforms, nonlinear operations, and attention.
+
+\section{Experimental Setup}
+\subsection{LoRa Receiver Folds and Training Budget}
+We use aligned windows from the public Shen LoRa corpus \cite{shen2024receiver}, with TXs 31--40 and complementary five-receiver source/held-out folds (Table~\ref{tab:folds}). Each TX--RX cell contains 200 selected packets: 160 train and 40 validate on source receivers; all 200 evaluate held-out receivers. Each run has 8,000 training, 2,000 validation, and 10,000 evaluation packets. We denote this protocol P-H5\(\times\)160.
+
+\begin{table}[!t]\centering
+\caption{Complementary LoRa receiver folds. Source groups supply training and validation packets.}
+\label{tab:folds}
+\begin{tabularx}{\columnwidth}{@{}cXcc@{}}\toprule
+Group & Receiver IDs & Fold 0 & Fold 1\\\midrule
+A & B210-1, RTL-1, RTL-3, RTL-6, RTL-9 & Source & Held\\
+B & B200-mini-1, Pluto-1, RTL-2, RTL-5, RTL-7 & Held & Source\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Three seeds per fold give six training runs. Paired tokenizers share front-end/backend initialization, packet order, and additive white Gaussian noise (AWGN) draws at signal-to-noise ratios (SNRs) of 0--50 dB. Minimum clean source-receiver TX cross-entropy selects checkpoints with equal receiver weights. Native inference timing uses 32-bit floating-point (FP32) networks with automatic mixed precision (AMP) and TensorFloat-32 (TF32) disabled (Table~\ref{tab:train})."
+caption/terminology,"\subsection{Native and Strict-IB Baseline Evaluations}
+Native compares the complete pipelines on identical IQ packet identities; HStem applies RMS and TrueIB internally. Strict-IB imposes a common in-band restriction before each external front-end, retaining method-specific representations and objectives. HStem is the reference in both views; Spec+Siamese was completed in Native.
+
+Shen-CE and Shen-DANN share the CIS residual encoder and TX head. DANN adds a source-RX classifier via gradient reversal. The Ma Spec+Siamese arm is a paper-derived implementation of the from-scratch baseline \cite{ma2025robust}. It draws same-TX pairs from different source receivers under the common packet budget and trains with classification and NT-Xent terms with channel and noise augmentation. These are common-protocol evaluations of representative models, whereas published evaluations use their original data access and training recipes. The supplement documents the adapted FAN, IB-RFF, ASKNet, and Gul configurations and includes the original LoRa protocol context.
+
+\subsection{Receiver-Level Aggregation and Uncertainty}
+We average three seeds per RX and then ten RXs equally. Worst-RX accuracy is the minimum receiver mean; fit SD is the sample SD of six fold--seed means. Paired effects first average seed differences per RX. Their conditional 95\% intervals use 10,000 receiver-bootstrap draws and the 2.5th/97.5th percentiles. Because RXs exchange fold roles, these intervals describe the observed cohort and frozen fits, not independent future acquisitions.
+
+\section{Performance Evaluation}
+\subsection{Overall Identification Performance}
+Table~\ref{tab:external} tests whether a small HStem model can remain competitive with larger systems when trained on the same packet budget. HStem achieves the highest observed Native accuracy and macro-F1, 97.333\% and 97.325\%. Spec+Siamese achieves 95.890\% and 95.690\%, respectively. The HStem--Spec+Siamese accuracy difference is 1.443\,pp, with an interval of \([-0.565,3.353]\) pp conditional on the observed receivers. The interval reflects uneven receiver-level gains.
+
+Shen-DANN reaches 94.208\% in Native compared with 93.535\% for Shen-CE. The use of adversarial supervision changes the training objective and uses source receiver labels. In Strict-IB, both Shen arms reach higher RX-equal accuracy than in Native, while their weakest receiver scores fall. Shen-CE gives 94.702\% under Strict-IB and trails the HStem reference by 2.632\,pp, with a conditional interval of \([0.287,6.942]\) pp. The common band sets the spectral input constraint, while the different models still extract features using different operations. Tables~\ref{tab:external} and \ref{tab:paired} distinguish these effects from the within-pipeline tokenizer comparison.
+
+\begin{table*}[!t]\centering
+\caption{Primary LoRa comparisons on P-H5\(\times\)160. Accuracy, macro-F1, and worst-RX means are percentages. The \(\pm\) terms are the accuracy sample SD across six fold--seed means in pp. Spec+Siamese is available in Native.}
+\label{tab:external}\input{tables/external.tex}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{Paired accuracy differences in pp with conditional 95\% receiver-bootstrap intervals. The first two rows use the matched tokenizer GPU evaluation. The other rows use the designated common-protocol baseline session.}
+\label{tab:paired}\input{tables/paired_accuracy.tex}
+\end{table*}
+
+\subsection{Performance Across Heterogeneous Receivers}
+Figure~\ref{fig:receivers} reports the Native seed means for all ten evaluation receivers. HStem exceeds Spec+Siamese on all seven RTL receivers. On RTL-2, Spec+Siamese's worst receiver, their means are 97.533\% and 91.517\%. Spec+Siamese leads on B200-mini-1, Pluto-1, and B210-1 by 2.45, 4.48, and 1.02\,pp, respectively. Pluto-1 is the weakest receiver for HStem at 93.683\%, while Spec+Siamese obtains 98.167\% there. The direction of the gap can therefore change across the receiver hardware observed in the same protocol, and the best mean and the hardest receiver answer different deployment questions.
+
+The Strict-IB comparison also shows why it is useful to retain the receiver-level analysis. At Pluto-1 the mean for Shen-CE is 72.150\% compared with 93.683\% for HStem. This receiver contributes a large portion of the RX-equal difference, which helps explain the width of the interval. The supplement reports further receiver and transmitter breakdowns for the frozen cohort.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{receiver_performance.pdf}
+\caption{Native accuracy on all ten held receivers. (a) Open markers show three-seed receiver means; receivers are discrete categories and are not joined. (b) Paired HStem minus Ma differences in pp, including all three negative differences. The dashed rule separates the evaluation folds.}
+\label{fig:receivers}
+\end{figure*}
+
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{confusion_matrices.pdf}
+\caption{Frozen Native TX confusion, with the same class order and 0--100\% row-normalized color scale. Each matrix aggregates 60,000 prediction events across two folds, three seeds and ten held RXs, including 6,000 events per true TX. These are repeated predictions of the registered packets, not 60,000 independent acquisitions. Diagonal cells and off-diagonal cells of at least 0.5\% are labeled. Full counts and per-RX matrices accompany the source package.}
+\label{fig:confusion}
+\end{figure*}
+
+\subsection{Transmitter Confusion Patterns}
+Figure~\ref{fig:confusion} recovers all entries from frozen prediction counts, including hash-verified Spec+Siamese logits with identical packet rows and labels. HStem makes 1,600 errors, versus 2,466 for Spec+Siamese and 3,475 for Shen-DANN. Thus it reduces the cumulative error count by 866 and 1,875 events, respectively. The paired HStem--Ma predictions contain 2,172 events where HStem is correct and Ma is wrong, and 1,306 with the reverse outcome. The methods therefore retain different residual errors on this cohort; this descriptive comparison does not establish an ensemble result.
+
+\subsection{Model Efficiency and Deployment Cost}
+Figure~\ref{fig:efficiency}(a) places Native accuracy against the number of stored model parameters. HStem reduces the count from 13,935,882 for Spec+Siamese to 133,690, approximately 104 times fewer parameters. This difference affects the weight storage and transfer budget. Both models include the task-specific TX classifier. Counts in the comparison are full checkpoint totals. For Shen-DANN, the receiver head is stored in the checkpoint; the benchmark uses the transmitter-only inference path, which has 13,442,954 parameters.","\subsection{Comparison Methods and Evaluation Protocols}
+We evaluate seven external baseline configurations. \textit{Native} retains each method's preprocessing on identical IQ packets. The controlled in-band evaluation, \textit{Strict-IB}, applies a common in-band restriction before each external front end. Here IB denotes in-band, whereas IB-RFF below uses the information-bottleneck principle. HStem performs its in-band reconstruction internally in both evaluations.
+
+\textit{Shen-CE} uses CIS and a residual classification encoder; \textit{Shen-DANN} adds a source-receiver classifier with gradient reversal to the same encoder \cite{shen2024receiver}. \textit{Spec+Siamese} combines spectral features with same-TX, cross-receiver pairing and normalized temperature-scaled cross-entropy (NT-Xent); we evaluate the from-scratch configuration \cite{ma2025robust}. The \textit{frequency-aware network (FAN)} learns adaptive filtering and convolutional features; the \textit{information-bottleneck RF fingerprinting framework (IB-RFF)} fine-tunes the matching FAN \cite{wang2026ib}. Both use the released backbone adapted to 8,192-sample LoRa inputs. \textit{ASKNet}, the adaptive spectral Koopman network, learns spectral transformation modes from complex input signals \cite{liu2026ask}. \textit{Gul Federated} learns across source-receiver clients using federated weight averaging; our balanced all-client adaptation uses CIS inputs \cite{gul2026federated}.
+
+All seven external configurations use P-H5\(\times\)160 and source-only selection. Shen-CE/DANN share a backbone; IB-RFF builds on FAN. The supplement reports implementation details, resource differences, and separate original-protocol results.
+
+\subsection{Receiver-Level Aggregation and Uncertainty}
+We average three seeds per receiver and then weight the ten receivers equally. Worst-receiver accuracy is the minimum receiver mean; accuracy standard deviation (SD) is the sample SD of the six training-run means. Paired effects first average seed differences per receiver. Conditional 95\% intervals use 10,000 receiver-bootstrap draws and percentile endpoints. The intervals characterize the observed receiver cohort and training runs.
+
+\section{Performance Evaluation}
+\subsection{Overall Identification Performance}
+Table~\ref{tab:external} compares HStem with all seven external configurations. HStem achieves the highest mean Native accuracy and macro-F1, 97.333\% and 97.325\%, and the highest worst-receiver accuracy, 93.683\%. Spec+Siamese is the strongest external configuration at 95.890\% accuracy and 95.690\% macro-F1. The paired accuracy difference is 1.443\,pp, with a conditional 95\% interval of \([-0.565,3.353]\) pp.
+
+Shen-DANN reaches 94.208\% Native accuracy, compared with 93.535\% for Shen-CE. FAN, IB-RFF, ASKNet, and Gul Federated reach 72.555\%, 73.533\%, 65.092\%, and 42.725\%, respectively. Under Strict-IB, Shen-CE reaches 94.702\%, leaving a paired 2.632\,pp gap to HStem with interval \([0.287,6.942]\) pp. Strict-IB changes spectral access while retaining each model's representation and objective; the matched-tokenizer comparison in Section~\ref{sec:ablation} isolates local token construction.
+
+\begin{table*}[!t]\centering
+\caption{All LoRa comparison configurations on P-H5$\times$160. Accuracy, macro-F1, and worst-receiver accuracy are percentages; SD is across six training runs. Native preserves each pipeline, whereas Strict-IB fixes the common in-band restriction. Dashes denote unevaluated configurations.}
+\label{tab:external}\input{tables/external.tex}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{Paired accuracy differences (pp) and conditional 95\% receiver intervals. The first two rows use the matched tokenizer evaluation; remaining rows use the external comparison protocol.}
+\label{tab:paired}\input{tables/paired_accuracy.tex}
+\end{table*}
+
+\subsection{Performance Across Heterogeneous Receivers}
+Figure~\ref{fig:receivers} shows the Native means for all ten receivers. HStem improves accuracy across all seven RTL receivers, with a maximum gain of 6.02\,pp on RTL-2 (97.533\% versus 91.517\%). Spec+Siamese leads on B200-mini-1, Pluto-1, and B210-1 by 2.45, 4.48, and 1.02\,pp. Pluto-1 is HStem's weakest receiver at 93.683\%, compared with 98.167\% for Spec+Siamese.
+
+Under Strict-IB, Pluto-1 accuracy is 72.150\% for Shen-CE and 93.683\% for HStem, contributing substantially to the receiver-equal difference.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{receiver_performance.pdf}
+\caption{Native receiver accuracy. (a) Three-seed means for all ten receivers. (b) HStem minus Spec+Siamese, including all negative differences. Receivers are discrete categories; the dashed line separates folds.}
+\label{fig:receivers}
+\end{figure*}
+
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{confusion_matrices.pdf}
+\caption{Native transmitter confusion with a shared 0--100\% row-normalized scale. Each matrix pools 60,000 predictions from two folds and three seeds, with 6,000 per TX; seeds reuse packets, so these are not independent acquisitions. Diagonal entries and off-diagonal entries $\geq0.5\%$ are labeled.}
+\label{fig:confusion}
+\end{figure*}
+
+\subsection{Transmitter Confusion Patterns}
+Figure~\ref{fig:confusion} compares transmitter confusion patterns. HStem makes 1,600 errors, versus 2,466 for Spec+Siamese and 3,475 for Shen-DANN. Relative to Spec+Siamese, this is a 35.1\% reduction. TX~35 accuracy improves from 88.3\% to 96.2\%, TX~32 from 93.6\% to 95.1\%, and TX~37 from 94.0\% to 98.6\%. Spec+Siamese retains higher accuracy on TX~38 (98.5\% versus 97.0\%). The largest reductions occur in confusions from TX~35 to TX~32 and from TX~37 to TX~38.
+
+\subsection{Model Efficiency and Deployment Cost}
+With 133,690 parameters, HStem reduces the parameter count by 99.04\% relative to Spec+Siamese's 13,935,882 [Fig.~\ref{fig:efficiency}(a)]. On the same NVIDIA GeForce RTX 4060 Laptop graphics processing unit (GPU), batch-128 throughput increases from 4,320 to 8,451 packets/s, a factor of 1.96. Table~\ref{tab:costs} also reports single-packet latency and peak memory. Measurements cover GPU-resident IQ-to-logits inference and exclude packet detection, host transfers, and queueing."
+math/notation,"\begin{table*}[!t]\centering
+\caption{Native IQ-to-logits costs on the shared RTX 4060 Laptop GPU. Accuracy is the six-fit receiver-equal mean. Costs use the first fold and seed and identical GPU-resident IQ. Batch times are p50/p95. Throughput uses B128 p50. MiB is peak live PyTorch CUDA allocation.}
+\label{tab:costs}\input{tables/native_cost.tex}
+\end{table*}
+
+Table~\ref{tab:costs} shows that peak memory depends on more than model weights. HStem's B128 peak allocation is 356.6\,MiB, lower than Spec+Siamese's 382.9\,MiB and higher than Shen-DANN's 328.5\,MiB. These GPU measurements include the native feature computations and exclude packet detection, host-to-device transfer, and queueing. Because batched processing may introduce wait time at the gateway, the single-packet and grouped-packet entries should be interpreted together. The supplement reports the matched models' end-to-end timing session.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{native_efficiency.pdf}
+\caption{Native accuracy versus (a) full checkpoint parameters on a log axis and (b) batch-128 throughput. Panel (b) includes models measured together on an NVIDIA GeForce RTX 4060 Laptop GPU with FP32 network inference and TF32 disabled. The Shen-CE parameter count is available from its Native checkpoint.}
+\label{fig:efficiency}
+\end{figure}
+
+\section{Ablation and Mechanism Analysis}
+\label{sec:ablation}
+\subsection{Same-Support Tokenizer Comparison}
+We first test how much the choice of tokenizer matters at a fixed feature interface and nominal support. HStem achieves 97.335\% in the paired GPU evaluation, compared with 94.500\% for Long-Patch (Table~\ref{tab:long}). This evaluation and the Native baseline session use the same cohort; the published values refer to their distinct inference sessions. HStem gains 2.835\,pp with a 95\% conditional receiver interval of \([2.253,3.530]\) pp (Table~\ref{tab:paired}). Figure~\ref{fig:pairs} places the 2.835\,pp estimate alongside the individual fit differences, which range from 1.640 to 5.310\,pp. The average gaps in folds 0 and 1 are 2.897 and 2.773\,pp. All six paired fits and all ten seed-averaged receiver differences favor HStem over Long-Patch.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{paired_tokenizers.pdf}
+\caption{Matched tokenizer evaluation. (a) All six fold--seed fits; blue solid and orange dashed lines identify folds 0 and 1. Open markers show individual fits and filled markers show model means. (b) Six paired HStem minus Long-Patch differences and the RX-equal mean with its conditional 95\% receiver-bootstrap interval.}
+\label{fig:pairs}
+\end{figure*}
+
+\begin{table*}[!t]\centering
+\caption{Matched LoRa tokenizer comparison on the common GPU evaluation. Accuracy, macro-F1 and worst-RX accuracy are percentages.}
+\label{tab:long}\input{tables/long_patch.tex}
+\end{table*}
+
+Patch-Lite is an additional parameter control with 134,266 parameters and 266 positions of support. It achieves 94.648\%, trailing HStem by 2.687\,pp. Long-Patch has wider support than Patch-Lite, with a point difference of \(-0.148\)\,pp and a conditional interval of \([-0.765,0.312]\) pp. Thus a freely learned wider projection on the same output grid does not account for the accuracy improvement associated with HStem. Nominal support matches the available convolution paths, while the parameter allocation, function class, and intermediate operations remain properties of the respective tokenizer designs.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{mechanism_ablations.pdf}
+\caption{Mechanism controls on the frozen LoRa cohort. (a) Paired means and conditional 95\% receiver intervals for two kernel controls and two normalization controls. (b) Accuracy means when the three intermediate BNs and GELUs are enabled or removed. The change from adding GELU differs by 1.350\,pp between the two BN settings.}
+\label{fig:ablations}
+\end{figure*}
+
+\subsection{Effects of Kernel Parameterization and Local Support}
+Two controls based on Patch-Lite separate a fixed-support reparameterization from expansion of the interpolated kernel. Let \(L_{a\to b}\) interpolate a vector of taps from length \(a\) to length \(b\), using linear interpolation with the implementation's half-pixel centers. H1 uses \(w_{\rm H1}=\sqrt{256/340}\,L_{256\to340}w\), stride 256, and padding 42. S1 uses \(w_{\rm S1}=\sqrt{256/340}\,L_{340\to256}L_{256\to340}w\) and retains the original stride, padding, and support. The learned \(w\in\mathbb R^{256}\) and the pointwise layer preserve Patch-Lite's parameter count. S1's transformation has full rank, so its 256 effective taps can span the same linear kernel space as Patch-Lite's taps. It modifies optimization through the mapping from trainable to effective coefficients.
+
+At fixed support, S1 gains 0.878\,pp; expanding H1 gains another 0.818\,pp [Fig.~\ref{fig:ablations}(a)]. Reparameterization therefore matters within the same kernel space. The H1 contrast changes support, tap mapping and overlap together; Long-Patch shows that freely increasing support alone does not explain HStem's advantage. These are distinct interventions, not additive effects.
+
+
+\subsection{Interaction Between Normalization and Nonlinearity}
+Let \(A_{bg}\) be the mean accuracy with intermediate BN set to \(b\in\{0,1\}\) and intermediate GELU set to \(g\in\{0,1\}\). The paired difference-in-differences estimates
+\begin{equation}
+ \Delta_{\rm int}=(A_{11}-A_{10})-(A_{01}-A_{00}).
+\end{equation}
+GELU changes accuracy by \(+0.752\)\,pp with BN and by \(-0.598\)\,pp without BN, yielding \(\Delta_{\rm int}=+1.350\)\,pp with a conditional interval of \([0.930,1.750]\) pp. The interaction is computed within each paired receiver before averaging, and its sign is positive in five of six fit pairs. Since BN sets the input distribution seen by the GELU, this experiment tests the two operators together as well as their main contrasts. The four cells show that the contribution of the nonlinear stages is conditional on the normalization setting.
+
+The separate BN removal control with GELU active costs 1.190\,pp relative to HStem. Replacing the omitted BN modules with channel-wise affine transformations recovers 0.272\,pp while reinstating all 352 trainable scale and shift parameters. The remaining 0.918\,pp contrast is associated with the training normalization configuration beyond affine parameter count. With both intermediate BN and GELU removed, the staged affine model still exceeds Long-Patch by 2.243\,pp in observed mean. This residual advantage supports a role for the factorized convolutional architecture and its optimization. The factorial and affine-replacement contrasts share components and are interpreted without summing them as independent effects.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{representation_geometry.pdf}
+\caption{Source-validation representation analysis. (a)--(c) Three registered layer taps, averaged over all six fits: TX separation relative to total within-TX scatter ($J_w$), relative to conditional RX scatter ($J_c$), and conditional RX scatter on a log scale. (d)--(e) All 2,000 final packet embeddings for Patch-Lite and HStem from the fixed first cohort (fold 0, seed 201), colored and marked by TX. Each model has an independent PCA basis; coordinate distances are not comparable across models. The supplement retains all six centroid cohorts.}
+\label{fig:geometry}
+\end{figure*}
+
+\subsection{Layerwise Discriminative Representation Analysis}
+We record mean-pooled tokenizer output, the sequence immediately before MHA, and the classifier embedding on the same 2,000 source-validation packets per fold, with frozen weights and BN statistics. Per-packet L2 normalization removes feature-scale differences before the scatter calculation.
+
+For normalized \(z_{yri}\) with TX \(y\), RX \(r\), and packet \(i\), let \(\mu,\mu_y,\mu_{yr}\) denote global, TX, and TX-by-RX centroids. For \(T=10\), \(R=5\), and \(n=40\), the balanced decomposition is
+\begin{align}
+ B_{\rm TX}&=\frac{1}{T}\sum_y\|\mu_y-\mu\|^2,\\
+ D_{\rm RX|TX}&=\frac{1}{TR}\sum_{y,r}\|\mu_{yr}-\mu_y\|^2,\\
+ W&=\frac{1}{TRn}\sum_{y,r,i}\|z_{yri}-\mu_{yr}\|^2 .
+\end{align}
+Total scatter is \(B_{\rm TX}+D_{\rm RX|TX}+W\) because the within-cell residuals sum to zero and the RX cell means within a TX have equal sample weights. With \(\epsilon_s=10^{-12}\), we compute
+\begin{equation}
+ J_c=\frac{B_{\rm TX}}{D_{\rm RX|TX}+\epsilon_s},\qquad
+ J_w=\frac{B_{\rm TX}}{D_{\rm RX|TX}+W+\epsilon_s} .
+\end{equation}
+\(J_c\) compares transmitter centroid separation with within-transmitter receiver centroid dispersion. \(J_w\) compares the same numerator with all within-transmitter dispersion. The ratios are computed independently per fit and then averaged.
+
+
+HStem raises mean final \(J_w\) from 4.270 for Patch-Lite to 5.449, with a positive paired change in every fit. Final \(J_c\) rises from 27.585 to 35.577 and favors HStem in five fits. The intermediate measurements have a different order. At the tokenizer output, HStem has conditional RX scatter of 0.003004 versus 0.000185 for Patch-Lite. Before attention, HStem has a smaller \(J_c\) than Patch-Lite (33.983 versus 41.241). Figure~\ref{fig:geometry} thus locates the final joint improvement after the backend has combined token information. In the strongest configuration, the source features can exhibit substantial RX structure upstream and still yield improved final TX separation. The geometry is a diagnostic on source features selected under the same protocol and is interpreted in conjunction with the paired held-receiver measurements. PCA in the supplement visualizes each model in its own fitted coordinates; the quantitative ratios use the original normalized features.
+
+\section{Cross-Waveform Evaluation}
+We use 256-sample WiSig ManyRx OFDM preamble windows to test the tokenizer contrast under controlled shifts outside LoRa CSS. The short OFDM observation contains repeated training structure and field boundaries instead of eight LoRa chirps \cite{hanna2022wisig,raychaudhuri2005orbit}. HStem and Long-Patch use a \(32\times64\) interface and a 32-position nominal support, with 82,426 and 82,364 parameters. The two source-domain views use days 1 and 2, with six evaluation receivers in each view, 11,468 and 11,500 evaluation packets, and two matched seeds per architecture per view.
+
+For injected frequency offset \(\nu\), the input is multiplied by \(e^{j2\pi \nu n/f_s}\) with \(\nu=\pm10\) kHz. The time-shift comparison uses the same 247 retained samples and amount of zero padding in the reference and shifted observations, so the difference measures placement sensitivity under that content control. The frozen models achieve 84.46\% and 83.60\% on natural inputs. The 0.86\,pp difference has a conditional interval spanning zero. HStem reduces the accuracy loss by 5.05\,pp under the frequency stress and by 3.51\,pp under the time-shift stress (Table~\ref{tab:wisig}). These results extend the controlled tokenizer comparison to a shorter waveform and quantify its response to the two imposed perturbations.
+
+\begin{table}[!t]\centering
+\caption{Matched WiSig stress test. Positive values favor HStem. Differences and conditional 95\% receiver intervals are in pp.}
+\label{tab:wisig}\input{tables/wisig.tex}
+\end{table}
+
+\section{Discussion and Conclusion}
+HStem improves cross-receiver LoRa identification over a direct projection at the same nominal convolution-path support, center, stride, output interface, and attention architecture. The six paired comparisons establish a 2.835\,pp mean advantage on the observed ten receivers. The controls reveal distinct contributions from parameterization, staged processing and the interaction of BN with GELU. The source-validation geometry places the improvement in final separation after the tokenizer and attention have both acted. The Native comparison couples 97.333\% RX-equal accuracy and 93.683\% worst-RX accuracy with a 133,690-parameter model, while the GPU measurements show the throughput advantage for grouped packets.
+
+The LoRa evaluation uses aligned windows and enrolled TXs recorded by receivers with prior research history. A four-sample circular shift changes HStem's source accuracy from 98.175\% to 21.858\% or 17.775\% according to direction, indicating sensitivity to alignment in this protocol. Prospective receiver generalization requires an independent acquisition with the enrolled devices and explicit timing characterization. Unknown-emitter rejection and adversarial RF operating points are separate security questions.
+
+\section*{Reproducibility}
+The \href{https://github.com/hanCChan/crossatten}{research repository} provides experiment definitions, model and evaluation code, and revision-pinned aggregate evidence. The supplement describes the common-protocol and published comparisons, additional paired results, and implementation checks. Waveform archives, weights, and packet predictions are maintained separately.","\begin{table*}[!t]\centering
+\caption{Native IQ-to-logits costs on the shared RTX 4060 Laptop GPU. Accuracy averages six runs; costs use fold 0/seed 201 and identical GPU-resident inputs. Latency is p50/p95; throughput uses B128 p50; MiB denotes peak live CUDA allocation.}
+\label{tab:costs}\input{tables/native_cost.tex}
+\end{table*}
+
+Peak batch-128 memory is 356.6\,MiB for HStem, 382.9\,MiB for Spec+Siamese, and 328.5\,MiB for Shen-DANN. Thus HStem combines compact parameter storage with high measured batched throughput; the matched tokenizer convolution counts are reported separately in Section~IV.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{native_efficiency.pdf}
+\caption{Native accuracy versus (a) parameter count and (b) batch-128 throughput on the shared RTX 4060 Laptop GPU with FP32 networks and TF32 disabled. Shen-CE is included only in (a), using its checkpoint parameter count.}
+\label{fig:efficiency}
+\end{figure}
+
+\section{Ablation and Mechanism Analysis}
+\label{sec:ablation}
+\subsection{Same-Support Tokenizer Comparison}
+The paired tokenizer evaluation compares HStem with Long-Patch at the same nominal support and output interface. HStem achieves 97.335\%, compared with 94.500\% for Long-Patch (Table~\ref{tab:long}), a gain of 2.835\,pp with conditional 95\% interval \([2.253,3.530]\) pp. All six paired training runs and all ten seed-averaged receiver differences favor HStem. Individual run gains range from 1.640 to 5.310\,pp, with fold means of 2.897 and 2.773\,pp (Fig.~\ref{fig:pairs}).
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{paired_tokenizers.pdf}
+\caption{Paired tokenizers. (a) Six training runs: blue solid/orange dashed lines denote folds 0/1; open/filled markers denote individual runs/means. (b) HStem minus Long-Patch per run and the receiver-equal mean with conditional 95\% interval.}
+\label{fig:pairs}
+\end{figure*}
+
+\begin{table*}[!t]\centering
+\caption{Matched LoRa tokenizers. Accuracy, macro-F1, and worst-receiver accuracy are percentages.}
+\label{tab:long}\input{tables/long_patch.tex}
+\end{table*}
+
+Patch-Lite provides a parameter control with 134,266 parameters and a shorter nominal support of 266 positions. It achieves 94.648\%, 2.687\,pp below HStem. Long-Patch differs from Patch-Lite by \(-0.148\)\,pp, with interval \([-0.765,0.312]\) pp. The improvement from hierarchical construction therefore exceeds the effect of simply replacing the shorter projection with a wider affine projection.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{mechanism_ablations.pdf}
+\caption{Mechanism analysis. (a) Paired kernel and normalization contrasts with conditional 95\% receiver intervals. (b) Four BN--GELU accuracy means; the difference between GELU effects is 1.350\,pp.}
+\label{fig:ablations}
+\end{figure*}
+
+\subsection{Effects of Kernel Parameterization and Local Support}
+Two Patch-Lite controls distinguish fixed-support reparameterization from kernel expansion. Let \(L_{a\to b}\) linearly interpolate taps from length \(a\) to \(b\), with half-pixel centers. The expanded interpolated kernel uses \(w_{\rm exp}=\sqrt{256/340}\,L_{256\to340}w\), stride 256, and padding 42. The round-trip kernel uses \(w_{\rm rt}=\sqrt{256/340}\,L_{340\to256}L_{256\to340}w\) at the original support. Both retain the learned \(w\in\mathbb R^{256}\) and Patch-Lite's parameter count. The full-rank round-trip map spans the original linear kernel space while changing optimization through its parameterization.
+
+The round-trip kernel improves accuracy over Patch-Lite by 0.878\,pp; the expanded kernel further improves over the round-trip kernel by 0.818\,pp [Fig.~\ref{fig:ablations}(a)]. Kernel parameterization thus affects learning within the same effective linear space. Combined with the Long-Patch comparison, these controls characterize optimization and local aggregation alongside the hierarchical construction.
+
+
+\subsection{Interaction Between Normalization and Nonlinearity}
+Let \(A_{bg}\) denote mean accuracy with intermediate BN \(b\in\{0,1\}\) and GELU \(g\in\{0,1\}\). The paired interaction is
+\begin{equation}
+ \Delta_{\rm int}=(A_{11}-A_{10})-(A_{01}-A_{00}).
+\end{equation}
+GELU changes accuracy by \(+0.752\)\,pp with BN and \(-0.598\)\,pp without BN. Thus \(\Delta_{\rm int}=+1.350\)\,pp, with conditional interval \([0.930,1.750]\) pp and positive signs in five of six run pairs. The contribution of nonlinear stages depends on normalization.
+
+Removing BN with GELU active costs 1.190\,pp. Channel-wise affine replacements restore all 352 scale/shift parameters and recover 0.272\,pp, leaving a 0.918\,pp normalization contrast. Removing both BN and GELU still exceeds Long-Patch by 2.243\,pp, supporting a role for factorized convolution and its optimization. These controls characterize normalization, nonlinearity, and factorization.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{representation_geometry.pdf}
+\caption{Source-validation features. (a)--(c) Mean $J_w$, $J_c$, and conditional RX scatter across six runs at three feature stages. (d)--(e) All 2,000 final embeddings per model, fold 0/seed 201, colored and marked by TX. PCA bases are independent, so cross-model coordinate distances are incomparable. The supplement retains all six centroid cohorts.}
+\label{fig:geometry}
+\end{figure*}
+
+\subsection{Layerwise Discriminative Representation Analysis}
+We analyze mean-pooled tokenizer output, pre-MHA features, and final embeddings on 2,000 source-validation packets per fold, with frozen weights and BN statistics. Per-packet \(\ell_2\) normalization removes scale differences; principal component analysis (PCA) visualizes final packet features.
+
+For normalized \(z_{yri}\) with TX \(y\), RX \(r\), and packet \(i\), let \(\mu,\mu_y,\mu_{yr}\) denote global, TX, and TX-by-RX centroids. For \(T=10\), \(R=5\), and \(n=40\), the balanced decomposition is
+\begin{align}
+ B_{\rm TX}&=\frac{1}{T}\sum_y\|\mu_y-\mu\|^2,\\
+ D_{\rm RX|TX}&=\frac{1}{TR}\sum_{y,r}\|\mu_{yr}-\mu_y\|^2,\\
+ W&=\frac{1}{TRn}\sum_{y,r,i}\|z_{yri}-\mu_{yr}\|^2 .
+\end{align}
+Balanced cell weights and zero-mean residuals give total scatter \(B_{\rm TX}+D_{\rm RX|TX}+W\). With \(\epsilon_s=10^{-12}\), define
+\begin{equation}
+ J_c=\frac{B_{\rm TX}}{D_{\rm RX|TX}+\epsilon_s},\qquad
+ J_w=\frac{B_{\rm TX}}{D_{\rm RX|TX}+W+\epsilon_s} .
+\end{equation}
+\(J_c\) measures TX separation relative to conditional RX dispersion; \(J_w\) uses all within-TX dispersion. We compute ratios per run before averaging.
+
+
+HStem increases final \(J_w\) from 4.270 to 5.449, with positive paired changes in every training run. Final \(J_c\) increases from 27.585 to 35.577 and favors HStem in five runs. Intermediate features show a different ordering: tokenizer-output conditional receiver scatter is 0.003004 for HStem versus 0.000185 for Patch-Lite, and pre-attention \(J_c\) is 33.983 versus 41.241. The improved joint separation therefore emerges after tokenization and attention have acted together (Fig.~\ref{fig:geometry}). The quantitative ratios use the original normalized embeddings.
+
+\section{Cross-Waveform Robustness Evaluation}
+WiSig ManyRx provides 256-sample orthogonal frequency-division multiplexing (OFDM) preamble windows \cite{hanna2022wisig,raychaudhuri2005orbit}, contrasting with LoRa CSS. Both tokenizers use \(32\times64\) tokens and support 32, with 82,426/82,364 parameters for HStem/Long-Patch. Days 1 and 2 define two source-domain views, each with six held-out receivers and two paired seeds; evaluation counts are 11,468/11,500 packets.
+
+Frequency offsets \(\nu=\pm10\) kHz multiply inputs by \(e^{j2\pi\nu n/f_s}\). Timing perturbations retain the same 247 samples and zero-padding amount, isolating placement sensitivity. Natural-input accuracies are 84.46\% and 83.60\%; the 0.86\,pp difference has interval \([-0.22,1.91]\) pp. HStem reduces losses by 5.05\,pp under frequency offsets and 3.51\,pp under timing shifts (Table~\ref{tab:wisig}).
+
+\begin{table}[!t]\centering
+\caption{WiSig robustness contrasts (pp). Positive values favor HStem; intervals are conditional 95\% receiver intervals.}
+\label{tab:wisig}\input{tables/wisig.tex}
+\end{table}
+
+\section{Discussion}
+The LoRa evaluation uses aligned windows and closed-set identification of enrolled devices. The ten receivers have prior research history; prospective generalization requires independent acquisition across receiver hardware. Circular shifts of \(-4\) and \(+4\) samples reduce clean source accuracy from 98.175\% to 21.858\% and 17.775\%, respectively, motivating explicit synchronization characterization. Unknown-transmitter rejection and adversarial operating conditions require separate evaluation.
+
+The companion study \cite{oobcompanion} supplies the shared representation and front end and investigates out-of-band dependencies, including six blind receivers excluded here. Our contribution is hierarchical token construction and its matched structural analysis.
+
+\section{Conclusion}
+This paper presented HStem, a hierarchical RF tokenizer for parameter-efficient cross-receiver LoRa fingerprint identification. Progressive local aggregation improves accuracy by 2.835\,pp over a direct tokenizer with matched nominal support, output geometry, and attention architecture. Under the common LoRa protocol, HStem achieves 97.333\% mean accuracy and 93.683\% worst-receiver accuracy with 133,690 parameters. Relative to the strongest evaluated external configuration, it reduces parameters by 99.04\% and increases batch-128 throughput by 1.96 times. Ablations and feature analysis characterize the roles of kernel parameterization, normalization, nonlinearity, and hierarchical processing. Cross-waveform experiments further show improved robustness to controlled frequency-offset and timing perturbations. These findings support hierarchical RF tokenization as an effective design for efficient device identification across heterogeneous receivers.
+
+\section*{Data and Code Availability}
+Code, configurations, and aggregate results are available in the \href{https://github.com/hanCChan/crossatten/tree/writing/tifs-hstem-submission}{research repository}. Public datasets are described in \cite{shen2024receiver,hanna2022wisig}; selection and adaptation details are in the supplement. Waveform archives and full predictions are maintained separately."

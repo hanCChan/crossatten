@@ -10,8 +10,8 @@ MUTED = "#7a7b7e"
 TEAL = "#0072BD"  # HStem method color; architecture colors are defined separately.
 BLUE = "#6F8FB5"
 OCHRE = "#D95319"
-WIDTH = 7.10
-COLUMN = 3.475
+WIDTH = 6.50
+COLUMN = 3.125
 METHOD_COLORS = {'h0': TEAL, 'ma': OCHRE, 'dann': '#77AC30', 'ce': '#7E2F8E',
                  'P0': '#666666', 'LP': BLUE, 'H0': TEAL, 'S1': '#A65B9A', 'H1': '#E49A25'}
 

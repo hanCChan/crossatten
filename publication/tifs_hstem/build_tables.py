@@ -31,7 +31,7 @@ INPUTS = {
     "gul_cost": ("2fe246263f75", "research/s43_gul_federated/evidence/NATIVE_COST_COMPARE.json"),
     "native_cost": ("9a20eb0", "research/s42_lora_baselines/evidence/NATIVE_COST_COMPARE.json"),
 }
-CORE_METHODS = (("h0", "HStem"), ("ce", "Shen CE"), ("dann", "Shen DANN"))
+CORE_METHODS = (("h0", "HStem"), ("ce", "Shen-CE"), ("dann", "Shen-DANN"))
 ADAPTED_METHODS = (("fan", "FAN"), ("ib", "IB-RFF"), ("ask", "ASKNet"))
 METHODS = CORE_METHODS + ADAPTED_METHODS
 STRUCTURE = (("P0", "Patch-Lite", 266, 2), ("LP", "Long-Patch", 350, 2), ("H0", "HStem", 350, 5))
@@ -178,13 +178,38 @@ def generate():
         external(inputs["external"], CORE_METHODS, ma=inputs["ma"]["methods"]["ma"]))
     result["external_adaptations.tex"] = table("lrrrrrr", external_headers,
         external(inputs["external"], ADAPTED_METHODS, gul=gul_data))
+    # Journal presentation: all seven external configurations are visible.
+    indexed = {(r['method'], r['view']): r for r in inputs['external']['summary']}
+    labels = [('gul','Gul Federated'),('ask','ASKNet'),('fan','FAN'),('ib','IB-RFF'),
+              ('ce','Shen-CE'),('dann','Shen-DANN'),('ma','Spec+Siamese'),('h0','HStem (Ours)')]
+    lines = [r'% Frozen evidence values; only presentation is changed.',r'\begin{tabular}{lrrrrrr}',r'\toprule',
+             r'& \multicolumn{3}{c}{Native} & \multicolumn{3}{c}{Strict-IB}\\',r'\cmidrule(lr){2-4}\cmidrule(lr){5-7}',
+             r'Method & Acc. $\pm$ SD & macro-F1 & Worst-RX & Acc. $\pm$ SD & macro-F1 & Worst-RX\\\midrule']
+    for i,(key,label) in enumerate(labels):
+        if i in (4,7):lines.append(r'\midrule')
+        cells=[label]
+        for view in ('native','strict_ib'):
+            row=(gul_data if key=='gul' else inputs['ma']['methods']['ma']) if view=='native' and key in ('gul','ma') else indexed.get((key,view))
+            if not row or row.get('status')=='DEFERRED_BY_USER_BUDGET':cells.extend(['--']*3);continue
+            acc,sd,f1,worst=[100*row[k] for k in ('acc','fit_sd','macro_f1','worst_rx_acc')]
+            cells += [rf'$\mathbf{{{acc:.3f}}}\pm{sd:.3f}$' if key=='h0' else rf'${acc:.3f}\pm{sd:.3f}$',
+                      rf'\textbf{{{f1:.3f}}}' if key=='h0' else f'{f1:.3f}',rf'\textbf{{{worst:.3f}}}' if key=='h0' else f'{worst:.3f}']
+        lines.append(' & '.join(cells)+r'\\')
+    result['external.tex']='\n'.join(lines+[r'\bottomrule',r'\end{tabular}'])+'\n'
+    adaptation_rows=[]
+    for row in external(inputs['external'],ADAPTED_METHODS,gul=gul_data):
+        adaptation_rows.append([row[i].replace('Deferred','--') for i in (0,1,3,5,2,4,6)])
+    headings=lines[3:6]
+    result['external_adaptations.tex']='\n'.join([r'% Generated from the submission evidence ledger.',r'\begin{tabular}{lrrrrrr}',r'\toprule',
+        *headings,*[' & '.join(row)+r'\\' for row in adaptation_rows],r'\bottomrule',r'\end{tabular}'])+'\n'
     result["long_patch.tex"] = table(
-        "lrrrrrr", ["Tokenizer", "Params", "Support", "BN", r"Acc. $\pm$ fit SD", "F1", "Worst RX"],
+        "lrrrrrr", ["Tokenizer", "Params", "Support", "BN layers", r"Acc. $\pm$ SD", "macro-F1", "Worst-RX"],
         structure(inputs["structure"], inputs["structure_cost"]))
     result["paired_accuracy.tex"] = table(
         "lrr", ["Contrast", "Mean (pp)", "95\\% interval (pp)"], paired_rows(inputs))
     result["paired_gul.tex"] = table(
         "lrr", ["Contrast", "Mean (pp)", "95\\% interval (pp)"], gul_paired_rows(gul_report))
+    result['paired_gul.tex']=result['paired_gul.tex'].replace(r'\begin{tabular}{lrr}',r'\begin{tabularx}{\columnwidth}{@{}Xrr@{}}').replace(r'\end{tabular}',r'\end{tabularx}')
     cost_headers = ["Method", "Parameters", "B1 (ms)", "B128 (ms)", "B128 packets/s"]
     native = {r["method"]: r for r in inputs["external_cost"]["rows"] if r["view"] == "native"}
     result["costs.tex"] = table("lrrrr", cost_headers, [
@@ -199,6 +224,7 @@ def generate():
         timing(name, structure_cost[key], structure_cost[key]["params"])
         for key, name, _, _ in STRUCTURE
     ])
+    result['structure_timing.tex']=result['structure_timing.tex'].replace('Parameters','Params').replace('B128 packets/s','B128 pkt/s')
     native_cost_headers = ["Method", r"Acc. (\%)", "Parameters", "B1 (ms)", "B128 (ms)",
                            "B128 pkt/s", "B1/B128 MiB"]
     historical = native_cost_rows(inputs["native_cost"], inputs["external"], inputs["ma"])
@@ -209,7 +235,7 @@ def generate():
     result["native_cost.tex"] = table("lrrrrrr", native_cost_headers, session)
     result["wisig.tex"] = table("lrr", ["Endpoint", "Diff.", "95\\% interval"], stress_rows(inputs["stress"]))
     arms = {x["arm"]: x for x in inputs["factorial"]["A"]["dev_summary"]}
-    result["bn_gelu.tex"] = table("ccrr", ["BN", "GELU", "Acc.", "Macro-F1"], [
+    result["bn_gelu.tex"] = table("ccrr", ["BN", "GELU", "Acc.", "macro-F1"], [
         [bn, gelu, f'{arms[key]["accuracy_pct"]:.3f}', f'{arms[key]["macro_f1_pct"]:.3f}']
         for key, bn, gelu in (("H0", "Yes", "Yes"), ("LA", "Yes", "No"),
                               ("H2", "No", "Yes"), ("H2_LA", "No", "No"))

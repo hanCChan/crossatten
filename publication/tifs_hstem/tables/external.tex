@@ -1,10 +1,18 @@
-% Generated from the submission evidence ledger.
+% Frozen evidence values; only presentation is changed.
 \begin{tabular}{lrrrrrr}
-\toprule Method & Native Acc. & Strict-IB Acc. & Native F1 & Strict F1 & Native Worst & Strict Worst\\
+\toprule
+& \multicolumn{3}{c}{Native} & \multicolumn{3}{c}{Strict-IB}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Acc. $\pm$ SD & macro-F1 & Worst-RX & Acc. $\pm$ SD & macro-F1 & Worst-RX\\\midrule
+Gul Federated & $42.725\pm3.798$ & 37.311 & 33.883 & -- & -- & --\\
+ASKNet & $65.092\pm31.936$ & 62.995 & 58.900 & -- & -- & --\\
+FAN & $72.555\pm2.683$ & 71.309 & 62.250 & $75.827\pm2.351$ & 75.136 & 71.783\\
+IB-RFF & $73.533\pm2.873$ & 72.427 & 63.450 & $79.810\pm2.731$ & 79.291 & 75.683\\
 \midrule
-HStem & 97.333 $\pm$ 0.551 & 97.333 $\pm$ 0.551 & 97.325 & 97.325 & 93.683 & 93.683\\
-Spec+Siamese & 95.890 $\pm$ 1.152 & -- & 95.690 & -- & 91.517 & --\\
-Shen CE & 93.535 $\pm$ 1.011 & 94.702 $\pm$ 3.111 & 93.347 & 94.283 & 85.817 & 72.150\\
-Shen DANN & 94.208 $\pm$ 1.028 & 94.632 $\pm$ 3.064 & 94.047 & 94.258 & 88.417 & 72.900\\
+Shen-CE & $93.535\pm1.011$ & 93.347 & 85.817 & $94.702\pm3.111$ & 94.283 & 72.150\\
+Shen-DANN & $94.208\pm1.028$ & 94.047 & 88.417 & $94.632\pm3.064$ & 94.258 & 72.900\\
+Spec+Siamese & $95.890\pm1.152$ & 95.690 & 91.517 & -- & -- & --\\
+\midrule
+HStem (Ours) & $\mathbf{97.333}\pm0.551$ & \textbf{97.325} & \textbf{93.683} & $\mathbf{97.333}\pm0.551$ & \textbf{97.325} & \textbf{93.683}\\
 \bottomrule
 \end{tabular}

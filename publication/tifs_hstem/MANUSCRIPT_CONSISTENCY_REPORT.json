@@ -1,0 +1,93 @@
+{
+  "main_pdf_sha256": "5ea03db75f00a5ebd4f3ebb00672868099ef68dda84ef4afffbfe96550377f40",
+  "supplement_pdf_sha256": "1f782997d0ac03199fb5311326669eb3a47b125707877c52e7a98a4126c25709",
+  "abstract_words": 194,
+  "pdf_checks": {
+    "main": {
+      "pages": 13,
+      "fonts_embedded": true,
+      "type3_fonts": 0,
+      "raster_images": 0,
+      "actual_glyph_margins_pt": {
+        "left": 71.97589111328125,
+        "right": 71.988037109375,
+        "top": 78.6661605834961,
+        "bottom": 71.6134033203125
+      }
+    },
+    "supplement": {
+      "pages": 6,
+      "fonts_embedded": true,
+      "type3_fonts": 0,
+      "raster_images": 0,
+      "actual_glyph_margins_pt": {
+        "left": 71.99998474121094,
+        "right": 71.97821044921875,
+        "top": 78.6661605834961,
+        "bottom": 73.19293212890625
+      }
+    }
+  },
+  "equations": 29,
+  "support_reference": 14,
+  "center_reference": 15,
+  "external_table_rows": [
+    {
+      "method": "Gul Federated",
+      "numeric_cells_verified": 4
+    },
+    {
+      "method": "ASKNet",
+      "numeric_cells_verified": 4
+    },
+    {
+      "method": "FAN",
+      "numeric_cells_verified": 8
+    },
+    {
+      "method": "IB-RFF",
+      "numeric_cells_verified": 8
+    },
+    {
+      "method": "Shen-CE",
+      "numeric_cells_verified": 8
+    },
+    {
+      "method": "Shen-DANN",
+      "numeric_cells_verified": 8
+    },
+    {
+      "method": "Spec+Siamese",
+      "numeric_cells_verified": 4
+    },
+    {
+      "method": "HStem (Ours)",
+      "numeric_cells_verified": 8
+    }
+  ],
+  "reference_count": 33,
+  "public_references_verified": 32,
+  "author_metadata_complete": false,
+  "oob_current_submission_status_confirmed": false,
+  "frozen_data_byte_identical": {
+    "figure_data/confusion_error_changes.csv": true,
+    "figure_data/confusion_native.json": true,
+    "figure_data/confusion_native_cells.csv": true,
+    "figure_data/confusion_native_per_rx.csv": true,
+    "figure_data/FIGURE_DATA_PROVENANCE.json": true,
+    "figure_data/frozen_plot_inputs.json": true,
+    "figure_data/pca_hstem_f0_s201.json": true,
+    "figure_data/pca_packets_f0_s201.csv": true,
+    "figure_data/pca_packets_provenance.json": true,
+    "figure_data/software_versions.json": true
+  },
+  "new_training": 0,
+  "new_inference": 0,
+  "new_iq_reads": 0,
+  "ready_for_advisor_review": true,
+  "ready_for_formal_submission": false,
+  "missing_information": [
+    "Confirmed HStem authors/order, affiliations, corresponding email, funding",
+    "Current publication/submission status of the supplied OOB manuscript"
+  ]
+}

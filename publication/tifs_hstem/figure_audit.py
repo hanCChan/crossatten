@@ -23,6 +23,10 @@ def check_figure(file,expected_width_in=None):
                 editable_svg_text_elements=len(texts),source_text_sizes_pt=sizes)
 
 def main():
+    if (HERE/'output/editorial_audit/baseline.json').exists():
+        from manuscript_editorial_audit import main as editorial_audit
+        editorial_audit()
+        return
     records=[];manifest=json.loads((HERE/'figure_manifest.json').read_text())['figures']
     log=(HERE/'tmp/pdfs/main/main.log').read_text(encoding='utf-8',errors='replace')
     requests={name:float(width)*72/72.27 for name,width in re.findall(r'Package pdftex\.def Info: figures/([^ ]+)\.pdf\s+used.*?Requested size: ([0-9.]+)pt',log,re.S)}

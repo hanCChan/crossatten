@@ -1,10 +1,10 @@
 """Purpose-composed RF system and tokenizer plates, editable SVG + Inkscape PDF."""
 from pathlib import Path
 from xml.sax.saxutils import escape
-import math
+import math,re
 import numpy as np
-from reconstruct_schematics import text as base_text,rect,line,path,circle,group,mathsvg,trace
-from paper_style import INK,GRAY
+from reconstruct_schematics import text as base_text,rect,line,path,circle,group,mathsvg as base_mathsvg,trace
+from paper_style import INK,GRAY,WIDTH,COLUMN
 
 RF='#C7DFF0';HS='#D5E8BD';AT='#F6D2A9';NM='#F6E7AB';PJ='#DDD3ED';PINK='#F1CDD4'
 GREEN='#517937';BLUE='#2877A9';ORANGE='#B66126';RULE='#aeb6bc'
@@ -21,10 +21,16 @@ def block(x,y,w,h,label,fill,sub=None,size=13.5):
     else:p += [text(x+w/2,y+h/2+4.5,label,max(size,13.5))]
     return p
 
+def mathsvg(x,y,expression,size=12):
+    return base_mathsvg(x,y,expression,size*7.1/WIDTH)
+
 def write(file,w,h,title,description,layers):
-    width=7.10 if w==720 else 3.475
+    width=WIDTH if w==720 else COLUMN
     file.parent.mkdir(parents=True,exist_ok=True)
     groups=''.join(f'<g id="layer-{i}" inkscape:groupmode="layer" inkscape:label="{escape(name)}">'+''.join(parts)+'</g>' for i,(name,parts) in enumerate(layers))
+    # Preserve the approved physical type sizes when using SPS one-inch margins.
+    ratio=(7.1/WIDTH) if w==720 else (3.48/COLUMN)
+    groups=re.sub(r'font-size="([0-9.]+)"',lambda m:f'font-size="{float(m[1])*ratio:.5f}"',groups)
     file.write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
       width="{width}in" height="{width*h/w:.8f}in" viewBox="0 0 {w} {h}" font-family="Times New Roman" stroke-linejoin="round" stroke-linecap="round">
       <title>{escape(title)}</title><desc>{escape(description)}</desc><defs>
@@ -152,12 +158,12 @@ def matched(file,data,alternative=False):
     assert rows==[(1,1),(4,7),(14,33),(54,137),(214,553)]
     p=heading(10,15,'(a) Direct long projection',207)+heading(233,15,'(b) Progressive local aggregation',710)
     p += block(15,35,183,23,'32 × 64 tokens',RF)+block(247,35,187,23,'32 × 64 tokens',RF)
-    p += block(15,80,183,28,'Pointwise channel mixing',PJ,'64 → 64 · k = 1')
+    p += block(15,80,183,34,'Pointwise channel mixing',PJ,'64 → 64 · k = 1')
     p += [line(106.5,80,106.5,60,True),rect(15,134,183,54,PJ),text(106.5,149,'Grouped Conv1D · 8 groups',13.5),
-          text(106.5,164,'k = 340 · s = 256 · p = 42',11),mathsvg(106.5,171,r'z_{\rm LP}=W_{\rm LP}h_0+b_{\rm LP}',11),line(106.5,134,106.5,110,True)]
+          text(106.5,164,'k = 340 · s = 256 · p = 42',11),mathsvg(106.5,171,r'z_{\rm LP}=W_{\rm LP}h_0+b_{\rm LP}',11),line(106.5,134,106.5,116,True)]
     for i in range(4):
         yy=164-32*i
-        p += block(247,yy,187,24,f'{i+1}   Conv1D → BN → GELU' if i<3 else '4   Affine Conv1D',HS if i<3 else PJ,size=11.5)
+        p += block(247,yy,187,24,f'Stage {i+1}: Conv1D–BN–GELU' if i<3 else 'Stage 4: Affine Conv1D',HS if i<3 else PJ,size=11.5)
         p += [line(340.5,yy,340.5,yy-6,True)]
     p += block(15,205,695,23,'Shared RF features h₀ · 8,192 × 32',RF)
     p += [path('M220 205 V198 H106.5 V190',arrow=True),path('M220 198 H340.5 V190',arrow=True)]
@@ -182,7 +188,7 @@ def matched(file,data,alternative=False):
         if token==0:p += [rect(xx(-47.5),yy,47*.81,12,'url(#padding)',INK,.5)]
         p += [rect(xx(208.5),yy,94*.81,12,'none',ORANGE,1.2)]
     p += [line(xx(-.5),294,xx(-.5),343,stroke=GRAY,sw=.6,dash='3 2'),text(xx(255.5),294,'94 shared positions',11,color=ORANGE)]
-    for v in (-47,0,127.5,209,302,383.5,558):p.append(text(xx(v),349,f'{v:g}',12))
+    for v in (-47,0,127.5,209,302,383.5,558):p.append(text(xx(v),349,f'{v:g}'.replace('-','−'),12))
     p += [text(678,308,'Support 350',11,'end'),text(678,330,'Stride 256',11,'end'),
           text(360,370,'BN frozen; five-view coordinates. First center 127.5. Hatching marks padding.',12)]
     write(file,720,379,'Direct versus hierarchical RF token formation at matched support',
