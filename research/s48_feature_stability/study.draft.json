@@ -1,0 +1,96 @@
+{
+  "status": "DESIGN_ONLY_NOT_EXECUTED",
+  "client_date": "2026-12-01",
+  "author_confirmed": false,
+  "formal_fits": 0,
+  "real_model_diagnostics_executed": false,
+  "models": [
+    "HStem-MHA",
+    "Long-Patch-MHA",
+    "CM-LP-FR after S46-C"
+  ],
+  "source_fold_ids": [
+    0,
+    1
+  ],
+  "seed_labels": [
+    201,
+    202,
+    203
+  ],
+  "packet_selection": "first5 packet IDs of each original last40 source-validation TX/RX cell",
+  "packets_per_fold_per_seed": 250,
+  "common_interfaces": [
+    "tokens32x64",
+    "preMHA32x64",
+    "prepool32x64",
+    "pooled64"
+  ],
+  "internal_hstem_layers": "within-model exploratory only",
+  "phase": "source research design; no independent confirmation claim",
+  "primary_families": [
+    "CFO",
+    "timing with same-content control"
+  ],
+  "cfo_hz": [
+    0,
+    -100,
+    100,
+    -500,
+    500,
+    -1000,
+    1000,
+    -4000,
+    4000
+  ],
+  "timing_samples": [
+    0,
+    -1,
+    1,
+    -4,
+    4,
+    -9,
+    9
+  ],
+  "phase_radians": [
+    0,
+    -0.39269908169872414,
+    0.39269908169872414,
+    -0.7853981633974483,
+    0.7853981633974483,
+    -1.5707963267948966,
+    1.5707963267948966
+  ],
+  "iq_image_ratios": [
+    0,
+    0.03,
+    0.06,
+    0.1
+  ],
+  "fir_echo_ratios": [
+    0,
+    0.1,
+    0.2
+  ],
+  "fir_delay_samples": 8,
+  "metrics": [
+    "D",
+    "B_clean",
+    "B_perturbed",
+    "R=D/B_clean",
+    "W_clean",
+    "W_perturbed",
+    "effective_rank",
+    "feature_norm",
+    "accuracy_drop_pp",
+    "macroF1_drop_pp"
+  ],
+  "feature_basis": "Within each model/layer; no independent PCA coordinate-distance comparison",
+  "transform_location": "raw IQ before complete frozen model preprocessing",
+  "real_run_prerequisites": [
+    "Seal checkpoint SHA and eligible packet IDs",
+    "Source-only permission check",
+    "Author-confirmed fixed config",
+    "All failures retained"
+  ]
+}

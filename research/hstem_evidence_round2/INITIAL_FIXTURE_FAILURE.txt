@@ -1,0 +1,16 @@
+Transcribed from the first synthetic-gate tool result on 2026-12-01.
+No scientific data or model training was involved.
+
+Traceback (most recent call last):
+  File "research/s45b_physics_protocol/synthetic_gate.py", line 64, in <module>
+    if __name__=='__main__':main()
+  File "research/s45b_physics_protocol/synthetic_gate.py", line 37, in main
+    fixed=joint_estimate(x[:14*1024],1024,1e6,125000)
+  File "research/s45b_physics_protocol/physics.py", line 48, in joint_estimate
+    if len(x)<13*length:raise ValueError('A complete guarded preamble/SFD context is required')
+ValueError: A complete guarded preamble/SFD context is required
+
+Resolution: a BW250k/SF7 analytic frame had only 14*512 samples, shorter than
+the fixed detector's observation context. Explicitly zero-extend that synthetic
+observation to 14*1024 before the deliberately wrong-format check. No estimator,
+quality threshold, real packet, or training recipe was changed to fix the fixture.

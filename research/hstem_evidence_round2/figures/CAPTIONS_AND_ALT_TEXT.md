@@ -1,0 +1,5 @@
+# Audit figures
+
+S45B_physics_audit: Four panels show the phase-only CFO ambiguity versus the joint known-truth estimate, fixed quality-check pass/reject counts at each SNR, the 75 RX1 source total-CFO diagnostics, and their TrueIB energy retention. Every source window and rejected engineering case is retained. Three source windows per TX are repeated observations within one acquisition, not independent receivers or sessions. No classifier accuracy is displayed. The CSV and JSON files in the provenance manifest provide the data alternative.
+
+S46B_support_audit: Gradient support measured at token index 1 on the shared CNN input view grid spans 350 positions for both models, but CM-LP-FR activates only 340 because a ten-position middle gap remains. The table records exact parameter/MAC accounting and ranks of features from identical synthetic inputs. This is not an end-to-end raw-IQ locality claim, trained-feature result, or capacity-equivalence proof. All values are supported by S46B_ENGINEERING_GATE.json.

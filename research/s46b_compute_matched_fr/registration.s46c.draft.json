@@ -1,0 +1,42 @@
+{
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "client_date": "2026-12-01",
+  "author_confirmed": false,
+  "stage": "S46-C proposed after S46-B",
+  "supersedes_untrained_candidate": {
+    "path": "research/s46_compute_matched/registration.draft.json",
+    "sha256": "41508fd26956374bc36d57491833debdef3d9c41c5fb511c10d42a7c8d91063f",
+    "history_preserved": true
+  },
+  "candidate": "CM-LP-FR",
+  "unique_new_architectures": 1,
+  "model_code": "research/s46b_compute_matched_fr/cm_lp_fr.py",
+  "model_code_sha256": "886862e1a07e3637344f71377630910282fa2e5d6838d5c9dcfe6a5364159271",
+  "engineering_gate_pass": true,
+  "fresh_process_cuda_resume_pass": true,
+  "nominal_support": 350,
+  "active_cnn_input_positions": 340,
+  "omitted_cnn_input_positions": 10,
+  "folds": [
+    0,
+    1
+  ],
+  "seed_labels": [
+    201,
+    202,
+    203
+  ],
+  "max_new_fits": 6,
+  "max_updates": 150000,
+  "primary_contrast": "HStem minus CM-LP-FR",
+  "historical_dense_lp_anchor_retained": true,
+  "proposed_thresholds": {
+    "mean_pp_at_least": 0.5,
+    "both_fold_means_positive": true,
+    "positive_fit_pairs_at_least": 5,
+    "conditional_rx_ci_lower_above_zero": true
+  },
+  "threshold_author_confirmation_pending": true,
+  "decision": "GO_FOR_AUTHOR_PROTOCOL_FREEZE_ONLY",
+  "formal_training_authorized": false
+}

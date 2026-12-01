@@ -1,0 +1,59 @@
+{
+  "stage": "S45-B",
+  "client_date": "2026-12-01",
+  "run_id": "s45b_source_v1",
+  "source_windows": 75,
+  "complex_samples_decoded": 1094400,
+  "source_bytes_read": 8755200,
+  "receiver": "RX1",
+  "time_block_seconds": [
+    0,
+    10
+  ],
+  "target_iq_reads": 0,
+  "rx2_iq_reads": 0,
+  "hdf_opens": 0,
+  "scientific_classifier_inference": 0,
+  "formal_fits": 0,
+  "permission_test": {
+    "denials_before_open": 4,
+    "hdf_files_opened": 0,
+    "real_files_opened_in_permission_test": 0
+  },
+  "physical_shape_pass": 75,
+  "diagnostic_consistency_pass": 75,
+  "real_cfo_ground_truth": false,
+  "joint_cfo_range_hz": [
+    -3921.5079038148438,
+    -1717.65718295836
+  ],
+  "timing_estimate_range_samples": [
+    1.4270547123365402,
+    7.593756451173783
+  ],
+  "modulo_consistency_hz": {
+    "median": 0.7117810385448138,
+    "maximum": 2.4241015891793722
+  },
+  "trueib_energy_fraction": {
+    "minimum": 0.9861352864743719,
+    "median": 0.9874303442597989,
+    "maximum": 0.990723465399885
+  },
+  "adopted_preprocessing_change": "NONE",
+  "classifier_cfo_compensation": "NONE",
+  "event_identity_gate": false,
+  "s47_recommendation": "MODIFY_PROTOCOL_BEFORE_FREEZE_NOT_A_NEW_TRAINING_AUTHORIZATION",
+  "unresolved": [
+    "Source CFO/STO consistency is not calibrated real-data ground truth or a full validated decoder.",
+    "Target-free event IDs/hardware timestamps needed to bound whole-packet clock ambiguity.",
+    "RX2 source-time physical audit and finalized common-band baseline policy not completed this round."
+  ],
+  "access_log_sha256": "12b24a2fbe717472dce80270093e0c3c2f6eb2ecaeec1446a553d2e0f182540a",
+  "code_sha256": {
+    "physics.py": "f50d17a2cc9ff6920087baae714cc76ae16cab5dd703aa02979225dcd016ab38",
+    "source_audit.py": "f9309174bc1c21a707480779fad783b6903aa9acc395af1c6df6171f38425cd4",
+    "synthetic_gate.py": "62e63f5296a5aef78ace9ba94f338b3097d1946497f92602df77ddc4250a0a7d"
+  },
+  "access_policy_sha256": "7b2cee2968533bf4f77f2657891043dae0d691595ec2ffa20e401188de22ad07"
+}

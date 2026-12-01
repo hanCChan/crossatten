@@ -1,0 +1,206 @@
+{
+  "stage": "S45-B",
+  "client_date": "2026-12-01",
+  "cases": 630,
+  "seed": 450201,
+  "source_iq_reads": 0,
+  "target_iq_reads": 0,
+  "formal_fits": 0,
+  "grid": {
+    "cfo_hz": [
+      -4000.0,
+      -1126.0625,
+      -149.5,
+      0.0,
+      149.5,
+      1126.0625,
+      4000.0
+    ],
+    "timing_samples": [
+      -32.0,
+      -8.0,
+      0.0,
+      8.0,
+      32.0
+    ],
+    "snr_db": [
+      "noiseless",
+      40,
+      20,
+      10,
+      0,
+      -10
+    ],
+    "repetitions": 3
+  },
+  "grid_basis": "Fixed engineering stress grid covering multiple CFO aliases; not a fitted target range",
+  "estimator": "up/down coarse CFO plus chirp-lag fractional CFO; fixed 30 Hz modulo-consistency quality check",
+  "summaries": [
+    {
+      "snr_db": "noiseless",
+      "cases": 105,
+      "accepted": 105,
+      "all_case_cfo_mae_hz": 0.14616467162066737,
+      "all_case_timing_mae_samples": 0.0008681952137300085,
+      "accepted_max_cfo_error_hz": 0.5323835289163981,
+      "accepted_max_timing_error_samples": 0.0035318970868587485
+    },
+    {
+      "snr_db": 40,
+      "cases": 105,
+      "accepted": 105,
+      "all_case_cfo_mae_hz": 0.14945959327483657,
+      "all_case_timing_mae_samples": 0.0010346235862448297,
+      "accepted_max_cfo_error_hz": 0.5416496343254948,
+      "accepted_max_timing_error_samples": 0.004947925935983477
+    },
+    {
+      "snr_db": 20,
+      "cases": 105,
+      "accepted": 105,
+      "all_case_cfo_mae_hz": 0.1830927756979581,
+      "all_case_timing_mae_samples": 0.003538065092910992,
+      "accepted_max_cfo_error_hz": 0.6477197570870885,
+      "accepted_max_timing_error_samples": 0.012803165858745302
+    },
+    {
+      "snr_db": 10,
+      "cases": 105,
+      "accepted": 105,
+      "all_case_cfo_mae_hz": 0.27334506441650225,
+      "all_case_timing_mae_samples": 0.011499478181850294,
+      "accepted_max_cfo_error_hz": 0.9766786310987641,
+      "accepted_max_timing_error_samples": 0.03337238231563511
+    },
+    {
+      "snr_db": 0,
+      "cases": 105,
+      "accepted": 0,
+      "all_case_cfo_mae_hz": 1.2945354862565552,
+      "all_case_timing_mae_samples": 0.03339935016564521,
+      "accepted_max_cfo_error_hz": null,
+      "accepted_max_timing_error_samples": null
+    },
+    {
+      "snr_db": -10,
+      "cases": 105,
+      "accepted": 0,
+      "all_case_cfo_mae_hz": 12.146642318412406,
+      "all_case_timing_mae_samples": 0.10911249919788839,
+      "accepted_max_cfo_error_hz": null,
+      "accepted_max_timing_error_samples": null
+    }
+  ],
+  "format_checks": [
+    {
+      "actual_bw_hz": 62500,
+      "actual_sf": 7,
+      "actual_chirp_samples": 2048,
+      "fixed_detector_shape_accepts": false,
+      "fixed_detector_coherence": 1.58366308665204e-16,
+      "fixed_detector_tone_min": 0.014583759719526124,
+      "retained_by_125k_trueib": 0.9998059353144018
+    },
+    {
+      "actual_bw_hz": 62500,
+      "actual_sf": 8,
+      "actual_chirp_samples": 4096,
+      "fixed_detector_shape_accepts": false,
+      "fixed_detector_coherence": 1.296085990950352e-16,
+      "fixed_detector_tone_min": 0.012562268122403476,
+      "retained_by_125k_trueib": 0.9999022703591343
+    },
+    {
+      "actual_bw_hz": 62500,
+      "actual_sf": 9,
+      "actual_chirp_samples": 8192,
+      "fixed_detector_shape_accepts": false,
+      "fixed_detector_coherence": 3.213273163625529e-17,
+      "fixed_detector_tone_min": 0.011643998393574665,
+      "retained_by_125k_trueib": 0.9999509604357306
+    },
+    {
+      "actual_bw_hz": 125000,
+      "actual_sf": 7,
+      "actual_chirp_samples": 1024,
+      "fixed_detector_shape_accepts": true,
+      "fixed_detector_coherence": 0.9999999999999997,
+      "fixed_detector_tone_min": 1.0,
+      "retained_by_125k_trueib": 0.9845222194178407
+    },
+    {
+      "actual_bw_hz": 125000,
+      "actual_sf": 8,
+      "actual_chirp_samples": 2048,
+      "fixed_detector_shape_accepts": false,
+      "fixed_detector_coherence": 2.2439333420341183e-16,
+      "fixed_detector_tone_min": 0.022209505200985035,
+      "retained_by_125k_trueib": 0.9882896109623814
+    },
+    {
+      "actual_bw_hz": 125000,
+      "actual_sf": 9,
+      "actual_chirp_samples": 4096,
+      "fixed_detector_shape_accepts": false,
+      "fixed_detector_coherence": 1.5124737318379947e-16,
+      "fixed_detector_tone_min": 0.014583759719526168,
+      "retained_by_125k_trueib": 0.9913030208123267
+    },
+    {
+      "actual_bw_hz": 250000,
+      "actual_sf": 7,
+      "actual_chirp_samples": 512,
+      "fixed_detector_shape_accepts": false,
+      "fixed_detector_coherence": 0.45126517228437385,
+      "fixed_detector_tone_min": 0.0,
+      "retained_by_125k_trueib": 0.5095348255750736
+    },
+    {
+      "actual_bw_hz": 250000,
+      "actual_sf": 8,
+      "actual_chirp_samples": 1024,
+      "fixed_detector_shape_accepts": false,
+      "fixed_detector_coherence": 0.9999999999999994,
+      "fixed_detector_tone_min": 0.010949640792248845,
+      "retained_by_125k_trueib": 0.5047790265555843
+    },
+    {
+      "actual_bw_hz": 250000,
+      "actual_sf": 9,
+      "actual_chirp_samples": 2048,
+      "fixed_detector_shape_accepts": false,
+      "fixed_detector_coherence": 5.044172329284143e-16,
+      "fixed_detector_tone_min": 1.0,
+      "retained_by_125k_trueib": 0.5023907087901894
+    }
+  ],
+  "high_snr_gate_pass": true,
+  "high_snr_thresholds": {
+    "snr_at_least_db": 20,
+    "max_cfo_error_hz": 30,
+    "max_timing_error_samples": 0.5,
+    "required_coverage": 1.0
+  },
+  "high_snr_observed": {
+    "accepted": 315,
+    "total": 315,
+    "max_cfo_error_hz": 0.6477197570870885,
+    "max_timing_error_samples": 0.012803165858745302
+  },
+  "tx_frequency_removal_example": {
+    "tx_frequency_separation_hz": 500,
+    "normalized_waveform_distance_before": 1.3061153008810464,
+    "after_oracle_total_cfo_compensation": 1.2425628399608666e-16,
+    "interpretation": "Oracle total-CFO removal deletes this synthetic TX-associated cue; no neural model or accuracy result"
+  },
+  "physical_default": "No CFO compensation is added to classification",
+  "unsupported": [
+    "Unknown SFD format, SFO, multipath, impulsive noise, clipping, collisions, packet decoding/CRC, real CFO ground truth"
+  ],
+  "code_sha256": {
+    "physics.py": "f50d17a2cc9ff6920087baae714cc76ae16cab5dd703aa02979225dcd016ab38",
+    "source_audit.py": "f9309174bc1c21a707480779fad783b6903aa9acc395af1c6df6171f38425cd4",
+    "synthetic_gate.py": "62e63f5296a5aef78ace9ba94f338b3097d1946497f92602df77ddc4250a0a7d"
+  },
+  "elapsed_seconds": 4.044
+}

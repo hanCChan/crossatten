@@ -1,0 +1,854 @@
+{
+  "stage": "S46-B",
+  "client_date": "2026-12-01",
+  "status": "ENGINEERING_PASS_CANDIDATE_FOR_AUTHOR_REVIEW_NOT_TRAINING_AUTHORIZATION",
+  "candidate": "CM-LP-FR",
+  "unique_architectures_tested": 1,
+  "checks": [
+    {
+      "fold": 0,
+      "seed_label": 201,
+      "data_seed": 2808879044,
+      "whole_model_parameters": 134190,
+      "tokenizer_parameters": 87108,
+      "parameter_difference_pct": 0.3739995512005434,
+      "tokenizer_conv_macs": 42467328,
+      "conv_mac_difference_pct": 0.0,
+      "conv_layers": [
+        {
+          "layer": "pre.0",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 32,
+          "output_channels": 76,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "pre.3",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 76,
+          "output_channels": 32,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "left",
+          "input_length": 8276,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        },
+        {
+          "layer": "right",
+          "input_length": 8096,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        }
+      ],
+      "shared_initial_sha256": "4e1eea3226e8ee0faf21468bf4616e85dbd50b8cc17bb39ff54ad24e8a02f0b3",
+      "archived_shared_initial_matches": true,
+      "deterministic_rebuild": true,
+      "long_projection_rank": {
+        "rank": 64,
+        "shape": [
+          64,
+          10880
+        ],
+        "smallest_singular_value": 0.7598302948308308,
+        "condition_number": 1.1432495295211278,
+        "scope": "Initialized long-spatial projection; not learned feature rank or whole-network capacity equality."
+      },
+      "synthetic_token_feature_rank": 64,
+      "synthetic_hstem_token_feature_rank": 64,
+      "cnn_output_support": {
+        "token_index": 1,
+        "active_positions": 320,
+        "span": 340,
+        "ranges_inclusive": [
+          [
+            214,
+            373
+          ],
+          [
+            394,
+            553
+          ]
+        ],
+        "scope": "Shared-CNN output index grid with frozen BN"
+      },
+      "cnn_input_support": {
+        "token_index": 1,
+        "active_positions": 340,
+        "span": 350,
+        "ranges_inclusive": [
+          [
+            209,
+            378
+          ],
+          [
+            389,
+            558
+          ]
+        ],
+        "scope": "Shared-CNN input RF-view index grid with frozen BN"
+      },
+      "hstem_cnn_input_support": {
+        "token_index": 1,
+        "active_positions": 350,
+        "span": 350,
+        "ranges_inclusive": [
+          [
+            209,
+            558
+          ]
+        ],
+        "scope": "Shared-CNN input RF-view index grid with frozen BN"
+      },
+      "recovery": {
+        "device": "cuda",
+        "input_shape": [
+          2,
+          2,
+          8192
+        ],
+        "logits_shape": [
+          2,
+          10
+        ],
+        "checkpoint_sha256": "7f4441b5f4153fe571d5a539508d4351dfed58afbbba8710551d88d22d1190f4",
+        "checkpoint_bytes": 1675079,
+        "completed_step_restored": 1,
+        "logits_exact": true,
+        "loss_exact": true,
+        "model_and_bn_buffers_exact": true,
+        "optimizer_state_exact": true,
+        "python_numpy_cpu_cuda_order_noise_streams_exact": true,
+        "synthetic_optimizer_updates": 3,
+        "scope": "Fresh model/optimizer/generator objects and disk checkpoint in same process; no OS crash/reboot claim"
+      }
+    },
+    {
+      "fold": 0,
+      "seed_label": 202,
+      "data_seed": 2602222937,
+      "whole_model_parameters": 134190,
+      "tokenizer_parameters": 87108,
+      "parameter_difference_pct": 0.3739995512005434,
+      "tokenizer_conv_macs": 42467328,
+      "conv_mac_difference_pct": 0.0,
+      "conv_layers": [
+        {
+          "layer": "pre.0",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 32,
+          "output_channels": 76,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "pre.3",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 76,
+          "output_channels": 32,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "left",
+          "input_length": 8276,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        },
+        {
+          "layer": "right",
+          "input_length": 8096,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        }
+      ],
+      "shared_initial_sha256": "55e516de0dc2f2011831e2a23c7379122236ff9ae136aa8e66e1f57d00a6bcf3",
+      "archived_shared_initial_matches": true,
+      "deterministic_rebuild": true,
+      "long_projection_rank": {
+        "rank": 64,
+        "shape": [
+          64,
+          10880
+        ],
+        "smallest_singular_value": 0.751177365406284,
+        "condition_number": 1.164121782205781,
+        "scope": "Initialized long-spatial projection; not learned feature rank or whole-network capacity equality."
+      },
+      "synthetic_token_feature_rank": 64,
+      "synthetic_hstem_token_feature_rank": 64,
+      "cnn_output_support": {
+        "token_index": 1,
+        "active_positions": 320,
+        "span": 340,
+        "ranges_inclusive": [
+          [
+            214,
+            373
+          ],
+          [
+            394,
+            553
+          ]
+        ],
+        "scope": "Shared-CNN output index grid with frozen BN"
+      },
+      "cnn_input_support": {
+        "token_index": 1,
+        "active_positions": 340,
+        "span": 350,
+        "ranges_inclusive": [
+          [
+            209,
+            378
+          ],
+          [
+            389,
+            558
+          ]
+        ],
+        "scope": "Shared-CNN input RF-view index grid with frozen BN"
+      },
+      "hstem_cnn_input_support": {
+        "token_index": 1,
+        "active_positions": 350,
+        "span": 350,
+        "ranges_inclusive": [
+          [
+            209,
+            558
+          ]
+        ],
+        "scope": "Shared-CNN input RF-view index grid with frozen BN"
+      },
+      "recovery": {
+        "device": "cuda",
+        "input_shape": [
+          2,
+          2,
+          8192
+        ],
+        "logits_shape": [
+          2,
+          10
+        ],
+        "checkpoint_sha256": "2abec0ea0b54985adefe94b649890f9b9fcd6b564a542dfe59a167aeed47679d",
+        "checkpoint_bytes": 1675015,
+        "completed_step_restored": 1,
+        "logits_exact": true,
+        "loss_exact": true,
+        "model_and_bn_buffers_exact": true,
+        "optimizer_state_exact": true,
+        "python_numpy_cpu_cuda_order_noise_streams_exact": true,
+        "synthetic_optimizer_updates": 3,
+        "scope": "Fresh model/optimizer/generator objects and disk checkpoint in same process; no OS crash/reboot claim"
+      }
+    },
+    {
+      "fold": 0,
+      "seed_label": 203,
+      "data_seed": 1569434962,
+      "whole_model_parameters": 134190,
+      "tokenizer_parameters": 87108,
+      "parameter_difference_pct": 0.3739995512005434,
+      "tokenizer_conv_macs": 42467328,
+      "conv_mac_difference_pct": 0.0,
+      "conv_layers": [
+        {
+          "layer": "pre.0",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 32,
+          "output_channels": 76,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "pre.3",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 76,
+          "output_channels": 32,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "left",
+          "input_length": 8276,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        },
+        {
+          "layer": "right",
+          "input_length": 8096,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        }
+      ],
+      "shared_initial_sha256": "6f421cd95fa04537eab871d46d2645f68bcfc65c7ebabe7bc7ca13cdd464074e",
+      "archived_shared_initial_matches": true,
+      "deterministic_rebuild": true,
+      "long_projection_rank": {
+        "rank": 64,
+        "shape": [
+          64,
+          10880
+        ],
+        "smallest_singular_value": 0.7523140626747126,
+        "condition_number": 1.1724216684187154,
+        "scope": "Initialized long-spatial projection; not learned feature rank or whole-network capacity equality."
+      },
+      "synthetic_token_feature_rank": 64,
+      "synthetic_hstem_token_feature_rank": 64,
+      "cnn_output_support": {
+        "token_index": 1,
+        "active_positions": 320,
+        "span": 340,
+        "ranges_inclusive": [
+          [
+            214,
+            373
+          ],
+          [
+            394,
+            553
+          ]
+        ],
+        "scope": "Shared-CNN output index grid with frozen BN"
+      },
+      "cnn_input_support": {
+        "token_index": 1,
+        "active_positions": 340,
+        "span": 350,
+        "ranges_inclusive": [
+          [
+            209,
+            378
+          ],
+          [
+            389,
+            558
+          ]
+        ],
+        "scope": "Shared-CNN input RF-view index grid with frozen BN"
+      },
+      "hstem_cnn_input_support": {
+        "token_index": 1,
+        "active_positions": 350,
+        "span": 350,
+        "ranges_inclusive": [
+          [
+            209,
+            558
+          ]
+        ],
+        "scope": "Shared-CNN input RF-view index grid with frozen BN"
+      },
+      "recovery": {
+        "device": "cuda",
+        "input_shape": [
+          2,
+          2,
+          8192
+        ],
+        "logits_shape": [
+          2,
+          10
+        ],
+        "checkpoint_sha256": "0be086bd4ba875ce76b2eca52bb2ba4af790d5fc8e80838d0a3ba1f6c4de72af",
+        "checkpoint_bytes": 1675079,
+        "completed_step_restored": 1,
+        "logits_exact": true,
+        "loss_exact": true,
+        "model_and_bn_buffers_exact": true,
+        "optimizer_state_exact": true,
+        "python_numpy_cpu_cuda_order_noise_streams_exact": true,
+        "synthetic_optimizer_updates": 3,
+        "scope": "Fresh model/optimizer/generator objects and disk checkpoint in same process; no OS crash/reboot claim"
+      }
+    },
+    {
+      "fold": 1,
+      "seed_label": 201,
+      "data_seed": 3016222868,
+      "whole_model_parameters": 134190,
+      "tokenizer_parameters": 87108,
+      "parameter_difference_pct": 0.3739995512005434,
+      "tokenizer_conv_macs": 42467328,
+      "conv_mac_difference_pct": 0.0,
+      "conv_layers": [
+        {
+          "layer": "pre.0",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 32,
+          "output_channels": 76,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "pre.3",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 76,
+          "output_channels": 32,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "left",
+          "input_length": 8276,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        },
+        {
+          "layer": "right",
+          "input_length": 8096,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        }
+      ],
+      "shared_initial_sha256": "5fe39b55bb9ab4fe32b7b9a34b70e1b3702998ab931c1b828317e1e2fe43638b",
+      "archived_shared_initial_matches": true,
+      "deterministic_rebuild": true,
+      "long_projection_rank": {
+        "rank": 64,
+        "shape": [
+          64,
+          10880
+        ],
+        "smallest_singular_value": 0.7486052312994878,
+        "condition_number": 1.1698508947984116,
+        "scope": "Initialized long-spatial projection; not learned feature rank or whole-network capacity equality."
+      },
+      "synthetic_token_feature_rank": 64,
+      "synthetic_hstem_token_feature_rank": 64,
+      "cnn_output_support": {
+        "token_index": 1,
+        "active_positions": 320,
+        "span": 340,
+        "ranges_inclusive": [
+          [
+            214,
+            373
+          ],
+          [
+            394,
+            553
+          ]
+        ],
+        "scope": "Shared-CNN output index grid with frozen BN"
+      },
+      "cnn_input_support": {
+        "token_index": 1,
+        "active_positions": 340,
+        "span": 350,
+        "ranges_inclusive": [
+          [
+            209,
+            378
+          ],
+          [
+            389,
+            558
+          ]
+        ],
+        "scope": "Shared-CNN input RF-view index grid with frozen BN"
+      },
+      "hstem_cnn_input_support": {
+        "token_index": 1,
+        "active_positions": 350,
+        "span": 350,
+        "ranges_inclusive": [
+          [
+            209,
+            558
+          ]
+        ],
+        "scope": "Shared-CNN input RF-view index grid with frozen BN"
+      },
+      "recovery": {
+        "device": "cuda",
+        "input_shape": [
+          2,
+          2,
+          8192
+        ],
+        "logits_shape": [
+          2,
+          10
+        ],
+        "checkpoint_sha256": "b3d95620eddd02c865562569deb7ad219311ffffaca2b43896c625d1ef26bdba",
+        "checkpoint_bytes": 1675079,
+        "completed_step_restored": 1,
+        "logits_exact": true,
+        "loss_exact": true,
+        "model_and_bn_buffers_exact": true,
+        "optimizer_state_exact": true,
+        "python_numpy_cpu_cuda_order_noise_streams_exact": true,
+        "synthetic_optimizer_updates": 3,
+        "scope": "Fresh model/optimizer/generator objects and disk checkpoint in same process; no OS crash/reboot claim"
+      }
+    },
+    {
+      "fold": 1,
+      "seed_label": 202,
+      "data_seed": 3680940992,
+      "whole_model_parameters": 134190,
+      "tokenizer_parameters": 87108,
+      "parameter_difference_pct": 0.3739995512005434,
+      "tokenizer_conv_macs": 42467328,
+      "conv_mac_difference_pct": 0.0,
+      "conv_layers": [
+        {
+          "layer": "pre.0",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 32,
+          "output_channels": 76,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "pre.3",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 76,
+          "output_channels": 32,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "left",
+          "input_length": 8276,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        },
+        {
+          "layer": "right",
+          "input_length": 8096,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        }
+      ],
+      "shared_initial_sha256": "9bf01a0a7afa75769e7aadd79b2993a7af940d4f9e298ce68cd9bcd590cd0c81",
+      "archived_shared_initial_matches": true,
+      "deterministic_rebuild": true,
+      "long_projection_rank": {
+        "rank": 64,
+        "shape": [
+          64,
+          10880
+        ],
+        "smallest_singular_value": 0.749488933622311,
+        "condition_number": 1.1720708766690469,
+        "scope": "Initialized long-spatial projection; not learned feature rank or whole-network capacity equality."
+      },
+      "synthetic_token_feature_rank": 64,
+      "synthetic_hstem_token_feature_rank": 64,
+      "cnn_output_support": {
+        "token_index": 1,
+        "active_positions": 320,
+        "span": 340,
+        "ranges_inclusive": [
+          [
+            214,
+            373
+          ],
+          [
+            394,
+            553
+          ]
+        ],
+        "scope": "Shared-CNN output index grid with frozen BN"
+      },
+      "cnn_input_support": {
+        "token_index": 1,
+        "active_positions": 340,
+        "span": 350,
+        "ranges_inclusive": [
+          [
+            209,
+            378
+          ],
+          [
+            389,
+            558
+          ]
+        ],
+        "scope": "Shared-CNN input RF-view index grid with frozen BN"
+      },
+      "hstem_cnn_input_support": {
+        "token_index": 1,
+        "active_positions": 350,
+        "span": 350,
+        "ranges_inclusive": [
+          [
+            209,
+            558
+          ]
+        ],
+        "scope": "Shared-CNN input RF-view index grid with frozen BN"
+      },
+      "recovery": {
+        "device": "cuda",
+        "input_shape": [
+          2,
+          2,
+          8192
+        ],
+        "logits_shape": [
+          2,
+          10
+        ],
+        "checkpoint_sha256": "3cbc17015e5fa3db457a59eefd8bc8f9d6330bee7784c9d278ea6754b2be975a",
+        "checkpoint_bytes": 1675079,
+        "completed_step_restored": 1,
+        "logits_exact": true,
+        "loss_exact": true,
+        "model_and_bn_buffers_exact": true,
+        "optimizer_state_exact": true,
+        "python_numpy_cpu_cuda_order_noise_streams_exact": true,
+        "synthetic_optimizer_updates": 3,
+        "scope": "Fresh model/optimizer/generator objects and disk checkpoint in same process; no OS crash/reboot claim"
+      }
+    },
+    {
+      "fold": 1,
+      "seed_label": 203,
+      "data_seed": 1501995291,
+      "whole_model_parameters": 134190,
+      "tokenizer_parameters": 87108,
+      "parameter_difference_pct": 0.3739995512005434,
+      "tokenizer_conv_macs": 42467328,
+      "conv_mac_difference_pct": 0.0,
+      "conv_layers": [
+        {
+          "layer": "pre.0",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 32,
+          "output_channels": 76,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "pre.3",
+          "input_length": 8192,
+          "output_length": 8192,
+          "input_channels": 76,
+          "output_channels": 32,
+          "kernel": 1,
+          "groups": 1,
+          "macs": 19922944
+        },
+        {
+          "layer": "left",
+          "input_length": 8276,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        },
+        {
+          "layer": "right",
+          "input_length": 8096,
+          "output_length": 32,
+          "input_channels": 32,
+          "output_channels": 64,
+          "kernel": 160,
+          "groups": 8,
+          "macs": 1310720
+        }
+      ],
+      "shared_initial_sha256": "529ec682258f13478e7d6dc69841bb29f6f71f92f88726ed3ecf76fd17422fbe",
+      "archived_shared_initial_matches": true,
+      "deterministic_rebuild": true,
+      "long_projection_rank": {
+        "rank": 64,
+        "shape": [
+          64,
+          10880
+        ],
+        "smallest_singular_value": 0.7469422708099639,
+        "condition_number": 1.1806584041296448,
+        "scope": "Initialized long-spatial projection; not learned feature rank or whole-network capacity equality."
+      },
+      "synthetic_token_feature_rank": 64,
+      "synthetic_hstem_token_feature_rank": 64,
+      "cnn_output_support": {
+        "token_index": 1,
+        "active_positions": 320,
+        "span": 340,
+        "ranges_inclusive": [
+          [
+            214,
+            373
+          ],
+          [
+            394,
+            553
+          ]
+        ],
+        "scope": "Shared-CNN output index grid with frozen BN"
+      },
+      "cnn_input_support": {
+        "token_index": 1,
+        "active_positions": 340,
+        "span": 350,
+        "ranges_inclusive": [
+          [
+            209,
+            378
+          ],
+          [
+            389,
+            558
+          ]
+        ],
+        "scope": "Shared-CNN input RF-view index grid with frozen BN"
+      },
+      "hstem_cnn_input_support": {
+        "token_index": 1,
+        "active_positions": 350,
+        "span": 350,
+        "ranges_inclusive": [
+          [
+            209,
+            558
+          ]
+        ],
+        "scope": "Shared-CNN input RF-view index grid with frozen BN"
+      },
+      "recovery": {
+        "device": "cuda",
+        "input_shape": [
+          2,
+          2,
+          8192
+        ],
+        "logits_shape": [
+          2,
+          10
+        ],
+        "checkpoint_sha256": "2fb0837ae61880e0f30c53d431c137d30b389fc52ba130c4638ab1589470d869",
+        "checkpoint_bytes": 1675079,
+        "completed_step_restored": 1,
+        "logits_exact": true,
+        "loss_exact": true,
+        "model_and_bn_buffers_exact": true,
+        "optimizer_state_exact": true,
+        "python_numpy_cpu_cuda_order_noise_streams_exact": true,
+        "synthetic_optimizer_updates": 3,
+        "scope": "Fresh model/optimizer/generator objects and disk checkpoint in same process; no OS crash/reboot claim"
+      }
+    }
+  ],
+  "permission_gate": {
+    "allowed_source_calls": 20,
+    "denied_before_opener": 34,
+    "selected_partition_denials": 5,
+    "real_files_opened": 0,
+    "scope": "Mock opener gate, not a completed real training data loader"
+  },
+  "nominal_support": {
+    "span": 350,
+    "stride": 256,
+    "center": 127.5,
+    "nominal_adjacent_overlap": 94
+  },
+  "sparse_support": {
+    "long_kernel_active_taps": 320,
+    "long_kernel_span": 340,
+    "missing_middle_taps": 20,
+    "cnn_input_active_positions": 340,
+    "cnn_input_span": 350,
+    "remaining_middle_gap": 10
+  },
+  "tokenizer_bn_gelu_pairs": 1,
+  "formal_fits": 0,
+  "scientific_model_inference": 0,
+  "scientific_waveform_reads": 0,
+  "synthetic_optimizer_updates": 18,
+  "cuda_resume_verified": true,
+  "os_process_restart_verified": false,
+  "formal_training_authorized": false,
+  "training_guard_denies_draft": true,
+  "torch": "2.5.0+cu124",
+  "cuda_runtime": "12.4",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "elapsed_seconds": 2.634,
+  "code_sha256": {
+    "access_policy.py": "efeb405df873af8b6e4ed87d42f06484baff4c0c020338bb862b74db1630c0de",
+    "cm_lp_fr.py": "886862e1a07e3637344f71377630910282fa2e5d6838d5c9dcfe6a5364159271",
+    "compatibility_25.py": "2890658bc178015eb8d8eecdb3c6a3aca60cc1280af8c4a0bd851e9538d3dc3e",
+    "engineering_gate.py": "d99cbeca5df8ea3acc0e55e4d90c8790cb71fad63b066a74d0546e6bc990f51b",
+    "process_resume_gate.py": "57d8b9e281d7d2e7f46f20d8bbf966fe051b3481ff92bb52d925f5916d8726b4"
+  },
+  "limitations": [
+    "20 omitted long-kernel taps leave a ten-position gap after the shared CNN; same span is not identical coverage.",
+    "One BN/GELU pair versus three; widths, grouping, final mixing and summation differ.",
+    "Initialized matrix/full synthetic feature rank do not prove learned feature rank or matched capacity.",
+    "Conv MAC equivalence excludes activations, normalization, FFT, adds, memory and latency."
+  ]
+}

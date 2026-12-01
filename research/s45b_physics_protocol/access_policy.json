@@ -1,0 +1,22 @@
+{
+  "client_date": "2026-12-01",
+  "stage": "S45-B",
+  "status": "AUDIT_ONLY_NO_FORMAL_TRAINING",
+  "raw_root": "D:/paper2/data/raw/osu_lora/Diff_Receivers_Setup/Diff_Receivers_Setup_Indoor_SameTx",
+  "waveform_receiver_allowlist": ["RX1"],
+  "allowed_source_seconds": [0, 10],
+  "sample_rate_hz": 1000000,
+  "transmitters": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
+  "selection": "first three archived detections per TX whose complete guarded context fits [0,10] seconds",
+  "chirp_length_assumption": 1024,
+  "context_chirps_after_archived_start": 14,
+  "context_guard_samples_each_side": 128,
+  "max_waveform_reads": 75,
+  "rx2_waveform_reads_permitted": false,
+  "target_waveform_reads_permitted": false,
+  "hdf_opens_permitted": false,
+  "classifier_inference_permitted": false,
+  "formal_training_permitted": false,
+  "default_classification_cfo_compensation": "NONE",
+  "purpose": "Source-only physical diagnostics; no target labels/scores/global statistics select preprocessing"
+}

@@ -1,0 +1,54 @@
+{
+  "client_date": "2026-12-01",
+  "formal_fits": 0,
+  "attempts": [
+    {
+      "stage": "S45B initial fixture",
+      "result": "FAIL",
+      "reason": "BW250k/SF7 analytic frame shorter than the fixed 13-chirp diagnostic context",
+      "resolution": "Explicitly zero-pad only the synthetic out-of-format observation; estimator and quality thresholds unchanged; all 630 cases retained"
+    },
+    {
+      "stage": "S45B known-truth suite",
+      "result": "PASS",
+      "cases": 630
+    },
+    {
+      "stage": "S45B fractional extension",
+      "result": "PASS",
+      "cases": 30
+    },
+    {
+      "stage": "S46B first six-seed gate",
+      "result": "PASS",
+      "synthetic_optimizer_updates": 18
+    },
+    {
+      "stage": "S46B explicit IO/reference-feature-rank extension",
+      "result": "PASS",
+      "synthetic_optimizer_updates": 18
+    },
+    {
+      "stage": "S46B fresh-process resume",
+      "result": "PASS",
+      "synthetic_optimizer_updates": 3
+    },
+    {
+      "stage": "S46B permission filename/160-40 partition hardening",
+      "result": "PASS",
+      "synthetic_optimizer_updates": 18
+    },
+    {
+      "stage": "S47 FR25 compatibility",
+      "result": "PASS",
+      "optimizer_updates": 0
+    },
+    {
+      "stage": "S48 toy metrics/transforms",
+      "result": "PASS",
+      "scientific_model_inference": 0
+    }
+  ],
+  "synthetic_optimizer_updates_across_recorded_executions": 57,
+  "target_accesses": 0
+}

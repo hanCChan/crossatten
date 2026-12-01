@@ -1,0 +1,53 @@
+{
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "author_confirmed": false,
+  "physical_protocol_frozen": false,
+  "models": [
+    "HStem-MHA",
+    "Long-Patch-MHA",
+    "CM-LP-FR",
+    "Shen-CE-common-band"
+  ],
+  "classes": 25,
+  "directions": [
+    "RX1_to_RX2",
+    "RX2_to_RX1"
+  ],
+  "seed_labels": [
+    5101,
+    5102,
+    5103
+  ],
+  "max_new_fits": 24,
+  "primary_endpoint": "TX-equal accuracy",
+  "primary_contrast": "HStem minus CM-LP-FR",
+  "proposed_source_train_seconds": [
+    0,
+    10
+  ],
+  "proposed_source_val_seconds": [
+    10.5,
+    14
+  ],
+  "proposed_other_rx_test_seconds": [
+    15,
+    20
+  ],
+  "historical_target_exposure": true,
+  "claim_fresh_blind": false,
+  "raw_integrity_pass": true,
+  "physical_gate_pass": false,
+  "optimizer_recipe_status": "proposed, subject to author-confirmed eligible manifest and physical processing",
+  "historical_count_estimated_updates": 67200,
+  "revision": "S46B amendment before any formal fit",
+  "client_date": "2026-12-01",
+  "prior_registration_sha256": "18e5edae4fdfe86f708477b5745bfa2989f7f31e2c834f400d65c6209a710553",
+  "prior_registration_preserved": true,
+  "replaced_auxiliary_control": "Patch-Lite-MHA",
+  "secondary_contrast": "HStem minus dense Long-Patch",
+  "candidate_25_class_gate_pass": true,
+  "target_free_clock_event_gate_pass": false,
+  "formal_training_authorized": false,
+  "preprocessing_proposal": "Same frozen physical packet extraction and nominal common-band access; no CFO correction. Shen-CE is a common-band adaptation, not an unmodified Native recipe.",
+  "decision": "MODIFY_DATA_PROTOCOL_BEFORE_FREEZE"
+}
