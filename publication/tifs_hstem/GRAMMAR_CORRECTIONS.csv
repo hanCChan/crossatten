@@ -190,13 +190,13 @@ Here, \(\bar g=N^{-1}\sum_{i=0}^{N-1}g[i]\), \(s_g=[(N-1)^{-1}\sum_{i=0}^{N-1}(g
 \subsection{Shared Front-End and Hierarchical Stages}
 The shared CNN produces \(\mathbf H_0\in\mathbb R^{8192\times32}\) using stride-one kernels 7 and 5, padding 3 and 2, and 32 channels. Each convolution is followed by BN and a leaky rectified linear unit (ReLU).
 
-Let \(\mathcal K_l\) be the linear convolution map at stage \(l\), \(\mathbf b_l\) its channel bias broadcast over positions, and \(\sigma\) GELU. The first three stages compute
+Let \(\mathcal K_l\) be the linear convolution map at stage \(l\), \(\mathbf b_l\) its channel bias broadcast over positions, and let \(\sigma\) denote GELU. The first three stages compute
 \begin{align}
  \mathbf A_l&=\mathrm{BN}_l(\mathcal K_l(\mathbf H_{l-1})+\mathbf b_l),\\
  \mathbf H_l&=\sigma(\mathbf A_l),\qquad l=1,2,3.
  \label{eq:stem}
 \end{align}
-Their kernel, stride, and padding are 8, 4, and 2; widths are 48/64/64. The affine fourth stage uses kernel and stride 4, no padding, and 64 channels: \(\mathbf Z_{\mathrm H}=\mathbf H_4=\mathcal K_4(\mathbf H_3)+\mathbf b_4\in\mathbb R^{32\times64}\). Table~\ref{tab:arch} lists the dimensions and support.
+Their kernel, stride, and padding are 8, 4, and 2; the channel widths are 48, 64, and 64. The affine fourth stage uses kernel and stride 4, no padding, and 64 channels: \(\mathbf Z_{\mathrm H}=\mathbf H_4=\mathcal K_4(\mathbf H_3)+\mathbf b_4\in\mathbb R^{32\times64}\). Table~\ref{tab:arch} lists the dimensions and support.
 
 \subsection{Matched Convolution-Path Geometry}
 Let \(N_l\) and \(C_l\) denote sequence length and channel count after stage \(l\), respectively, and \(J_l,R_l,c_l\) its jump, nominal support, and first-center coordinate. With kernel \(k_l\), stride \(s_l\), dilation one, and symmetric padding \(p_l\),
@@ -291,7 +291,7 @@ For perturbation \(\delta\mathbf u\), define \(\Delta\mathbf z_q=\mathbf z_q(\ma
  \Delta\mathbf z_{\mathrm H}&=J_{\mathrm H}(\mathbf u)\delta\mathbf u+o(\|\delta\mathbf u\|),\\
  \Delta\mathbf z_{\mathrm{LP}}&=W_{\mathrm{LP}}\delta\mathbf u.
 \end{align}
-The little-\(o\) term is higher order than \(\|\delta\mathbf u\|\). GELU makes \eqref{eq:jac} input-dependent; removing intermediate BN and GELU gives an affine factorized tokenizer. Section~\ref{sec:ablation} evaluates these effects.
+The remainder divided by \(\|\delta\mathbf u\|\) tends to zero as \(\delta\mathbf u\to0\). GELU makes \eqref{eq:jac} input-dependent; removing intermediate BN and GELU gives an affine factorized tokenizer. Section~\ref{sec:ablation} evaluates these effects.
 
 \subsection{Attention, Objective, and Inference}
 Let \(\mathbf Z\in\mathbb R^{32\times64}\) be the tokenizer output. The input projection \(W_{\mathrm{in}}\in\mathbb R^{64\times64},\mathbf b_{\mathrm{in}}\in\mathbb R^{64}\) and learned positions \(\mathbf E\in\mathbb R^{32\times64}\) give \(\mathbf U_0=\operatorname{LN}_{\mathrm{in}}(\mathbf ZW_{\mathrm{in}}+\mathbf b_{\mathrm{in}}+\mathbf E)\). For block \(m\in\{1,2\}\) and head \(a\in\{1,\ldots,4\}\), \(\mathbf Q_{m,a}=\mathbf U_{m-1}W^Q_{m,a}+\mathbf b^Q_{m,a}\), with analogous \(\mathbf K_{m,a},\mathbf V_{m,a}\in\mathbb R^{32\times d_h}\) and head dimension \(d_h=64/4=16\); each head weight is \(64\times16\) with a 16-dimensional bias. With \(W_{o,m}\in\mathbb R^{64\times64},\mathbf b_{o,m}\in\mathbb R^{64}\), set \(\mathbf O_m=\operatorname{concat}_{a=1}^4(\mathbf H_{m,a})W_{o,m}+\mathbf b_{o,m}\), where
@@ -410,7 +410,7 @@ For each RX and seed, macro-F1 averages ten class F1 scores, \(2\mathrm{TP}_k/(2
 \subsection{Overall Identification Performance}
 Table~\ref{tab:external} compares HStem with all seven external configurations. HStem achieves the highest mean Native accuracy and macro-F1, 97.333\% and 97.325\%, and the highest worst-receiver accuracy, 93.683\%. Spec+Siamese is the strongest external configuration at 95.890\% accuracy and 95.690\% macro-F1. The paired accuracy difference is 1.443\,pp, with a 95\% receiver-bootstrap CI of \([-0.565,3.353]\) pp.
 
-Shen-DANN reaches 94.208\% Native accuracy, compared with 93.535\% for Shen-CE. FAN, IB-RFF, ASKNet, and Gul Federated reach 72.555\%, 73.533\%, 65.092\%, and 42.725\%, respectively. Under Strict-IB, Shen-CE reaches 94.702\%; HStem outperforms it by 2.632\,pp with a 95\% CI of \([0.287,6.942]\) pp. Table~\ref{tab:paired} summarizes the paired differences and CIs. Strict-IB controls spectral access; the matched-tokenizer comparison in Section~\ref{sec:ablation} isolates local token construction.
+Shen-DANN reaches 94.208\% Native accuracy, compared with 93.535\% for Shen-CE. FAN, IB-RFF, ASKNet, and Gul Federated reach 72.555\%, 73.533\%, 65.092\%, and 42.725\%, respectively. Under Strict-IB, Shen-CE reaches 94.702\%; HStem outperforms it by 2.632\,pp with a 95\% CI of \([0.287,6.942]\) pp. Table~\ref{tab:paired} summarizes the paired differences and CIs. Strict-IB controls spectral access; the matched-tokenizer comparison in Section~\ref{sec:ablation} provides a controlled comparison of local token construction.
 
 \begin{table*}[!t]\centering
 \caption{All LoRa comparison configurations on P-H5$\times$160. Accuracy, macro-F1, and worst-receiver accuracy are percentages; SD is across six training runs. Native preserves each pipeline, whereas Strict-IB fixes the common in-band restriction. FAN, IB-RFF, ASKNet, and Gul are common-budget adaptations. Both HStem entries reuse the same frozen predictions. Dashes denote unevaluated configurations}
@@ -515,7 +515,7 @@ Let \(A_{bg}\) denote mean accuracy with intermediate BN \(b\in\{0,1\}\) and GEL
 \begin{equation}
  \Delta_{\rm int}=(A_{11}-A_{10})-(A_{01}-A_{00}).
 \end{equation}
-GELU changes accuracy by \(+0.752\)\,pp with BN and \(-0.598\)\,pp without BN. Thus \(\Delta_{\rm int}=+1.350\)\,pp, with a 95\% CI \([0.930,1.750]\) pp and positive signs in five of six run pairs. The contribution of nonlinear stages depends on normalization.
+GELU changes accuracy by \(+0.752\)\,pp with BN and \(-0.598\)\,pp without BN. Thus \(\Delta_{\rm int}=+1.350\)\,pp, with a 95\% CI of \([0.930,1.750]\) pp and positive signs in five of six run pairs. The contribution of nonlinear stages depends on normalization.
 
 Removing BN with GELU active costs 1.190\,pp. Channel-wise affine replacements restore all 352 scale/shift parameters and recover 0.272\,pp, leaving a 0.918\,pp normalization contrast. The affine HStem variant without intermediate BN or GELU still outperforms Long-Patch by 2.243\,pp, supporting a role for factorized convolution and its optimization.",Author review; IEEE editorial guidance; frozen-code definitions
 main.tex,"12,10",matched original PDF prose phrases; preamble changes have no page,missing mathematical definition / notation consistency,"\subsection{Layerwise Discriminative Representation Analysis}
@@ -591,10 +591,17 @@ The LoRa evaluation uses aligned windows and closed-set identification of enroll
 The companion study \cite{oobcompanion} investigates out-of-band dependencies using the shared front end. Its six blind RXs are excluded here; we study hierarchical token construction.
 
 \section{Conclusion}
-This paper presented HStem, a hierarchical RF tokenizer for parameter-efficient cross-receiver LoRa fingerprint identification. Progressive local aggregation improves accuracy by 2.835\,pp over a direct tokenizer with matched nominal support, output geometry, and attention architecture. Under the common LoRa protocol, HStem achieves 97.333\% mean accuracy and 93.683\% worst-receiver accuracy with 133,690 parameters. Relative to the strongest evaluated external configuration, it reduces the parameter count by 99.04\% and achieves 1.96 times the throughput at a batch size of 128. Ablations characterize kernel parameterization, normalization, and nonlinearity; feature analysis shows stronger final discrimination. WiSig tests support robustness to controlled frequency and timing perturbations. Hierarchical tokenization thus offers an efficient design for cross-receiver identification.
+HStem progressively constructs local RF tokens for parameter-efficient cross-receiver LoRa identification. It improves accuracy by 2.835\,pp over direct tokenization with matched nominal support, geometry, and attention. Under the common LoRa protocol, it reaches 97.333\% mean and 93.683\% worst-receiver accuracy with 133,690 parameters. Against the strongest evaluated external configuration, parameter count falls by 99.04\% and batch-128 throughput rises to 1.96 times. Ablations characterize kernel parameterization, normalization, and nonlinearity; feature analysis shows stronger final discrimination. WiSig tests support robustness to controlled frequency and timing perturbations.
 
+\begin{samepage}
 \section*{Data and Code Availability}
-Code, configurations, and aggregate results are available in \url{https://github.com/hanCChan/crossatten}, branch \texttt{writing/tifs-hstem-submission}. Public datasets are described in \cite{shen2024receiver,hanna2022wisig}; selection and adaptation details are in the supplement. Waveform archives and full predictions are maintained separately.",Author review; IEEE editorial guidance; frozen-code definitions
+Code, configurations, and aggregate results are available at \url{https://github.com/hanCChan/crossatten}, branch \texttt{writing/tifs-hstem-submission}. Public datasets are described in \cite{shen2024receiver,hanna2022wisig}; selection and adaptation details are in the supplement. Waveform archives and full predictions are maintained separately.\par
+\end{samepage}",Author review; IEEE editorial guidance; frozen-code definitions
+supplement.tex,1,original PDF prose phrase or identified algorithm page,protocol clarification / notation / editorial convention,"\section{LoRa Cohorts and Baseline Reproduction}
+\subsection{Common Packet and Receiver Protocol}
+For each transmitter--receiver cell, packet selection uses seed 20261012. The first 160 of 200 fixed selected rows train the source classifiers and the remaining 40 support validation. At a held receiver, all 200 selected rows per transmitter are evaluated. Each of two receiver folds uses seeds 201, 202, and 203. HStem, Shen, FAN, and IB used CPU FP32 in the archived external reporting pass. ASKNet and Spec+Siamese used CUDA FP32. The separately matched tokenizer pass used common GPU inference for all three arms (FP32, matmul TF32 off, cuDNN TF32 on, batch 128). HStem scores 97.333\% in Native and 97.335\% in the matched tokenizer pass. The bootstrap seeds are 24016 for the original external comparisons and 26026 for the same-support comparison.","\section{LoRa Cohorts and Baseline Reproduction}
+\subsection{Common Packet and Receiver Protocol}
+Packet selection uses seed 20261012: the first 160 of 200 fixed rows per TX--RX train, the remaining 40 validate, and held RXs use all 200. Each fold uses seeds 201/202/203. Training uses BN epsilon \(10^{-5}\), momentum 0.1, LN epsilon \(10^{-5}\), LeakyReLU slope 0.01, and no dropout. Conv/linear weights and biases use PyTorch defaults, with uniform bounds \(\pm1/\sqrt{f_{\rm in}}\), where \(f_{\rm in}\) is fan-in; normalization scales/biases start at one/zero and positions at zero. AdamW decays all parameters, including biases and normalization parameters. AWGN precedes RMS normalization and in-band reconstruction. The 200-epoch budget is fixed; checkpoint selection does not stop training. HStem, Shen, FAN and IB external reporting used CPU FP32; ASKNet and Spec+Siamese used CUDA FP32. Matched tokenizer inference used CUDA FP32, matmul TF32 off, cuDNN TF32 on, batch 128; HStem is 97.333\% Native and 97.335\% in that pass. Bootstrap seeds are 24016 (external) and 26026 (same-support).",Frozen WiSig SOURCE_PLAN and physics.py; notation consistency; duplicate table retained in main
 supplement.tex,new material; context pp. 3-4,original PDF prose phrase or identified algorithm page,protocol clarification / notation / editorial convention,"\begin{table*}[!t]\centering
 \caption{Published and historical LoRa protocol context. Each score is tied to its own data availability and exposure.}
 \label{tab:protocol-context}\input{tables/lora_protocol_context.tex}

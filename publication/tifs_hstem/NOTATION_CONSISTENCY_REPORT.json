@@ -16,14 +16,14 @@
       "figure_data/software_versions.json": "05a150d6462fc383d043db6678a24d86cb6f2f0e53e9e4571ae594ca48702a47"
     }
   },
-  "main_sha256": "e9cf90a74e65a6834003b0155d85deee391f275f7270e8c980854946ae5233dc",
-  "supplement_sha256": "8bd32c6e29888c0518b51fd348e3b9bc2619e6131c4f5d891f9b18a6f1b1259c",
+  "main_sha256": "a5067943fa6ad28d08e87def741e2f632d06f235b639393a25caa2bfe8d1b932",
+  "supplement_sha256": "8a2fa9e5350f1c14facede85004bfeacc26c36d44b25fcf638770cdbca3aa0d1",
   "notation_rows": 40,
   "equations_covered": 29,
   "callouts_checked": 27,
   "main_callouts_checked": 18,
   "supplement_callouts_checked": 9,
-  "grammar_change_blocks": 33,
+  "grammar_change_blocks": 34,
   "tools": {
     "chktex_main": {
       "exit_code": 2,
@@ -35,7 +35,7 @@
     },
     "vale": {
       "version": "vale version 3.29.0",
-      "advisories": 32,
+      "advisories": 33,
       "remote_manuscript_uploads": 0
     }
   },
@@ -45,9 +45,10 @@
   "new_inference": 0,
   "new_iq_reads": 0,
   "ready_for_formal_submission": false,
+  "count_scope": "Manuscript engineering only; S45 source-IQ audit and synthetic model checks are logged separately",
   "pending": [
     "Confirmed HStem authors/order, affiliations, corresponding email, funding",
-    "Current OOB publication/submission status",
+    "HStem new/resubmission classification pending corresponding author",
     "Exact reviewed PDF with requested hash was not supplied; current Git/local PDF baseline was used"
   ]
 }

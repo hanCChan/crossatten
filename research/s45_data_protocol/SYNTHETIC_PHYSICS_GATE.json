@@ -1,0 +1,57 @@
+{
+  "status": "SYNTHETIC_PROPERTIES_VERIFIED_NOT_A_VALIDATED_OSU_CORRECTOR",
+  "fs_hz": 1000000,
+  "chirp_length": 1024,
+  "cfo_alias_period_hz": 976.5625,
+  "unambiguous_principal_interval_hz": [
+    -488.28125,
+    488.28125
+  ],
+  "checks": [
+    {
+      "true_cfo_hz": 0.0,
+      "expected_modulo_hz": 0.0,
+      "estimated_mean_hz": -1.4977195243123278e-17,
+      "within_packet_std_hz": 0.0
+    },
+    {
+      "true_cfo_hz": 100.0,
+      "expected_modulo_hz": 100.0,
+      "estimated_mean_hz": 100.0,
+      "within_packet_std_hz": 1.8606376406409512e-14
+    },
+    {
+      "true_cfo_hz": -100.0,
+      "expected_modulo_hz": -100.0,
+      "estimated_mean_hz": -100.0,
+      "within_packet_std_hz": 1.8606376406409512e-14
+    },
+    {
+      "true_cfo_hz": 149.5,
+      "expected_modulo_hz": 149.5,
+      "estimated_mean_hz": 149.49999999999997,
+      "within_packet_std_hz": 0.0
+    },
+    {
+      "true_cfo_hz": 1126.0625,
+      "expected_modulo_hz": 149.5,
+      "estimated_mean_hz": 149.49999999999997,
+      "within_packet_std_hz": 1.0742396426884034e-14
+    }
+  ],
+  "rms_epsilon": 1e-06,
+  "rms_positive_gain_max_differences": {
+    "0.1": 4.949625068762013e-05,
+    "1.0": 0.0,
+    "10.0": 4.949996251356532e-07
+  },
+  "caveats": [
+    "149.5 Hz and 1126.0625 Hz have the same chirp-lag phase; aliased phase does not uniquely determine CFO.",
+    "Ideal repeated chirps do not establish robustness to timing errors, fading, clipping, noise, or unknown SF/BW.",
+    "Positive scalar gain followed by RMS is approximately invariant above epsilon; this is a mathematical check, not a new robustness experiment.",
+    "Compensation can remove transmitter-associated frequency information as well as receiver effects; source-side protocol validation is still required."
+  ],
+  "real_iq_decodes": 0,
+  "real_packet_classification": 0,
+  "formal_fits": 0
+}

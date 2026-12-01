@@ -4,13 +4,13 @@
 
 ## Overleaf 使用
 
-直接上传 `HStem_TIFS_Overleaf_Editorial.zip`，主文件选择 `main.tex`，编译器选择 pdfLaTeX。补充材料选择 `supplement.tex` 编译。所有需要的 TeX 输入、参考文献、IEEEtran 类文件和矢量 PDF 均在包内；编译不需要运行 Python、训练模型或安装 Windows 字体。`author_metadata.example.tex` 是署名填写样例，不是已经核实的作者信息。
+直接上传 `HStem_TIFS_Overleaf_PostReview.zip`，主文件选择 `main.tex`，编译器选择 pdfLaTeX。补充材料选择 `supplement.tex` 编译。所有需要的 TeX 输入、参考文献、IEEEtran 类文件和矢量 PDF 均在包内；编译不需要运行 Python、训练模型或安装 Windows 字体。`author_metadata.example.tex` 是署名填写样例，不是已经核实的作者信息。
 
 `BUILD_VERIFICATION.json` 记录从独立 ZIP 解压目录编译的结果。主稿与补充材料全部页面的文字及 90 dpi 渲染像素均与本轮交付 PDF 相同。此检查在本地执行，尚未上传 Overleaf 服务。
 
 ## 完整审计包
 
-`HStem_TIFS_Editorial_Audit.zip` 包含上面的 Overleaf 包、当前论文源文件、矢量图、冻结绘图数据、绘图代码、逐页预览和核对报告。根目录的 `EDITORIAL_FIGURE_TYPOGRAPHY_AUDIT.json` 是本轮最终字体审计；早期版本的同类报告不作为当前检查结果。
+`HStem_TIFS_PostReview_Audit.zip` 包含上面的 Overleaf 包、当前论文源文件、矢量图、冻结绘图数据、绘图代码、逐页预览和核对报告。根目录的 `EDITORIAL_FIGURE_TYPOGRAPHY_AUDIT.json` 是本轮最终字体审计；早期版本的同类报告不作为当前检查结果。
 
 主要记录：
 

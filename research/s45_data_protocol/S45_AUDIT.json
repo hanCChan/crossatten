@@ -1,0 +1,90 @@
+{
+  "stage": "S45",
+  "status": "RAW_INTEGRITY_PASS_PHYSICAL_PROTOCOL_NOT_FROZEN",
+  "raw_root": "D:\\paper2\\data\\raw\\osu_lora",
+  "historical_raw_records_verified": 50,
+  "raw_integrity_bytes": 8000000000,
+  "metadata_records_verified": 50,
+  "historical_raw_all_match": true,
+  "historical_metadata_all_match": true,
+  "counts": {
+    "RX1": {
+      "train": {
+        "total": 874,
+        "minimum": 24,
+        "median": 25,
+        "maximum": 114,
+        "max_min_ratio": 4.75
+      },
+      "val": {
+        "total": 303,
+        "minimum": 8,
+        "median": 9,
+        "maximum": 40,
+        "max_min_ratio": 5.0
+      },
+      "target": {
+        "total": 436,
+        "minimum": 12,
+        "median": 12,
+        "maximum": 57,
+        "max_min_ratio": 4.75
+      }
+    },
+    "RX2": {
+      "train": {
+        "total": 874,
+        "minimum": 24,
+        "median": 25,
+        "maximum": 114,
+        "max_min_ratio": 4.75
+      },
+      "val": {
+        "total": 302,
+        "minimum": 8,
+        "median": 9,
+        "maximum": 40,
+        "max_min_ratio": 5.0
+      },
+      "target": {
+        "total": 435,
+        "minimum": 12,
+        "median": 12,
+        "maximum": 57,
+        "max_min_ratio": 4.75
+      }
+    }
+  },
+  "all_osu_raw_records": 449,
+  "all_osu_raw_bytes": 71840000000,
+  "shen_hdf_records": 62,
+  "source_iq_windows_decoded": 75,
+  "source_complex_samples_decoded": 921600,
+  "target_iq_samples_decoded": 0,
+  "extra_setup_iq_samples_decoded": 0,
+  "scientific_model_inference": 0,
+  "formal_fits": 0,
+  "source_qc": {
+    "scope": "RX1 first three archived detections per TX, 0-10 s; descriptive, detector-conditioned",
+    "minimum_coherence": 0.9810661765213494,
+    "minimum_tone": 0.4071404352488814,
+    "maximum_within_packet_cfo_std_hz": 5.7995589959892335
+  },
+  "cfo_alias_period_hz": 976.5625,
+  "cfo_compensation_validated": false,
+  "s47_training_gate_pass": false,
+  "unresolved": [
+    "Setup7 BW/SF not explicitly declared in metadata; source QC is detector-conditioned, not independent ground truth.",
+    "Packet identity/time alignment across RXs not proven; no independently synchronized hardware timestamps.",
+    "CFO alias resolution and timing coupling not validated; no target-driven correction fitting permitted.",
+    "TrueIB bandwidth and possible removal of TX-associated frequency cues require source-only validation.",
+    "Additional captures require history/identity review; location/distance metadata incomplete; one day record missing.",
+    "Formal physical quality thresholds, extraction, fixed seeds, update budget and author-confirmed registration pending."
+  ],
+  "shen_hdf_opened_first_audit": 62,
+  "shen_hdf_protected_metadata_first_access": 18,
+  "shen_hdf_protected_waveform_reads": 0,
+  "shen_hdf_corrected_future_open_count": 44,
+  "protected_metadata_access_note": "METADATA_ACCESS_NOTE.zh-CN.md",
+  "current_corrected_audit_code_sha256": "6f0bcc277d952120748b8632fbb30806c6276f22ab36649f89e2ee5fec35d5eb"
+}

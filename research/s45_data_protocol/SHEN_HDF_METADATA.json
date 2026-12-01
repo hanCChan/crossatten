@@ -1,0 +1,2936 @@
+[
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\b200_1_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\b200_1_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\b200_2_test.h5",
+    "bytes": 262194112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\b200_mini_1_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\b200_mini_1_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\b200_mini_2_test.h5",
+    "bytes": 262194112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\b210_1_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\b210_1_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\b210_2_test.h5",
+    "bytes": 262194112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_A_n210_1_test.h5",
+    "bytes": 393290112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          3000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Location metadata only; exposure and excluded-cohort mapping unverified"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_A_n210_2_test.h5",
+    "bytes": 393290112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_A_n210_3_test.h5",
+    "bytes": 393290112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_B_n210_1_test.h5",
+    "bytes": 393290112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          3000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Location metadata only; exposure and excluded-cohort mapping unverified"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_B_n210_2_test.h5",
+    "bytes": 393290112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_B_n210_3_test.h5",
+    "bytes": 393290112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_C_n210_1_test.h5",
+    "bytes": 393290112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          3000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Location metadata only; exposure and excluded-cohort mapping unverified"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_C_n210_2_test.h5",
+    "bytes": 393290112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_C_n210_3_test.h5",
+    "bytes": 393290112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_D_n210_1_test.h5",
+    "bytes": 393290112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          3000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Location metadata only; exposure and excluded-cohort mapping unverified"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_D_n210_2_test.h5",
+    "bytes": 393290112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_D_n210_3_test.h5",
+    "bytes": 393290112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_E_n210_1_test.h5",
+    "bytes": 393290112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          3000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Location metadata only; exposure and excluded-cohort mapping unverified"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_E_n210_2_test.h5",
+    "bytes": 393290112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_E_n210_3_test.h5",
+    "bytes": 393290112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_F_n210_1_test.h5",
+    "bytes": 393290112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          3000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          3000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Location metadata only; exposure and excluded-cohort mapping unverified"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_F_n210_2_test.h5",
+    "bytes": 393290112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\Location_F_n210_3_test.h5",
+    "bytes": 393290112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\n210_1_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\n210_1_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\n210_2_test.h5",
+    "bytes": 262194112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\n210_3_test.h5",
+    "bytes": 262194112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\pluto_1_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\pluto_1_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\pluto_2_test.h5",
+    "bytes": 262194112,
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "access": "SKIPPED_PROTECTED_RECEIVER",
+    "history": "First metadata-only open documented in METADATA_ACCESS_NOTE.zh-CN.md; corrected audit refuses HDF open."
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_1_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_1_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_2_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_2_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_3_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_3_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_4_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_4_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_5_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_5_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_6_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_6_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_7_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_7_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_8_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_8_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_9_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "raw",
+    "path": "D:\\crossatten\\stage_1\\data\\raw\\rtl_9_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "Public multi-RX corpus; main-protocol exposure depends on receiver ledger"
+  },
+  {
+    "group": "receiver_drift",
+    "path": "D:\\crossatten\\stage_1\\data\\receiver_drift\\Test\\n210_1_day1_wireless_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "receiver_drift test cells exposed by S44"
+  },
+  {
+    "group": "receiver_drift",
+    "path": "D:\\crossatten\\stage_1\\data\\receiver_drift\\Test\\n210_1_day2_wireless_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "receiver_drift test cells exposed by S44"
+  },
+  {
+    "group": "receiver_drift",
+    "path": "D:\\crossatten\\stage_1\\data\\receiver_drift\\Test\\n210_1_day3_wireless_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "receiver_drift test cells exposed by S44"
+  },
+  {
+    "group": "receiver_drift",
+    "path": "D:\\crossatten\\stage_1\\data\\receiver_drift\\Test\\n210_1_day4_wireless_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "receiver_drift test cells exposed by S44"
+  },
+  {
+    "group": "receiver_drift",
+    "path": "D:\\crossatten\\stage_1\\data\\receiver_drift\\Test\\rtl_6_day1_wireless_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "receiver_drift test cells exposed by S44"
+  },
+  {
+    "group": "receiver_drift",
+    "path": "D:\\crossatten\\stage_1\\data\\receiver_drift\\Test\\rtl_6_day2_wireless_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "receiver_drift test cells exposed by S44"
+  },
+  {
+    "group": "receiver_drift",
+    "path": "D:\\crossatten\\stage_1\\data\\receiver_drift\\Test\\rtl_6_day3_wireless_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "receiver_drift test cells exposed by S44"
+  },
+  {
+    "group": "receiver_drift",
+    "path": "D:\\crossatten\\stage_1\\data\\receiver_drift\\Test\\rtl_6_day4_wireless_test.h5",
+    "bytes": 262194112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "receiver_drift test cells exposed by S44"
+  },
+  {
+    "group": "receiver_drift",
+    "path": "D:\\crossatten\\stage_1\\data\\receiver_drift\\Train\\n210_1_day1_wireless_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "receiver_drift test cells exposed by S44"
+  },
+  {
+    "group": "receiver_drift",
+    "path": "D:\\crossatten\\stage_1\\data\\receiver_drift\\Train\\rtl_6_day1_wireless_train.h5",
+    "bytes": 1048770112,
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "SNR": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          8000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          8000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "labels": [
+      31.0,
+      32.0,
+      33.0,
+      34.0,
+      35.0,
+      36.0,
+      37.0,
+      38.0,
+      39.0,
+      40.0
+    ],
+    "counts": [
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800,
+      800
+    ],
+    "file_attributes": {},
+    "iq_decoded": false,
+    "physical_tx_identity_verified": false,
+    "history": "receiver_drift test cells exposed by S44"
+  }
+]

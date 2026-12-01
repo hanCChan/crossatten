@@ -9,7 +9,8 @@ from figure_audit import main as audit
 
 OUT=HERE/'output/editorial_audit';DELIVERY=Path('D:/crossatten/outputs')
 NOTATION=(HERE/'output/notation_audit/baseline.json').exists()
-EDITION='Notation' if NOTATION else 'Editorial'
+POST_REVIEW=(HERE/'OOB_STATUS.json').exists()
+EDITION='PostReview' if POST_REVIEW else ('Notation' if NOTATION else 'Editorial')
 
 def review():
     audit();result=json.loads((HERE/'MANUSCRIPT_CONSISTENCY_REPORT.json').read_text(encoding='utf-8'))
@@ -88,6 +89,8 @@ EDITORIAL_FIGURE_TYPOGRAPHY_AUDIT.json 来自最终编译 PDF 的真实 font/siz
 
 正式提交前需补齐并重新编译：HStem 真实作者与顺序、单位、通信邮箱、基金/无基金确认；OOB 当前状态及公开链接（如有）。补齐署名会影响页数，必须再次确认不超过 13 页。当前文件是完成技术编辑的导师审阅版。
 '''
+    if POST_REVIEW:
+        report=report.replace('以及 OOB 关联稿件的当前投稿/公开状态','以及 HStem 的新稿/重投分类').replace('其当前状态仍需作者确认','其 2026-12-01 IoT-J 拒稿状态已核实，HStem 投稿分类仍需通讯作者核实').replace('OOB 当前状态及公开链接（如有）','HStem 投稿分类与相应原审稿附件').replace('新增训练、推断和目标 IQ 读取均为 0','论文工程阶段新增训练、推断和目标 IQ 解码均为 0；另行 S45 源域审计见其独立读取台账')
     (HERE/'MANUSCRIPT_EDITORIAL_AUDIT.zh-CN.md').write_text(report,encoding='utf-8',newline='\n')
     disclosure='''# 关联稿件披露草稿（作者状态待确认）
 
@@ -103,7 +106,8 @@ A related manuscript by the authors investigates receiver-sensitive out-of-band 
 
 另需作者确认 HStem 未同时投往其他刊物，并确认全体作者同意本次投稿；本轮没有代为作出这些声明或提交论文。
 '''
-    (HERE/'RELATED_MANUSCRIPT_DISCLOSURE.zh-CN.md').write_text(disclosure,encoding='utf-8',newline='\n')
+    if not POST_REVIEW:
+        (HERE/'RELATED_MANUSCRIPT_DISCLOSURE.zh-CN.md').write_text(disclosure,encoding='utf-8',newline='\n')
     print('Rendered all 13 main and 6 supplemental pages; editorial and disclosure reports prepared.')
 
 def zip_folder(folder,path):
@@ -134,7 +138,7 @@ def overleaf():
         p=Path(subprocess.check_output(['kpsewhich',name],text=True).strip());copy(p,name)
     (project/'README_OVERLEAF.txt').write_text('导师审阅版：英文和科研表达终审。\n'
         'Main document: main.tex\nCompiler: pdfLaTeX\nMain: 13 pages; supplement: 6 pages.\n'
-        '正式作者顺序、单位、通信邮箱、基金及 OOB 当前状态仍待作者确认；本包不标为已可正式提交。\n'
+        '正式作者顺序、单位、通信邮箱、基金及 HStem 投稿分类仍待作者确认（OOB 拒稿已核实）；本包不标为已可正式提交。\n'
         '填入 author_metadata.tex 后重新验证页数。已有 author_metadata.example.tex 供填写。\n'
         '正文为 10 pt；左右一英寸，底边 1.05 英寸，页眉在顶边距内。全部插图直接使用矢量 PDF。\n'
         '已经从独立 ZIP 解压目录本地编译并验证；未上传 Overleaf 服务或向期刊提交。\n',encoding='utf-8',newline='\n')
@@ -206,6 +210,8 @@ def package(overleaf_path):
     for name in ('main_pages','supplement_pages','final_figure_crops','pdf_checks'):
         files += [p for p in (OUT/name).rglob('*') if p.is_file()]
     files += [HERE/'output/pdf'/n for n in ('hstem_tifs_manuscript.pdf','hstem_tifs_supplement.pdf')]
+    if POST_REVIEW:
+        files += [HERE/n for n in ('OOB_STATUS.json','OOB_REVIEW_RISK_MAPPING.zh-CN.md','PRIOR_WORK_DISCLOSURE.md','SUBMISSION_REVIEW.zh-CN.md','COVER_LETTER.md','cover_letter.tex')]
     files=sorted({p for p in files if p.is_file()})
     manifest={p.relative_to(HERE).as_posix():dict(sha256=sha(p),bytes=p.stat().st_size) for p in files}
     path=DELIVERY/f'HStem_TIFS_{EDITION}_Audit.zip'

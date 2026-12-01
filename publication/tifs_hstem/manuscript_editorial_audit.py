@@ -144,10 +144,10 @@ def main():
     record=dict(main_pdf_sha256=sha(HERE/'output/pdf/hstem_tifs_manuscript.pdf'),supplement_pdf_sha256=sha(HERE/'output/pdf/hstem_tifs_supplement.pdf'),
         abstract_words=abstract_words,pdf_checks=pdf_checks,equations=29,support_reference=14,center_reference=15,
         external_table_rows=checked,reference_count=33,public_references_verified=32,
-        author_metadata_complete=bool(authors_complete),oob_current_submission_status_confirmed=False,
+        author_metadata_complete=bool(authors_complete),oob_current_submission_status_confirmed=(HERE/'OOB_STATUS.json').exists(),
         frozen_data_byte_identical=unchanged,new_training=0,new_inference=0,new_iq_reads=0,
-        ready_for_advisor_review=True,ready_for_formal_submission=False,
-        missing_information=['Confirmed HStem authors/order, affiliations, corresponding email, funding','Current publication/submission status of the supplied OOB manuscript'])
+        ready_for_advisor_review=True,ready_for_formal_submission=False,count_scope='Manuscript engineering only; S45 source-IQ audit and synthetic model checks are logged separately',
+        missing_information=['Confirmed HStem authors/order, affiliations, corresponding email, funding','Corresponding-author classification of HStem as new manuscript or resubmission; author consent'])
     write(HERE/'MANUSCRIPT_CONSISTENCY_REPORT.json',record)
     before=(OUT/'before/main.tex').read_text(encoding='utf-8').splitlines(keepends=True)
     (OUT/'english_revision.diff').write_text(''.join(difflib.unified_diff(before,source.splitlines(keepends=True),fromfile='before/main.tex',tofile='after/main.tex')),encoding='utf-8')
@@ -162,6 +162,6 @@ def main():
         comparisons.append(dict(change_type=kind,before=before_text,after=after_text))
     csvwrite(HERE/'ENGLISH_BEFORE_AFTER.csv',comparisons)
     print(f'Editorial audit passed: main {len(doc)} pages; supplement {len(sd)}; abstract {abstract_words} words; 29 equations; 32 public references verified.')
-    print('Author metadata and current OOB status remain explicitly pending; no invented authorship or submission status.')
+    print('Author metadata and HStem submission classification remain pending; OOB rejection is verified in OOB_STATUS.json.')
 
 if __name__=='__main__':main()

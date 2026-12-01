@@ -122,14 +122,14 @@
 - h_l&=\sigma(a_l),\qquad l=1,2,3 .
 +The shared CNN produces \(\mathbf H_0\in\mathbb R^{8192\times32}\) using stride-one kernels 7 and 5, padding 3 and 2, and 32 channels. Each convolution is followed by BN and a leaky rectified linear unit (ReLU).
 +
-+Let \(\mathcal K_l\) be the linear convolution map at stage \(l\), \(\mathbf b_l\) its channel bias broadcast over positions, and \(\sigma\) GELU. The first three stages compute
++Let \(\mathcal K_l\) be the linear convolution map at stage \(l\), \(\mathbf b_l\) its channel bias broadcast over positions, and let \(\sigma\) denote GELU. The first three stages compute
 +\begin{align}
 + \mathbf A_l&=\mathrm{BN}_l(\mathcal K_l(\mathbf H_{l-1})+\mathbf b_l),\\
 + \mathbf H_l&=\sigma(\mathbf A_l),\qquad l=1,2,3.
   \label{eq:stem}
  \end{align}
 -The first three stages use kernel 8, stride 4, padding 2, and widths 48/64/64. The affine fourth stage uses kernel and stride 4, no padding, and 64 channels, yielding \(Z_H=K_4h_3+b_4\in\mathbb R^{32\times64}\). Table~\ref{tab:arch} summarizes the progressive contraction.
-+Their kernel, stride, and padding are 8, 4, and 2; widths are 48/64/64. The affine fourth stage uses kernel and stride 4, no padding, and 64 channels: \(\mathbf Z_{\mathrm H}=\mathbf H_4=\mathcal K_4(\mathbf H_3)+\mathbf b_4\in\mathbb R^{32\times64}\). Table~\ref{tab:arch} lists the dimensions and support.
++Their kernel, stride, and padding are 8, 4, and 2; the channel widths are 48, 64, and 64. The affine fourth stage uses kernel and stride 4, no padding, and 64 channels: \(\mathbf Z_{\mathrm H}=\mathbf H_4=\mathcal K_4(\mathbf H_3)+\mathbf b_4\in\mathbb R^{32\times64}\). Table~\ref{tab:arch} lists the dimensions and support.
  
  \subsection{Matched Convolution-Path Geometry}
 -Let \(N_l,C_l\) denote length and channels after stage \(l\), and \(J_l,R_l,c_l\) its jump, nominal support, and first-center coordinate. With kernel \(k_l\), stride \(s_l\), dilation one, and symmetric padding \(p_l\),
@@ -195,7 +195,7 @@
 + \Delta\mathbf z_{\mathrm H}&=J_{\mathrm H}(\mathbf u)\delta\mathbf u+o(\|\delta\mathbf u\|),\\
 + \Delta\mathbf z_{\mathrm{LP}}&=W_{\mathrm{LP}}\delta\mathbf u.
 +\end{align}
-+The little-\(o\) term is higher order than \(\|\delta\mathbf u\|\). GELU makes \eqref{eq:jac} input-dependent; removing intermediate BN and GELU gives an affine factorized tokenizer. Section~\ref{sec:ablation} evaluates these effects.
++The remainder divided by \(\|\delta\mathbf u\|\) tends to zero as \(\delta\mathbf u\to0\). GELU makes \eqref{eq:jac} input-dependent; removing intermediate BN and GELU gives an affine factorized tokenizer. Section~\ref{sec:ablation} evaluates these effects.
  
  \subsection{Attention, Objective, and Inference}
 -An affine projection adds a learned position table and applies LN: \(U_0=\operatorname{LN}_{\rm in}(Z W_{\rm in}+b_{\rm in}+E)\). For block \(m\in\{1,2\}\) and head \(a\in\{1,\ldots,4\}\), define \(Q_{m,a}=U_{m-1}W^Q_{m,a}+b^Q_{m,a}\), with analogous \(32\times16\) projections for \(K_{m,a}\) and \(V_{m,a}\). Write the attention output as \(O_m=\operatorname{concat}_{a=1}^{4}(H_{m,a})W_{o,m}+b_{o,m}\), where
@@ -280,7 +280,7 @@
 -Shen-DANN reaches 94.208\% Native accuracy, compared with 93.535\% for Shen-CE. FAN, IB-RFF, ASKNet, and Gul Federated reach 72.555\%, 73.533\%, 65.092\%, and 42.725\%, respectively. Under Strict-IB, Shen-CE reaches 94.702\%, leaving a paired 2.632\,pp gap to HStem with interval \([0.287,6.942]\) pp. Strict-IB changes spectral access while retaining each model's representation and objective; the matched-tokenizer comparison in Section~\ref{sec:ablation} isolates local token construction.
 +Table~\ref{tab:external} compares HStem with all seven external configurations. HStem achieves the highest mean Native accuracy and macro-F1, 97.333\% and 97.325\%, and the highest worst-receiver accuracy, 93.683\%. Spec+Siamese is the strongest external configuration at 95.890\% accuracy and 95.690\% macro-F1. The paired accuracy difference is 1.443\,pp, with a 95\% receiver-bootstrap CI of \([-0.565,3.353]\) pp.
 +
-+Shen-DANN reaches 94.208\% Native accuracy, compared with 93.535\% for Shen-CE. FAN, IB-RFF, ASKNet, and Gul Federated reach 72.555\%, 73.533\%, 65.092\%, and 42.725\%, respectively. Under Strict-IB, Shen-CE reaches 94.702\%; HStem outperforms it by 2.632\,pp with a 95\% CI of \([0.287,6.942]\) pp. Table~\ref{tab:paired} summarizes the paired differences and CIs. Strict-IB controls spectral access; the matched-tokenizer comparison in Section~\ref{sec:ablation} isolates local token construction.
++Shen-DANN reaches 94.208\% Native accuracy, compared with 93.535\% for Shen-CE. FAN, IB-RFF, ASKNet, and Gul Federated reach 72.555\%, 73.533\%, 65.092\%, and 42.725\%, respectively. Under Strict-IB, Shen-CE reaches 94.702\%; HStem outperforms it by 2.632\,pp with a 95\% CI of \([0.287,6.942]\) pp. Table~\ref{tab:paired} summarizes the paired differences and CIs. Strict-IB controls spectral access; the matched-tokenizer comparison in Section~\ref{sec:ablation} provides a controlled comparison of local token construction.
  
  \begin{table*}[!t]\centering
 -\caption{All LoRa comparison configurations on P-H5$\times$160. Accuracy, macro-F1, and worst-receiver accuracy are percentages; SD is across six training runs. Native preserves each pipeline, whereas Strict-IB fixes the common in-band restriction. Dashes denote unevaluated configurations.}
@@ -385,7 +385,7 @@
 -GELU changes accuracy by \(+0.752\)\,pp with BN and \(-0.598\)\,pp without BN. Thus \(\Delta_{\rm int}=+1.350\)\,pp, with conditional interval \([0.930,1.750]\) pp and positive signs in five of six run pairs. The contribution of nonlinear stages depends on normalization.
 -
 -Removing BN with GELU active costs 1.190\,pp. Channel-wise affine replacements restore all 352 scale/shift parameters and recover 0.272\,pp, leaving a 0.918\,pp normalization contrast. Removing both BN and GELU still exceeds Long-Patch by 2.243\,pp, supporting a role for factorized convolution and its optimization. These controls characterize normalization, nonlinearity, and factorization.
-+GELU changes accuracy by \(+0.752\)\,pp with BN and \(-0.598\)\,pp without BN. Thus \(\Delta_{\rm int}=+1.350\)\,pp, with a 95\% CI \([0.930,1.750]\) pp and positive signs in five of six run pairs. The contribution of nonlinear stages depends on normalization.
++GELU changes accuracy by \(+0.752\)\,pp with BN and \(-0.598\)\,pp without BN. Thus \(\Delta_{\rm int}=+1.350\)\,pp, with a 95\% CI of \([0.930,1.750]\) pp and positive signs in five of six run pairs. The contribution of nonlinear stages depends on normalization.
 +
 +Removing BN with GELU active costs 1.190\,pp. Channel-wise affine replacements restore all 352 scale/shift parameters and recover 0.272\,pp, leaving a 0.918\,pp normalization contrast. The affine HStem variant without intermediate BN or GELU still outperforms Long-Patch by 2.243\,pp, supporting a role for factorized convolution and its optimization.
  
@@ -412,7 +412,7 @@
  \end{align}
  Balanced cell weights and zero-mean residuals give total scatter \(B_{\rm TX}+D_{\rm RX|TX}+W\). With \(\epsilon_s=10^{-12}\), define
  \begin{equation}
-@@ -346,28 +342,28 @@
+@@ -346,28 +342,30 @@
  \(J_c\) measures TX separation relative to conditional RX dispersion; \(J_w\) uses all within-TX dispersion. We compute ratios per run before averaging.
  
  
@@ -443,11 +443,14 @@
  
  \section{Conclusion}
 -This paper presented HStem, a hierarchical RF tokenizer for parameter-efficient cross-receiver LoRa fingerprint identification. Progressive local aggregation improves accuracy by 2.835\,pp over a direct tokenizer with matched nominal support, output geometry, and attention architecture. Under the common LoRa protocol, HStem achieves 97.333\% mean accuracy and 93.683\% worst-receiver accuracy with 133,690 parameters. Relative to the strongest evaluated external configuration, it reduces parameters by 99.04\% and increases batch-128 throughput by 1.96 times. Ablations and feature analysis characterize the roles of kernel parameterization, normalization, nonlinearity, and hierarchical processing. Cross-waveform experiments further show improved robustness to controlled frequency-offset and timing perturbations. These findings support hierarchical RF tokenization as an effective design for efficient device identification across heterogeneous receivers.
-+This paper presented HStem, a hierarchical RF tokenizer for parameter-efficient cross-receiver LoRa fingerprint identification. Progressive local aggregation improves accuracy by 2.835\,pp over a direct tokenizer with matched nominal support, output geometry, and attention architecture. Under the common LoRa protocol, HStem achieves 97.333\% mean accuracy and 93.683\% worst-receiver accuracy with 133,690 parameters. Relative to the strongest evaluated external configuration, it reduces the parameter count by 99.04\% and achieves 1.96 times the throughput at a batch size of 128. Ablations characterize kernel parameterization, normalization, and nonlinearity; feature analysis shows stronger final discrimination. WiSig tests support robustness to controlled frequency and timing perturbations. Hierarchical tokenization thus offers an efficient design for cross-receiver identification.
- 
+-
++HStem progressively constructs local RF tokens for parameter-efficient cross-receiver LoRa identification. It improves accuracy by 2.835\,pp over direct tokenization with matched nominal support, geometry, and attention. Under the common LoRa protocol, it reaches 97.333\% mean and 93.683\% worst-receiver accuracy with 133,690 parameters. Against the strongest evaluated external configuration, parameter count falls by 99.04\% and batch-128 throughput rises to 1.96 times. Ablations characterize kernel parameterization, normalization, and nonlinearity; feature analysis shows stronger final discrimination. WiSig tests support robustness to controlled frequency and timing perturbations.
++
++\begin{samepage}
  \section*{Data and Code Availability}
 -Code, configurations, and aggregate results are available in the \href{https://github.com/hanCChan/crossatten/tree/writing/tifs-hstem-submission}{research repository}. Public datasets are described in \cite{shen2024receiver,hanna2022wisig}; selection and adaptation details are in the supplement. Waveform archives and full predictions are maintained separately.
-+Code, configurations, and aggregate results are available in \url{https://github.com/hanCChan/crossatten}, branch \texttt{writing/tifs-hstem-submission}. Public datasets are described in \cite{shen2024receiver,hanna2022wisig}; selection and adaptation details are in the supplement. Waveform archives and full predictions are maintained separately.
++Code, configurations, and aggregate results are available at \url{https://github.com/hanCChan/crossatten}, branch \texttt{writing/tifs-hstem-submission}. Public datasets are described in \cite{shen2024receiver,hanna2022wisig}; selection and adaptation details are in the supplement. Waveform archives and full predictions are maintained separately.\par
++\end{samepage}
  
  \bibliographystyle{IEEEtran}
  \bibliography{references}

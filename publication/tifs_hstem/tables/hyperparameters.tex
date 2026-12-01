@@ -7,7 +7,7 @@ Data & Sample rate / bandwidth: 1 MHz / 125 kHz\\
 & RXs per fold: 5 source, 5 held-out\\
 & Training / validation: 160 / 40 packets per TX--RX\\\midrule
 Model & Five views; CNN kernels 7, 5; 32 channels\\
-& HStem output: $32\times64$ tokens\\
+& HStem output: 32 tokens of dimension 64\\
 & Attention: 2 MHA blocks, 4 heads, 16 dimensions per head\\\midrule
 Training & Objective / optimizer: TX cross-entropy / AdamW~\cite{loshchilov2019adamw}\\
 & Learning rate / weight decay: $10^{-3}$ / $5\times10^{-4}$\\

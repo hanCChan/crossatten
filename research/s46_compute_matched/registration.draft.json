@@ -1,0 +1,28 @@
+{
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "author_confirmed": false,
+  "candidate": "ComputeMatchedLongPatch",
+  "model_code": "model.py",
+  "folds": [
+    0,
+    1
+  ],
+  "seed_labels": [
+    201,
+    202,
+    203
+  ],
+  "max_new_fits": 6,
+  "max_updates": 150000,
+  "scientific_result_available": false,
+  "primary_contrast": "HStem minus candidate",
+  "proposed_thresholds": {
+    "mean_pp_at_least": 0.5,
+    "both_fold_means_positive": true,
+    "positive_fit_pairs_at_least": 5,
+    "conditional_rx_ci_lower_above_zero": true
+  },
+  "threshold_confirmation_pending": true,
+  "gate": "S46_ARCHITECTURE_GATE.json",
+  "remaining_engineering_gate": "synthetic full optimizer/RNG resume and source-loader permission verification"
+}

@@ -1,0 +1,371 @@
+{
+  "stage": "S46",
+  "status": "SYNTHETIC_ARCHITECTURE_CHECKS_PASS_NOT_TRAINING_AUTHORIZATION",
+  "client_date": "2026-12-01",
+  "candidate": {
+    "params": 132070,
+    "tokenizer_params": 84988,
+    "tokenizer_conv_macs": 42397696,
+    "reference_params": 133690,
+    "reference_tokenizer_conv_macs": 42467328,
+    "parameter_difference_pct": -1.2117585458897406,
+    "conv_mac_difference_pct": -0.1639660493827133,
+    "convolution_layers": [
+      {
+        "layer": "0",
+        "input_length": 8192,
+        "output_length": 8192,
+        "input_channels": 32,
+        "output_channels": 76,
+        "kernel": 1,
+        "stride": 1,
+        "padding": 0,
+        "groups": 1,
+        "macs": 19922944
+      },
+      {
+        "layer": "3",
+        "input_length": 8192,
+        "output_length": 8192,
+        "input_channels": 76,
+        "output_channels": 32,
+        "kernel": 1,
+        "stride": 1,
+        "padding": 0,
+        "groups": 1,
+        "macs": 19922944
+      },
+      {
+        "layer": "4",
+        "input_length": 8192,
+        "output_length": 32,
+        "input_channels": 32,
+        "output_channels": 56,
+        "kernel": 340,
+        "stride": 256,
+        "padding": 42,
+        "groups": 8,
+        "macs": 2437120
+      },
+      {
+        "layer": "5",
+        "input_length": 32,
+        "output_length": 32,
+        "input_channels": 56,
+        "output_channels": 64,
+        "kernel": 1,
+        "stride": 1,
+        "padding": 0,
+        "groups": 1,
+        "macs": 114688
+      }
+    ],
+    "geometry": {
+      "params": 132070,
+      "cnn_receptive_field": 350,
+      "token_stride": 256,
+      "overlap": 94,
+      "first_token_center": 127.5,
+      "tokens": 32,
+      "bn_layers": 3,
+      "layers": [
+        {
+          "name": "0",
+          "kernel": 7,
+          "padding": 3,
+          "stride": 1,
+          "output_length": 8192
+        },
+        {
+          "name": "3",
+          "kernel": 5,
+          "padding": 2,
+          "stride": 1,
+          "output_length": 8192
+        },
+        {
+          "name": "tokenize.0",
+          "kernel": 1,
+          "padding": 0,
+          "stride": 1,
+          "output_length": 8192
+        },
+        {
+          "name": "tokenize.3",
+          "kernel": 1,
+          "padding": 0,
+          "stride": 1,
+          "output_length": 8192
+        },
+        {
+          "name": "tokenize.4",
+          "kernel": 340,
+          "padding": 42,
+          "stride": 256,
+          "output_length": 32
+        },
+        {
+          "name": "tokenize.5",
+          "kernel": 1,
+          "padding": 0,
+          "stride": 1,
+          "output_length": 32
+        }
+      ],
+      "scope": "Local CNN coordinates only; global FFT and TrueIB prevent an end-to-end physical support interpretation"
+    },
+    "normalization_and_activation": [
+      {
+        "name": "net.embedder.cnn_stem.stem.1",
+        "type": "BatchNorm1d",
+        "eps": 1e-05,
+        "momentum": 0.1,
+        "affine": true,
+        "track_running_stats": true
+      },
+      {
+        "name": "net.embedder.cnn_stem.stem.2",
+        "type": "LeakyReLU",
+        "negative_slope": 0.01,
+        "inplace": true
+      },
+      {
+        "name": "net.embedder.cnn_stem.stem.4",
+        "type": "BatchNorm1d",
+        "eps": 1e-05,
+        "momentum": 0.1,
+        "affine": true,
+        "track_running_stats": true
+      },
+      {
+        "name": "net.embedder.cnn_stem.stem.5",
+        "type": "LeakyReLU",
+        "negative_slope": 0.01,
+        "inplace": true
+      },
+      {
+        "name": "net.embedder.cnn_stem.tokenize.1",
+        "type": "BatchNorm1d",
+        "eps": 1e-05,
+        "momentum": 0.1,
+        "affine": true,
+        "track_running_stats": true
+      },
+      {
+        "name": "net.encoder.blocks.0.norm",
+        "type": "LayerNorm",
+        "eps": 1e-05,
+        "elementwise_affine": true,
+        "normalized_shape": [
+          64
+        ]
+      },
+      {
+        "name": "net.encoder.blocks.1.norm",
+        "type": "LayerNorm",
+        "eps": 1e-05,
+        "elementwise_affine": true,
+        "normalized_shape": [
+          64
+        ]
+      },
+      {
+        "name": "net.encoder.final_norm",
+        "type": "LayerNorm",
+        "eps": 1e-05,
+        "elementwise_affine": true,
+        "normalized_shape": [
+          64
+        ]
+      },
+      {
+        "name": "pre_ln",
+        "type": "LayerNorm",
+        "eps": 1e-05,
+        "elementwise_affine": true,
+        "normalized_shape": [
+          64
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fold": 0,
+      "seed_id": 201,
+      "data_seed": 2808879044,
+      "shared_initial_sha256": "4e1eea3226e8ee0faf21468bf4616e85dbd50b8cc17bb39ff54ad24e8a02f0b3",
+      "archived_reference_config_available": true,
+      "archived_initial_shared_sha256": "4e1eea3226e8ee0faf21468bf4616e85dbd50b8cc17bb39ff54ad24e8a02f0b3",
+      "archived_pairing_hash_source": "D:\\crossatten\\worktrees\\s15-hstem-attribution\\15-hstem-attribution\\runs\\p1__Shen__C2_lite_mha__f0__all__s201\\pairing.json",
+      "initialization_hash_scope": "s15_models.shared_hash: names and tensor bytes, excluding tokenizer, including MHA; S13 config hash uses a different scope and is not compared",
+      "shared_weights_equal": true,
+      "deterministic_initialization": true,
+      "logits_shape": [
+        2,
+        10
+      ],
+      "finite_gradients": true,
+      "all_parameters_participate": true,
+      "state_dict_restore_exact": true,
+      "synthetic_token_footprint": {
+        "first": 214,
+        "last": 553,
+        "positions": 340,
+        "scope": "shared-CNN feature positions; frozen BN; token index 1"
+      },
+      "final_pointwise_rank": 56
+    },
+    {
+      "fold": 0,
+      "seed_id": 202,
+      "data_seed": 2602222937,
+      "shared_initial_sha256": "55e516de0dc2f2011831e2a23c7379122236ff9ae136aa8e66e1f57d00a6bcf3",
+      "archived_reference_config_available": true,
+      "archived_initial_shared_sha256": "55e516de0dc2f2011831e2a23c7379122236ff9ae136aa8e66e1f57d00a6bcf3",
+      "archived_pairing_hash_source": "D:\\crossatten\\worktrees\\s15-hstem-attribution\\15-hstem-attribution\\runs\\p1__Shen__C2_lite_mha__f0__all__s202\\pairing.json",
+      "initialization_hash_scope": "s15_models.shared_hash: names and tensor bytes, excluding tokenizer, including MHA; S13 config hash uses a different scope and is not compared",
+      "shared_weights_equal": true,
+      "deterministic_initialization": true,
+      "logits_shape": [
+        2,
+        10
+      ],
+      "finite_gradients": true,
+      "all_parameters_participate": true,
+      "state_dict_restore_exact": true,
+      "synthetic_token_footprint": {
+        "first": 214,
+        "last": 553,
+        "positions": 340,
+        "scope": "shared-CNN feature positions; frozen BN; token index 1"
+      },
+      "final_pointwise_rank": 56
+    },
+    {
+      "fold": 0,
+      "seed_id": 203,
+      "data_seed": 1569434962,
+      "shared_initial_sha256": "6f421cd95fa04537eab871d46d2645f68bcfc65c7ebabe7bc7ca13cdd464074e",
+      "archived_reference_config_available": true,
+      "archived_initial_shared_sha256": "6f421cd95fa04537eab871d46d2645f68bcfc65c7ebabe7bc7ca13cdd464074e",
+      "archived_pairing_hash_source": "D:\\crossatten\\worktrees\\s15-hstem-attribution\\15-hstem-attribution\\runs\\p1__Shen__C2_lite_mha__f0__all__s203\\pairing.json",
+      "initialization_hash_scope": "s15_models.shared_hash: names and tensor bytes, excluding tokenizer, including MHA; S13 config hash uses a different scope and is not compared",
+      "shared_weights_equal": true,
+      "deterministic_initialization": true,
+      "logits_shape": [
+        2,
+        10
+      ],
+      "finite_gradients": true,
+      "all_parameters_participate": true,
+      "state_dict_restore_exact": true,
+      "synthetic_token_footprint": {
+        "first": 214,
+        "last": 553,
+        "positions": 340,
+        "scope": "shared-CNN feature positions; frozen BN; token index 1"
+      },
+      "final_pointwise_rank": 56
+    },
+    {
+      "fold": 1,
+      "seed_id": 201,
+      "data_seed": 3016222868,
+      "shared_initial_sha256": "5fe39b55bb9ab4fe32b7b9a34b70e1b3702998ab931c1b828317e1e2fe43638b",
+      "archived_reference_config_available": true,
+      "archived_initial_shared_sha256": "5fe39b55bb9ab4fe32b7b9a34b70e1b3702998ab931c1b828317e1e2fe43638b",
+      "archived_pairing_hash_source": "D:\\crossatten\\worktrees\\s15-hstem-attribution\\15-hstem-attribution\\runs\\p1__Shen__C2_lite_mha__f1__all__s201\\pairing.json",
+      "initialization_hash_scope": "s15_models.shared_hash: names and tensor bytes, excluding tokenizer, including MHA; S13 config hash uses a different scope and is not compared",
+      "shared_weights_equal": true,
+      "deterministic_initialization": true,
+      "logits_shape": [
+        2,
+        10
+      ],
+      "finite_gradients": true,
+      "all_parameters_participate": true,
+      "state_dict_restore_exact": true,
+      "synthetic_token_footprint": {
+        "first": 214,
+        "last": 553,
+        "positions": 340,
+        "scope": "shared-CNN feature positions; frozen BN; token index 1"
+      },
+      "final_pointwise_rank": 56
+    },
+    {
+      "fold": 1,
+      "seed_id": 202,
+      "data_seed": 3680940992,
+      "shared_initial_sha256": "9bf01a0a7afa75769e7aadd79b2993a7af940d4f9e298ce68cd9bcd590cd0c81",
+      "archived_reference_config_available": true,
+      "archived_initial_shared_sha256": "9bf01a0a7afa75769e7aadd79b2993a7af940d4f9e298ce68cd9bcd590cd0c81",
+      "archived_pairing_hash_source": "D:\\crossatten\\worktrees\\s15-hstem-attribution\\15-hstem-attribution\\runs\\p1__Shen__C2_lite_mha__f1__all__s202\\pairing.json",
+      "initialization_hash_scope": "s15_models.shared_hash: names and tensor bytes, excluding tokenizer, including MHA; S13 config hash uses a different scope and is not compared",
+      "shared_weights_equal": true,
+      "deterministic_initialization": true,
+      "logits_shape": [
+        2,
+        10
+      ],
+      "finite_gradients": true,
+      "all_parameters_participate": true,
+      "state_dict_restore_exact": true,
+      "synthetic_token_footprint": {
+        "first": 214,
+        "last": 553,
+        "positions": 340,
+        "scope": "shared-CNN feature positions; frozen BN; token index 1"
+      },
+      "final_pointwise_rank": 56
+    },
+    {
+      "fold": 1,
+      "seed_id": 203,
+      "data_seed": 1501995291,
+      "shared_initial_sha256": "529ec682258f13478e7d6dc69841bb29f6f71f92f88726ed3ecf76fd17422fbe",
+      "archived_reference_config_available": true,
+      "archived_initial_shared_sha256": "529ec682258f13478e7d6dc69841bb29f6f71f92f88726ed3ecf76fd17422fbe",
+      "archived_pairing_hash_source": "D:\\crossatten\\worktrees\\s15-hstem-attribution\\15-hstem-attribution\\runs\\p1__Shen__C2_lite_mha__f1__all__s203\\pairing.json",
+      "initialization_hash_scope": "s15_models.shared_hash: names and tensor bytes, excluding tokenizer, including MHA; S13 config hash uses a different scope and is not compared",
+      "shared_weights_equal": true,
+      "deterministic_initialization": true,
+      "logits_shape": [
+        2,
+        10
+      ],
+      "finite_gradients": true,
+      "all_parameters_participate": true,
+      "state_dict_restore_exact": true,
+      "synthetic_token_footprint": {
+        "first": 214,
+        "last": 553,
+        "positions": 340,
+        "scope": "shared-CNN feature positions; frozen BN; token index 1"
+      },
+      "final_pointwise_rank": 56
+    }
+  ],
+  "budget_shape_support_gate_pass": true,
+  "training_guard_denies_unconfirmed_protocol": true,
+  "scientific_limitations": [
+    "Last pointwise 56->64 map imposes a per-token affine rank cap of 56; HStem has no forced 56-dimensional final bottleneck.",
+    "One tokenizer BN/GELU pair versus three; channel widths and grouping differ.",
+    "Convolution MAC matching excludes BN/GELU/FFT, memory traffic, kernel dispatch, and measured latency.",
+    "Nominal support uses frozen-BN convolution paths; global transforms prevent physical end-to-end locality claims.",
+    "Synthetic state-dict recovery is verified; a full training/optimizer/CUDA-resume run has not been performed."
+  ],
+  "formal_training_ready": false,
+  "author_confirmed": false,
+  "formal_fits": 0,
+  "optimizer_steps": 0,
+  "scientific_waveform_reads": 0,
+  "scientific_dataset_inference": 0,
+  "synthetic_model_gradient_checks": 6,
+  "python": "3.11.8",
+  "torch": "2.5.0+cu124",
+  "device": "cpu",
+  "implementation_sha256": "1b4f200a21dcd4a6a96917109b06c42373746a8dac64f53ac9d4a7a3aed36a37",
+  "gate_code_sha256": "db80261af4e489c8f5adda34ab87c8ed272d0fdb5c3bc8bf2a346d724f664ec7"
+}

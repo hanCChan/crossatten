@@ -1,0 +1,42 @@
+{
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "author_confirmed": false,
+  "physical_protocol_frozen": false,
+  "models": [
+    "HStem-MHA",
+    "Long-Patch-MHA",
+    "Patch-Lite-MHA",
+    "Shen-CE"
+  ],
+  "classes": 25,
+  "directions": [
+    "RX1_to_RX2",
+    "RX2_to_RX1"
+  ],
+  "seed_labels": [
+    5101,
+    5102,
+    5103
+  ],
+  "max_new_fits": 24,
+  "primary_endpoint": "TX-equal accuracy",
+  "primary_contrast": "HStem minus Long-Patch",
+  "proposed_source_train_seconds": [
+    0,
+    10
+  ],
+  "proposed_source_val_seconds": [
+    10.5,
+    14
+  ],
+  "proposed_other_rx_test_seconds": [
+    15,
+    20
+  ],
+  "historical_target_exposure": true,
+  "claim_fresh_blind": false,
+  "raw_integrity_pass": true,
+  "physical_gate_pass": false,
+  "optimizer_recipe_status": "proposed, subject to author-confirmed eligible manifest and physical processing",
+  "historical_count_estimated_updates": 67200
+}

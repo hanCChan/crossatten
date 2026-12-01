@@ -1,0 +1,78 @@
+{
+  "status": "SYNTHETIC_COMPATIBILITY_PASS_NOT_TRAINING_AUTHORIZATION",
+  "models": [
+    {
+      "model": "HStem-MHA",
+      "parameters": 134665,
+      "input_shape": [
+        2,
+        2,
+        8192
+      ],
+      "logits_shape": [
+        2,
+        25
+      ],
+      "finite_gradients": true
+    },
+    {
+      "model": "Long-Patch-MHA",
+      "parameters": 139321,
+      "input_shape": [
+        2,
+        2,
+        8192
+      ],
+      "logits_shape": [
+        2,
+        25
+      ],
+      "finite_gradients": true
+    },
+    {
+      "model": "Patch-Lite-MHA",
+      "parameters": 135241,
+      "input_shape": [
+        2,
+        2,
+        8192
+      ],
+      "logits_shape": [
+        2,
+        25
+      ],
+      "finite_gradients": true
+    },
+    {
+      "model": "Shen-CE",
+      "parameters": 13444889,
+      "input_shape": [
+        2,
+        2,
+        8192
+      ],
+      "logits_shape": [
+        2,
+        25
+      ],
+      "finite_gradients": true,
+      "cis_shape": [
+        2,
+        1,
+        52,
+        126
+      ],
+      "rx_classifier_removed": true,
+      "encoder": "S24 full residual encoder, original flattened CIS head, not historical rank16"
+    }
+  ],
+  "formal_fits": 0,
+  "optimizer_steps": 0,
+  "scientific_waveform_reads": 0,
+  "scientific_model_inference": 0,
+  "physical_protocol_frozen": false,
+  "author_confirmed": false,
+  "code_sha256": "e5c5ff715904ce3ba9135d22fbecaa26cdecc9395b28cc686fec03244a602f37",
+  "device": "cpu",
+  "torch": "2.5.0+cu124"
+}

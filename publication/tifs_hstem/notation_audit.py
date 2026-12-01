@@ -117,7 +117,7 @@ def notation(source):
     add(10,'phi[i], atan2, bold F','phase, four-quadrant arctangent, view matrix','F in R^(8192x5)','four-quadrant arctangent',front,'atan2 and row definition implicit','function and ith row defined','bold F distinguished from Fourier operator')
     add(11,'bold H_0 and H_l; A_l','feature and pre-activation matrices','H0:8192x32; H1:2048x48; H2:512x64; H3:128x64',r'The shared CNN produces',stem,'h_l feature tensors reused as flattened vectors','matrix H_l notation; A_l pre-activation')
     add(11,'calligraphic K_l; bold b_l; BN_l','linear convolution map, channel bias, normalization','bias C_l, broadcast over N_l',r'Let \(\mathcal K_l',stem,'K_l ambiguous kernel/operator','convolution map separated from its matrix representation')
-    add(12,'sigma, l','GELU function and stage index','l=1,2,3','and \\(\\sigma\\) GELU',stem,'defined','defined')
+    add(12,'sigma, l','GELU function and stage index','l=1,2,3','and let \\(\\sigma\\) denote GELU',stem,'defined','defined')
     add(13,'N_l, C_l, k_l, s_l, p_l','length/channel/kernel/stride/padding integers','N_l formula retained','denote sequence length',stem,'compressed definition','length and channels defined respectively')
     add(14,'J_l, R_l','convolution jump and nominal support','J4=256; R4=350','its jump, nominal support',stem,'defined; support reference previously fixed','retained automatic reference (14)')
     add(15,'c_l, c_0','first token center','c0=0; c4=127.5','first-center coordinate',stem,'defined','retained automatic reference (15)')
@@ -266,7 +266,7 @@ def main():
         else:assert old['pages'] in new['note'] and new['note'].startswith('{Art. no.')
         reference_checks.append(dict(key=key,doi_year_volume_issue_unchanged=True,title_words_unchanged=True,
                                      pages_or_article_id_preserved=True,month=new.get('month',''),
-                                     publication_status='pending author confirmation' if key=='oobcompanion' else 'verified public metadata retained'))
+                                     publication_status=('rejected unpublished, 2026-12-01' if (HERE/'OOB_STATUS.json').exists() else 'pending author confirmation') if key=='oobcompanion' else 'verified public metadata retained'))
     write(OUT/'reference_format_checks.json',reference_checks)
     data,_=read_inputs();assert data['external']['summary']
     ev=evidence()
@@ -316,7 +316,7 @@ def main():
         notation_rows=len(notes),equations_covered=29,callouts_checked=len(calls)+9,main_callouts_checked=len(calls),supplement_callouts_checked=9,grammar_change_blocks=len(corrections),tools=tools,
         original_pdf_hash_matches_review_note=baseline['requested_pdf_sha256']==baseline['local_main_pdf_sha256'],
         frozen_data_byte_identical=True,new_training=0,new_inference=0,new_iq_reads=0,
-        ready_for_formal_submission=False,pending=['Confirmed HStem authors/order, affiliations, corresponding email, funding','Current OOB publication/submission status','Exact reviewed PDF with requested hash was not supplied; current Git/local PDF baseline was used'])
+        ready_for_formal_submission=False,count_scope='Manuscript engineering only; S45 source-IQ audit and synthetic model checks are logged separately',pending=['Confirmed HStem authors/order, affiliations, corresponding email, funding','HStem new/resubmission classification pending corresponding author','Exact reviewed PDF with requested hash was not supplied; current Git/local PDF baseline was used'])
     write(HERE/'NOTATION_CONSISTENCY_REPORT.json',record)
     text=f'''# IEEE TIFS 格式、数学记号与语言复审
 
@@ -341,7 +341,7 @@ def main():
 - 修复 token 数量、affine HStem 比较主语、吞吐倍数、训练/验证划分和 rank 上界的措辞。合并重复效率段落，保留单包较慢、负 RX 差、跨模型 PCA 不可直接比较及含零 CI 等事实。
 - macro-F1 按每个 RX/种子的十类 F1 计算，零分母取零，再对三种子和十 RX 等权平均；Native/Strict-IB 的 HStem 复用同一冻结预测。CI 不改成独立训练种子的区间。
 - WiSig 为 25 MHz；V0/V1 都使用 Days 1/2，分别训练 12 RX、评估六 RX，明确全部 RX ID、两个种子与相同内容的正负九点裁损/补零比较。补充材料删去主表重复的四行成绩，腾出的空间用于该真实协议；数字仍完整保留在主表和源表格中。
-- Kaiser 姓名已正确渲染为 Ł. Kaiser；期刊及会议名称缩写，两个文章编号使用 Art. no.。印刷月份仅在已验证元数据给出且年份一致时加入。全部 33 条参考记录保留来源；32 条公开文献沿用上一轮核验的出版者/DOI 原始元数据，OOB 当前状态仍待作者确认。专有标题只保护大小写，没有改写题名。
+- Kaiser 姓名已正确渲染为 Ł. Kaiser；期刊及会议名称缩写，两个文章编号使用 Art. no.。印刷月份仅在已验证元数据给出且年份一致时加入。全部 33 条参考记录保留来源；32 条公开文献沿用上一轮核验的出版者/DOI 原始元数据，OOB 拒稿状态见 OOB_STATUS.json，HStem 投稿分类仍待通讯作者核实。专有标题只保护大小写，没有改写题名。
 - 数据代码入口以可见 GitHub URL 和实际分支给出，和前轮已获授权的代码发布位置一致。
 
 ## 审计文件与工具边界
@@ -352,7 +352,7 @@ NOTATION_AUDIT.csv 有 {len(notes)} 行，覆盖所有 29 个编号公式，记�
 
 ## 仍不能代填的信息
 
-尚未收到 HStem 真实作者顺序、单位、通信作者邮箱、基金或无基金确认，也未收到 OOB 稿件当前公开/投稿状态。本版是可编译的导师审阅版，不能标为最终署名投稿版。补齐真实信息会影响首页与页数，必须再次编译确认主稿不超过 13 页。未修改模型、权重、预测、冻结绘图数据、评价协议或统计结果；本轮新增训练、推断、IQ 读取均为 0。
+尚未收到 HStem 真实作者顺序、单位、通信作者邮箱、基金或无基金确认，OOB 于 2026-12-01 被 IoT-J 拒稿已确认；HStem 投稿分类仍待通讯作者核实。本版是可编译的导师审阅版，不能标为最终署名投稿版。补齐真实信息会影响首页与页数，必须再次编译确认主稿不超过 13 页。未修改模型、权重、预测、冻结绘图数据、评价协议或统计结果；本轮新增训练、推断、IQ 读取均为 0。
 
 ## 核验依据
 
