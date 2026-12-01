@@ -15,8 +15,7 @@ CONTROLS = (
     "README_OVERLEAF.md", "TIFS_MANUSCRIPT_GUIDE.zh-CN.md", "TIFS_INDEPENDENT_REVIEW.zh-CN.md",
     "COVER_LETTER.md", "CLAIM_SOURCE_MAP.md", "CLAIM_NUMBER_INDEX.csv",
     "EVIDENCE_SOURCES.json", "COMPUTE_EVIDENCE_MANIFEST.json", "SCHEMATIC_EVIDENCE.json",
-    "BASELINE_PRESENTATION_AUDIT.md", "OOB_STATUS.json", "PRIOR_WORK_DISCLOSURE.md",
-    "RELATED_MANUSCRIPT_DISCLOSURE.zh-CN.md", "generate_compute_evidence.py",
+    "BASELINE_PRESENTATION_AUDIT.md", "generate_compute_evidence.py",
     "author_metadata.example.tex",
 )
 TITLES = {
@@ -28,9 +27,9 @@ TITLES = {
              "Source Feature Geometry":"geometry",
              "Timing and Carrier Frequency Interventions":"perturb,sync",
              "Decomposing Feature Changes":"perturb",
-             "Cross-Waveform Stress Test and Scope":"wisig,disclosure",
+             "Cross-Waveform Stress Test and Scope":"wisig",
              "Conclusion":"matched,matched_cost,perturb"},
-    "supplement": {"LoRa Cohorts and Baseline Reproduction":"lora,native,disclosure,matched,reconciliation",
+    "supplement": {"LoRa Cohorts and Baseline Reproduction":"lora,native,matched,reconciliation",
                    "Primary Baseline Implementations":"native", "Additional Adaptations":"native",
                    "Tokenizer Controls and Feature Diagnostics":"factor,matched",
                    "Effective Kernels and Source Geometry":"geometry,factor",
@@ -43,7 +42,7 @@ TABLES = {
     "external":"native", "hyperparameters":"lora,design,native_cost",
     "s46_summary":"matched,fr", "s46_fits":"matched", "s46_cost":"matched_cost",
     "s48_interventions":"perturb", "wisig":"wisig", "bn_gelu":"factor",
-    "lora_protocol_context":"native,disclosure", "paired_gul":"native", "source_geometry":"geometry",
+    "lora_protocol_context":"native", "paired_gul":"native", "source_geometry":"geometry",
 }
 PDF_NAMES = {
     "main": "HStem_TIFS_Manuscript.pdf",
@@ -70,7 +69,7 @@ def compiled_sources():
 
 def index_numbers(sources):
     default = {"main":"edition,matched,fr,matched_cost,perturb", "supplement":"edition",
-               "cover_letter":"matched,matched_cost,perturb,disclosure", "algorithm_hstem":"design,lora"}
+               "cover_letter":"matched,matched_cost,perturb", "algorithm_hstem":"design,lora"}
     with (PAPER/"CLAIM_NUMBER_INDEX.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(("file","line","evidence_keys","tokens","tex_context"))

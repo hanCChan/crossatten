@@ -78,7 +78,7 @@ The enrolled class set is \(\mathcal Y=\{0,\ldots,9\}\), with disjoint source an
 \subsection{Why Token Formation Matters}
 Tokenization reduces attention scores per head from \(8192^2\) to \(32^2\). At the same final stride and width, direct affine mixing and staged nonlinear transformations can preserve different neighborhood responses.
 
-The companion signal-path study \cite{oobcompanion} supplies the fixed in-band reconstruction, five-view front end, and \(32\times64\) interface. We study local token construction on this shared pathway. Four channels are sample-indexed and one is frequency-indexed.
+The tokenizer receives a fixed five-view representation of the in-band signal. Four views are sample-indexed and one is frequency-indexed. All tokenizer comparisons use this input pipeline and a common \(32\times64\) token interface.
 
 \begin{figure*}[!t]\centering
 \includegraphics[width=\textwidth]{identification_pipeline.pdf}
@@ -325,7 +325,7 @@ The WiSig ManyRx evaluation uses 256-sample OFDM windows at 25\,MHz, two receive
 \label{tab:wisig}\input{tables/wisig.tex}
 \end{table}
 
-The main protocol covers aligned windows and closed-set identification on a historically studied LoRa corpus. Generalization to future acquisition sessions or unseen TXs, verification against spoofing, and performance before synchronization require separate evaluation. The related manuscript \cite{oobcompanion} uses the same LoRa corpus and front-end interface to diagnose out-of-band dependence through interventions on frozen models. The present study compares trained tokenizers, budgets, and feature geometry. The related study's six blind RXs are excluded here.
+The main protocol covers aligned windows and closed-set identification on a historically studied LoRa corpus. Generalization to future acquisition sessions or unseen TXs, verification against spoofing, and performance before synchronization require separate evaluation.
 
 \section{Conclusion}
 HStem progressively constructs RF tokens for parameter-efficient cross-receiver LoRa identification. With matched tokenizer convolution MACs and nearly equal parameter counts, it improves accuracy by 2.130\,pp over CM-LP-FR and doubles B128 throughput in the common GPU session. Controlled interventions show stronger TX separation and fewer classification flips under common-content timing shifts. Frequency-offset results and single-packet tail latency identify conditions where the control performs better.
