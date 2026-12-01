@@ -1,0 +1,68 @@
+{
+  "author_confirmed": true,
+  "status": "FROZEN_AUTHORIZED",
+  "client_date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "authorization_text": "?? S46-C ???????",
+  "source": "User message specifying S46-C GO and sending the execution instructions to this agent",
+  "reviewed_commit": "cf8cdae1c4a0919706d47f527e0d397756176ddd",
+  "protocol_sha256": "d4ec627ae1d52d5270d93f951c57ba037dfd1b88fee1cc3ab164ffa86171e3e2",
+  "code_sha256": {
+    "research/hstem_evidence_round3/s46c.py": "3c4d0bdb805f3dd7ea5e2a27941c8fce4f7eefb8d28b865de02e60b7c4e1097b",
+    "research/hstem_evidence_round3/common.py": "b6e79d55cd7e027b401bdb0db8c95b3feb8b2f391564ec9b4ab5dc2a94fb87a6",
+    "research/hstem_evidence_round3/s46c_report.py": "f0a515ffd76394f086ffa0c76acb96769bad54c0cad14c8797b3b2e4d8148035",
+    "research/s46b_compute_matched_fr/cm_lp_fr.py": "886862e1a07e3637344f71377630910282fa2e5d6838d5c9dcfe6a5364159271",
+    "26-long-patch-control/s26_training.py": "6cf912b572dfbd5a272bdfc20242bc36ced91b8d25aa2dbbb9289f29e6c61db3",
+    "26-long-patch-control/registration.json": "51477d37d2df63f1ddfb9f665bc1d8b3e8f6ff3d5ff19bd5847a2115691608e0",
+    "26-long-patch-control/EVALUATION.json": "48b10abf8805cfdb54335f444723e2aabd2e7782671e2aec22468d8a582d774f",
+    "configs/protocol.json": "913d38626d9bcaa285b0ba7816bd8e863a91778f1fc62e4dd7d27c70415a119a"
+  },
+  "tasks": [
+    {
+      "candidate": "CM-LP-FR",
+      "fold": 0,
+      "seed": 201,
+      "epochs": 200,
+      "optimizer_updates": 25000
+    },
+    {
+      "candidate": "CM-LP-FR",
+      "fold": 0,
+      "seed": 202,
+      "epochs": 200,
+      "optimizer_updates": 25000
+    },
+    {
+      "candidate": "CM-LP-FR",
+      "fold": 0,
+      "seed": 203,
+      "epochs": 200,
+      "optimizer_updates": 25000
+    },
+    {
+      "candidate": "CM-LP-FR",
+      "fold": 1,
+      "seed": 201,
+      "epochs": 200,
+      "optimizer_updates": 25000
+    },
+    {
+      "candidate": "CM-LP-FR",
+      "fold": 1,
+      "seed": 202,
+      "epochs": 200,
+      "optimizer_updates": 25000
+    },
+    {
+      "candidate": "CM-LP-FR",
+      "fold": 1,
+      "seed": 203,
+      "epochs": 200,
+      "optimizer_updates": 25000
+    }
+  ],
+  "total_optimizer_updates": 150000,
+  "held_out_after_all_six_sealed": true,
+  "s48b": "Authorized after S46-C at S48-A frozen source-validation design",
+  "s47": "PAUSED"
+}
