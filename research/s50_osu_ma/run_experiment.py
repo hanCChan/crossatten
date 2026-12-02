@@ -14,8 +14,8 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from audit_packets import DETECTOR, PHYSICS, HERE, ROOT, read_json, sha, write_csv, write_json
-from prepare_cohort import SOURCE_ROLES, TARGET_ROLES
+from audit_packets import DETECTOR, ENVIRONMENTS, PHYSICS, HERE, ROOT, read_json, sha, write_csv, write_json
+from prepare_cohort import SOURCE_ROLES, TARGET_ROLES, TX_MODELS
 from train_22tx import atomic_torch, cpu_model, exclusive, project_dependencies, restore_rng, rng_state
 from cm_lp_fr import archived_build, build_fr, convolution_accounting, shared_hash, stable_seed
 from s26_training import learning_rate, setup
@@ -85,15 +85,25 @@ def planned_jobs():
     return jobs
 
 
+def verify_cohort(bundle, cohort):
+    freeze = read_json(cohort)
+    for name,digest in freeze["audit_sha256"].items():
+        if sha(bundle/name)!=digest:
+            raise ValueError(f"Raw data audit changed: {name}")
+    arrays = freeze["packet_arrays"]
+    for item in arrays.values():
+        if sha(bundle/item["ledger"])!=item["ledger_sha256"]:
+            raise ValueError(f"Frozen packet ledger changed: {item['ledger']}")
+    return arrays
+
+
 def register(bundle, status):
     jobs = planned_jobs()
     packet_path = bundle/"S50_PACKET_FREEZE.json"
     if status=="READY_FOR_AUTHOR" and not packet_path.is_file():
         raise FileNotFoundError("Packet freeze must be completed first")
     if status=="READY_FOR_AUTHOR":
-        for item in read_json(packet_path)["packet_arrays"].values():
-            if sha(bundle/item["ledger"]) != item["ledger_sha256"]:
-                raise ValueError("Packet ledger changed before registration")
+        verify_cohort(bundle,packet_path)
     write_json(bundle/"S50_REGISTRATION.json",
               {"status":status,"author_confirmed":False,"protocol":"OSU LoRa cross-location public-protocol replication",
                "cohort_sha256":sha(packet_path) if status=="READY_FOR_AUTHOR" else None,
@@ -124,10 +134,7 @@ def authorized(bundle, execution):
     cohort = bundle/"S50_PACKET_FREEZE.json"
     if sha(cohort) != protocol["cohort_sha256"]:
         raise ValueError("The packet cohort changed after registration")
-    arrays = read_json(cohort)["packet_arrays"]
-    for item in arrays.values():
-        if sha(bundle/item["ledger"]) != item["ledger_sha256"]:
-            raise ValueError("The registered packet ledger changed")
+    arrays = verify_cohort(bundle,cohort)
     return protocol["jobs"], arrays, {"registration":digest,"authorization":sha(authority)}
 
 
@@ -299,7 +306,8 @@ def evaluate(root, execution, jobs, arrays, provenance):
     target = load_arrays(execution/"target",TARGET_ROLES,arrays)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
-    all_scores, confusions, summaries, costs = [], {}, [], []
+    all_scores, confusions, summaries, costs, tx_rows, paired = [], {}, [], [], [], []
+    environments = dict(zip(TARGET_ROLES,ENVIRONMENTS,strict=True))
     for job in jobs:
         arm = job["arm"]
         model = build(arm,job["seed"])
@@ -307,10 +315,15 @@ def evaluate(root, execution, jobs, arrays, provenance):
         model.cuda().eval()
         for role,(x,y) in target.items():
             values, matrix = metrics(predict(model,arm,x),y)
-            all_scores.append({"model":arm,"location":role,"seed":job["seed_label"],**values})
+            identity = {"model":arm,"location":role,"environment":environments[role],"seed":job["seed_label"]}
+            all_scores.append({**identity,**values})
+            for k, row in enumerate(matrix):
+                seen = sum(row)
+                tx_rows.append({**identity,"tx":k+1,"tx_model":TX_MODELS[k+1],"packets":seen,
+                                "correct":row[k],"accuracy_pct":100*row[k]/seen})
             confusions[f"{job['id']}__{role}"] = matrix
         del model
-    del target
+    del target,x,y
     for arm in ARMS:
         job = next(j for j in jobs if j["arm"]==arm)
         model = build(arm,job["seed"])
@@ -321,13 +334,24 @@ def evaluate(root, execution, jobs, arrays, provenance):
         for location in TARGET_ROLES:
             rows = [x for x in all_scores if (x["model"],x["location"])==(arm,location)]
             reference = {x["seed"]:x["accuracy_pct"] for x in all_scores if (x["model"],x["location"])==(MA,location)}
-            result = {"model":arm,"location":location,"parameters":job["parameters"],
+            result = {"model":arm,"location":location,"environment":environments[location],"parameters":job["parameters"],
                       "mean_accuracy_difference_vs_local_ma_pp":float(np.mean([r["accuracy_pct"]-reference[r["seed"]] for r in rows]))}
             for key in ("accuracy_pct","macro_f1_pct"):
                 scores = [r[key] for r in rows]
                 result.update({f"mean_{key}":float(np.mean(scores)),f"sample_sd_{key}":float(np.std(scores,ddof=1))})
             summaries.append(result)
+    by_key = {(r["model"],r["location"],r["seed"]):r for r in all_scores}
+    hstem = ARMS[0]
+    for arm in ARMS[1:]:
+        for location in TARGET_ROLES:
+            for seed in SEEDS:
+                h, control = (by_key[model,location,seed] for model in (hstem,arm))
+                paired.append({"control":arm,"location":location,"environment":environments[location],"seed":seed,
+                               "hstem_minus_control_accuracy_pp":h["accuracy_pct"]-control["accuracy_pct"],
+                               "hstem_minus_control_macro_f1_pp":h["macro_f1_pct"]-control["macro_f1_pct"]})
     write_csv(root/"S50_SITE_PER_SEED.csv",all_scores)
+    write_csv(root/"S50_TX_PER_SEED.csv",tx_rows)
+    write_csv(root/"S50_PAIRED_DELTAS.csv",paired)
     write_csv(root/"S50_SITE_SUMMARY.csv",summaries)
     write_csv(root/"S50_INFERENCE_COST.csv",costs)
     write_json(root/"S50_CONFUSIONS.json",confusions)

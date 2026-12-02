@@ -1,8 +1,8 @@
 {
-  "status": "DRAFT_PACKET_FREEZE_PENDING",
+  "status": "READY_FOR_AUTHOR",
   "author_confirmed": false,
   "protocol": "OSU LoRa cross-location public-protocol replication",
-  "cohort_sha256": null,
+  "cohort_sha256": "21b0694147926fab720646b9adec90d1a87d45e7db11bb788953f1eb0cea9da2",
   "code_sha256": {
     "07-wifi-osu/07-4-osu-detect.py": "7c727581a275a5dcc8be70bd17e1c4b474da712fb4f1b1c3622895e7c87c1c28",
     "13-mixer-cfo-mechanisms/core.py": "a9db92f80e8e1bf1579cab900fabf085f5c33e018dffe6e27f1af64ee94dc527",
@@ -49,9 +49,9 @@
     "research/s49_osu_outdoor/audit.py": "4f6eee14bbc432d324d3a6b74f8991cbfd22d86a4dcea81e0074f597eb35996d",
     "research/s49_osu_outdoor/protocol_22tx.py": "6fb9a5b9676b424c0d0a6aee88fb18fbbe60647e756499672420161d87dfde5a",
     "research/s49_osu_outdoor/train_22tx.py": "eb4c6a3a3c71bd9890b681b5c12141ec3004032a07bb68e5e0a15c0e3a8f6a8f",
-    "research/s50_osu_ma/audit_packets.py": "a505a9c81f8819c52e43379b56fb9ad8ca71771362ed731c57fd8295c0db9cd1",
-    "research/s50_osu_ma/prepare_cohort.py": "46a44e611d43b3cc2fef8579273fae8108b5be227ef5332c30086ab8b77762af",
-    "research/s50_osu_ma/run_experiment.py": "6660cff4324f675c912c382ccbc706fb47e361dd4b09d1e37efffcf0924abaa0",
+    "research/s50_osu_ma/audit_packets.py": "7d03569a9f22e20a52371221c1379fd2a1db33cbff50d19c88b78fbde906b3a4",
+    "research/s50_osu_ma/prepare_cohort.py": "b49fb7cbe7f87f868d4550455e756ec98dc1c0dfb1b778c8eef53432d7546620",
+    "research/s50_osu_ma/run_experiment.py": "3dd4415331ec9e0abe13cebd7f18e788de150dc47ab316511ac71ea9e521d3a7",
     "research/s50_osu_ma/sync_packets.py": "a7759964d431fde96af863d8c9512e0f6e343b5f06b45a6a74c6035a0db65814"
   },
   "jobs": [

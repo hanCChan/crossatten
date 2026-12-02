@@ -1,0 +1,85 @@
+{
+  "packet_arrays": {
+    "train": {
+      "ledger": "S50_TRAIN_PACKETS.csv",
+      "ledger_sha256": "9a209aa252dbb8922278d32c16580834ee8913a4dd7661e4844b4cbc2bff557c",
+      "filename": "train.npz",
+      "sha256": "6e9df8c24ed02674399f3adb2529eabaa9deac6711db0f486e1ab1fa8fe65064",
+      "packets": 4000
+    },
+    "validation": {
+      "ledger": "S50_VALIDATION_PACKETS.csv",
+      "ledger_sha256": "cb34f182788ed4ea1570f94d1540355d05ee19525d6a5ce3f86e8bf60371e7db",
+      "filename": "validation.npz",
+      "sha256": "8edc4b3651ca74890b8abeb38465ab51dbaa892f02d839d4a234a7fbe962068c",
+      "packets": 400
+    },
+    "location1": {
+      "ledger": "S50_LOCATION1_PACKETS.csv",
+      "ledger_sha256": "478cc353b3c14af9c5c54744d6d90f467b431e4951b9426afa4a964e8385e192",
+      "filename": "location1.npz",
+      "sha256": "c92f861fc5c33ada2aac03e709b229f7d99b22a52033e8c39b2ff90dd19b4d1e",
+      "packets": 400
+    },
+    "location2": {
+      "ledger": "S50_LOCATION2_PACKETS.csv",
+      "ledger_sha256": "18d3fe610a8cc81f922c91ebec9fd8f0e22c82a4b0a1776f80bee9e62fecc7ec",
+      "filename": "location2.npz",
+      "sha256": "f44651973a3fa6a652c38b309d254b8afed8d6b976d1487a049f9ec848745b07",
+      "packets": 400
+    },
+    "location3": {
+      "ledger": "S50_LOCATION3_PACKETS.csv",
+      "ledger_sha256": "97f8bbb623a2b77bbe85bd417567551ab5067186e2a1ccc90da981fc89310b26",
+      "filename": "location3.npz",
+      "sha256": "e6300f0909c95f5b2dc02c4b1b7d84c061d6a0d3c6d067cf99e9ef0657266d6c",
+      "packets": 400
+    }
+  },
+  "audit_sha256": {
+    "S50_RECORDS.csv": "79f4498fceb55c056229890d7ce3d83d1c4270c658a85ee9813792af973ac2a0",
+    "S50_COVERAGE.csv": "56821edb699bb117762b0ebafd95751b70c456c966100312708c1ce1a426b70b",
+    "S50_DUPLICATE_RECORDS.csv": "f8a5b34f734d4d5470d5ea7d81a7ecaaeb4466fdf0515f705d5ed4b9c7febcf5"
+  },
+  "tx_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "tx_models": {
+    "1": "LoPy4",
+    "2": "LoPy4",
+    "3": "LoPy4",
+    "4": "Fipy",
+    "5": "Fipy",
+    "6": "LoPy4",
+    "7": "LoPy4",
+    "8": "LoPy4",
+    "9": "LoPy4",
+    "10": "LoPy4"
+  },
+  "validation_shares_capture_with_train": [
+    "Diff_Days_Indoor_Setup/Day5/Device1/IQ_1.dat",
+    "Diff_Days_Indoor_Setup/Day5/Device10/IQ_1.dat",
+    "Diff_Days_Indoor_Setup/Day5/Device2/IQ_1.dat",
+    "Diff_Days_Indoor_Setup/Day5/Device3/IQ_1.dat",
+    "Diff_Days_Indoor_Setup/Day5/Device4/IQ_1.dat",
+    "Diff_Days_Indoor_Setup/Day5/Device6/IQ_1.dat"
+  ],
+  "training_target_record_intersection": [],
+  "target_packet_use": "fixed physical detector and synchronization only; no classification",
+  "selected_source_groups": {
+    "1": 1124,
+    "2": 837,
+    "3": 1026,
+    "4": 933,
+    "5": 80
+  }
+}

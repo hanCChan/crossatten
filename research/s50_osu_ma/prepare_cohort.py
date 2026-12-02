@@ -14,6 +14,7 @@ from sync_packets import CROP, raw_path, read_csv
 
 TRAIN, VALIDATION, TEST = 400, 40, 40
 TXS = tuple(range(1, 11))
+TX_MODELS = {tx:"Fipy" if tx in (4,5) else "LoPy4" for tx in TXS}
 SOURCE_ROLES = ("train", "validation")
 TARGET_ROLES = tuple(f"location{i}" for i in range(1, 4))
 BASE_URL = "https://research.engr.oregonstate.edu/hamdaoui/RFFP-dataset/LoRa-Dataset/"
@@ -31,8 +32,9 @@ def index_packets(audit, synchronized):
         path = row["relative_record"]
         tx = int(row["tx"])
         record = records[path]
-        if record["sha256"] != row["raw_sha256"] or int(record["tx_id"]) != tx or record["tx_model"] != "LoPy4":
-            raise ValueError(f"Invalid source identity in {path}")
+        if (record["sha256"] != row["raw_sha256"] or record["tx_id"] != str(tx)
+                or record["tx_model"] != TX_MODELS[tx] or "B210" not in record["receiver_model"]):
+            raise ValueError(f"Raw hash or SigMF device identity mismatch in {path}")
         if row["subset"] == "indoor":
             if not path.startswith(SOURCES+"/") or record["environment"] != "room":
                 raise ValueError(f"Invalid indoor identity in {path}")
@@ -120,8 +122,13 @@ def prepare(audit,synchronized,raw,supplemental,execution,output):
                               "metadata_sha256":record["metadata_sha256"],"detected_packets":int(record["packets"])})
     if downloads:
         write_csv(output/"S50_SUPPLEMENTAL_DOWNLOADS.csv",downloads)
+    evidence = [audit/"S50_RECORDS.csv", audit/"S50_COVERAGE.csv"]
+    duplicates = audit/"S50_DUPLICATE_RECORDS.csv"
+    if duplicates.is_file():
+        evidence.append(duplicates)
     write_json(output/"S50_PACKET_FREEZE.json",{"packet_arrays":hashes,
-              "tx_ids":TXS,"validation_shares_capture_with_train":sorted(shared_source_files),
+              "audit_sha256":{item.name:sha(item) for item in evidence},
+              "tx_ids":TXS,"tx_models":TX_MODELS,"validation_shares_capture_with_train":sorted(shared_source_files),
               "training_target_record_intersection":[],
               "target_packet_use":"fixed physical detector and synchronization only; no classification",
               "selected_source_groups":dict(Counter(r["group"] for r in selected["train"]))})

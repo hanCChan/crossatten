@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -59,7 +59,6 @@ def inspect_record(key, raw_root, supplemental, execution, detector, physics, co
                     "receiver_model":receiver,"frequency":cap["frequency"]}
         if (metadata["tx_id"]!=tx or metadata["fs"]!="1 MS/s" or metadata["dtype"]!="cf32"
                 or metadata["samples"]!=SAMPLES or "B210" not in receiver or cap["frequency"]!="915 MHz"):
-
             raise ValueError(f"Source metadata contradicts {path}")
     record = {"subset":role,"group":group,"tx":tx,"relative_record":path.as_posix(),
               "metadata":metadata or None,"qualifying_packets":0,"coarse_rejections":0,"physics_probes":[]}
@@ -104,6 +103,35 @@ def inspect_record(key, raw_root, supplemental, execution, detector, physics, co
     return record,compact,diagnostics
 
 
+def exclude_duplicate_recordings(records):
+    """Keep a single indoor copy only when the published transmitter labels agree."""
+    by_hash = defaultdict(list)
+    for record in records:
+        if record["sha256"] is not None:
+            by_hash[record["sha256"]].append(record)
+    excluded, ledger = set(), []
+    for digest, group in by_hash.items():
+        if len(group) == 1:
+            continue
+        consistent = len({r["tx"] for r in group}) == 1 and all(r["subset"]=="indoor" for r in group)
+        if consistent:
+            original = min(group,key=lambda r:(r["raw_origin"]!="local",r["relative_record"]))
+            reason = "same_tx_indoor_copy"
+        else:
+            original = None
+            reason = "ambiguous_transmitter_or_capture_role"
+        for record in group:
+            path = record["relative_record"]
+            retain = record is original
+            ledger.append({"sha256":digest,"path":path,"subset":record["subset"],
+                           "tx":record["tx"],"qualifying_before_dedup":record["qualifying_packets"],
+                           "decision":"keep_one_copy" if retain else "exclude","reason":reason})
+            if not retain:
+                record.update(status="RAW_DUPLICATE_EXCLUDED",qualifying_packets=0)
+                excluded.add(path)
+    return excluded,ledger
+
+
 def audit(raw_root,supplemental,execution,output,workers):
     detector=module("s50_inherited_detector",DETECTOR)
     physics=module("s50_packet_physics",PHYSICS)
@@ -123,7 +151,8 @@ def audit(raw_root,supplemental,execution,output,workers):
         for result in pool.map(lambda j:inspect_record(j,raw_root,supplemental,execution,detector,physics,code_hash),jobs):
             outputs.append(result)
     records = [r[0] for r in outputs]
-    packets = [l for r in outputs for l in r[1]]
+    excluded,duplicates = exclude_duplicate_recordings(records)
+    packets = [row for record,group,_ in outputs if record["relative_record"] not in excluded for row in group]
     rejects = [l for r in outputs for l in r[2]]
     if len({(r["raw_sha256"],r["start_sample"]) for r in packets})!=len(packets):
         raise ValueError("Duplicated audited IQ boundaries or file reuse")
@@ -145,10 +174,12 @@ def audit(raw_root,supplemental,execution,output,workers):
     write_csv(output/"S50_DETECTED_PACKETS.csv",packets)
     if rejects:
         write_csv(output/"S50_DETECTOR_REJECTIONS.csv",rejects)
+    if duplicates:
+        write_csv(output/"S50_DUPLICATE_RECORDS.csv",duplicates)
     write_json(output/"S50_PACKET_AUDIT.json",
                {"code_sha256":code_hash,"raw_records":sum(r["sha256"] is not None for r in records),
                 "raw_bytes":sum(r["bytes"] or 0 for r in records),"numeric_iq_access":"fixed detector only, no model predictions",
-                "new_fits":0,"scientific_inference":0,"counts":coverage,"records":records})
+                "new_fits":0,"scientific_inference":0,"counts":coverage,"duplicate_record_files":len(excluded),"records":records})
     print(json.dumps(coverage),flush=True)
 
 
