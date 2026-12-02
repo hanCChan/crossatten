@@ -1,0 +1,42 @@
+{
+  "data": "synthetic Gaussian IQ only",
+  "models": [
+    {
+      "model": "HStem-MHA",
+      "parameters": 133690,
+      "finite_forward_and_backward": true,
+      "training_batch": 64,
+      "test_batch": 128,
+      "independent_same_packet_views": null,
+      "tokenizer_conv_macs": 42467328
+    },
+    {
+      "model": "CM-LP-FR-MHA",
+      "parameters": 134190,
+      "finite_forward_and_backward": true,
+      "training_batch": 64,
+      "test_batch": 128,
+      "independent_same_packet_views": null,
+      "tokenizer_conv_macs": 42467328
+    },
+    {
+      "model": "Long-Patch-MHA",
+      "parameters": 138346,
+      "finite_forward_and_backward": true,
+      "training_batch": 64,
+      "test_batch": 128,
+      "independent_same_packet_views": null,
+      "tokenizer_conv_macs": 2916352
+    },
+    {
+      "model": "Ma-Spec-Siamese",
+      "parameters": 13935882,
+      "finite_forward_and_backward": true,
+      "training_batch": 32,
+      "test_batch": 128,
+      "independent_same_packet_views": true,
+      "tokenizer_conv_macs": null
+    }
+  ],
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}
