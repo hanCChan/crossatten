@@ -1,0 +1,116 @@
+{
+  "status": "PASS_SYNTHETIC_ONLY",
+  "formal_fits": 0,
+  "scientific_iq_reads": 0,
+  "torch": "2.5.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "resume_parity": [
+    {
+      "arm": "HStem-MHA",
+      "updates": 6,
+      "pause_after": 2,
+      "final_tail_batch": 7,
+      "equal": [
+        "source_history",
+        "selected_checkpoint",
+        "final_weights",
+        "adamw_state",
+        "RNG",
+        "AWGN_and_permutation_trace"
+      ]
+    },
+    {
+      "arm": "CM-LP-FR-MHA",
+      "updates": 6,
+      "pause_after": 2,
+      "final_tail_batch": 7,
+      "equal": [
+        "source_history",
+        "selected_checkpoint",
+        "final_weights",
+        "adamw_state",
+        "RNG",
+        "AWGN_and_permutation_trace"
+      ]
+    },
+    {
+      "arm": "Long-Patch-MHA",
+      "updates": 6,
+      "pause_after": 2,
+      "final_tail_batch": 7,
+      "equal": [
+        "source_history",
+        "selected_checkpoint",
+        "final_weights",
+        "adamw_state",
+        "RNG",
+        "AWGN_and_permutation_trace"
+      ]
+    },
+    {
+      "arm": "Shen-CE-common-band",
+      "updates": 6,
+      "pause_after": 2,
+      "final_tail_batch": 7,
+      "equal": [
+        "source_history",
+        "selected_checkpoint",
+        "final_weights",
+        "adamw_state",
+        "RNG",
+        "AWGN_and_permutation_trace"
+      ]
+    }
+  ],
+  "source_trace_equal_across_all_arms": true,
+  "access_denials": {
+    "without_authorization": "Author authorization bound to the frozen 22-TX protocol is required",
+    "target_before_seal": "Target IQ requires the verified 24-fit seal"
+  },
+  "missing_and_nonfinite_evaluation_checks": true,
+  "code_sha256": {
+    "13-mixer-cfo-mechanisms/core.py": "a9db92f80e8e1bf1579cab900fabf085f5c33e018dffe6e27f1af64ee94dc527",
+    "13-mixer-cfo-mechanisms/data.py": "578fd207105e5375094bd22a12ec710fd259379c4b1c627d962251256bd71e9e",
+    "13-mixer-cfo-mechanisms/metrics.py": "a9773e0532552f012dc039c42206460d1a5b02001a2bbb44a388258825f85ed7",
+    "13-mixer-cfo-mechanisms/models.py": "606243ff9462358f53a86d2908130c47f69c5dd9d1cfee669cbaf10c7b76e5a1",
+    "13-mixer-cfo-mechanisms/pickle_index.py": "52925d018fbad46396dbf809379e2b8961b368179ba1ef64c4fc9c5031ed319a",
+    "13-mixer-cfo-mechanisms/train.py": "164b0eb9794c4494b34cf1d25f8dfb0c9a4ae8c54af3e03ef9f08b150a670a2a",
+    "13-mixer-cfo-mechanisms/wifi.py": "3402847c350172b670aba40616f5b56ec5ecb2e7176cc199c26d0315d920db37",
+    "15-hstem-attribution/s15_core.py": "e37958e21f579314680a6ac1d0b35302f6a5b1e2307fedf336af5c335002a195",
+    "15-hstem-attribution/s15_models.py": "0d361cf9ac5ce2794975827e2b89a31615d4a1eaa171f5c073d1c7afffe810d4",
+    "21-hstem-mechanisms/s21_core.py": "7c15bb0a3e64444be6146627252897d2c0e0489352d5ac5a4f673a40d53acf0f",
+    "21-hstem-mechanisms/s21_models.py": "5dea148df54a7db8c2aba1f5190340e913330f18b59610c1a7869fc07baea28a",
+    "26-long-patch-control/s26_common.py": "2387944637a0b9808276f0247fb0072cfc126f05457ba8d51652d988a9b9b58d",
+    "26-long-patch-control/s26_data.py": "ee7ed0e6983ea8d4b8c365f24cffcbe4a3c32eb7b239bec546d4b07e3ddaff6f",
+    "26-long-patch-control/s26_models.py": "0169704cc80d03cbe04be1e68a6d76ae033aa38b0fb53549c9a687960b961cc7",
+    "26-long-patch-control/s26_training.py": "6cf912b572dfbd5a272bdfc20242bc36ced91b8d25aa2dbbb9289f29e6c61db3",
+    "lib/legacy_rfhstu/__init__.py": "007a27587dfbbeb92022331e553a0569802f56a6b1201b49e37a3892dc67544b",
+    "lib/legacy_rfhstu/cnn_stem.py": "137f5ad37f90599f6378d8614fab9911dad07d9def0cbda3071446f7828f24bb",
+    "lib/legacy_rfhstu/features.py": "c994e56497bebf015a98b469469ecb8838bbae6e9be26aa43ba95f0ba19a933d",
+    "lib/legacy_rfhstu/losses.py": "d77eeedd3c74d1e387ef2ecf0efebc1f567105b238fe9fc4158a22e6d0cef186",
+    "lib/legacy_rfhstu/mixstyle.py": "c23de1df2ff3b0cfad250323781f7d97fe04781e0f00c0ed9bb0772f9bf66bf7",
+    "lib/legacy_rfhstu/models.py": "28d865b46f8072d43778f440e51641b7b9b39c17d44820e418ab3d5f7fee3b0b",
+    "lib/legacy_rfhstu/multiscale.py": "e0888303717d611dbd9d84c272cfaa739d1e5765f9014640bc95a0464d2904ca",
+    "lib/legacy_rfhstu/oob_fusion.py": "06a2da3d660cc31dabc67305552cc5cad24a63231ca8a84ac7de1d26d351b1ab",
+    "lib/xa/__init__.py": "38609a82bc2617862765da5475286bdeba3995008db66ac8b1815b6a00b61d4f",
+    "lib/xa/data.py": "b5a2ea4351bf7a87556d72a87b47d8260a2e70c5c02dcb7b16a55848be9bcf51",
+    "lib/xa/evaluate.py": "b8bd6fa8364bf59e93748c2360989d901a3b755f1f5189ca951049012afc598c",
+    "lib/xa/explore_models.py": "927cc04a4ea4287eba8428f9ec27bad0033c1c121166dab7a81e7c1d305c4262",
+    "lib/xa/frontends.py": "b5ce9c5a702234bbf06156b8ae1cc3fec69f7fbfee197c4eab46e2d2b2f146d0",
+    "lib/xa/guard.py": "66b2d17e49e4bbc17be7ead701e863670ac4fcf8686682ec2edc62a58c44bfbb",
+    "lib/xa/models.py": "37062521feb82acdfe5a20064fb3002b502b6251ef62220576ac1519eef80ac3",
+    "lib/xa/models2.py": "a4aa30902790d445b99656d5a64a8d7b863e6d81f86f1665edb8dc222a00855c",
+    "lib/xa/models3.py": "5d0d11cd540c724571db8c25984c988e817b55013328a11399731dc9b33285a3",
+    "lib/xa/paper_models.py": "eff9c4f8f3e74b9fbc28eaf1dc3e6b32c625925e1dfb0fe722fc815d82ab9145",
+    "lib/xa/train.py": "f62bded00879a18c06da99aa44f27c27a35cf7efb1c503f7f1f98c534d57457e",
+    "lib/xa/wisig.py": "58d816ce8c6d7424cc073f95e5d272b6826ef4e018a58e26ea626191a80497f8",
+    "research/hstem_evidence_round3/common.py": "b6e79d55cd7e027b401bdb0db8c95b3feb8b2f391564ec9b4ab5dc2a94fb87a6",
+    "research/hstem_evidence_round3/s47_common_band.py": "471b4b30e6373bb73f4b22bba3d0aae8f4c84ced08cd2731b228957009a7816f",
+    "research/s46_compute_matched/model.py": "1b4f200a21dcd4a6a96917109b06c42373746a8dac64f53ac9d4a7a3aed36a37",
+    "research/s46b_compute_matched_fr/cm_lp_fr.py": "886862e1a07e3637344f71377630910282fa2e5d6838d5c9dcfe6a5364159271",
+    "research/s49_osu_outdoor/audit.py": "4f6eee14bbc432d324d3a6b74f8991cbfd22d86a4dcea81e0074f597eb35996d",
+    "research/s49_osu_outdoor/protocol_22tx.py": "6fb9a5b9676b424c0d0a6aee88fb18fbbe60647e756499672420161d87dfde5a",
+    "research/s49_osu_outdoor/smoke_22tx.py": "eea2c1fe0383cd0d353e2edd7ecf3bdacf6ccafb5db3bc16e31ae85cd88cc39b",
+    "research/s49_osu_outdoor/train_22tx.py": "eb4c6a3a3c71bd9890b681b5c12141ec3004032a07bb68e5e0a15c0e3a8f6a8f"
+  }
+}

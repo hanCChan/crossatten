@@ -1,0 +1,15 @@
+{
+  "status": "PASS_SYNTHETIC_ONLY",
+  "protocol_sha256": "5270a08fab1b122877267aefea05ad20a1c004d9acd75e65c83659bb73e09997",
+  "real_authorization_written": false,
+  "real_training_started": false,
+  "target_numeric_iq_reads": 0,
+  "synthetic_full_seal_verified": true,
+  "denials": {
+    "no_authorization": "Author authorization bound to the frozen 22-TX protocol is required",
+    "wrong_protocol_hash": "Author authorization does not match the frozen protocol and scope",
+    "target_before_seal": "Target IQ requires the verified 24-fit seal",
+    "target_partial_seal": "Missing completed fit artifacts for RX1_to_RX2_s5101_HStem-MHA",
+    "target_tampered_seal": "Fit artifact hash mismatch"
+  }
+}
