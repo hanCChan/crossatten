@@ -1,0 +1,7 @@
+# Preserve the sealed UTF-8/LF records byte-for-byte when checking out on Windows.
+seal.json text eol=lf
+target_cohort.json text eol=lf
+target_results.json text eol=lf
+fits/**/history.csv text eol=lf
+fits/**/metrics.json text eol=lf
+fits/**/run_config.json text eol=lf

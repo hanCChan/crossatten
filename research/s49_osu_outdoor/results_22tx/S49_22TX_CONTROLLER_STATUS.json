@@ -1,0 +1,61 @@
+{
+  "status": "COMPLETE",
+  "stage": "report",
+  "restarted_at": "2026-12-02T20:43:16+08:00",
+  "stages": [
+    {
+      "stage": "train",
+      "started_at": "2026-12-02T20:43:16+08:00",
+      "pid": 34904,
+      "exit_code": 1,
+      "finished_at": "2026-12-02T21:10:03+08:00",
+      "retry_reason": "Checkpoint replacement denied by Windows. Restart registered runner."
+    },
+    {
+      "stage": "train",
+      "started_at": "2026-12-02T21:10:07+08:00",
+      "pid": 31024,
+      "exit_code": 1,
+      "finished_at": "2026-12-02T21:22:44+08:00",
+      "retry_reason": "Checkpoint replacement denied by Windows. Restart registered runner."
+    },
+    {
+      "stage": "train",
+      "started_at": "2026-12-02T21:22:48+08:00",
+      "pid": 15624,
+      "exit_code": 1,
+      "finished_at": "2026-12-02T21:27:47+08:00",
+      "retry_reason": "Checkpoint replacement denied by Windows. Restart registered runner."
+    },
+    {
+      "stage": "train",
+      "started_at": "2026-12-02T21:27:51+08:00",
+      "pid": 43832,
+      "exit_code": 0,
+      "finished_at": "2026-12-02T21:35:59+08:00"
+    },
+    {
+      "stage": "seal",
+      "started_at": "2026-12-02T21:35:59+08:00",
+      "pid": 37384,
+      "exit_code": 0,
+      "finished_at": "2026-12-02T21:36:17+08:00"
+    },
+    {
+      "stage": "report",
+      "started_at": "2026-12-02T21:36:17+08:00",
+      "pid": 21992,
+      "exit_code": 0,
+      "finished_at": "2026-12-02T21:37:05+08:00"
+    }
+  ],
+  "recovery": {
+    "initial_saved_epoch": 75,
+    "initial_saved_updates": 825,
+    "protocol_changed": false,
+    "initial_error": "WinError 5 at atomic resume.pt replacement",
+    "retry_policy": "Retry registered train command for known Windows checkpoint replacement failures, using last committed snapshot and at most three consecutive retries without saved progress."
+  },
+  "keep_awake_active": true,
+  "finished_at": "2026-12-02T21:37:05+08:00"
+}

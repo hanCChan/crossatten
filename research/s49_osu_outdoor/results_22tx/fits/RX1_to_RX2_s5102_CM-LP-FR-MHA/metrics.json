@@ -1,0 +1,34 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "source": "RX1",
+    "target": "RX2",
+    "seed_label": 5102,
+    "data_seed": 2503071163,
+    "shared_sha256": "c9025b38e48a3902ecec0e21dc850df793211eb471515b36ebbd090b8fa35c56",
+    "id": "RX1_to_RX2_s5102_CM-LP-FR-MHA",
+    "model": "CM-LP-FR-MHA",
+    "train_packets": 704,
+    "validation_packets": 247,
+    "updates": 2200,
+    "parameters": 134970
+  },
+  "provenance": {
+    "protocol_sha256": "5270a08fab1b122877267aefea05ad20a1c004d9acd75e65c83659bb73e09997",
+    "authorization_sha256": "9b81a5f4a97cad56ad3cd73c5f7705613d759dd0e19b1ea4c05a9de3d8977432"
+  },
+  "steps": 2200,
+  "selected_epoch": 76,
+  "source_val_tx_equal_ce": 0.19373367726802826,
+  "model_sha256": "43c76804e47068e83bfe75e4dd1a5a43616881ad58f4488655e992c97ea9b7e7",
+  "history_sha256": "6497a73205c4f6b8bcc77b7f479955300dbe069faa9cda2e9cc35e934b86a88c",
+  "trace": [
+    {
+      "step": 0,
+      "batch_size": 64,
+      "lr": 1.8181818181818182e-05,
+      "order_sha256": "30f938ff1aae5b296a7877aabe055aae6981d557022dd5bb83f2b8ca079b1f22",
+      "augmented_iq_sha256": "c25eac80bc7c8458583269fdbec98bb07c8122309908ec89a842cb148ca577e2"
+    }
+  ]
+}

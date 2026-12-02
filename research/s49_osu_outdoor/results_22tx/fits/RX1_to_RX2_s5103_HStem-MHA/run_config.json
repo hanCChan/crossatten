@@ -1,0 +1,44 @@
+{
+  "job": {
+    "source": "RX1",
+    "target": "RX2",
+    "seed_label": 5103,
+    "data_seed": 1461070244,
+    "shared_sha256": "9ff7302c227d836745d9a832c56c0ae7dcb6a6874e7dd3a79bf61de1280f4902",
+    "id": "RX1_to_RX2_s5103_HStem-MHA",
+    "model": "HStem-MHA",
+    "train_packets": 704,
+    "validation_packets": 247,
+    "updates": 2200,
+    "parameters": 134470
+  },
+  "recipe": {
+    "epochs": 200,
+    "batch": 64,
+    "drop_last": false,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 5,
+    "schedule": "S26 global-update warmup and cosine",
+    "AWGN_snr_db": [
+      0,
+      50
+    ],
+    "snapshot_interval_updates": 25,
+    "evaluation_batch": 128,
+    "precision": "CUDA FP32, TF32 matmul off, cuDNN TF32 on",
+    "checkpoint": "earliest minimum 22-TX-equal clean source validation CE",
+    "training_weights": "fixed N/(22*n_y); arithmetic mean per batch"
+  },
+  "provenance": {
+    "protocol_sha256": "5270a08fab1b122877267aefea05ad20a1c004d9acd75e65c83659bb73e09997",
+    "authorization_sha256": "9b81a5f4a97cad56ad3cd73c5f7705613d759dd0e19b1ea4c05a9de3d8977432"
+  },
+  "shared_initial_sha256": "9ff7302c227d836745d9a832c56c0ae7dcb6a6874e7dd3a79bf61de1280f4902",
+  "torch": "2.5.0+cu124",
+  "numpy": "1.26.4",
+  "cuda": "12.4",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cublas_workspace": ":4096:8"
+}
