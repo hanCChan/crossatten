@@ -36,6 +36,7 @@ def verify():
     old = pd.read_csv(HERE.parent/"s50_osu_ma/results/S50_DIAGNOSTIC_PREDICTIONS.csv")
     key = ["model","seed","location","iq_sha256"]
     joined = p.merge(old[key+["pred_tx","correct"]],on=key,validate="one_to_one",suffixes=("","_reference"))
+    require(len(joined)==len(p),"Missing S50 baseline packet reference")
     require(joined.old_pred_tx.eq(joined.pred_tx_reference).all() and joined.old_correct.eq(joined.correct_reference).all(),
             "S50 baseline decisions differ")
     for (arm,seed,site),g in p.groupby(["model","seed","location"]):
@@ -83,7 +84,8 @@ def verify():
         linked = target.merge(clean,on=["location","packet_index","tx"],validate="one_to_one")
         require(len(linked)==1200 and linked.pred_tx.eq(linked.prediction).all(),"CFO clean predictions mismatch")
     costs = pd.read_csv(RESULTS/"S51_C_INFERENCE.csv")
-    require(len(costs)==8 and set(costs.batch)=={1,128} and set(costs.model)==set(ARMS),"Incomplete inference costs")
+    require(len(costs)==8 and set(zip(costs.model,costs.batch))=={(arm,b) for arm in ARMS for b in (1,128)},
+            "Incomplete inference costs")
     report = dict(formal_fits=9,epochs=1800,updates=sum(f["updates"] for f in fits),
                   training_views=sum(f["training_views"] for f in fits),target_predictions=len(p),
                   target_site_seed_cells=len(metrics),per_tx_recalls=len(recalls),confusions=len(confusion),
