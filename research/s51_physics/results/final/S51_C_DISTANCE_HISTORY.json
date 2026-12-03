@@ -1,0 +1,59 @@
+{
+  "source": "D:/paper2/outputs/paper_ready_v3/final_tables/table3_deployment_shift.csv",
+  "sha256": "24277eeb550108fe09154536a07e7bbbcec1abc92e1eae7ca237b5450e4da48a",
+  "rows": [
+    {
+      "shift_type": "distance LOCO",
+      "condition": "10m held-out",
+      "cnn_file_acc_pct": "4.2",
+      "cnn_file_macro_f1_pct": "4.2",
+      "cnn_window_acc_pct": "1.3",
+      "hybrid_file_acc_pct": "20.8",
+      "hybrid_file_macro_f1_pct": "12.3",
+      "hybrid_window_acc_pct": "17.6",
+      "file_acc_winner": "Hybrid",
+      "notes": "",
+      "source": "outputs/paper_ready_v2/deployment_shift_fixed_summary.csv"
+    },
+    {
+      "shift_type": "distance LOCO",
+      "condition": "15m held-out",
+      "cnn_file_acc_pct": "4.2",
+      "cnn_file_macro_f1_pct": "0.5",
+      "cnn_window_acc_pct": "5.5",
+      "hybrid_file_acc_pct": "33.3",
+      "hybrid_file_macro_f1_pct": "25.7",
+      "hybrid_window_acc_pct": "25.1",
+      "file_acc_winner": "Hybrid",
+      "notes": "",
+      "source": "outputs/paper_ready_v2/deployment_shift_fixed_summary.csv"
+    },
+    {
+      "shift_type": "distance LOCO",
+      "condition": "20m held-out",
+      "cnn_file_acc_pct": "8.3",
+      "cnn_file_macro_f1_pct": "2.5",
+      "cnn_window_acc_pct": "10.5",
+      "hybrid_file_acc_pct": "37.5",
+      "hybrid_file_macro_f1_pct": "26.9",
+      "hybrid_window_acc_pct": "28.5",
+      "file_acc_winner": "Hybrid",
+      "notes": "",
+      "source": "outputs/paper_ready_v2/deployment_shift_fixed_summary.csv"
+    },
+    {
+      "shift_type": "distance LOCO",
+      "condition": "5m held-out",
+      "cnn_file_acc_pct": "8.3",
+      "cnn_file_macro_f1_pct": "1.6",
+      "cnn_window_acc_pct": "7.1",
+      "hybrid_file_acc_pct": "8.3",
+      "hybrid_file_macro_f1_pct": "4.5",
+      "hybrid_window_acc_pct": "5.0",
+      "file_acc_winner": "tie",
+      "notes": "Similar file-acc; distance gains clearer at 10/15/20m",
+      "source": "outputs/paper_ready_v2/deployment_shift_fixed_summary.csv"
+    }
+  ],
+  "status": "ALL_FOUR_DISTANCES_HAVE_HISTORICAL_EVALUATION"
+}

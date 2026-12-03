@@ -21,3 +21,19 @@ python research/s51_physics/report.py
 
 在程序结束且 GPU 空闲时运行计时。压缩包内的 `SHA256.json` 给出每个成员文件的 SHA-256；压缩包自身的摘要保存在旁边的 `.zip.sha256`。训练中的恢复文件保留在本地，复现实验使用封存的最佳权重、训练历史和配置。源包划分、当前方法选择与已揭晓位置评价的口径在报告中分别标注。
 
+## S51-C 完整训练与评价
+
+源域筛选选中的 A2 策略与九次完整训练矩阵已登记在 [最终策略](results/S51_SELECTED_RECIPE.json)。完整流程在原 S50 数据目录上运行。
+
+```powershell
+python research/s51_physics/train_final.py
+python research/s51_physics/audit_confirmation.py
+python research/s51_physics/evaluate_final.py
+python research/s51_physics/verify_final.py
+python research/s51_physics/report_final.py
+```
+
+`train_final.py` 检查配对初始化、相同增强实现、源清单和登记摘要。每轮原子保存完整优化器和随机状态，恢复后续训练使用相同的逐轮增强流。`evaluate_final.py` 在九组权重全部封存后读取三个位置，并串行计时。CFO 复测沿用 S51-A 的八档条件，三组 HStem 权重均参与。
+
+[完整报告](results/final/S51_C_RESULTS.zh-CN.md) 提供逐设备恢复与退化、原始错误翻转、三种子配对差和扰动后机制指标。`audit_confirmation.py` 只审计候选记录的摘要、元数据与可见历史访问痕迹。完整结果包为 `D:/crossatten/outputs/S51_C_RESULTS.zip`，其中保存九组新模型、S50 参考权重、训练日志、逐包预测、CFO 逐包文件、冻结清单和每个成员文件的摘要。
+

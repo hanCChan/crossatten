@@ -38,7 +38,7 @@ def inspect(relative):
                       tx=t["ID"]["Transmitter ID"],model=t["model"],date=cap["core:date"],
                       sample_rate=g["core:sample_rate"],datatype=g["core:datatype"],
                       receiver=a["wines:reciever"]["model"],description=g["core:description"])
-        expected_tx = int(relative.stem.split("_")[1])
+        expected_tx = int(relative.parent.name[6:]) if relative.parent.name.startswith("Device") else int(relative.stem.split("_")[1])
         expected_model = "Fipy" if expected_tx in (4,5) else "LoPy4"
         if (int(result["tx"])!=expected_tx or result["model"]!=expected_model
                 or result["sample_rate"]!="1 MS/s" or result["datatype"]!="cf32"
@@ -66,12 +66,17 @@ def run():
     for row in rows:
         row["s50_same_raw_file"] = used.get(row["raw_sha256"],"")
     write_csv(RESULTS/"S51_C_CONFIRMATION_RECORDS.csv",rows)
+    extra = [Path("Diff_Days_Outdoor_Setup",day,f"Device{tx}","IQ_1.dat")
+             for day in ("Day1","Day5") for tx in range(1,11)]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        outdoor = list(pool.map(inspect,extra))
+    write_csv(RESULTS/"S51_C_OUTDOOR_CANDIDATE_METADATA.csv",outdoor)
     # Restrict history searching to project code/results, never to protected IQ stores.
     searches = {}
     for label,root in (("current_research",Path(__file__).resolve().parents[2]/"research"),
                        ("legacy_outputs",Path("D:/paper2/outputs")),
                        ("legacy_code",Path("D:/paper2"))):
-        command = ["rg","-l","-i","Diff_Distances_Setup|distance.LOCO|distances.Setup|Wired_DiffTx",
+        command = ["rg","-l","-i","Diff_Distances_Setup|distance.LOCO|distances.Setup|Wired_DiffTx|Diff_Days_Outdoor_Setup",
                    "-g","*.py","-g","*.csv","-g","*.json","-g","*.md",
                    "-g","!data/**","-g","!.git/**",str(root)]
         result = subprocess.run(command,capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=90)
@@ -99,7 +104,8 @@ def run():
         "历史检索定位到四个距离的逐距离留出评价。D:/paper2/outputs/paper_ready_v3/final_tables/table3_deployment_shift.csv 已报告 5、10、15、20 m 全部距离的旧模型成绩，manifest_distances_leave_one_distance.csv 给出对应文件划分。原表摘要与四行记录保存在 S51_C_DISTANCE_HISTORY.json。这批距离数据具有历史评价暴露，后续复测属于开发比较。可见文本以外的研究者访问历史仍需作者确认。","",
         "Wired_DiffTx 在 S49 作为预留备选登记。另有公开室外跨日子集，可进一步检查设备身份、调制参数和历史暴露。当前审计范围停在身份与访问记录，尚无新增确认集的识别结果。冻结 A2 后的任何确认评价都应预先登记 TX、所有原始记录、处理和排除规则，并保存完整结果。 "
         "[官方室外跨日目录](https://research.engr.oregonstate.edu/hamdaoui/RFFP-dataset/LoRa-Dataset/Diff_Days_Outdoor_Setup/) · "
-        "[S49 协议](../../../s49_osu_outdoor/S49_PROTOCOL.zh-CN.md)",""
+        "[S49 协议](../../../s49_osu_outdoor/S49_PROTOCOL.zh-CN.md)","",
+        f"室外跨日候选另外检查 Day1 和 Day5、Device1–10 的 IQ_1 对应 20 份元数据，成功核对 {sum(r['status']=='metadata_verified' for r in outdoor)}/20 份。本地原始 IQ 已存在 {sum(r['raw_exists'] for r in outdoor)}/20 份。本轮历史关键词检索的原始命中清单随包保留。该检查只覆盖这 20 个公开记录，整体采集协议仍需核验，完整作者访问史仍需确认。",""
     ]
     (RESULTS/"S51_C_CONFIRMATION_AUDIT.zh-CN.md").write_text("\n".join(lines),encoding="utf-8",newline="\n")
     print(f"Confirmation identity audit: {ok}/40 SigMF metadata, {matches} S50 raw-file overlaps",flush=True)

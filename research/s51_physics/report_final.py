@@ -105,7 +105,7 @@ def describe():
         for hz,g in outdoors.groupby("hz") for r in [g.set_index("version")]])
     rob = robust.groupby(["version","site"]).mean(numeric_only=True)
     lines+=["平均掉分定义为干净准确率减八档扰动准确率的均值，保留有符号数值。±25 Hz 不对称取每个种子在两档的准确率差绝对值，再对种子平均。",""]
-    lines+=table(["位置","版本","平均掉分 pp","平均类别翻转 %","共同干净正确包的错翻率 %","±25 Hz 不对称 pp"],[
+    lines+=table(["位置","版本","平均掉分 pp","平均类别翻转 %","各自干净正确包的错翻率 %","±25 Hz 不对称 pp"],[
         [SITES[site],version,f"{r.signed_mean_drop_pp:.2f}",f"{r.mean_prediction_flip_pct:.2f}",
          f"{r.mean_correct_to_error_pct:.2f}",f"{r.abs_plus25_minus_minus25_pp:.2f}"]
         for (version,site),r in rob.iterrows()])
