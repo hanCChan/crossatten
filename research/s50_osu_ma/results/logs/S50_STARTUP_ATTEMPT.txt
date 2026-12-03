@@ -1,0 +1,15 @@
+D:/crossatten/.venv/Scripts/python.exe : Traceback (most recent call last):
+所在位置 行:23 字符: 1
++ D:/crossatten/.venv/Scripts/python.exe -u -X utf8 research/s50_osu_ma ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\crossatten\worktrees\tifs-hstem-submission\research\s50_osu_ma\run_experiment.py", line 424, in <module>
+    main()
+  File "D:\crossatten\worktrees\tifs-hstem-submission\research\s50_osu_ma\run_experiment.py", line 412, in main
+    jobs, arrays, provenance = authorized(args.bundle,args.execution)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\crossatten\worktrees\tifs-hstem-submission\research\s50_osu_ma\run_experiment.py", line 133, in authorized
+    raise PermissionError("S50 code or registration differs from the frozen version")
+PermissionError: S50 code or registration differs from the frozen version

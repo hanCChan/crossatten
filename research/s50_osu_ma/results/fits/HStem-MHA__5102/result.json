@@ -1,0 +1,31 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "HStem-MHA__5102",
+    "arm": "HStem-MHA",
+    "seed_label": 5102,
+    "seed": 1844318811,
+    "train_packets": 4000,
+    "validation_packets": 400,
+    "batch_unique_packets": 64,
+    "epoch_limit": 200,
+    "updates_per_epoch": 63,
+    "update_limit": 12600,
+    "parameters": 133690,
+    "tokenizer_conv_macs": 42467328,
+    "shared_initial_sha256": "add3ac2b06be4f6a1c90401b96acb763d0b1482a4c2d2f9aa0184b6257a00958"
+  },
+  "provenance": {
+    "registration": "618a26217c448829f0997bee9b3dce2da0a96e47416b3d2241cbfe8432ef5995",
+    "authorization": "d00fb27c595b560fd0a9adb5fdfb3ec0dceaca91743652296a450cb501fecbd7"
+  },
+  "selected_epoch": 26,
+  "validation_ce": 0.10095657408237457,
+  "epochs_completed": 200,
+  "updates": 12600,
+  "sealed_sha256": {
+    "model.pt": "d5f77ef3e8e18ea5d793f933b10dd4e4885a406ea724f44747a0f292f5357a2c",
+    "history.csv": "8f4a17028e49fd3eea089db3041e83ae444693223dd7659793810cfe94672fae",
+    "config.json": "952fbb5908465a0e5291e014f28334adeeca789f07f064acd2254914d57640a3"
+  }
+}
