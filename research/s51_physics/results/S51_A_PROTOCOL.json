@@ -1,0 +1,33 @@
+{
+  "seal": "765c095ea433c2fdf9123ac0641012d6a03dd12eee8964ee716a61ccaed66ea6",
+  "sweep": [
+    "clean",
+    "cfo_-200",
+    "cfo_-100",
+    "cfo_-50",
+    "cfo_-25",
+    "cfo_25",
+    "cfo_50",
+    "cfo_100",
+    "cfo_200",
+    "phase_-90",
+    "phase_45",
+    "phase_90",
+    "phase_180",
+    "timing_-0.5",
+    "timing_0.5",
+    "multipath",
+    "channel",
+    "common_125k"
+  ],
+  "populations": [
+    "validation",
+    "location1",
+    "location2",
+    "location3"
+  ],
+  "prototype_reference": "4000 clean S50 train packets; mean unit-normalized features per TX",
+  "feature": "unit-normalized pooled feature (Ma: native 256-dimensional embedding); own-model Euclidean scale",
+  "decision_margin": "raw true-class logit minus highest competing logit; within-model change",
+  "physical_seed": "same per-packet draws for every frozen model and fit seed"
+}
