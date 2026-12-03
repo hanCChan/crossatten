@@ -83,7 +83,7 @@ def verify():
         linked = target.merge(clean,on=["location","packet_index","tx"],validate="one_to_one")
         require(len(linked)==1200 and linked.pred_tx.eq(linked.prediction).all(),"CFO clean predictions mismatch")
     costs = pd.read_csv(RESULTS/"S51_C_INFERENCE.csv")
-    require(len(costs)==6 and set(costs.batch)=={1,128},"Incomplete inference costs")
+    require(len(costs)==8 and set(costs.batch)=={1,128} and set(costs.model)==set(ARMS),"Incomplete inference costs")
     report = dict(formal_fits=9,epochs=1800,updates=sum(f["updates"] for f in fits),
                   training_views=sum(f["training_views"] for f in fits),target_predictions=len(p),
                   target_site_seed_cells=len(metrics),per_tx_recalls=len(recalls),confusions=len(confusion),

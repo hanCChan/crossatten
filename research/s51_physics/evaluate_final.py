@@ -6,7 +6,7 @@ import csv
 
 import numpy as np
 from physical import ARMS, HERE, MA, SWEEP, torch, F, centroids, logits_features, rotate
-from cohort import BASE, OUT, PUB, SITES, ledgers, verified_arrays
+from cohort import BASE, OUT, PUB, SITES, ledgers, verified_arrays, sealed_jobs
 from train_final import FINAL, protocol
 from run_experiment import (benchmark, build, load_arrays, metrics, predict, read_json,
                             verify_fit, write_csv, write_json)
@@ -90,10 +90,12 @@ def evaluate():
     del target,x,y,scores
     torch.cuda.empty_cache()
     # The source-independent efficiency sweep follows prediction evaluation, GPU sequentially.
-    for arm in ARMS[:3]:
-        job = next(j for j in jobs if j["arm"]==arm)
+    reference_jobs = list(sealed_jobs())
+    for arm in ARMS:
+        job = next(j for j in (reference_jobs if arm==MA else jobs) if j["arm"]==arm)
         model = build(arm,job["seed"]).cuda().eval()
-        model.load_state_dict(torch.load(FINAL/job["id"]/"model.pt",map_location="cpu",weights_only=True))
+        folder = BASE/"runs" if arm==MA else FINAL
+        model.load_state_dict(torch.load(folder/job["id"]/"model.pt",map_location="cpu",weights_only=True))
         costs.extend(benchmark(model,arm))
         del model
         torch.cuda.empty_cache()

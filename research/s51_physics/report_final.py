@@ -32,7 +32,6 @@ def describe():
     robust = pd.read_csv(RESULTS/"S51_C_CFO_ROBUSTNESS.csv")
     cost = pd.read_csv(RESULTS/"S51_C_INFERENCE.csv")
     old_recall = pd.read_csv(HERE.parent/"s50_osu_ma/results/S50_TX_PER_SEED.csv")
-    old_cost = pd.read_csv(HERE.parent/"s50_osu_ma/results/S50_INFERENCE_COST.csv")
     h = summary[(summary.version=="S51-A2")&(summary.model==ARMS[0])].iloc[0]
     ma = summary[(summary.version=="S50")&(summary.model==MA)].iloc[0]
     old = summary[(summary.version=="S50")&(summary.model==ARMS[0])].iloc[0]
@@ -116,8 +115,9 @@ def describe():
         [LABELS[j["arm"]],j["seed_label"],f["selected_epoch"],f"{f['validation_ce']:.5f}",
          f"{100*pd.read_csv(FINAL/j['id']/'history.csv').iloc[f['selected_epoch']-1].source_validation_accuracy:.2f}"]
         for j,f in zip(jobs,fits,strict=True)])
-    lines+=["计时采用 RTX 4060 Laptop、FP32、关闭 TF32，输入已在 GPU 上。时间覆盖已对齐 IQ 到 logits，沿用 S50 的 12 次预热和 60 次串行测量。新三模型在训练结束后计时；Ma 行复用 S50 测量，时间波动受硬件运行状态影响。",""]
-    measures = pd.concat([cost.assign(version="S51-A2"),old_cost[old_cost.model==MA].assign(version="S50")])
+    lines+=["计时采用 RTX 4060 Laptop、FP32、关闭 TF32，输入已在 GPU 上。时间覆盖已对齐 IQ 到 logits，沿用 S50 的 12 次预热和 60 次串行测量。四模型在本轮训练结束后串行计时，Ma 使用 S50 封存权重。时间波动受硬件运行状态影响。",""]
+    measures = cost.copy()
+    measures["version"] = measures.model.map(lambda m: "S50 权重" if m==MA else "S51-A2")
     lines+=table(["版本/模型","Batch","p50 ms","p95 ms","包/s","峰值显存 MiB"],[
         [r.version+" "+LABELS[r.model],r.batch,f"{r.p50_ms:.3f}",f"{r.p95_ms:.3f}",
          f"{r.packets_per_second:.1f}",f"{r.torch_peak_allocated_mib:.1f}"] for r in measures.itertuples()])
