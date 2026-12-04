@@ -1,0 +1,212 @@
+{
+  "base_commit": "7f8b0db8b02c63bd6a3b9090fcb32ad13b58264f",
+  "exposure": "Rule and A4 proposed after S51 target outcomes; source-only developmental selection",
+  "fold_sha256": "61704323d8fd1451ca11bedbd519eaf9cb9703473df7fe60bb602403adc3f0b5",
+  "source_registration_sha256": "98a2aa117d1d9772f076690d7235d6b057865221d518005bc55b1bdcf8d8282f",
+  "s51_physics_sha256": "59a34746ad33f2676973665356b73359194b3de4ced8fb5f4a7aea622454bee0",
+  "s51_c_seal_sha256": "c0f195157e4fd892ca0f7953cccf356de86769a2dc2ca8397848415938eacf98",
+  "baseline": {
+    "A2_fold0": {
+      "seal_sha256": "c7c8565d58cd6b6b507b4d5d284e74da2d5446ad9c99c612890ae1a849d1ca23",
+      "held_records_sha256": "4e5360c157da661c19535f6ccecb14b5a027e1906ef920e5478ed78d3fe724d1"
+    },
+    "A2_fold1": {
+      "seal_sha256": "6ab660ee13351ce60a3e6d6ee92fb499bd63362bede5cbb3f58a25c07d7a2d66",
+      "held_records_sha256": "c81672588164099bb48bcc153b90de64540be80fb8cc60e2a886cc1b55401cc7"
+    },
+    "A3_fold0": {
+      "seal_sha256": "4cc8b17f1b211990b020acdafa0123cfa77745cd0cd5368c1346122d1392b500",
+      "held_records_sha256": "a577108e21a9b9811dfc86f1e57df3ad2572846e722bb69fd709171457c2a7be"
+    },
+    "A3_fold1": {
+      "seal_sha256": "c105255fc8d0fdfd3509261124ddf9dd997a90fc4be8024602d194fb537e1226",
+      "held_records_sha256": "b1760326d8b616cf0cb4b51fc523ded8f379bfb79171a035e138d6864bd361d5"
+    }
+  },
+  "code_sha256": {
+    "balance_common.py": "7391c51c3b251b2b0ada05967571274cf854fde47a495e1daa5070b0dee3937e",
+    "balance_training.py": "3cd9989ca88be10c6f0d4345a6fb23b1f1a159eb7f6929d558962fa088f7ebf6",
+    "screen_select.py": "55b206ffff7135e091f6be3315e1fdac227ba22c2b125f75c04b1d98b67590ba"
+  },
+  "strategies": {
+    "A2": "reuse existing two-strong CE",
+    "A3": "reuse existing two-strong CE + cosine 0.1, epochs 1-5 zero then ramp 6-15",
+    "A4": "first view original AWGN 0-50 dB; second view exact A2 second view; mean CE"
+  },
+  "screening": {
+    "new_jobs": 2,
+    "strategy": "A4",
+    "epochs": 80,
+    "batch_unique": 64,
+    "forward_views_per_packet": 2,
+    "initialization": "S51-B-paired, seed label 5101, same two date folds",
+    "stress": [
+      "cfo_-100",
+      "cfo_100",
+      "phase_-90",
+      "phase_90",
+      "timing_-0.5",
+      "timing_0.5",
+      "channel"
+    ],
+    "checkpoint": "minimum clean TX-balanced CE, earliest exact tie",
+    "augmentation_rng": "S51-view components 0-2 retained; separate component 3 for weak AWGN"
+  },
+  "selection": {
+    "reference": "A2",
+    "candidates": [
+      "A3",
+      "A4"
+    ],
+    "eligibility": "EACH fold: clean and stress accuracy >= A2-1 pp; clean minimum-record accuracy >= A2+1 pp; clean record q10 >= A2",
+    "rank": "maximize the lower of the two clean record q10 values, then mean minimum-record accuracy, then prefer A4 on exact ties, then mean stress",
+    "fallback": "A2; reuse its nine identical sealed S51-C fits"
+  },
+  "final": {
+    "jobs": [
+      {
+        "id": "HStem-MHA__5101",
+        "arm": "HStem-MHA",
+        "seed_label": 5101,
+        "seed": 501543992,
+        "train_packets": 4000,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 63,
+        "update_limit": 12600,
+        "parameters": 133690,
+        "tokenizer_conv_macs": 42467328,
+        "shared_initial_sha256": "4e59abbc2f183a55116ac414b74c373950e8ef07dd18b2c543adc2c448043db8"
+      },
+      {
+        "id": "HStem-MHA__5102",
+        "arm": "HStem-MHA",
+        "seed_label": 5102,
+        "seed": 1844318811,
+        "train_packets": 4000,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 63,
+        "update_limit": 12600,
+        "parameters": 133690,
+        "tokenizer_conv_macs": 42467328,
+        "shared_initial_sha256": "add3ac2b06be4f6a1c90401b96acb763d0b1482a4c2d2f9aa0184b6257a00958"
+      },
+      {
+        "id": "HStem-MHA__5103",
+        "arm": "HStem-MHA",
+        "seed_label": 5103,
+        "seed": 1249152875,
+        "train_packets": 4000,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 63,
+        "update_limit": 12600,
+        "parameters": 133690,
+        "tokenizer_conv_macs": 42467328,
+        "shared_initial_sha256": "53674d34165db60c19d15a2b88b19416fcd72ea1761edee829b94bdb743d1454"
+      },
+      {
+        "id": "CM-LP-FR-MHA__5101",
+        "arm": "CM-LP-FR-MHA",
+        "seed_label": 5101,
+        "seed": 501543992,
+        "train_packets": 4000,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 63,
+        "update_limit": 12600,
+        "parameters": 134190,
+        "tokenizer_conv_macs": 42467328,
+        "shared_initial_sha256": "4e59abbc2f183a55116ac414b74c373950e8ef07dd18b2c543adc2c448043db8"
+      },
+      {
+        "id": "CM-LP-FR-MHA__5102",
+        "arm": "CM-LP-FR-MHA",
+        "seed_label": 5102,
+        "seed": 1844318811,
+        "train_packets": 4000,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 63,
+        "update_limit": 12600,
+        "parameters": 134190,
+        "tokenizer_conv_macs": 42467328,
+        "shared_initial_sha256": "add3ac2b06be4f6a1c90401b96acb763d0b1482a4c2d2f9aa0184b6257a00958"
+      },
+      {
+        "id": "CM-LP-FR-MHA__5103",
+        "arm": "CM-LP-FR-MHA",
+        "seed_label": 5103,
+        "seed": 1249152875,
+        "train_packets": 4000,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 63,
+        "update_limit": 12600,
+        "parameters": 134190,
+        "tokenizer_conv_macs": 42467328,
+        "shared_initial_sha256": "53674d34165db60c19d15a2b88b19416fcd72ea1761edee829b94bdb743d1454"
+      },
+      {
+        "id": "Long-Patch-MHA__5101",
+        "arm": "Long-Patch-MHA",
+        "seed_label": 5101,
+        "seed": 501543992,
+        "train_packets": 4000,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 63,
+        "update_limit": 12600,
+        "parameters": 138346,
+        "tokenizer_conv_macs": 2916352,
+        "shared_initial_sha256": "4e59abbc2f183a55116ac414b74c373950e8ef07dd18b2c543adc2c448043db8"
+      },
+      {
+        "id": "Long-Patch-MHA__5102",
+        "arm": "Long-Patch-MHA",
+        "seed_label": 5102,
+        "seed": 1844318811,
+        "train_packets": 4000,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 63,
+        "update_limit": 12600,
+        "parameters": 138346,
+        "tokenizer_conv_macs": 2916352,
+        "shared_initial_sha256": "add3ac2b06be4f6a1c90401b96acb763d0b1482a4c2d2f9aa0184b6257a00958"
+      },
+      {
+        "id": "Long-Patch-MHA__5103",
+        "arm": "Long-Patch-MHA",
+        "seed_label": 5103,
+        "seed": 1249152875,
+        "train_packets": 4000,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 63,
+        "update_limit": 12600,
+        "parameters": 138346,
+        "tokenizer_conv_macs": 2916352,
+        "shared_initial_sha256": "53674d34165db60c19d15a2b88b19416fcd72ea1761edee829b94bdb743d1454"
+      }
+    ],
+    "budget_updates": 113400,
+    "budget_views": 14400000,
+    "epochs": 200,
+    "checkpoint": "minimum clean 400-packet source CE; earliest exact tie",
+    "target": "S50 fixed three locations, unified evaluation after all nine sealed",
+    "ma_reference": "sealed S50 local method",
+    "conditional": "execute nine new fits for selected A3/A4; reuse S51-C for A2 fallback"
+  },
+  "registered_at": "2026-12-04T10:12:47+08:00"
+}
