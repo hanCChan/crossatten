@@ -46,6 +46,12 @@ def describe():
         f"A2-HStem 三位置等权准确率 **{h.accuracy_mean_pct:.2f}% ± {h.accuracy_seed_sd_pp:.2f} pp**，Macro-F1 **{h.macro_f1_mean_pct:.2f}% ± {h.macro_f1_seed_sd_pp:.2f} pp**。"
         f"相对 S50 HStem 提高 **{h.accuracy_mean_pct-old.accuracy_mean_pct:+.2f} pp**，相对封存的本地 Ma 为 **{h.accuracy_mean_pct-ma.accuracy_mean_pct:+.2f} pp**。"
         f"室外准确率为 **{clean_out:.2f}%**，相对本地 Ma 为 **{clean_out-ref_out:+.2f} pp**。",
+        "",
+        f"办公室准确率由 {site_value('S50',ARMS[0],'location3'):.2f}% 降至 {site_value('S51-A2',ARMS[0],'location3'):.2f}%。"
+        f"A2 条件下 HStem 对 CM-LP-FR 和 Long-Patch 的三位置准确率差分别为 "
+        f"{h.accuracy_mean_pct-summary[(summary.version=='S51-A2')&(summary.model==ARMS[1])].iloc[0].accuracy_mean_pct:+.2f} 和 "
+        f"{h.accuracy_mean_pct-summary[(summary.version=='S51-A2')&(summary.model==ARMS[2])].iloc[0].accuracy_mean_pct:+.2f} pp。"
+        "这些结果同时显示室外识别与频偏稳定性的收益、办公室判别性的损失，以及结构比较对训练条件的依赖。",
         "","## 三位置与完整方法比较","",
         "位置结果为三个种子准确率均值。三位置均值先在每个种子内等权，再报告三个种子均值与样本标准差。种子表示固定记录上的训练波动。Ma 直接复用 S50 的原始权重评价结果。",""
     ]
@@ -92,6 +98,17 @@ def describe():
     lines+=table(["召回下降的位置","TX","原召回 %","A2 召回 %","差值 pp"],
                  [[SITES[site],tx,f"{r.old_recall:.2f}",f"{r.recall:.2f}",f"{r.recall-r.old_recall:+.2f}"]
                   for (site,tx),r in changed.iterrows()] or [["全部位置","—","—","—","0 个设备下降"]])
+    packet_predictions = pd.read_csv(RESULTS/"S51_C_PREDICTIONS.csv")
+    rows = []
+    for model in ARMS[:3]:
+        for tx in (1,7):
+            g = packet_predictions[(packet_predictions.model==model)&(packet_predictions.location=="location3")&
+                                   (packet_predictions.tx==tx)]
+            wrong = g[g.correct==0].pred_tx.value_counts()
+            rows.append([LABELS[model],tx,int(g.correct.sum()),f"TX{int(wrong.index[0])}" if len(wrong) else "—",
+                         int(wrong.iloc[0]) if len(wrong) else 0])
+    lines+=["办公室退化集中在 TX1 与 TX7。下表保留三个种子的全部 120 个决策。相同错误对在三个 A2 模型中都出现，严重程度随结构变化。",""]
+    lines+=table(["办公室模型","TX","正确 /120","最常见错误类","落入该类次数"],rows)
     lines+=["完整的 270 个逐设备、逐位置、逐种子召回与 27 张混淆矩阵均随包交付。","",
             "## CFO 敏感性复测","",
             "复用 S51-A 的相同 400 个源验证包和每位置 400 包，八档非零 CFO 为 ±25、50、100、200 Hz。扫描在每个最终权重上直接进行，使用单次原模型推理。特征使用现有 64 维 pooled feature 归一化，与同一权重的干净特征比较。Margin 为真实类别 logit 减最高竞争类别 logit。每格均为三个种子等权均值。",""]
@@ -142,7 +159,7 @@ def archive():
     dest = Path("D:/crossatten/outputs/S51_C_RESULTS.zip")
     temp = dest.with_suffix(".tmp.zip")
     paths = {p:"research/s51_physics/"+p.relative_to(HERE).as_posix()
-             for p in [*HERE.glob("*.py"),HERE/"README.md",*PUB.glob("*.json"),*PUB.glob("*.csv"),*PUB.glob("*.md"),*RESULTS.glob("*")]
+             for p in [*HERE.glob("*.py"),HERE/"README.md",*PUB.glob("*.json"),*PUB.glob("*.csv"),*PUB.glob("*.md"),*RESULTS.rglob("*")]
              if p.is_file()}
     for p in FINAL.rglob("*"):
         if p.is_file() and (p.name in ("model.pt","result.json","config.json","history.csv") or

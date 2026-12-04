@@ -1,0 +1,36 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "HStem-MHA__5102",
+    "arm": "HStem-MHA",
+    "seed_label": 5102,
+    "seed": 1844318811,
+    "train_packets": 4000,
+    "validation_packets": 400,
+    "batch_unique_packets": 64,
+    "epoch_limit": 200,
+    "updates_per_epoch": 63,
+    "update_limit": 12600,
+    "parameters": 133690,
+    "tokenizer_conv_macs": 42467328,
+    "shared_initial_sha256": "add3ac2b06be4f6a1c90401b96acb763d0b1482a4c2d2f9aa0184b6257a00958"
+  },
+  "provenance": {
+    "selected_recipe_sha256": "d573dfe129727cc7bcb97498833bbc6c1febd1c1ccc61e4a10cf55f58d62c75e",
+    "runner_sha256": "1b3d541dbfe9a1fa52be77713f9f30a9aa95c0940b3e09ceb55907d9a0cb11d8",
+    "source_npz_sha256": {
+      "train": "6e9df8c24ed02674399f3adb2529eabaa9deac6711db0f486e1ab1fa8fe65064",
+      "validation": "8edc4b3651ca74890b8abeb38465ab51dbaa892f02d839d4a234a7fbe962068c"
+    }
+  },
+  "selected_epoch": 112,
+  "validation_ce": 0.012777838855981827,
+  "epochs_completed": 200,
+  "updates": 12600,
+  "training_views": 1600000,
+  "sealed_sha256": {
+    "model.pt": "12b677d15b80189464280e061493a729da0ccb0b9d8cfe540eaeed312b9d3386",
+    "history.csv": "d4585908b9c979eed857eea2de1aa442eaa59473de4ad38e47834c338e36cffa",
+    "config.json": "50b0defd534a2dd80fb734a8ae0587658955c199282915a2560b2b3858ef1bee"
+  }
+}

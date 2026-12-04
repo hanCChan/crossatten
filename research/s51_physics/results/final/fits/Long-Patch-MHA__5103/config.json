@@ -1,0 +1,30 @@
+{
+  "job": {
+    "id": "Long-Patch-MHA__5103",
+    "arm": "Long-Patch-MHA",
+    "seed_label": 5103,
+    "seed": 1249152875,
+    "train_packets": 4000,
+    "validation_packets": 400,
+    "batch_unique_packets": 64,
+    "epoch_limit": 200,
+    "updates_per_epoch": 63,
+    "update_limit": 12600,
+    "parameters": 138346,
+    "tokenizer_conv_macs": 2916352,
+    "shared_initial_sha256": "53674d34165db60c19d15a2b88b19416fcd72ea1761edee829b94bdb743d1454"
+  },
+  "provenance": {
+    "selected_recipe_sha256": "d573dfe129727cc7bcb97498833bbc6c1febd1c1ccc61e4a10cf55f58d62c75e",
+    "runner_sha256": "1b3d541dbfe9a1fa52be77713f9f30a9aa95c0940b3e09ceb55907d9a0cb11d8",
+    "source_npz_sha256": {
+      "train": "6e9df8c24ed02674399f3adb2529eabaa9deac6711db0f486e1ab1fa8fe65064",
+      "validation": "8edc4b3651ca74890b8abeb38465ab51dbaa892f02d839d4a234a7fbe962068c"
+    }
+  },
+  "torch": "2.5.0+cu124",
+  "cuda": "12.4",
+  "cudnn": 90100,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "strategy": "A2"
+}
