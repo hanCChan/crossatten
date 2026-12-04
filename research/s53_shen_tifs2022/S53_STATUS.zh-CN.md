@@ -1,11 +1,15 @@
 # S53 执行状态
 
-原始数据已于 2026-12-04 由作者提供。ZIP 共 16,701,957,170 字节，SHA-256 为 `40135faee9b4e51e3621934f5de183b7ac819b55bc25fe79bc8ab7e719359176`。
+**当前范围为八种方法、三个种子，共24阶段。ASKNet已按作者明确指示移出当前训练和评价。**
 
-11 份指定 HDF5 已提取并通过 CRC、文件摘要、I/Q 排列、TX31–40 标签、有效数值及全包查重核验。共有 24,000 个唯一输入；没有源／目标重复包。源 HDF5 没有记录或会话标识，采用既定包级隔离：3,600 个训练包、400 个源验证包、20,000 个目标测试包。不称会话独立或未经历史暴露的盲测。
+保留 HStem、CM-LP-FR、Long-Patch、Ma Spec+Siamese、Shen-CIS-CE、FAN、IB-RFF、WaveMLP-adapted。总更新上限294,540；21次随机初始化与IB-RFF的三次第二阶段。原始27阶段登记保留为历史，当前范围见 `evidence/S53_SCOPE_AMENDMENT.json` 与 `evidence/S53_ACTIVE_MATRIX.csv`。
 
-`evidence/S53_REGISTRATION.json` 为实际数据绑定的正式登记：九种方法、三个种子、27 阶段，24 次随机初始化及 IB-RFF 的三次第二阶段训练；总更新上限 311,940。模型结构、A2、原生基线配方及源验证选模规则保持既定协议。`evidence/S53_EXECUTION_STATUS.json` 在启动后记录运行阶段和进程；完整日志位于 `D:/crossatten/.execution-s53/S53_FORMAL.stdout.log` 与 `S53_FORMAL.stderr.log`。
+切换队列时已核验并保留 HStem 的三个已完成种子及 CM-LP-FR seed5101，共四组封存权重。CM-LP-FR seed5102 保存到第93个完整epoch，随后从第94轮继续；没有重跑已完成阶段。断点、优化器、随机数状态及保留任务的源验证选模、增强、超参数均不变。
 
-当前数据核验没有计算目标准确率。后台协调器执行全部训练并核验封存，然后统一评价十个场景；任一阶段失败就停止后续步骤。具体完成数以各阶段的 `result.json` 和封存文件为准。早先的 `S53_PREPARATION_STATUS.json` 与 D 盘搜索记录保留为数据到位前的历史状态。
+范围调整发生在ASKNet正式训练和本轮目标预测之前，依据为作者的既有基线评估与范围偏好。旧日志、原登记及ASKNet合成技术检查保留；不据本轮未产生的目标准确率作结论。
 
-当前论文、既有结果和受保护的六台 Shen TMC 2024 RX 保持原状态。无需再次申请常规训练授权。
+11份HDF5共有24,000个唯一输入，无源／目标重复包；包级划分为3,600训练、400源验证和20,000目标测试。实际数据与包清单保持冻结。ZIP的SHA-256为 `40135faee9b4e51e3621934f5de183b7ac819b55bc25fe79bc8ab7e719359176`。
+
+当前运行入口是 `autorun_active.py`。它先执行 `active_protocol.py`，核验全部24阶段封存后才执行 `evaluate_active.py` 的十场景统一评价。实时状态为 `evidence/S53_EXECUTION_STATUS.json`；新日志为 `D:/crossatten/.execution-s53/S53_ACTIVE.stdout.log` 和 `S53_ACTIVE.stderr.log`。旧 `S53_FORMAL.stdout.log` 保留为范围调整前日志。
+
+当前论文与既有实验结果不变；未访问受保护的六台Shen TMC 2024 RX。具体完成数以各阶段 `result.json` 和当前封存文件为准。

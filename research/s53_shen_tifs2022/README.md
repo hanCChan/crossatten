@@ -1,21 +1,22 @@
 # S53 Shen TIFS 2022
 
-原始数据已核验并冻结登记，27阶段正式训练获授权；当前运行进度见 `evidence/S53_EXECUTION_STATUS.json`。详见 [S53_PROTOCOL.zh-CN.md](S53_PROTOCOL.zh-CN.md) 和 [S53_STATUS.zh-CN.md](S53_STATUS.zh-CN.md)。
+当前正式对照为**八方法、三种子、24阶段**，ASKNet已按作者指示排除。详见 [协议](S53_PROTOCOL.zh-CN.md)、[状态说明](S53_STATUS.zh-CN.md) 和 `evidence/S53_SCOPE_AMENDMENT.json`。
 
-在当前仓库根目录、既有 Python 环境中运行。先将官方 ZIP 下载至 `D:/crossatten/data/shen_tifs2022/`；也可以提供已解压的 11 份文件。
+在既有仓库和Python环境中，当前协调入口为：
 
 ```powershell
-python research/s53_shen_tifs2022/restore_baselines.py
-python research/s53_shen_tifs2022/check_data_entry.py
-python research/s53_shen_tifs2022/engineering.py
-python research/s53_shen_tifs2022/dataset.py --zip D:/crossatten/data/shen_tifs2022/LoRa_RFFI.zip
-python research/s53_shen_tifs2022/execution.py register
-python research/s53_shen_tifs2022/execution.py fit
-python research/s53_shen_tifs2022/evaluate.py
+python research/s53_shen_tifs2022/autorun_active.py
 ```
 
-`dataset.py --root PATH` 用于已解压的真实数据。不要用技术检查中生成的 HDF5 作为科学数据。任何一步失败均应处理具体原因后继续；不要跳过数据核验或全部模型封存要求。
+需要分别运行时：
 
-实际执行仍须使用该研究仓库，准备包不包含原始数据、Python/GPU 环境或旧阶段依赖的完整副本。`restore_baselines.py` 优先复用本地字节校验通过的源码，其次从原作者固定提交下载；不会把未固定版本的代码当作基线。首次下载可能需要配置可用的网络代理。
+```powershell
+python research/s53_shen_tifs2022/active_protocol.py
+python research/s53_shen_tifs2022/evaluate_active.py
+```
 
-当前已检查模型与数据入口；目标评价入口已编写，但尚无真实权重与数据供端到端验证。诊断、实测成本、正式图表和最终报告将依据真实封存结果完成，当前包不冒充最终结果交付。
+原始 `execution.py`、`evaluate.py`、`autorun.py` 与27阶段登记保留为历史溯源；当前不直接使用原始27阶段入口。现有训练与断点沿用原始数据／任务绑定，当前范围修订另行绑定训练和评价封存，避免重写已完成结果。
+
+数据已从 `D:/crossatten/LoRa_RFFI.zip` 验证提取。模型、代码、增强、源验证选模和包清单保持冻结。全部24阶段封存后才读取目标数据进行识别评价。
+
+实际执行依赖该研究仓库和原始数据；先前准备包不是当前科研结果包。历史下载恢复脚本与合成入口检查继续保留；不将合成检查作为正式实验。

@@ -1,0 +1,86 @@
+{
+  "status": "AUTHOR_AUTHORIZED",
+  "registered_at": "2026-12-04T14:36:12+08:00",
+  "authority": "Explicit user instruction in the current session",
+  "author_instruction": "ASKnet不参与这个当前的对照，asknet效果不强",
+  "reason": "Author reduced baseline scope based on prior assessment; no S53 target predictions or ASKNet fits exist",
+  "after_training_started": true,
+  "before_target_predictions": true,
+  "excluded_methods": [
+    "ASKNet-LoRa"
+  ],
+  "parent_registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8",
+  "parent_training_stages": 27,
+  "retained_job_ids": [
+    "HStem-MHA__5101",
+    "HStem-MHA__5102",
+    "HStem-MHA__5103",
+    "CM-LP-FR-MHA__5101",
+    "CM-LP-FR-MHA__5102",
+    "CM-LP-FR-MHA__5103",
+    "Long-Patch-MHA__5101",
+    "Long-Patch-MHA__5102",
+    "Long-Patch-MHA__5103",
+    "Ma-Spec-Siamese__5101",
+    "Ma-Spec-Siamese__5102",
+    "Ma-Spec-Siamese__5103",
+    "Shen-CIS-CE__5101",
+    "Shen-CIS-CE__5102",
+    "Shen-CIS-CE__5103",
+    "FAN-stage1__5101",
+    "FAN-stage1__5102",
+    "FAN-stage1__5103",
+    "IB-RFF-stage2__5101",
+    "IB-RFF-stage2__5102",
+    "IB-RFF-stage2__5103",
+    "WaveMLP-adapted__5101",
+    "WaveMLP-adapted__5102",
+    "WaveMLP-adapted__5103"
+  ],
+  "retained_jobs_sha256": "9aa03d1f4f9cead1e9cb7853161e69d64de05a699699466598b288b1bbe6cda0",
+  "planned_training_stages": 24,
+  "random_initializations": 21,
+  "maximum_optimizer_updates": 294540,
+  "removed_optimizer_update_budget": 17400,
+  "active_code_sha256": {
+    "active_protocol.py": "0a30ca9aa6d4d20b27c1bbf2aadd9fb750c834a8e64ed6842018e18fef1299d1",
+    "autorun_active.py": "a2584d34f81ac309d53d6feb3258ae3cce703a51ec52984c44d475e3dfc860ef",
+    "evaluate_active.py": "bd9d6b4fef6efd3bb3d15c9c391e32612d29446d0da1554d0c5cf2d743507fc7"
+  },
+  "retained_fit_binding": {
+    "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+  },
+  "data_and_retained_recipes": "Unchanged; parent configurations and all epoch resume/RNG states retained",
+  "preserved_progress": [
+    {
+      "job_id": "HStem-MHA__5101",
+      "status": "COMPLETE",
+      "model_sha256": "e76737c3f2aa93f0385adc32fb1c441177506618258348bae148adac15179f41",
+      "result_sha256": "c3ed3b154b92e7b38e239a93a06247422db3b902dccd31532b1d5207d7cd2d94"
+    },
+    {
+      "job_id": "HStem-MHA__5102",
+      "status": "COMPLETE",
+      "model_sha256": "252b611f704cbff90aeafe75236d9191d979ea2e3c9c21d6c77a5536ec606269",
+      "result_sha256": "93f2d3e270f88412dbf77eff0c8a11e6fc25ad20096dd3540be7a2edf32db49f"
+    },
+    {
+      "job_id": "HStem-MHA__5103",
+      "status": "COMPLETE",
+      "model_sha256": "4d585d2140a1cce16ca5f2aa5b3742f74de295c82730014f3c2a750a0e5ee8b5",
+      "result_sha256": "130040691f34977b80683e37c693e58a0d85dccbd3aabcf0441e01968731c660"
+    },
+    {
+      "job_id": "CM-LP-FR-MHA__5101",
+      "status": "COMPLETE",
+      "model_sha256": "ef7bf19cc4c17dd0d37a1e08a93411dbadedfccdd7756ff9d888d930ccbe4770",
+      "result_sha256": "de27ef1fa7841af819bb72b9782d27a280fdbccd1b4485fc3481e2107f6a6420"
+    },
+    {
+      "job_id": "CM-LP-FR-MHA__5102",
+      "status": "RESUMABLE",
+      "resume_sha256": "e2db5b6340c28b5e084d01c48567086b34a9f041a18b364afe8f906490053416",
+      "snapshot_path": "D:\\crossatten\\.execution-s53\\scope_amendment_checkpoint_snapshot\\CM-LP-FR-MHA__5102\\resume.pt"
+    }
+  ]
+}
