@@ -1,0 +1,13 @@
+dataset,method,batch,parameters,p50_ms,p95_ms,packets_per_second,torch_peak_allocated_mib,hardware,numeric_mode,boundary,warmup,repeats
+ManyRx,HStem-MHA,1,82426,1.8087,1.9642149999999998,544.6993940219241,33.3994140625,NVIDIA GeForce RTX 4060 Laptop GPU,FP32; both TF32 flags off,GPU raw IQ to logits incl FFT/phase features; no host transfer,12,60
+ManyRx,HStem-MHA,128,82426,2.59945,4.008685,45594.41041024877,44.205078125,NVIDIA GeForce RTX 4060 Laptop GPU,FP32; both TF32 flags off,GPU raw IQ to logits incl FFT/phase features; no host transfer,12,60
+ManyRx,CM-LP-FR-MHA,1,82838,2.01015,3.4682049999999998,446.52957216513266,33.4013671875,NVIDIA GeForce RTX 4060 Laptop GPU,FP32; both TF32 flags off,GPU raw IQ to logits incl FFT/phase features; no host transfer,12,60
+ManyRx,CM-LP-FR-MHA,128,82838,2.0224,2.3910899999999993,61071.470319503984,54.20703125,NVIDIA GeForce RTX 4060 Laptop GPU,FP32; both TF32 flags off,GPU raw IQ to logits incl FFT/phase features; no host transfer,12,60
+ManyRx,Long-Patch-MHA,1,82508,1.7116,1.85027,575.8135285469154,33.3955078125,NVIDIA GeForce RTX 4060 Laptop GPU,FP32; both TF32 flags off,GPU raw IQ to logits incl FFT/phase features; no host transfer,12,60
+ManyRx,Long-Patch-MHA,128,82508,1.9243999999999999,2.9548549999999993,61812.15864476842,42.232421875,NVIDIA GeForce RTX 4060 Laptop GPU,FP32; both TF32 flags off,GPU raw IQ to logits incl FFT/phase features; no host transfer,12,60
+ManySig,HStem-MHA,1,82166,2.0546,3.858475,445.14480560526334,33.3984375,NVIDIA GeForce RTX 4060 Laptop GPU,FP32; both TF32 flags off,GPU raw IQ to logits incl FFT/phase features; no host transfer,12,60
+ManySig,HStem-MHA,128,82166,1.9848,3.5760050000000003,58968.05896805897,44.2041015625,NVIDIA GeForce RTX 4060 Laptop GPU,FP32; both TF32 flags off,GPU raw IQ to logits incl FFT/phase features; no host transfer,12,60
+ManySig,CM-LP-FR-MHA,1,82578,2.0702499999999997,3.922285,417.5385683855107,33.400390625,NVIDIA GeForce RTX 4060 Laptop GPU,FP32; both TF32 flags off,GPU raw IQ to logits incl FFT/phase features; no host transfer,12,60
+ManySig,CM-LP-FR-MHA,128,82578,2.04325,3.050714999999998,57837.291949545994,54.2060546875,NVIDIA GeForce RTX 4060 Laptop GPU,FP32; both TF32 flags off,GPU raw IQ to logits incl FFT/phase features; no host transfer,12,60
+ManySig,Long-Patch-MHA,1,82248,1.94035,3.7882,456.71554537925664,33.39453125,NVIDIA GeForce RTX 4060 Laptop GPU,FP32; both TF32 flags off,GPU raw IQ to logits incl FFT/phase features; no host transfer,12,60
+ManySig,Long-Patch-MHA,128,82248,2.0248,3.77994,54262.65669401939,42.2314453125,NVIDIA GeForce RTX 4060 Laptop GPU,FP32; both TF32 flags off,GPU raw IQ to logits incl FFT/phase features; no host transfer,12,60

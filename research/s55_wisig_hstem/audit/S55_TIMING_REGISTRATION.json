@@ -1,0 +1,325 @@
+{
+  "registered_at": "2026-12-05T00:29:00+08:00",
+  "reason": "Near-identical class heads showed large throughput variation in the original sequential timing.",
+  "checkpoint_rule": "fixed fold0, seed7101 selected model for every architecture and dataset",
+  "precision": "FP32; matmul and cuDNN TF32 off",
+  "seed": 55502,
+  "blocks": 5,
+  "warmup": 16,
+  "repeats": 120,
+  "metric": "All 5 blocks retained; report pooled arithmetic-mean throughput, p50 and p95. No fastest-block selection.",
+  "boundary": "GPU resident raw IQ to logits including FFT/phase features; excludes host transfer",
+  "original_measurement_sha256": "5e6cdf5666649d300ee8c5f41f937d53c4d624c4d5d84b8ee919cecf3dd760ab",
+  "order": [
+    [
+      {
+        "dataset": "ManySig",
+        "method": "CM-LP-FR-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "Long-Patch-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "CM-LP-FR-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "Long-Patch-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "HStem-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManySig",
+        "method": "CM-LP-FR-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManySig",
+        "method": "HStem-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "Long-Patch-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "Long-Patch-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "HStem-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "HStem-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "CM-LP-FR-MHA",
+        "batch": 128
+      }
+    ],
+    [
+      {
+        "dataset": "ManySig",
+        "method": "HStem-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "CM-LP-FR-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "CM-LP-FR-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "CM-LP-FR-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "Long-Patch-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "Long-Patch-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "HStem-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "Long-Patch-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "HStem-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManySig",
+        "method": "Long-Patch-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "CM-LP-FR-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "HStem-MHA",
+        "batch": 1
+      }
+    ],
+    [
+      {
+        "dataset": "ManySig",
+        "method": "CM-LP-FR-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "CM-LP-FR-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "HStem-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "HStem-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "HStem-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "CM-LP-FR-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "Long-Patch-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "CM-LP-FR-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "Long-Patch-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "Long-Patch-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "Long-Patch-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "HStem-MHA",
+        "batch": 128
+      }
+    ],
+    [
+      {
+        "dataset": "ManyRx",
+        "method": "HStem-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "HStem-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "Long-Patch-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManySig",
+        "method": "HStem-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "CM-LP-FR-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManySig",
+        "method": "Long-Patch-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "Long-Patch-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManySig",
+        "method": "CM-LP-FR-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "HStem-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "CM-LP-FR-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "Long-Patch-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "CM-LP-FR-MHA",
+        "batch": 128
+      }
+    ],
+    [
+      {
+        "dataset": "ManySig",
+        "method": "HStem-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "HStem-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManySig",
+        "method": "CM-LP-FR-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManySig",
+        "method": "CM-LP-FR-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "HStem-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "Long-Patch-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "HStem-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManySig",
+        "method": "Long-Patch-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "CM-LP-FR-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "Long-Patch-MHA",
+        "batch": 128
+      },
+      {
+        "dataset": "ManySig",
+        "method": "Long-Patch-MHA",
+        "batch": 1
+      },
+      {
+        "dataset": "ManyRx",
+        "method": "CM-LP-FR-MHA",
+        "batch": 128
+      }
+    ]
+  ]
+}
