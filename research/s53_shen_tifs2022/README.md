@@ -1,6 +1,6 @@
 # S53 Shen TIFS 2022
 
-目前为**数据受阻的实验准备包**，科学训练数为 0。详见 [S53_PROTOCOL.zh-CN.md](S53_PROTOCOL.zh-CN.md) 和 [S53_STATUS.zh-CN.md](S53_STATUS.zh-CN.md)。
+原始数据已核验并冻结登记，27阶段正式训练获授权；当前运行进度见 `evidence/S53_EXECUTION_STATUS.json`。详见 [S53_PROTOCOL.zh-CN.md](S53_PROTOCOL.zh-CN.md) 和 [S53_STATUS.zh-CN.md](S53_STATUS.zh-CN.md)。
 
 在当前仓库根目录、既有 Python 环境中运行。先将官方 ZIP 下载至 `D:/crossatten/data/shen_tifs2022/`；也可以提供已解压的 11 份文件。
 

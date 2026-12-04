@@ -1,0 +1,453 @@
+[
+  {
+    "role": "source",
+    "path": "D:\\crossatten\\data\\shen_tifs2022\\Dataset\\Test\\dataset_residential.h5",
+    "bytes": 524386216,
+    "sha256": "f764f612a07162efdcbc3ea9af874d59e9dfac143f0a74149e17f0c7f0ccc85c",
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          4000
+        ],
+        "dtype": "float64"
+      },
+      "RSS": {
+        "shape": [
+          1,
+          4000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          4000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          4000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "attributes": {},
+    "packets": 4000,
+    "record_metadata_keys": [],
+    "iq_layout": "I[0:8192],Q[8192:16384]",
+    "preprocessing_evidence": "official loader only unpacks I/Q; capture-stage CFO processing not specified by loader"
+  },
+  {
+    "role": "D1",
+    "path": "D:\\crossatten\\data\\shen_tifs2022\\Dataset\\Test\\channel_problem\\A.h5",
+    "bytes": 262194216,
+    "sha256": "62cccfc44e68de389674f93ca3a23c2dd8539b97b91a06ba40a4952b5f8b7253",
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "RSS": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "attributes": {},
+    "packets": 2000,
+    "record_metadata_keys": [],
+    "iq_layout": "I[0:8192],Q[8192:16384]",
+    "preprocessing_evidence": "official loader only unpacks I/Q; capture-stage CFO processing not specified by loader"
+  },
+  {
+    "role": "D2",
+    "path": "D:\\crossatten\\data\\shen_tifs2022\\Dataset\\Test\\channel_problem\\B.h5",
+    "bytes": 262194216,
+    "sha256": "885eb394f1e78e4e4242cbcdb3901ae3abb75f5837f0106febc40e5a690e8f6d",
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "RSS": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "attributes": {},
+    "packets": 2000,
+    "record_metadata_keys": [],
+    "iq_layout": "I[0:8192],Q[8192:16384]",
+    "preprocessing_evidence": "official loader only unpacks I/Q; capture-stage CFO processing not specified by loader"
+  },
+  {
+    "role": "D3",
+    "path": "D:\\crossatten\\data\\shen_tifs2022\\Dataset\\Test\\channel_problem\\C.h5",
+    "bytes": 262194216,
+    "sha256": "240e253d904826c88d8055b22f7f4c8d1b3b59d6b23eb36a71d816b38b39b428",
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "RSS": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "attributes": {},
+    "packets": 2000,
+    "record_metadata_keys": [],
+    "iq_layout": "I[0:8192],Q[8192:16384]",
+    "preprocessing_evidence": "official loader only unpacks I/Q; capture-stage CFO processing not specified by loader"
+  },
+  {
+    "role": "D4",
+    "path": "D:\\crossatten\\data\\shen_tifs2022\\Dataset\\Test\\channel_problem\\D.h5",
+    "bytes": 262194216,
+    "sha256": "ff69f6454b8412ec79e0aa07f5f740ccf6731a90abdc6bca54390a697e1f0188",
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "RSS": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "attributes": {},
+    "packets": 2000,
+    "record_metadata_keys": [],
+    "iq_layout": "I[0:8192],Q[8192:16384]",
+    "preprocessing_evidence": "official loader only unpacks I/Q; capture-stage CFO processing not specified by loader"
+  },
+  {
+    "role": "D5",
+    "path": "D:\\crossatten\\data\\shen_tifs2022\\Dataset\\Test\\channel_problem\\E.h5",
+    "bytes": 262194216,
+    "sha256": "f05743c41dcc957cf492b82b13c6d7a7c7126481b0ddb4a461e8bb13d41e6e4f",
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "RSS": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "attributes": {},
+    "packets": 2000,
+    "record_metadata_keys": [],
+    "iq_layout": "I[0:8192],Q[8192:16384]",
+    "preprocessing_evidence": "official loader only unpacks I/Q; capture-stage CFO processing not specified by loader"
+  },
+  {
+    "role": "D6",
+    "path": "D:\\crossatten\\data\\shen_tifs2022\\Dataset\\Test\\channel_problem\\F.h5",
+    "bytes": 262194216,
+    "sha256": "078dc3a8468a33b340077b6b4c9537ffa736720ec873860f6ead6f3b23b917ec",
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "RSS": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "attributes": {},
+    "packets": 2000,
+    "record_metadata_keys": [],
+    "iq_layout": "I[0:8192],Q[8192:16384]",
+    "preprocessing_evidence": "official loader only unpacks I/Q; capture-stage CFO processing not specified by loader"
+  },
+  {
+    "role": "D7",
+    "path": "D:\\crossatten\\data\\shen_tifs2022\\Dataset\\Test\\channel_problem\\B_walk.h5",
+    "bytes": 262194216,
+    "sha256": "636e87cbce2c4d54abf382a28640c9b94b32a94acaaa73c7e56a7142b17ffb22",
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "RSS": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "attributes": {},
+    "packets": 2000,
+    "record_metadata_keys": [],
+    "iq_layout": "I[0:8192],Q[8192:16384]",
+    "preprocessing_evidence": "official loader only unpacks I/Q; capture-stage CFO processing not specified by loader"
+  },
+  {
+    "role": "D8",
+    "path": "D:\\crossatten\\data\\shen_tifs2022\\Dataset\\Test\\channel_problem\\F_walk.h5",
+    "bytes": 262194216,
+    "sha256": "d84518775f482d5eb23eb888e97cdfb73ccb7c5bfb22597baf2f952cd3506cbb",
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "RSS": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "attributes": {},
+    "packets": 2000,
+    "record_metadata_keys": [],
+    "iq_layout": "I[0:8192],Q[8192:16384]",
+    "preprocessing_evidence": "official loader only unpacks I/Q; capture-stage CFO processing not specified by loader"
+  },
+  {
+    "role": "D9",
+    "path": "D:\\crossatten\\data\\shen_tifs2022\\Dataset\\Test\\channel_problem\\moving_office.h5",
+    "bytes": 262194216,
+    "sha256": "3782e182f564fce1bd0fe5d3bedbef33e6f0c2cd708325af4a3fb960677ea665",
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "RSS": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "attributes": {},
+    "packets": 2000,
+    "record_metadata_keys": [],
+    "iq_layout": "I[0:8192],Q[8192:16384]",
+    "preprocessing_evidence": "official loader only unpacks I/Q; capture-stage CFO processing not specified by loader"
+  },
+  {
+    "role": "D10",
+    "path": "D:\\crossatten\\data\\shen_tifs2022\\Dataset\\Test\\channel_problem\\moving_meeting_room.h5",
+    "bytes": 262194216,
+    "sha256": "8783d1857205a2b0e264d6f6dae4c1ec7588be50bb755f8cb3bba0847d62e59e",
+    "datasets": {
+      "CFO": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "RSS": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      },
+      "data": {
+        "shape": [
+          2000,
+          16384
+        ],
+        "dtype": "float64"
+      },
+      "label": {
+        "shape": [
+          1,
+          2000
+        ],
+        "dtype": "float64"
+      }
+    },
+    "attributes": {},
+    "packets": 2000,
+    "record_metadata_keys": [],
+    "iq_layout": "I[0:8192],Q[8192:16384]",
+    "preprocessing_evidence": "official loader only unpacks I/Q; capture-stage CFO processing not specified by loader"
+  }
+]
