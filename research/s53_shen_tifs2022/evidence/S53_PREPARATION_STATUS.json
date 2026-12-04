@@ -1,0 +1,36 @@
+{
+  "status": "BLOCKED_RAW_DATA",
+  "updated_at": "2026-12-04T11:25:37+08:00",
+  "formal_training_stages_completed": 0,
+  "registered_for_execution": false,
+  "planned_training_stages": 27,
+  "random_initializations": 24,
+  "maximum_optimizer_updates": 311940,
+  "missing_files": [
+    "Dataset/Test/dataset_residential.h5",
+    "Dataset/Test/channel_problem/A.h5",
+    "Dataset/Test/channel_problem/B.h5",
+    "Dataset/Test/channel_problem/C.h5",
+    "Dataset/Test/channel_problem/D.h5",
+    "Dataset/Test/channel_problem/E.h5",
+    "Dataset/Test/channel_problem/F.h5",
+    "Dataset/Test/channel_problem/B_walk.h5",
+    "Dataset/Test/channel_problem/F_walk.h5",
+    "Dataset/Test/channel_problem/moving_office.h5",
+    "Dataset/Test/channel_problem/moving_meeting_room.h5"
+  ],
+  "source_data_sha256": null,
+  "target_prediction_count": 0,
+  "completed": [
+    "official source and protocol review",
+    "9 synthetic model/gradient/optimizer entries",
+    "5 representative checkpoint recovery entries",
+    "synthetic HDF5 layout and data guards",
+    "27-stage source-only recipes prepared",
+    "D-drive filename and archive index search",
+    "60 published Figure 9 bars extracted and rendered"
+  ],
+  "required_input": "Official LoRa_RFFI.zip or the eleven required HDF5 files",
+  "expected_directory": "D:/crossatten/data/shen_tifs2022",
+  "authorization": "Already authorized after successful data verification; no additional routine approval required"
+}
