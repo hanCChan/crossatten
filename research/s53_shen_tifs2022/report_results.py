@@ -99,7 +99,7 @@ def report():
     (HERE/"S53_RESULTS.zh-CN.md").write_text("\n".join(lines)+"\n",encoding="utf-8",newline="\n")
     diag_start=lines.index("## 固定CFO诊断")
     diag_end=lines.index("## 科学判断与下一步")
-    (HERE/"S53_DIAGNOSTICS.zh-CN.md").write_text("# S53 固定诊断与推理测量\n\n"+"\n".join(lines[diag_start:diag_end])+"\n",encoding="utf-8",newline="\n")
+    (HERE/"S53_DIAGNOSTICS.zh-CN.md").write_text("# S53 固定诊断与推理测量\n\n"+"\n".join(lines[diag_start:diag_end]).rstrip()+"\n",encoding="utf-8",newline="\n")
     tex=HERE/"tables"
     tex.mkdir(exist_ok=True)
     content=[r"% All three registered seeds; SD is optimization variation, not RX-level CI.",r"\begin{tabular}{lrrr}",r"\hline",r"Method & Accuracy (\%) & SD (pp) & Macro-F1 (\%) \\",r"\hline"]
