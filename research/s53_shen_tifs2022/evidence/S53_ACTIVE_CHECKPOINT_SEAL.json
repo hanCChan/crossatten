@@ -1,0 +1,1004 @@
+{
+  "provenance": {
+    "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8",
+    "scope_amendment_sha256": "5f5e002a59a0d2e053db4e2d0566b3eef25da0b3c585ce7c7149fe2e67395f0d"
+  },
+  "fits": [
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "HStem-MHA__5101",
+        "arm": "HStem-MHA",
+        "seed": 5101,
+        "seed_label": 5101,
+        "parameters": 133690,
+        "real_degrees_of_freedom": 133690,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 57,
+        "update_limit": 11400,
+        "recipe": {
+          "epochs": 200,
+          "batch": 64,
+          "optimizer": "AdamW",
+          "lr": 0.001,
+          "weight_decay": 0.0005,
+          "schedule": "5 epoch warmup then cosine",
+          "patience": null,
+          "augmentation": "frozen A2 two views",
+          "loss": "mean CE"
+        },
+        "shared_initial_sha256": "54ce4f9372e19289538d90ccbd3af50684b5a2d46cce8cd57d4cbd88cfff1c9b"
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 195,
+      "validation_ce": 0.4587511420249939,
+      "epochs_completed": 200,
+      "updates": 11400,
+      "sealed_sha256": {
+        "model.pt": "e76737c3f2aa93f0385adc32fb1c441177506618258348bae148adac15179f41",
+        "history.csv": "b6faf6b988177dab297f3176eb9693f3143274ad274f1d0d79bc8d9df89908ab",
+        "config.json": "2646f48b3ffb7288608237d0b5f52afb7fc6273a7569577c79aaa7fe98536ea9"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "HStem-MHA__5102",
+        "arm": "HStem-MHA",
+        "seed": 5102,
+        "seed_label": 5102,
+        "parameters": 133690,
+        "real_degrees_of_freedom": 133690,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 57,
+        "update_limit": 11400,
+        "recipe": {
+          "epochs": 200,
+          "batch": 64,
+          "optimizer": "AdamW",
+          "lr": 0.001,
+          "weight_decay": 0.0005,
+          "schedule": "5 epoch warmup then cosine",
+          "patience": null,
+          "augmentation": "frozen A2 two views",
+          "loss": "mean CE"
+        },
+        "shared_initial_sha256": "772932872a96c853241a9c5e7bad81b267d2f14cd04f865ca3e11f4ce013c748"
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 192,
+      "validation_ce": 0.033320680260658264,
+      "epochs_completed": 200,
+      "updates": 11400,
+      "sealed_sha256": {
+        "model.pt": "252b611f704cbff90aeafe75236d9191d979ea2e3c9c21d6c77a5536ec606269",
+        "history.csv": "7e13286e7031a97bd2457d69d4eb8044a3db36c1923e73ea9f3bbc4e4ba564e2",
+        "config.json": "dc78aee42b88bba280bcfd115ef6f045339936e9b27004d6754977ff97a39746"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "HStem-MHA__5103",
+        "arm": "HStem-MHA",
+        "seed": 5103,
+        "seed_label": 5103,
+        "parameters": 133690,
+        "real_degrees_of_freedom": 133690,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 57,
+        "update_limit": 11400,
+        "recipe": {
+          "epochs": 200,
+          "batch": 64,
+          "optimizer": "AdamW",
+          "lr": 0.001,
+          "weight_decay": 0.0005,
+          "schedule": "5 epoch warmup then cosine",
+          "patience": null,
+          "augmentation": "frozen A2 two views",
+          "loss": "mean CE"
+        },
+        "shared_initial_sha256": "391b806264694eaccb3a1b75f13120f524cbf74cd9c099c6e269252a85517b64"
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 195,
+      "validation_ce": 0.041128017008304596,
+      "epochs_completed": 200,
+      "updates": 11400,
+      "sealed_sha256": {
+        "model.pt": "4d585d2140a1cce16ca5f2aa5b3742f74de295c82730014f3c2a750a0e5ee8b5",
+        "history.csv": "57845766c29f6e9c59002f86ceb1bae83152f0f54d257d7846118ce881562edf",
+        "config.json": "fa4052a9d9d317e08c71a76228d60c05a7482bf5d0734fa3286e886d099ed072"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "CM-LP-FR-MHA__5101",
+        "arm": "CM-LP-FR-MHA",
+        "seed": 5101,
+        "seed_label": 5101,
+        "parameters": 134190,
+        "real_degrees_of_freedom": 134190,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 57,
+        "update_limit": 11400,
+        "recipe": {
+          "epochs": 200,
+          "batch": 64,
+          "optimizer": "AdamW",
+          "lr": 0.001,
+          "weight_decay": 0.0005,
+          "schedule": "5 epoch warmup then cosine",
+          "patience": null,
+          "augmentation": "frozen A2 two views",
+          "loss": "mean CE"
+        },
+        "shared_initial_sha256": "54ce4f9372e19289538d90ccbd3af50684b5a2d46cce8cd57d4cbd88cfff1c9b"
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 176,
+      "validation_ce": 0.06428348273038864,
+      "epochs_completed": 200,
+      "updates": 11400,
+      "sealed_sha256": {
+        "model.pt": "ef7bf19cc4c17dd0d37a1e08a93411dbadedfccdd7756ff9d888d930ccbe4770",
+        "history.csv": "ff34c6491b2dad8e115eb4a2e0728cf246dc09465c5ded81365cd70331a758d0",
+        "config.json": "bdf807f359ffa27427216b36b9680dd0fafbfda1ed52e968603f2a0d8b190695"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "CM-LP-FR-MHA__5102",
+        "arm": "CM-LP-FR-MHA",
+        "seed": 5102,
+        "seed_label": 5102,
+        "parameters": 134190,
+        "real_degrees_of_freedom": 134190,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 57,
+        "update_limit": 11400,
+        "recipe": {
+          "epochs": 200,
+          "batch": 64,
+          "optimizer": "AdamW",
+          "lr": 0.001,
+          "weight_decay": 0.0005,
+          "schedule": "5 epoch warmup then cosine",
+          "patience": null,
+          "augmentation": "frozen A2 two views",
+          "loss": "mean CE"
+        },
+        "shared_initial_sha256": "772932872a96c853241a9c5e7bad81b267d2f14cd04f865ca3e11f4ce013c748"
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 200,
+      "validation_ce": 0.47620001435279846,
+      "epochs_completed": 200,
+      "updates": 11400,
+      "sealed_sha256": {
+        "model.pt": "3914ba504f7def4b2bd9a1de6237f169dd9c37befe335d2ee7746624d336a587",
+        "history.csv": "ee085b3054d239c7b26215fbfdf4f10122558e0c65204360e721c53afe78e36a",
+        "config.json": "90a0f6fd81e9bf0fde94ae2cb22762da179bbb9e64f76729a0e6fd18874480bf"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "CM-LP-FR-MHA__5103",
+        "arm": "CM-LP-FR-MHA",
+        "seed": 5103,
+        "seed_label": 5103,
+        "parameters": 134190,
+        "real_degrees_of_freedom": 134190,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 57,
+        "update_limit": 11400,
+        "recipe": {
+          "epochs": 200,
+          "batch": 64,
+          "optimizer": "AdamW",
+          "lr": 0.001,
+          "weight_decay": 0.0005,
+          "schedule": "5 epoch warmup then cosine",
+          "patience": null,
+          "augmentation": "frozen A2 two views",
+          "loss": "mean CE"
+        },
+        "shared_initial_sha256": "391b806264694eaccb3a1b75f13120f524cbf74cd9c099c6e269252a85517b64"
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 198,
+      "validation_ce": 0.2770358920097351,
+      "epochs_completed": 200,
+      "updates": 11400,
+      "sealed_sha256": {
+        "model.pt": "cfdeca7be52767dcfcf007faf196316451fb286b7148b2c76310262ec2a857cd",
+        "history.csv": "1468085ca84f877f4d7f22aa8a1128bf10e9abfa263f7788d803bf28134fb1fc",
+        "config.json": "a0e37f37a37eb3fe9ce3a7a8b71898d6b24ff7874e51a6fb86be58a100639379"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "Long-Patch-MHA__5101",
+        "arm": "Long-Patch-MHA",
+        "seed": 5101,
+        "seed_label": 5101,
+        "parameters": 138346,
+        "real_degrees_of_freedom": 138346,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 57,
+        "update_limit": 11400,
+        "recipe": {
+          "epochs": 200,
+          "batch": 64,
+          "optimizer": "AdamW",
+          "lr": 0.001,
+          "weight_decay": 0.0005,
+          "schedule": "5 epoch warmup then cosine",
+          "patience": null,
+          "augmentation": "frozen A2 two views",
+          "loss": "mean CE"
+        },
+        "shared_initial_sha256": "54ce4f9372e19289538d90ccbd3af50684b5a2d46cce8cd57d4cbd88cfff1c9b"
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 184,
+      "validation_ce": 2.2917988300323486,
+      "epochs_completed": 200,
+      "updates": 11400,
+      "sealed_sha256": {
+        "model.pt": "457f4918ec5cd79583764acf64877514c6600e2e3d8c9b2368d4c5c66e2b11e9",
+        "history.csv": "4284b2cb13cf269b259e4ae0ff9aff44dedc9871822240b463e662c8ec0837d6",
+        "config.json": "b07ad1164bd459561dc8c410e9ca203fc8db87e596fbba3717f939ff2704a8c5"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "Long-Patch-MHA__5102",
+        "arm": "Long-Patch-MHA",
+        "seed": 5102,
+        "seed_label": 5102,
+        "parameters": 138346,
+        "real_degrees_of_freedom": 138346,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 57,
+        "update_limit": 11400,
+        "recipe": {
+          "epochs": 200,
+          "batch": 64,
+          "optimizer": "AdamW",
+          "lr": 0.001,
+          "weight_decay": 0.0005,
+          "schedule": "5 epoch warmup then cosine",
+          "patience": null,
+          "augmentation": "frozen A2 two views",
+          "loss": "mean CE"
+        },
+        "shared_initial_sha256": "772932872a96c853241a9c5e7bad81b267d2f14cd04f865ca3e11f4ce013c748"
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 198,
+      "validation_ce": 1.6980829238891602,
+      "epochs_completed": 200,
+      "updates": 11400,
+      "sealed_sha256": {
+        "model.pt": "c0a31692e4a205a3fe86fb4cde9d608ad82dce5737e2a041aafd7d4a0e6ebaad",
+        "history.csv": "5124cf83db0827a0ae3b6abd7d14c440b74ae20f61d3eb6bd20692465d6a0db0",
+        "config.json": "d2f3bba28a950bbcf239227ba601551ab7c0325bf1a2dc0a5f3163c1727acce9"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "Long-Patch-MHA__5103",
+        "arm": "Long-Patch-MHA",
+        "seed": 5103,
+        "seed_label": 5103,
+        "parameters": 138346,
+        "real_degrees_of_freedom": 138346,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 57,
+        "update_limit": 11400,
+        "recipe": {
+          "epochs": 200,
+          "batch": 64,
+          "optimizer": "AdamW",
+          "lr": 0.001,
+          "weight_decay": 0.0005,
+          "schedule": "5 epoch warmup then cosine",
+          "patience": null,
+          "augmentation": "frozen A2 two views",
+          "loss": "mean CE"
+        },
+        "shared_initial_sha256": "391b806264694eaccb3a1b75f13120f524cbf74cd9c099c6e269252a85517b64"
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 199,
+      "validation_ce": 1.416934847831726,
+      "epochs_completed": 200,
+      "updates": 11400,
+      "sealed_sha256": {
+        "model.pt": "f55f69ccc325c20795b05494ac41776afac9c8eb5436edad858d49515997bd97",
+        "history.csv": "6b00d3203ca13867edf3a3e2ca752c6caa6fc6330de63ad73f4abd4b54047a1d",
+        "config.json": "45eab5497542877f323a6fb357ae227aa58ed879d51f896f3c52b4f2fae7b2d1"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "Ma-Spec-Siamese__5101",
+        "arm": "Ma-Spec-Siamese",
+        "seed": 5101,
+        "seed_label": 5101,
+        "parameters": 13935882,
+        "real_degrees_of_freedom": 13935882,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 32,
+        "epoch_limit": 160,
+        "updates_per_epoch": 113,
+        "update_limit": 18080,
+        "recipe": {
+          "epochs": 160,
+          "batch": 32,
+          "optimizer": "Adam",
+          "lr": 0.0003,
+          "weight_decay": 0.0,
+          "schedule": "halve after 10 stale validation epochs",
+          "patience": 30,
+          "augmentation": "native same-packet Channel pairs",
+          "loss": "CE + NT-Xent, temperature 0.05"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 153,
+      "validation_ce": 0.02701801061630249,
+      "epochs_completed": 160,
+      "updates": 18080,
+      "sealed_sha256": {
+        "model.pt": "19d052ab2924ade4548a2a0a18cfc8033777d1b8399b62fa8c5332f434769ad2",
+        "history.csv": "8e7d7ee2b5ba04f628c80c99dc9053e36d55bdbabeb496e1ee7f65b668298c59",
+        "config.json": "2c65c7bbfaddc7ae5a37c798a055473af6cfb3fca66d7d859b047772d91d0993"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "Ma-Spec-Siamese__5102",
+        "arm": "Ma-Spec-Siamese",
+        "seed": 5102,
+        "seed_label": 5102,
+        "parameters": 13935882,
+        "real_degrees_of_freedom": 13935882,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 32,
+        "epoch_limit": 160,
+        "updates_per_epoch": 113,
+        "update_limit": 18080,
+        "recipe": {
+          "epochs": 160,
+          "batch": 32,
+          "optimizer": "Adam",
+          "lr": 0.0003,
+          "weight_decay": 0.0,
+          "schedule": "halve after 10 stale validation epochs",
+          "patience": 30,
+          "augmentation": "native same-packet Channel pairs",
+          "loss": "CE + NT-Xent, temperature 0.05"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 73,
+      "validation_ce": 2.302584648132324,
+      "epochs_completed": 103,
+      "updates": 11639,
+      "sealed_sha256": {
+        "model.pt": "18aa93a10d19928d0e518210577cee1f66530179de3de42519ddd1e2743788ef",
+        "history.csv": "241e0be378359a3b692676a3268f5e28ad580d36a45e24f7ae2557197a77f283",
+        "config.json": "77458c54d910076a768e59c40d400cc279eae868ed441c50dc9611710d0174f0"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "Ma-Spec-Siamese__5103",
+        "arm": "Ma-Spec-Siamese",
+        "seed": 5103,
+        "seed_label": 5103,
+        "parameters": 13935882,
+        "real_degrees_of_freedom": 13935882,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 32,
+        "epoch_limit": 160,
+        "updates_per_epoch": 113,
+        "update_limit": 18080,
+        "recipe": {
+          "epochs": 160,
+          "batch": 32,
+          "optimizer": "Adam",
+          "lr": 0.0003,
+          "weight_decay": 0.0,
+          "schedule": "halve after 10 stale validation epochs",
+          "patience": 30,
+          "augmentation": "native same-packet Channel pairs",
+          "loss": "CE + NT-Xent, temperature 0.05"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 150,
+      "validation_ce": 0.2628673017024994,
+      "epochs_completed": 160,
+      "updates": 18080,
+      "sealed_sha256": {
+        "model.pt": "101801cda4e067710226eb1e3fce34d14eaff92152ad40508191a7c3bcca821a",
+        "history.csv": "0d46d37454f5a1c8b94cd2e9af072a722bf1b69e10c82a1a1132b8a0e9eee8ad",
+        "config.json": "c06b7f2e327daee5edff0e2fd1d102d4a55dcb357987265f8afe2e4ea9a41ae9"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "Shen-CIS-CE__5101",
+        "arm": "Shen-CIS-CE",
+        "seed": 5101,
+        "seed_label": 5101,
+        "parameters": 13442954,
+        "real_degrees_of_freedom": 13442954,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 500,
+        "updates_per_epoch": 57,
+        "update_limit": 28500,
+        "recipe": {
+          "epochs": 500,
+          "batch": 64,
+          "optimizer": "SGD",
+          "momentum": 0.9,
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "schedule": "plateau factor0.2 patience10 minlr1e-6",
+          "patience": 20,
+          "augmentation": "AWGN 0-49 dB, one fixed source-validation AWGN realization",
+          "loss": "CE"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 320,
+      "validation_ce": 1.4810638427734375,
+      "epochs_completed": 340,
+      "updates": 19380,
+      "sealed_sha256": {
+        "model.pt": "631e094b44697f90b9434de65650e0e5220b67dde6203b8ac379b6a5d02b3100",
+        "history.csv": "b11a24bb4fc224cdd990eb3590f8573458d0f1d689e6648cc1e2dcbda02da5a2",
+        "config.json": "288b7c72f36893fa0ec9f70cc95ea8e4f47772b4c76775c7226ac279af3dd0a7"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "Shen-CIS-CE__5102",
+        "arm": "Shen-CIS-CE",
+        "seed": 5102,
+        "seed_label": 5102,
+        "parameters": 13442954,
+        "real_degrees_of_freedom": 13442954,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 500,
+        "updates_per_epoch": 57,
+        "update_limit": 28500,
+        "recipe": {
+          "epochs": 500,
+          "batch": 64,
+          "optimizer": "SGD",
+          "momentum": 0.9,
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "schedule": "plateau factor0.2 patience10 minlr1e-6",
+          "patience": 20,
+          "augmentation": "AWGN 0-49 dB, one fixed source-validation AWGN realization",
+          "loss": "CE"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 28,
+      "validation_ce": 2.3018884658813477,
+      "epochs_completed": 48,
+      "updates": 2736,
+      "sealed_sha256": {
+        "model.pt": "b57249dccf9a5f048fe780e12011067750e3626e760d6aaa63f7de0a628a7deb",
+        "history.csv": "7feec3cbf27408e80ea4853e567fbfb2d34ddfb2afd6de72008137e7e4413138",
+        "config.json": "c8b57d07808feed02704106a587be14c961d5480dcb5d0adf00b21d1a059c1a4"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "Shen-CIS-CE__5103",
+        "arm": "Shen-CIS-CE",
+        "seed": 5103,
+        "seed_label": 5103,
+        "parameters": 13442954,
+        "real_degrees_of_freedom": 13442954,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 64,
+        "epoch_limit": 500,
+        "updates_per_epoch": 57,
+        "update_limit": 28500,
+        "recipe": {
+          "epochs": 500,
+          "batch": 64,
+          "optimizer": "SGD",
+          "momentum": 0.9,
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "schedule": "plateau factor0.2 patience10 minlr1e-6",
+          "patience": 20,
+          "augmentation": "AWGN 0-49 dB, one fixed source-validation AWGN realization",
+          "loss": "CE"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 4,
+      "validation_ce": 2.3023476600646973,
+      "epochs_completed": 24,
+      "updates": 1368,
+      "sealed_sha256": {
+        "model.pt": "3b4d36a7e464c4aec3bd06d0cb435e5b1aac214b059a2f2ed6284c60833b883c",
+        "history.csv": "047a3a4f59ee974cf35e0f256a5c41fc28ecb7acf946e4e27818d52861e17104",
+        "config.json": "07cab91651e4bedaafc4fc440ff67af94ecedc87f4c3cb4a75fdd30a18b850e9"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FAN-stage1__5101",
+        "arm": "FAN-stage1",
+        "seed": 5101,
+        "seed_label": 5101,
+        "parameters": 310481,
+        "real_degrees_of_freedom": 310481,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 128,
+        "epoch_limit": 200,
+        "updates_per_epoch": 29,
+        "update_limit": 5800,
+        "recipe": {
+          "epochs": 200,
+          "batch": 128,
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "schedule": "plateau factor0.1 patience5 minlr1e-6",
+          "patience": 10,
+          "augmentation": "native RMS preprocessing",
+          "loss": "CE",
+          "initialization": "random"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 69,
+      "validation_ce": 0.15832091867923737,
+      "epochs_completed": 79,
+      "updates": 2291,
+      "sealed_sha256": {
+        "model.pt": "770b4e24bd1154650ccc985b019b987bdb63ad493fc5fbdfe429fbc672137ac6",
+        "history.csv": "612a99583dff2bde4a14ffd1da321758e8b9bb911632fb2cb0fd23f918f10d17",
+        "config.json": "5ce65a7eee597730568556b16d86473a5cb6c3af3a85851674870e37a4f399f4"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FAN-stage1__5102",
+        "arm": "FAN-stage1",
+        "seed": 5102,
+        "seed_label": 5102,
+        "parameters": 310481,
+        "real_degrees_of_freedom": 310481,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 128,
+        "epoch_limit": 200,
+        "updates_per_epoch": 29,
+        "update_limit": 5800,
+        "recipe": {
+          "epochs": 200,
+          "batch": 128,
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "schedule": "plateau factor0.1 patience5 minlr1e-6",
+          "patience": 10,
+          "augmentation": "native RMS preprocessing",
+          "loss": "CE",
+          "initialization": "random"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 64,
+      "validation_ce": 0.1501634120941162,
+      "epochs_completed": 74,
+      "updates": 2146,
+      "sealed_sha256": {
+        "model.pt": "2756739d46a66f1fdfaae93755a1a24ca2eb70b17c880ae7beb51bab63303f8a",
+        "history.csv": "5ca5b5408ea9d543b0f3e1c8e0dda830e147961c101241e33431b7d393280f78",
+        "config.json": "a254e4b485eb68afe0f877846e051313c6aa9477dc73acbdea80bb14389abbce"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FAN-stage1__5103",
+        "arm": "FAN-stage1",
+        "seed": 5103,
+        "seed_label": 5103,
+        "parameters": 310481,
+        "real_degrees_of_freedom": 310481,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 128,
+        "epoch_limit": 200,
+        "updates_per_epoch": 29,
+        "update_limit": 5800,
+        "recipe": {
+          "epochs": 200,
+          "batch": 128,
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "schedule": "plateau factor0.1 patience5 minlr1e-6",
+          "patience": 10,
+          "augmentation": "native RMS preprocessing",
+          "loss": "CE",
+          "initialization": "random"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 68,
+      "validation_ce": 0.2829953134059906,
+      "epochs_completed": 78,
+      "updates": 2262,
+      "sealed_sha256": {
+        "model.pt": "dc0979f4b580863971e4f509552104acdf325e7688c80b218ee06726f073f82b",
+        "history.csv": "ce1bd4d9ce3b51e5b112f117d0dd3a6a642d15c245c5ee7abe04926da019c55f",
+        "config.json": "c43eeb2db8fd359ac769fe24245016dcb89596744c52bdb13aabc1b9d44098bd"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "IB-RFF-stage2__5101",
+        "arm": "IB-RFF-stage2",
+        "seed": 5101,
+        "seed_label": 5101,
+        "parameters": 310481,
+        "real_degrees_of_freedom": 310481,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 128,
+        "epoch_limit": 200,
+        "updates_per_epoch": 29,
+        "update_limit": 5800,
+        "recipe": {
+          "epochs": 200,
+          "batch": 128,
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "schedule": "plateau factor0.1 patience5 minlr1e-6",
+          "patience": 10,
+          "augmentation": "native RMS preprocessing",
+          "loss": "CE + 0.004 original normalized HSIC",
+          "initialization": "own source-only FAN-stage1 best checkpoint"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 16,
+      "validation_ce": 0.1389254629611969,
+      "epochs_completed": 26,
+      "updates": 754,
+      "sealed_sha256": {
+        "model.pt": "bef58e6da8dd5445c17fb51b7fc81873d08cbdccd9faaa944dec128462bf0a1b",
+        "history.csv": "5942f355196f7a686ade838250b014189c06a8b3eebd8e97ce38971cb9330087",
+        "config.json": "a39e320bc2009cbd7b00cb81be56c257b70991303cec81f01c0694e7fce279ca"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "IB-RFF-stage2__5102",
+        "arm": "IB-RFF-stage2",
+        "seed": 5102,
+        "seed_label": 5102,
+        "parameters": 310481,
+        "real_degrees_of_freedom": 310481,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 128,
+        "epoch_limit": 200,
+        "updates_per_epoch": 29,
+        "update_limit": 5800,
+        "recipe": {
+          "epochs": 200,
+          "batch": 128,
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "schedule": "plateau factor0.1 patience5 minlr1e-6",
+          "patience": 10,
+          "augmentation": "native RMS preprocessing",
+          "loss": "CE + 0.004 original normalized HSIC",
+          "initialization": "own source-only FAN-stage1 best checkpoint"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 23,
+      "validation_ce": 0.10650590807199478,
+      "epochs_completed": 33,
+      "updates": 957,
+      "sealed_sha256": {
+        "model.pt": "ae133bd0f0f6ec07d01db8e3d15e791d07a3ad848cfc3d8e3b5483aeebdd3b5e",
+        "history.csv": "6a9683ca5482370944343b485d81ac5825f9c31fcc6c8b20baf6bed7e6222cbf",
+        "config.json": "1680f41dc2dfb9c9828b285fcf3a75cf1a67f48b7f18697bd631d1495ccd0826"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "IB-RFF-stage2__5103",
+        "arm": "IB-RFF-stage2",
+        "seed": 5103,
+        "seed_label": 5103,
+        "parameters": 310481,
+        "real_degrees_of_freedom": 310481,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 128,
+        "epoch_limit": 200,
+        "updates_per_epoch": 29,
+        "update_limit": 5800,
+        "recipe": {
+          "epochs": 200,
+          "batch": 128,
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "schedule": "plateau factor0.1 patience5 minlr1e-6",
+          "patience": 10,
+          "augmentation": "native RMS preprocessing",
+          "loss": "CE + 0.004 original normalized HSIC",
+          "initialization": "own source-only FAN-stage1 best checkpoint"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 30,
+      "validation_ce": 0.1726071536540985,
+      "epochs_completed": 40,
+      "updates": 1160,
+      "sealed_sha256": {
+        "model.pt": "173022a950cda95d5ae9e270a662df817ac0e49f7a34655fa6d82f47226f3c25",
+        "history.csv": "1f1805c802dbab8f62c8d08b991dd1b0d399ae8185148585ba818e4dfc280063",
+        "config.json": "43af2e8547ba21eb7973a3a354dbdaf3ee36513e3ebcf3c1fcbd0a5a74300782"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "WaveMLP-adapted__5101",
+        "arm": "WaveMLP-adapted",
+        "seed": 5101,
+        "seed_label": 5101,
+        "parameters": 594442,
+        "real_degrees_of_freedom": 594442,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 128,
+        "epoch_limit": 200,
+        "updates_per_epoch": 29,
+        "update_limit": 5800,
+        "recipe": {
+          "epochs": 200,
+          "batch": 128,
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "schedule": "plateau factor0.1 patience5 minlr1e-6",
+          "patience": 10,
+          "augmentation": "native RMS preprocessing",
+          "loss": "CE",
+          "initialization": "random"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 10,
+      "validation_ce": 2.3044593334198,
+      "epochs_completed": 20,
+      "updates": 580,
+      "sealed_sha256": {
+        "model.pt": "115b26c110c09b5895f742a31189e13500cfa01b3aa23ea8a99b724003310e7e",
+        "history.csv": "3552d05174ea198e5d8d3cae5542cb1d75af1f48c1e5b2f796dcceda0ee38aa0",
+        "config.json": "e1cca708636ba2eb689c47d32ef4073efdef4ca5fbbba03eef3ffbe0f9998a57"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "WaveMLP-adapted__5102",
+        "arm": "WaveMLP-adapted",
+        "seed": 5102,
+        "seed_label": 5102,
+        "parameters": 594442,
+        "real_degrees_of_freedom": 594442,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 128,
+        "epoch_limit": 200,
+        "updates_per_epoch": 29,
+        "update_limit": 5800,
+        "recipe": {
+          "epochs": 200,
+          "batch": 128,
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "schedule": "plateau factor0.1 patience5 minlr1e-6",
+          "patience": 10,
+          "augmentation": "native RMS preprocessing",
+          "loss": "CE",
+          "initialization": "random"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 28,
+      "validation_ce": 2.306333541870117,
+      "epochs_completed": 38,
+      "updates": 1102,
+      "sealed_sha256": {
+        "model.pt": "f021b4543f4ebf0699c0fd592dbdceba6ccff2f64335e8263325a8fb86c92780",
+        "history.csv": "436dfafb820630cd8c02ffc7e0c8bce5639f2722c3897d633f5d9859409a71d6",
+        "config.json": "01bbdf2f519f269bb665dbfcdd27b4dc6560661d251e8fb34214807e9a032626"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "WaveMLP-adapted__5103",
+        "arm": "WaveMLP-adapted",
+        "seed": 5103,
+        "seed_label": 5103,
+        "parameters": 594442,
+        "real_degrees_of_freedom": 594442,
+        "train_packets": 3600,
+        "validation_packets": 400,
+        "batch_unique_packets": 128,
+        "epoch_limit": 200,
+        "updates_per_epoch": 29,
+        "update_limit": 5800,
+        "recipe": {
+          "epochs": 200,
+          "batch": 128,
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "schedule": "plateau factor0.1 patience5 minlr1e-6",
+          "patience": 10,
+          "augmentation": "native RMS preprocessing",
+          "loss": "CE",
+          "initialization": "random"
+        },
+        "shared_initial_sha256": null
+      },
+      "provenance": {
+        "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8"
+      },
+      "selected_epoch": 92,
+      "validation_ce": 1.8352705240249634,
+      "epochs_completed": 102,
+      "updates": 2958,
+      "sealed_sha256": {
+        "model.pt": "221514c75b655b87fc3eb3c8b250f454060eb2bf030892e561a0c2704198df14",
+        "history.csv": "432233e7404656b3425b5ec868e0f0f0e6a2973410998468a9930d5e1779b785",
+        "config.json": "b103189bda49bd27d3802478352abadd2e4a518989cd67ba71db1a785ee1f9fc"
+      }
+    }
+  ]
+}

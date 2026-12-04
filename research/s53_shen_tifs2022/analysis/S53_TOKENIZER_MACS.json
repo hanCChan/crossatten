@@ -1,0 +1,120 @@
+[
+  {
+    "method": "HStem-MHA",
+    "tokenizer_conv_macs": 42467328,
+    "layers": [
+      {
+        "layer": "0",
+        "input_length": 8192,
+        "output_length": 2048,
+        "input_channels": 32,
+        "output_channels": 48,
+        "kernel": 8,
+        "groups": 1,
+        "macs": 25165824
+      },
+      {
+        "layer": "3",
+        "input_length": 2048,
+        "output_length": 512,
+        "input_channels": 48,
+        "output_channels": 64,
+        "kernel": 8,
+        "groups": 1,
+        "macs": 12582912
+      },
+      {
+        "layer": "6",
+        "input_length": 512,
+        "output_length": 128,
+        "input_channels": 64,
+        "output_channels": 64,
+        "kernel": 8,
+        "groups": 1,
+        "macs": 4194304
+      },
+      {
+        "layer": "9",
+        "input_length": 128,
+        "output_length": 32,
+        "input_channels": 64,
+        "output_channels": 64,
+        "kernel": 4,
+        "groups": 1,
+        "macs": 524288
+      }
+    ]
+  },
+  {
+    "method": "CM-LP-FR-MHA",
+    "tokenizer_conv_macs": 42467328,
+    "layers": [
+      {
+        "layer": "pre.0",
+        "input_length": 8192,
+        "output_length": 8192,
+        "input_channels": 32,
+        "output_channels": 76,
+        "kernel": 1,
+        "groups": 1,
+        "macs": 19922944
+      },
+      {
+        "layer": "pre.3",
+        "input_length": 8192,
+        "output_length": 8192,
+        "input_channels": 76,
+        "output_channels": 32,
+        "kernel": 1,
+        "groups": 1,
+        "macs": 19922944
+      },
+      {
+        "layer": "left",
+        "input_length": 8276,
+        "output_length": 32,
+        "input_channels": 32,
+        "output_channels": 64,
+        "kernel": 160,
+        "groups": 8,
+        "macs": 1310720
+      },
+      {
+        "layer": "right",
+        "input_length": 8096,
+        "output_length": 32,
+        "input_channels": 32,
+        "output_channels": 64,
+        "kernel": 160,
+        "groups": 8,
+        "macs": 1310720
+      }
+    ]
+  },
+  {
+    "method": "Long-Patch-MHA",
+    "tokenizer_conv_macs": 2916352,
+    "layers": [
+      {
+        "layer": "0",
+        "input_length": 8192,
+        "output_length": 32,
+        "input_channels": 32,
+        "output_channels": 64,
+        "kernel": 340,
+        "groups": 8,
+        "macs": 2785280
+      },
+      {
+        "layer": "1",
+        "input_length": 32,
+        "output_length": 32,
+        "input_channels": 64,
+        "output_channels": 64,
+        "kernel": 1,
+        "groups": 1,
+        "macs": 131072
+      }
+    ]
+  }
+]

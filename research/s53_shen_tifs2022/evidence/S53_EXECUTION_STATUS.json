@@ -1,5 +1,5 @@
 {
-  "status": "TRAINING",
+  "status": "TRAINED_AND_EVALUATED",
   "started_at": "2026-12-04T19:04:53+08:00",
   "coordinator_pid": 17560,
   "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8",
@@ -11,13 +11,16 @@
   ],
   "stdout": "D:/crossatten/.execution-s53/S53_ACTIVE.stdout.log",
   "stderr": "D:/crossatten/.execution-s53/S53_ACTIVE.stderr.log",
-  "phase_started_at": "2026-12-04T19:04:53+08:00",
+  "phase_started_at": "2026-12-04T19:40:46+08:00",
   "command": [
     "D:\\crossatten\\.venv\\Scripts\\python.exe",
     "-u",
     "-X",
     "utf8",
-    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s53_shen_tifs2022\\active_protocol.py"
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s53_shen_tifs2022\\evaluate_active.py"
   ],
-  "child_pid": 10928
+  "child_pid": 27384,
+  "training_stages_completed": 24,
+  "updated_at": "2026-12-04T19:42:13+08:00",
+  "evaluation_seal_sha256": "a57de2d3235db1c109738d0d1646bea136c9fdbd05cf2e531d1c49880fcfd38a"
 }

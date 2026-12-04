@@ -1,0 +1,28 @@
+{
+  "provenance": {
+    "registration_sha256": "56b1530d007c2b0656379fc266d8da2e18617b4368d13e5159b83dc67b1318b8",
+    "scope_amendment_sha256": "5f5e002a59a0d2e053db4e2d0566b3eef25da0b3c585ce7c7149fe2e67395f0d"
+  },
+  "scenarios": [
+    "D1",
+    "D4",
+    "D9",
+    "D10"
+  ],
+  "packets_per_scene": 100,
+  "selection": "first ten frozen rows per TX",
+  "additional_cfo_hz": [
+    -200,
+    -100,
+    -50,
+    -25,
+    0,
+    25,
+    50,
+    100,
+    200
+  ],
+  "cfo_estimator": "Repeated-upchirp correlation, 1024 lag; principal value modulo 976.5625 Hz, not absolute CFO",
+  "retraining": false,
+  "target_driven_tuning": false
+}

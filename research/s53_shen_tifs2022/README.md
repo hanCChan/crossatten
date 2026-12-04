@@ -2,6 +2,8 @@
 
 当前正式对照为**八方法、三种子、24阶段**，ASKNet已按作者指示排除。详见 [协议](S53_PROTOCOL.zh-CN.md)、[状态说明](S53_STATUS.zh-CN.md) 和 `evidence/S53_SCOPE_AMENDMENT.json`。
 
+**训练与统一评价已经完成。** 完整数字、失败种子、复核、CFO诊断、B1/B128实测与科研解释见 [结果报告](S53_RESULTS.zh-CN.md) 及 [诊断报告](S53_DIAGNOSTICS.zh-CN.md)。`report_results.py --package` 输出包含24组权重和240份预测的结果包；原始数据按官方URL和SHA-256获取。
+
 在既有仓库和Python环境中，当前协调入口为：
 
 ```powershell

@@ -2,6 +2,8 @@
 
 **当前范围为八种方法、三个种子，共24阶段。ASKNet已按作者明确指示移出当前训练和评价。**
 
+**24/24阶段训练与封存完成，十场景统一评价于2026-12-04 19:42:13完成。** 已核验240份预测、480,000次判决、188,093次优化更新和3125个epoch，主指标与混淆矩阵独立复算一致。详细结果见 [S53_RESULTS.zh-CN.md](S53_RESULTS.zh-CN.md)，固定CFO及实测成本见 [S53_DIAGNOSTICS.zh-CN.md](S53_DIAGNOSTICS.zh-CN.md)。本轮HStem为92.105±8.565%，相对FR平均+4.558pp；存在明显种子波动及外部基线源域收敛失败，保留所有结果，不作全面SOTA结论。
+
 2026-12-04 19:04 按作者指示恢复执行。已核验11组完成结果及全部权重封存摘要；Ma seed5103的最近有效断点完成83轮，从第84轮继续。恢复权重、优化器、随机数状态和源验证最优状态；原训练配置、数据、种子及24阶段范围不变。旧日志及恢复前断点已保存到 `D:/crossatten/.execution-s53/logs/resume_20261204_190451/`，恢复记录为 `evidence/S53_RESUME_20261204_190451.json`。此前预计完成时间不包含本次中断时段。
 
 保留 HStem、CM-LP-FR、Long-Patch、Ma Spec+Siamese、Shen-CIS-CE、FAN、IB-RFF、WaveMLP-adapted。总更新上限294,540；21次随机初始化与IB-RFF的三次第二阶段。原始27阶段登记保留为历史，当前范围见 `evidence/S53_SCOPE_AMENDMENT.json` 与 `evidence/S53_ACTIVE_MATRIX.csv`。
