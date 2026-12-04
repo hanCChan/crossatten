@@ -1,0 +1,35 @@
+{
+  "status": "PASS_SYNTHETIC",
+  "models": [
+    {
+      "method": "HStem-MHA",
+      "actual_training_entry_pass": true,
+      "full_ema_optimizer_rng_resume_exact": true,
+      "fit_only_bn_candidate_preserves_training_state": true
+    },
+    {
+      "method": "CM-LP-FR-MHA",
+      "actual_training_entry_pass": true,
+      "full_ema_optimizer_rng_resume_exact": true,
+      "fit_only_bn_candidate_preserves_training_state": true
+    },
+    {
+      "method": "Long-Patch-MHA",
+      "actual_training_entry_pass": true,
+      "full_ema_optimizer_rng_resume_exact": true,
+      "fit_only_bn_candidate_preserves_training_state": true
+    }
+  ],
+  "source_target_role_guards": true,
+  "target_gate_closed_before_72_model_seal": true,
+  "rx_equal_ce_closed_form_verified": true,
+  "formal_fits": 0,
+  "code_sha256": {
+    "entry_check_s55.py": "5c4db4ab55c7f2a3919498bbbc9388bdf89a804997cb98bb08d42d507562d61d",
+    "train_s55.py": "3ecf58c784cb302660901898149eb9c5287940cb1bd813c7743e6b811e29d064",
+    "data_s55.py": "c0cef66e4b6ba8189b51df833067aedfe8d7594bc38abb251510577a036aa1e6",
+    "baseline_s55.py": "3f07dc857c9b274bd0b3d132a92504c24a9568342b12039c59a55bda38fb2389",
+    "s55_common.py": "73bb924803f5e55b27b4adc33cdde7997f49232674c9d7fdd2cdaf62202ef4bf",
+    "ema_kernels.py": "b316be4906dba9f928486298f90d1e2d44d519c95abfc4b28f6f8491ddbad327"
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "status": "PASS_SYNTHETIC",
+  "models": [
+    {
+      "dataset": "ManyRx",
+      "method": "HStem-MHA",
+      "parameters": 82426,
+      "tokenizer_conv_macs": 2097152,
+      "shared_initial_sha256": "3d1b7c1ca8cb11a69770f8436358eb3bcd7c5ecb03e62e21d70491fcf67b34a9",
+      "feature_shape": [
+        5,
+        256
+      ],
+      "tokens": [
+        32,
+        64
+      ],
+      "support_positions": [
+        116,
+        147
+      ],
+      "gradient_support_size": 32,
+      "finite_gradients": true,
+      "resume_bit_exact": true,
+      "native_hstem_forward_equal": true,
+      "layers": [
+        {
+          "layer": "0",
+          "macs": 786432,
+          "input_length": 256,
+          "output_length": 128,
+          "kernel": 4,
+          "groups": 1
+        },
+        {
+          "layer": "3",
+          "macs": 786432,
+          "input_length": 128,
+          "output_length": 64,
+          "kernel": 4,
+          "groups": 1
+        },
+        {
+          "layer": "6",
+          "macs": 524288,
+          "input_length": 64,
+          "output_length": 32,
+          "kernel": 4,
+          "groups": 1
+        }
+      ]
+    },
+    {
+      "dataset": "ManyRx",
+      "method": "CM-LP-FR-MHA",
+      "parameters": 82838,
+      "tokenizer_conv_macs": 2097152,
+      "shared_initial_sha256": "3d1b7c1ca8cb11a69770f8436358eb3bcd7c5ecb03e62e21d70491fcf67b34a9",
+      "feature_shape": [
+        5,
+        256
+      ],
+      "tokens": [
+        32,
+        64
+      ],
+      "support_positions": [
+        116,
+        147
+      ],
+      "gradient_support_size": 32,
+      "finite_gradients": true,
+      "resume_bit_exact": true,
+      "native_hstem_forward_equal": null,
+      "layers": [
+        {
+          "layer": "0",
+          "macs": 557056,
+          "input_length": 256,
+          "output_length": 256,
+          "kernel": 1,
+          "groups": 1
+        },
+        {
+          "layer": "3",
+          "macs": 557056,
+          "input_length": 256,
+          "output_length": 256,
+          "kernel": 1,
+          "groups": 1
+        },
+        {
+          "layer": "4",
+          "macs": 720896,
+          "input_length": 256,
+          "output_length": 32,
+          "kernel": 22,
+          "groups": 2
+        },
+        {
+          "layer": "7",
+          "macs": 131072,
+          "input_length": 32,
+          "output_length": 32,
+          "kernel": 1,
+          "groups": 1
+        },
+        {
+          "layer": "10",
+          "macs": 131072,
+          "input_length": 32,
+          "output_length": 32,
+          "kernel": 1,
+          "groups": 1
+        }
+      ],
+      "initialized_linear_skeleton_rank": 64,
+      "rank_scope": "Initialized pre/long/post linear skeleton; not learned nonlinear feature rank"
+    },
+    {
+      "dataset": "ManyRx",
+      "method": "Long-Patch-MHA",
+      "parameters": 82508,
+      "tokenizer_conv_macs": 1122304,
+      "shared_initial_sha256": "3d1b7c1ca8cb11a69770f8436358eb3bcd7c5ecb03e62e21d70491fcf67b34a9",
+      "feature_shape": [
+        5,
+        256
+      ],
+      "tokens": [
+        32,
+        64
+      ],
+      "support_positions": [
+        116,
+        147
+      ],
+      "gradient_support_size": 32,
+      "finite_gradients": true,
+      "resume_bit_exact": true,
+      "native_hstem_forward_equal": null,
+      "layers": [
+        {
+          "layer": "project.0",
+          "macs": 720896,
+          "input_length": 256,
+          "output_length": 32,
+          "kernel": 22,
+          "groups": 2
+        },
+        {
+          "layer": "per_token.0",
+          "macs": 200704,
+          "input_length": 32,
+          "output_length": 32,
+          "kernel": 1,
+          "groups": 1
+        },
+        {
+          "layer": "per_token.2",
+          "macs": 200704,
+          "input_length": 32,
+          "output_length": 32,
+          "kernel": 1,
+          "groups": 1
+        }
+      ]
+    },
+    {
+      "dataset": "ManySig",
+      "method": "HStem-MHA",
+      "parameters": 82166,
+      "tokenizer_conv_macs": 2097152,
+      "shared_initial_sha256": "8a75b5c54d6e974f21fcb7be615ea8311e21af59942eed0f6031eee983d37750",
+      "feature_shape": [
+        5,
+        256
+      ],
+      "tokens": [
+        32,
+        64
+      ],
+      "support_positions": [
+        116,
+        147
+      ],
+      "gradient_support_size": 32,
+      "finite_gradients": true,
+      "resume_bit_exact": true,
+      "native_hstem_forward_equal": true,
+      "layers": [
+        {
+          "layer": "0",
+          "macs": 786432,
+          "input_length": 256,
+          "output_length": 128,
+          "kernel": 4,
+          "groups": 1
+        },
+        {
+          "layer": "3",
+          "macs": 786432,
+          "input_length": 128,
+          "output_length": 64,
+          "kernel": 4,
+          "groups": 1
+        },
+        {
+          "layer": "6",
+          "macs": 524288,
+          "input_length": 64,
+          "output_length": 32,
+          "kernel": 4,
+          "groups": 1
+        }
+      ]
+    },
+    {
+      "dataset": "ManySig",
+      "method": "CM-LP-FR-MHA",
+      "parameters": 82578,
+      "tokenizer_conv_macs": 2097152,
+      "shared_initial_sha256": "8a75b5c54d6e974f21fcb7be615ea8311e21af59942eed0f6031eee983d37750",
+      "feature_shape": [
+        5,
+        256
+      ],
+      "tokens": [
+        32,
+        64
+      ],
+      "support_positions": [
+        116,
+        147
+      ],
+      "gradient_support_size": 32,
+      "finite_gradients": true,
+      "resume_bit_exact": true,
+      "native_hstem_forward_equal": null,
+      "layers": [
+        {
+          "layer": "0",
+          "macs": 557056,
+          "input_length": 256,
+          "output_length": 256,
+          "kernel": 1,
+          "groups": 1
+        },
+        {
+          "layer": "3",
+          "macs": 557056,
+          "input_length": 256,
+          "output_length": 256,
+          "kernel": 1,
+          "groups": 1
+        },
+        {
+          "layer": "4",
+          "macs": 720896,
+          "input_length": 256,
+          "output_length": 32,
+          "kernel": 22,
+          "groups": 2
+        },
+        {
+          "layer": "7",
+          "macs": 131072,
+          "input_length": 32,
+          "output_length": 32,
+          "kernel": 1,
+          "groups": 1
+        },
+        {
+          "layer": "10",
+          "macs": 131072,
+          "input_length": 32,
+          "output_length": 32,
+          "kernel": 1,
+          "groups": 1
+        }
+      ],
+      "initialized_linear_skeleton_rank": 64,
+      "rank_scope": "Initialized pre/long/post linear skeleton; not learned nonlinear feature rank"
+    },
+    {
+      "dataset": "ManySig",
+      "method": "Long-Patch-MHA",
+      "parameters": 82248,
+      "tokenizer_conv_macs": 1122304,
+      "shared_initial_sha256": "8a75b5c54d6e974f21fcb7be615ea8311e21af59942eed0f6031eee983d37750",
+      "feature_shape": [
+        5,
+        256
+      ],
+      "tokens": [
+        32,
+        64
+      ],
+      "support_positions": [
+        116,
+        147
+      ],
+      "gradient_support_size": 32,
+      "finite_gradients": true,
+      "resume_bit_exact": true,
+      "native_hstem_forward_equal": null,
+      "layers": [
+        {
+          "layer": "project.0",
+          "macs": 720896,
+          "input_length": 256,
+          "output_length": 32,
+          "kernel": 22,
+          "groups": 2
+        },
+        {
+          "layer": "per_token.0",
+          "macs": 200704,
+          "input_length": 32,
+          "output_length": 32,
+          "kernel": 1,
+          "groups": 1
+        },
+        {
+          "layer": "per_token.2",
+          "macs": 200704,
+          "input_length": 32,
+          "output_length": 32,
+          "kernel": 1,
+          "groups": 1
+        }
+      ]
+    }
+  ],
+  "code_sha256": {
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s55_wisig_hstem\\engineering_s55.py": "88b228c42c84847c3bdd1ca1fc343947ff24dbc413b2f992ed743cafdb2cd244",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s55_wisig_hstem\\s55_common.py": "73bb924803f5e55b27b4adc33cdde7997f49232674c9d7fdd2cdaf62202ef4bf",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\17-rx-distortion\\s17_core.py": "e026e94981b09eb3f9bcc4d92699507105654376b4e6ac14efa8f1af954efe6c",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\13-mixer-cfo-mechanisms\\core.py": "a9db92f80e8e1bf1579cab900fabf085f5c33e018dffe6e27f1af64ee94dc527",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\xa\\__init__.py": "ca199705017e2d6d6b037d4d732f7caec7d7dff190c77a3d94c0cfaf515ab492",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\legacy_rfhstu\\__init__.py": "f78366d19d77282713f4944bc4e8fbdcbb138aac9849a0acf79459f4491dd9f5",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\legacy_rfhstu\\cnn_stem.py": "b3a8944c96b354d295a96d84876693e95433f67616e23d2804219d0fa1c2762a",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\legacy_rfhstu\\features.py": "1e9e5aa828adbb382c604ebf7b1bd429c79893ea1169afddaa14596a6c0d5378",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\legacy_rfhstu\\losses.py": "a0ba7f42040203289593ba6a9363f27ea19d5152d8813979a7018cc152e78e28",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\legacy_rfhstu\\multiscale.py": "de51929e7917e793e814319a88b91ef0b17354e4c7614065172e082f16833e35",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\legacy_rfhstu\\oob_fusion.py": "030f2886c9a84282eb7e20ce5d318f528e8bfc20902c4b4a17315686ea290259",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\legacy_rfhstu\\models.py": "ebb638fac3392fec36bace7e2445ab6d27ef4e3b5adb2c06b35c8bc82f506666",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\xa\\frontends.py": "967e28c05f168341b4710e4b2253d77b93d92bc9a3dd515fdddaa35e81c2013f",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\xa\\paper_models.py": "7c09adc3b481e5b13eeccb93731a00573f16a98f5d35c490a1d5082707c550bd",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\xa\\explore_models.py": "bcc1616b5fc6ea533183b4c3a9538748a663a1b321bd748a33870b4ef8116467",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\13-mixer-cfo-mechanisms\\wifi.py": "3402847c350172b670aba40616f5b56ec5ecb2e7176cc199c26d0315d920db37",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\xa\\models.py": "322049d67d19d196dca8a722fda9de433d846fe1aa3d6d8439c49adeba6554bf",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\xa\\models2.py": "e9c3364868955e6996645a823187dadb553a2a95139e809d43055a93c53eaa23",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\lib\\xa\\models3.py": "bade67f8ad50b64c132197d21a86c1897a8c27976a7b8490d2e7131ff025cbba",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\13-mixer-cfo-mechanisms\\models.py": "606243ff9462358f53a86d2908130c47f69c5dd9d1cfee669cbaf10c7b76e5a1",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\17-rx-distortion\\s17_models.py": "3f15c97c9583a080be1c73dde4024e4b2e21e86b196e3df9a706d0b3ff1b2e5a",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s55_wisig_hstem\\baseline_s55.py": "3f07dc857c9b274bd0b3d132a92504c24a9568342b12039c59a55bda38fb2389"
+  },
+  "torch": "2.5.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "formal_training_stages": 0,
+  "numeric_mode": "FP32, both TF32 flags disabled",
+  "historical_hstem_commit": "af07da28c0901522c2fdd65180d78ab64b1f84d1"
+}
