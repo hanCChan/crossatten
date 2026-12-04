@@ -1,0 +1,209 @@
+{
+  "registration_sha256": "a75773bb01e6e60e81f424e667789240e887276a3e101ccbf15c4788a4af54dc",
+  "eligible": [],
+  "per_fold_eligible": {
+    "A3": [
+      true,
+      false
+    ],
+    "A4": [
+      true,
+      false
+    ]
+  },
+  "selected": "A2",
+  "values": [
+    {
+      "strategy": "A2",
+      "fold": 0,
+      "clean_pct": 94.72557306289673,
+      "stress_pct": 94.10259979111808,
+      "worst_record_pct": 14.285714285714286,
+      "q10_record_pct": 98.16326530612244,
+      "records": 42
+    },
+    {
+      "strategy": "A3",
+      "fold": 0,
+      "clean_pct": 95.53596377372742,
+      "stress_pct": 95.30755792345319,
+      "worst_record_pct": 22.448979591836736,
+      "q10_record_pct": 100.0,
+      "records": 42
+    },
+    {
+      "strategy": "A4",
+      "fold": 0,
+      "clean_pct": 95.08606195449829,
+      "stress_pct": 94.20910733086723,
+      "worst_record_pct": 16.3265306122449,
+      "q10_record_pct": 100.0,
+      "records": 42
+    },
+    {
+      "strategy": "A2",
+      "fold": 1,
+      "clean_pct": 94.26970481872559,
+      "stress_pct": 94.0730060849871,
+      "worst_record_pct": 6.0,
+      "q10_record_pct": 83.18775510204082,
+      "records": 52
+    },
+    {
+      "strategy": "A3",
+      "fold": 1,
+      "clean_pct": 95.0005054473877,
+      "stress_pct": 94.32154979024615,
+      "worst_record_pct": 22.0,
+      "q10_record_pct": 75.7217391304348,
+      "records": 52
+    },
+    {
+      "strategy": "A4",
+      "fold": 1,
+      "clean_pct": 93.89500021934509,
+      "stress_pct": 93.90898857797895,
+      "worst_record_pct": 34.0,
+      "q10_record_pct": 80.20408163265306,
+      "records": 52
+    }
+  ],
+  "source_only": true,
+  "final_jobs": [
+    {
+      "id": "HStem-MHA__5101",
+      "arm": "HStem-MHA",
+      "seed_label": 5101,
+      "seed": 501543992,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 133690,
+      "tokenizer_conv_macs": 42467328,
+      "shared_initial_sha256": "4e59abbc2f183a55116ac414b74c373950e8ef07dd18b2c543adc2c448043db8"
+    },
+    {
+      "id": "HStem-MHA__5102",
+      "arm": "HStem-MHA",
+      "seed_label": 5102,
+      "seed": 1844318811,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 133690,
+      "tokenizer_conv_macs": 42467328,
+      "shared_initial_sha256": "add3ac2b06be4f6a1c90401b96acb763d0b1482a4c2d2f9aa0184b6257a00958"
+    },
+    {
+      "id": "HStem-MHA__5103",
+      "arm": "HStem-MHA",
+      "seed_label": 5103,
+      "seed": 1249152875,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 133690,
+      "tokenizer_conv_macs": 42467328,
+      "shared_initial_sha256": "53674d34165db60c19d15a2b88b19416fcd72ea1761edee829b94bdb743d1454"
+    },
+    {
+      "id": "CM-LP-FR-MHA__5101",
+      "arm": "CM-LP-FR-MHA",
+      "seed_label": 5101,
+      "seed": 501543992,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 134190,
+      "tokenizer_conv_macs": 42467328,
+      "shared_initial_sha256": "4e59abbc2f183a55116ac414b74c373950e8ef07dd18b2c543adc2c448043db8"
+    },
+    {
+      "id": "CM-LP-FR-MHA__5102",
+      "arm": "CM-LP-FR-MHA",
+      "seed_label": 5102,
+      "seed": 1844318811,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 134190,
+      "tokenizer_conv_macs": 42467328,
+      "shared_initial_sha256": "add3ac2b06be4f6a1c90401b96acb763d0b1482a4c2d2f9aa0184b6257a00958"
+    },
+    {
+      "id": "CM-LP-FR-MHA__5103",
+      "arm": "CM-LP-FR-MHA",
+      "seed_label": 5103,
+      "seed": 1249152875,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 134190,
+      "tokenizer_conv_macs": 42467328,
+      "shared_initial_sha256": "53674d34165db60c19d15a2b88b19416fcd72ea1761edee829b94bdb743d1454"
+    },
+    {
+      "id": "Long-Patch-MHA__5101",
+      "arm": "Long-Patch-MHA",
+      "seed_label": 5101,
+      "seed": 501543992,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 138346,
+      "tokenizer_conv_macs": 2916352,
+      "shared_initial_sha256": "4e59abbc2f183a55116ac414b74c373950e8ef07dd18b2c543adc2c448043db8"
+    },
+    {
+      "id": "Long-Patch-MHA__5102",
+      "arm": "Long-Patch-MHA",
+      "seed_label": 5102,
+      "seed": 1844318811,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 138346,
+      "tokenizer_conv_macs": 2916352,
+      "shared_initial_sha256": "add3ac2b06be4f6a1c90401b96acb763d0b1482a4c2d2f9aa0184b6257a00958"
+    },
+    {
+      "id": "Long-Patch-MHA__5103",
+      "arm": "Long-Patch-MHA",
+      "seed_label": 5103,
+      "seed": 1249152875,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 138346,
+      "tokenizer_conv_macs": 2916352,
+      "shared_initial_sha256": "53674d34165db60c19d15a2b88b19416fcd72ea1761edee829b94bdb743d1454"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "job": {
+    "id": "A4_fold0",
+    "arm": "HStem-MHA",
+    "seed": 1863933191,
+    "seed_label": 5101,
+    "fold": 0,
+    "train_packets": 2343,
+    "validation_packets": 2057,
+    "batch_unique_packets": 64,
+    "epoch_limit": 80,
+    "updates_per_epoch": 37,
+    "update_limit": 2960,
+    "parameters": 133690,
+    "shared_initial_sha256": "1efa3c43c699564baec2ffbf152bd932c9a5cc058bbe9492655657cd08b8eb68"
+  },
+  "provenance": {
+    "registration_sha256": "a75773bb01e6e60e81f424e667789240e887276a3e101ccbf15c4788a4af54dc"
+  },
+  "strategy": "A4",
+  "source_balanced_ce": true,
+  "torch": "2.5.0+cu124",
+  "cuda": "12.4",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

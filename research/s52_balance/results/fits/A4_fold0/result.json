@@ -1,0 +1,31 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "A4_fold0",
+    "arm": "HStem-MHA",
+    "seed": 1863933191,
+    "seed_label": 5101,
+    "fold": 0,
+    "train_packets": 2343,
+    "validation_packets": 2057,
+    "batch_unique_packets": 64,
+    "epoch_limit": 80,
+    "updates_per_epoch": 37,
+    "update_limit": 2960,
+    "parameters": 133690,
+    "shared_initial_sha256": "1efa3c43c699564baec2ffbf152bd932c9a5cc058bbe9492655657cd08b8eb68"
+  },
+  "provenance": {
+    "registration_sha256": "a75773bb01e6e60e81f424e667789240e887276a3e101ccbf15c4788a4af54dc"
+  },
+  "selected_epoch": 46,
+  "validation_ce": 0.14283250272274017,
+  "epochs_completed": 80,
+  "updates": 2960,
+  "training_views": 374880,
+  "sealed_sha256": {
+    "model.pt": "e254df9484bd4904bef6dfd737140940bc56c21ef9da8655e270cc29b3ce018e",
+    "config.json": "26beffc5f6bb6e451efd6e17f4e228699c2ea04d8617dfcb05a26f02be9562ae",
+    "history.csv": "b96490bf85a869b72eb6790959335e4c72f0b0c71ee4cf82f35fe447af4e5dc0"
+  }
+}

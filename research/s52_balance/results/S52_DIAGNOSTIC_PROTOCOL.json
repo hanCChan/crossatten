@@ -1,0 +1,19 @@
+{
+  "torch": "2.5.0+cu124",
+  "source": "deterministic maximum three evenly spaced packets per raw source record, TX1/3/6/7",
+  "cfo_distribution": "4000 original S50 training packets only",
+  "stage_features": "entire native tensor flattened and per-packet unit normalized",
+  "stages": "shared CNN; four HStem stages or one FR/LP projection; MHA1/2; pooled64",
+  "precision": "FP32; TF32 disabled",
+  "selection_dependency": false,
+  "intervals": [
+    "clean",
+    "cfo_-150",
+    "cfo_-25",
+    "cfo_25",
+    "cfo_150",
+    "phase_90",
+    "channel"
+  ],
+  "code_sha256": "cb88187ba06249309ea014e53046fc41264e75cf8ad2df0e63dc685b848e9ef6"
+}
