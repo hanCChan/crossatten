@@ -2,6 +2,8 @@
 
 **当前范围为八种方法、三个种子，共24阶段。ASKNet已按作者明确指示移出当前训练和评价。**
 
+2026-12-04 19:04 按作者指示恢复执行。已核验11组完成结果及全部权重封存摘要；Ma seed5103的最近有效断点完成83轮，从第84轮继续。恢复权重、优化器、随机数状态和源验证最优状态；原训练配置、数据、种子及24阶段范围不变。旧日志及恢复前断点已保存到 `D:/crossatten/.execution-s53/logs/resume_20261204_190451/`，恢复记录为 `evidence/S53_RESUME_20261204_190451.json`。此前预计完成时间不包含本次中断时段。
+
 保留 HStem、CM-LP-FR、Long-Patch、Ma Spec+Siamese、Shen-CIS-CE、FAN、IB-RFF、WaveMLP-adapted。总更新上限294,540；21次随机初始化与IB-RFF的三次第二阶段。原始27阶段登记保留为历史，当前范围见 `evidence/S53_SCOPE_AMENDMENT.json` 与 `evidence/S53_ACTIVE_MATRIX.csv`。
 
 切换队列时已核验并保留 HStem 的三个已完成种子及 CM-LP-FR seed5101，共四组封存权重。CM-LP-FR seed5102 保存到第93个完整epoch，随后从第94轮继续；没有重跑已完成阶段。断点、优化器、随机数状态及保留任务的源验证选模、增强、超参数均不变。
