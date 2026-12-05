@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "verified_at": "2026-12-05T21:20:58.773021+08:00",
+  "fits": 24,
+  "epochs_total": 4800,
+  "formal_updates": 120000,
+  "unique_target_packets": 6000,
+  "prediction_decisions": 72000,
+  "independent_npz_metric_recomputations": 24,
+  "independent_confusion_recomputations": 24,
+  "per_TX_rows_verified": 240,
+  "all_selected_checkpoints_minimum_source_CE": true,
+  "paired_first_augmented_batches_match_all_four_arms": true,
+  "target_model_access_events_after_all24_seal": true,
+  "package_sha256": "e019b72a6632356e22e7ae4359c82f9947da72e057a91a81c70b20ec338705e3",
+  "package_members": 274,
+  "packaged_checkpoints": 24,
+  "S58_and_manuscript_unchanged": true,
+  "source_and_error_details": {
+    "HStem-MHA": {
+      "source_selected_validation_accuracy_mean_pct": 93.58333051204681,
+      "source_selected_validation_accuracy_min_pct": 90.74999690055847,
+      "source_selected_validation_accuracy_max_pct": 96.74999713897705,
+      "target_errors_across_18000_decisions": 2050
+    },
+    "CM-LP-FR-MHA": {
+      "source_selected_validation_accuracy_mean_pct": 83.7916652361552,
+      "source_selected_validation_accuracy_min_pct": 81.25,
+      "source_selected_validation_accuracy_max_pct": 87.25000023841858,
+      "target_errors_across_18000_decisions": 3886
+    },
+    "Long-Patch-MHA": {
+      "source_selected_validation_accuracy_mean_pct": 84.29166475931804,
+      "source_selected_validation_accuracy_min_pct": 81.49999976158142,
+      "source_selected_validation_accuracy_max_pct": 88.49999904632568,
+      "target_errors_across_18000_decisions": 3808
+    },
+    "Shen-CE-common-band": {
+      "source_selected_validation_accuracy_mean_pct": 94.99999781449635,
+      "source_selected_validation_accuracy_min_pct": 92.249995470047,
+      "source_selected_validation_accuracy_max_pct": 97.74999618530273,
+      "target_errors_across_18000_decisions": 2471
+    }
+  }
+}
