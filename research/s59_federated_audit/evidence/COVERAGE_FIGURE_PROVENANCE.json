@@ -1,0 +1,9 @@
+{
+  "purpose": "internal data-audit visualization; not manuscript replacement",
+  "source": "TX_RX_COVERAGE.csv; evidence/FILE_LABEL_COVERAGE.csv; original paper Table I",
+  "mapping": "hardware inventory from paper, coverage/counts from local archive",
+  "missing": "minus = not present in released files; not a dropped observation",
+  "independent_units": "6 physical RX, only N210 and RTL share TX; N210 locations not independent RX",
+  "transform": "presence/absence encoding, no smoothing, no inference or uncertainty intervals",
+  "alt_text": "60 TX form disjoint groups for PLUTO, B200 mini, B200, B210; final 10 shared by N210 and RTL only."
+}

@@ -1,0 +1,838 @@
+{
+  "metadata": [
+    {
+      "file": "test/b200_mini_test.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            5000,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 5000,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "finite_rows": 5000,
+      "zero_rows": 0
+    },
+    {
+      "file": "test/b200_test.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            7500
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            7500
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            7500,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            7500
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 7500,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "finite_rows": 7500,
+      "zero_rows": 0
+    },
+    {
+      "file": "test/b210_test.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            10000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            10000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            10000,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            10000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 10000,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "finite_rows": 10000,
+      "zero_rows": 0
+    },
+    {
+      "file": "test/n210_A_test.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            5000,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 5000,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "finite_rows": 5000,
+      "zero_rows": 0
+    },
+    {
+      "file": "test/n210_B_test.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            5000,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 5000,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "finite_rows": 5000,
+      "zero_rows": 0
+    },
+    {
+      "file": "test/n210_C_test.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            5000,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 5000,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "finite_rows": 5000,
+      "zero_rows": 0
+    },
+    {
+      "file": "test/n210_D_test.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            5000,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 5000,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "finite_rows": 5000,
+      "zero_rows": 0
+    },
+    {
+      "file": "test/pluto_test.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            2500
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            2500
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            2500,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            2500
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 2500,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "finite_rows": 2500,
+      "zero_rows": 0
+    },
+    {
+      "file": "test/rtl_test.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            5000,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            5000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 5000,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "finite_rows": 5000,
+      "zero_rows": 0
+    },
+    {
+      "file": "train/client_1_train.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            7500
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            7500
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            7500,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            7500
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 7500,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "finite_rows": 7500,
+      "zero_rows": 0
+    },
+    {
+      "file": "train/client_2_train.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            15000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            15000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            15000,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            15000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 15000,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "finite_rows": 15000,
+      "zero_rows": 0
+    },
+    {
+      "file": "train/client_3_train.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            22500
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            22500
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            22500,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            22500
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 22500,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "finite_rows": 22500,
+      "zero_rows": 0
+    },
+    {
+      "file": "train/client_4_train.h5",
+      "attrs": {},
+      "datasets": {
+        "CFO": {
+          "shape": [
+            1,
+            30000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "SNR": {
+          "shape": [
+            1,
+            30000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "data": {
+          "shape": [
+            30000,
+            16384
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        },
+        "label": {
+          "shape": [
+            1,
+            30000
+          ],
+          "dtype": "float64",
+          "attrs": {}
+        }
+      },
+      "rows": 30000,
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "finite_rows": 30000,
+      "zero_rows": 0
+    }
+  ],
+  "total_packets": 125000,
+  "format_all_finite": true,
+  "zero_rows": 0,
+  "unique_float64_packets": 125000,
+  "unique_float32_packets": 125000,
+  "duplicate_groups": [],
+  "cross_study_duplicate_groups": [],
+  "prior_comparison_sources": [
+    {
+      "file": "research\\s53_shen_tifs2022\\evidence\\S53_D10_PACKETS.csv",
+      "rows": 2000,
+      "sha256": "69d8c25858c1895b4742ba739c5349bfe01ce368dd40e3f55d432185fdac1659"
+    },
+    {
+      "file": "research\\s53_shen_tifs2022\\evidence\\S53_D1_PACKETS.csv",
+      "rows": 2000,
+      "sha256": "05d5515f4509402f1949919482ee0dede8b2d7bf27d7aafa75b8b3aea40d6b25"
+    },
+    {
+      "file": "research\\s53_shen_tifs2022\\evidence\\S53_D2_PACKETS.csv",
+      "rows": 2000,
+      "sha256": "09121f58c869ea04409787e20152626a7c04388f46dcfe1c67b4dd0c53058b4e"
+    },
+    {
+      "file": "research\\s53_shen_tifs2022\\evidence\\S53_D3_PACKETS.csv",
+      "rows": 2000,
+      "sha256": "a3f26620e5bd07edbc8dea5ab408f756897159d081fd7f1d29e8f1b30c4e24be"
+    },
+    {
+      "file": "research\\s53_shen_tifs2022\\evidence\\S53_D4_PACKETS.csv",
+      "rows": 2000,
+      "sha256": "f48a602f4d16666f1ae238c8437034901729a876927fa628b57a96ce2c8636ae"
+    },
+    {
+      "file": "research\\s53_shen_tifs2022\\evidence\\S53_D5_PACKETS.csv",
+      "rows": 2000,
+      "sha256": "0281fe632aa302d2bd83647b23473a217e87bf06b260291495ba1b4c73c764ee"
+    },
+    {
+      "file": "research\\s53_shen_tifs2022\\evidence\\S53_D6_PACKETS.csv",
+      "rows": 2000,
+      "sha256": "48bed5772e9463d93637f29df021f479f1db168481d6fac8de91d12dec0148f0"
+    },
+    {
+      "file": "research\\s53_shen_tifs2022\\evidence\\S53_D7_PACKETS.csv",
+      "rows": 2000,
+      "sha256": "134fbd76c3b12b6222efaf65db07ee3e2efa98e33e4868cea3fca55581a62c35"
+    },
+    {
+      "file": "research\\s53_shen_tifs2022\\evidence\\S53_D8_PACKETS.csv",
+      "rows": 2000,
+      "sha256": "e5b251730ddaf7caee4fb1323102766352b88f3447fae2613a69f469f465c8b3"
+    },
+    {
+      "file": "research\\s53_shen_tifs2022\\evidence\\S53_D9_PACKETS.csv",
+      "rows": 2000,
+      "sha256": "3eff83cc850c574fe927f73e2a264fac4a7afab8f18f25288c98274c84e01a10"
+    },
+    {
+      "file": "research\\s53_shen_tifs2022\\evidence\\S53_TRAIN_PACKETS.csv",
+      "rows": 3600,
+      "sha256": "0c37c77ad4e820fa6b1e41917deced7a8a531b2c41695ff82abdd9a97534442d"
+    },
+    {
+      "file": "research\\s53_shen_tifs2022\\evidence\\S53_VALIDATION_PACKETS.csv",
+      "rows": 400,
+      "sha256": "c7dca120a86ebb5b77adb981a51a420b7d28185777d60e27c6f2da32953f3e29"
+    },
+    {
+      "file": "D:\\crossatten\\stage_1\\13-mixer-cfo-mechanisms\\cache\\shen\\b200_mini_1\\x.npy",
+      "rows": 2000,
+      "sha256": "2788019be64753659b86cbf74b8f044f6fe983a506c7d6b8bede908fa9b1725b"
+    },
+    {
+      "file": "D:\\crossatten\\stage_1\\13-mixer-cfo-mechanisms\\cache\\shen\\b210_1\\x.npy",
+      "rows": 2000,
+      "sha256": "7cb263d1e8a5e0747750237327e1e0435977494d877fd6a8e9c0919d1f8a4779"
+    },
+    {
+      "file": "D:\\crossatten\\stage_1\\13-mixer-cfo-mechanisms\\cache\\shen\\pluto_1\\x.npy",
+      "rows": 2000,
+      "sha256": "cd775c9769ebe99c074d471aae56d0d981c36d2ca6b8cd7dd0a95bba00b45943"
+    },
+    {
+      "file": "D:\\crossatten\\stage_1\\13-mixer-cfo-mechanisms\\cache\\shen\\rtl_1\\x.npy",
+      "rows": 2000,
+      "sha256": "8d2613fbdb9edc545a77e5875a4191d34d07a96286e6272e575265808e9d2ac0"
+    },
+    {
+      "file": "D:\\crossatten\\stage_1\\13-mixer-cfo-mechanisms\\cache\\shen\\rtl_2\\x.npy",
+      "rows": 2000,
+      "sha256": "3d114707fd10fd357aa7607da4a8c5f86dfb0a7705969f268be340fc071bc14f"
+    },
+    {
+      "file": "D:\\crossatten\\stage_1\\13-mixer-cfo-mechanisms\\cache\\shen\\rtl_3\\x.npy",
+      "rows": 2000,
+      "sha256": "29c776c965d617f93ebf2ad982a9c2ba1acd75747cebe3bc65fc0d4919560ec7"
+    },
+    {
+      "file": "D:\\crossatten\\stage_1\\13-mixer-cfo-mechanisms\\cache\\shen\\rtl_5\\x.npy",
+      "rows": 2000,
+      "sha256": "88ca7e2e675be84bb70324b91d0dbdacbeef86502f1c73aef477fb2941831e8b"
+    },
+    {
+      "file": "D:\\crossatten\\stage_1\\13-mixer-cfo-mechanisms\\cache\\shen\\rtl_6\\x.npy",
+      "rows": 2000,
+      "sha256": "db1add9dbe3803055d59a19a4f922dd71b697c92f512951e91b120292e14c444"
+    },
+    {
+      "file": "D:\\crossatten\\stage_1\\13-mixer-cfo-mechanisms\\cache\\shen\\rtl_7\\x.npy",
+      "rows": 2000,
+      "sha256": "34933fb441a6bd5ce134cea3d73625e361324c8c38276dfa8544d8c19e8e9f93"
+    },
+    {
+      "file": "D:\\crossatten\\stage_1\\13-mixer-cfo-mechanisms\\cache\\shen\\rtl_9\\x.npy",
+      "rows": 2000,
+      "sha256": "89663aff80f12f70e62f86f959d72d4d95f81fa90bc3512143746c9479521139"
+    }
+  ],
+  "Confirm_IQ_access": false,
+  "protected_IQ_access": false,
+  "diagnostic_sampling": "first eight rows per raw label per file; fixed before observed values",
+  "models_loaded": 0,
+  "training_started": false,
+  "target_predictions_computed": false
+}
