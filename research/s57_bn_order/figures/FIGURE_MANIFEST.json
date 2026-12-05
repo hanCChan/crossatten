@@ -1,0 +1,98 @@
+{
+  "matplotlib": "3.10.0",
+  "figures": [
+    {
+      "name": "S57_source_curves",
+      "description": "Six full 40-epoch source curves; mixed calibration is a single endpoint, not a retrained curve. No uncertainty intervals.",
+      "source_tables": [
+        "S57_ORIGINAL_HISTORY.csv",
+        "S57_SOURCE_METRICS.csv"
+      ],
+      "transformations": "No filtering or smoothing; all fixed models retained",
+      "intended_medium": "Research diagnostic report, provisional general format, manuscript unchanged",
+      "width_in": 10.8,
+      "height_in": 5.9,
+      "exports": [
+        {
+          "path": "S57_source_curves.png",
+          "bytes": 300287,
+          "sha256": "9f83217256756d1960b5481180b89eb3910a40a7ee19272c58927b924646f79d"
+        },
+        {
+          "path": "S57_source_curves.pdf",
+          "bytes": 18840,
+          "sha256": "edadcf7c623239d3e3787444108b3baf5610cedfefc348a3ec3f111d0e9646cc"
+        }
+      ]
+    },
+    {
+      "name": "S57_paired_accuracy",
+      "description": "All six paired Dev observations; fixed training repeats, no independent-RX or seed-population interval shown.",
+      "source_tables": [
+        "S57_FIT_METRICS.csv"
+      ],
+      "transformations": "No filtering or smoothing; all fixed models retained",
+      "intended_medium": "Research diagnostic report, provisional general format, manuscript unchanged",
+      "width_in": 6.4,
+      "height_in": 4.2,
+      "exports": [
+        {
+          "path": "S57_paired_accuracy.png",
+          "bytes": 108617,
+          "sha256": "94c836f37b8dc29fd11c0990fec6dea97ccd4759841f134f825030d48681bbf6"
+        },
+        {
+          "path": "S57_paired_accuracy.pdf",
+          "bytes": 16165,
+          "sha256": "25668b42fa3fa3a142dac10d9c2bdc01cfcb4b7821b9be95fab57b441969d035"
+        }
+      ]
+    },
+    {
+      "name": "S57_BN_variance",
+      "description": "Each point is one model median over its layer channels; channels are not independent models. Reference line is a ratio of one.",
+      "source_tables": [
+        "S57_BN_CHANNELS.csv"
+      ],
+      "transformations": "No filtering or smoothing; all fixed models retained",
+      "intended_medium": "Research diagnostic report, provisional general format, manuscript unchanged",
+      "width_in": 8.0,
+      "height_in": 4.0,
+      "exports": [
+        {
+          "path": "S57_BN_variance.png",
+          "bytes": 156993,
+          "sha256": "b7c18c3aedce287333f84df7d622f9b28bf8dd7e21559786a004acdbc20d3118"
+        },
+        {
+          "path": "S57_BN_variance.pdf",
+          "bytes": 14889,
+          "sha256": "49c6cb4f485e1355239cc0abd6d82e160e430c6878d75e84f54c92daf6ab890e"
+        }
+      ]
+    },
+    {
+      "name": "S57_TX_confusions",
+      "description": "Pooled 60000 decisions per variant, 6000 per TX; repeated fixed-model decisions are correlated. Shared 0\u2013100% color scale; all cells annotated.",
+      "source_tables": [
+        "S57_CONFUSIONS.json"
+      ],
+      "transformations": "No filtering or smoothing; all fixed models retained",
+      "intended_medium": "Research diagnostic report, provisional general format, manuscript unchanged",
+      "width_in": 12.5,
+      "height_in": 4.1,
+      "exports": [
+        {
+          "path": "S57_TX_confusions.png",
+          "bytes": 191223,
+          "sha256": "6b0538dc8dcad907c96d774792ef09afb37f37d53f1210583649f3536fa7eb90"
+        },
+        {
+          "path": "S57_TX_confusions.pdf",
+          "bytes": 31609,
+          "sha256": "061cec1fbef07fee9a5fd8be63889b24b25205b7c20d4fe157fca7d487c10ea6"
+        }
+      ]
+    }
+  ]
+}

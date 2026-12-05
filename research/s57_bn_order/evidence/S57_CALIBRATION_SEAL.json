@@ -1,0 +1,213 @@
+{
+  "status": "ALL_SIX_CALIBRATED",
+  "registration_sha256": "8961c56e508cbde6fdc840a26b2f4f10743fd4a5f1a5b4134f9d8aa0435299a0",
+  "records": [
+    {
+      "job_id": "W0_HStem_f0_s201",
+      "fold": 0,
+      "seed": 201,
+      "registration_sha256": "8961c56e508cbde6fdc840a26b2f4f10743fd4a5f1a5b4134f9d8aa0435299a0",
+      "original_resume_sha256": "53c804aa99793fe171e8fa52ce989fc35f4b30af1d28c0b3188e74583ba1c315",
+      "model_sha256": "ad4cac8a8c6368be01eb2deaef8e1f9e36e3f90188593892a9e89f3e8751caa6",
+      "parameters_sha256": "c1413a7afce919a5414d24c5acab96431005fd0f0d1b0fa51ae38d767854ba2f",
+      "calibration_order_sha256": "a9b3a41e64a850dc3fec5477efc9b6ffb6f38cc5cb99534c6606d1edc69898dc",
+      "permutation_seed": 56056,
+      "only_BN_buffers_changed": true,
+      "changed_state_keys": [
+        "net.embedder.cnn_stem.stem.1.running_mean",
+        "net.embedder.cnn_stem.stem.1.running_var",
+        "net.embedder.cnn_stem.stem.4.running_mean",
+        "net.embedder.cnn_stem.stem.4.running_var",
+        "net.embedder.cnn_stem.tokenize.1.running_mean",
+        "net.embedder.cnn_stem.tokenize.1.running_var",
+        "net.embedder.cnn_stem.tokenize.4.running_mean",
+        "net.embedder.cnn_stem.tokenize.4.running_var",
+        "net.embedder.cnn_stem.tokenize.7.running_mean",
+        "net.embedder.cnn_stem.tokenize.7.running_var"
+      ],
+      "ordered_replay_all_tensors_exact": true,
+      "student_and_shadow_preserved": true,
+      "optimizer_updates": 0,
+      "selected_epoch": 40,
+      "source_predictions_sha256": {
+        "B_ordered_source.npz": "08621b2589acd8b5c753c808dcd9b89ae2d87fffe328a326262e896444fcda31",
+        "B_shuffle_source.npz": "4862fc3b17f407aa25c4c15ff59463dc81328b9e4dbb266ba895241c27902ebf",
+        "EMA_uncalibrated_end40_source.npz": "7e4bb911789c93c7a60df2f9e482ef6e146691dc485db9a32a1b31990300c0ba",
+        "Student_end40_source.npz": "6b571d74e99f2692cc8493810fdc31be09036645bcc3226ca50507d13ce3aab1"
+      }
+    },
+    {
+      "job_id": "W0_HStem_f0_s202",
+      "fold": 0,
+      "seed": 202,
+      "registration_sha256": "8961c56e508cbde6fdc840a26b2f4f10743fd4a5f1a5b4134f9d8aa0435299a0",
+      "original_resume_sha256": "2d50653a4e410950289bea27bf7a64947a3826edb3a615f6c2cb25dcf54fc41e",
+      "model_sha256": "9cac7ca33f9bd4649c5e1cb36432cc547cf4838eea61d9e1eb85e5ae55863079",
+      "parameters_sha256": "a4ee52935f0750207abcf8430279b464722449038fd06f057bf6234afddccd65",
+      "calibration_order_sha256": "a9b3a41e64a850dc3fec5477efc9b6ffb6f38cc5cb99534c6606d1edc69898dc",
+      "permutation_seed": 56056,
+      "only_BN_buffers_changed": true,
+      "changed_state_keys": [
+        "net.embedder.cnn_stem.stem.1.running_mean",
+        "net.embedder.cnn_stem.stem.1.running_var",
+        "net.embedder.cnn_stem.stem.4.running_mean",
+        "net.embedder.cnn_stem.stem.4.running_var",
+        "net.embedder.cnn_stem.tokenize.1.running_mean",
+        "net.embedder.cnn_stem.tokenize.1.running_var",
+        "net.embedder.cnn_stem.tokenize.4.running_mean",
+        "net.embedder.cnn_stem.tokenize.4.running_var",
+        "net.embedder.cnn_stem.tokenize.7.running_mean",
+        "net.embedder.cnn_stem.tokenize.7.running_var"
+      ],
+      "ordered_replay_all_tensors_exact": true,
+      "student_and_shadow_preserved": true,
+      "optimizer_updates": 0,
+      "selected_epoch": 40,
+      "source_predictions_sha256": {
+        "B_ordered_source.npz": "96f4f5d6ffde08e248af6fb6da1f50c85ee2e77f239c4a2b8f5619d6d737190c",
+        "B_shuffle_source.npz": "a9a90ac38427a72147b4a31b1f0a0e32e1e69821943f2ac180fee1d36f43a749",
+        "EMA_uncalibrated_end40_source.npz": "611351e4022d13dd1e438bc41098ec87d54488b50fabce1036b0d978a9b523b0",
+        "Student_end40_source.npz": "ac2dc708956192e134055e9ae3c21732ae6ebe309482d7eb25db15f3d78573fb"
+      }
+    },
+    {
+      "job_id": "W0_HStem_f0_s203",
+      "fold": 0,
+      "seed": 203,
+      "registration_sha256": "8961c56e508cbde6fdc840a26b2f4f10743fd4a5f1a5b4134f9d8aa0435299a0",
+      "original_resume_sha256": "af2aff9248064890661979c539bc31b664ac215d634d9d63a8b7a0981ee83e45",
+      "model_sha256": "3a4d2923dfc77efb4996e153cfe8a2ab69db2c939ccfaa3476d61378beefac8c",
+      "parameters_sha256": "39f943fcc82b1f42cc85ddba29c6110a037b1e15e957771e003d4c6686fc9f25",
+      "calibration_order_sha256": "a9b3a41e64a850dc3fec5477efc9b6ffb6f38cc5cb99534c6606d1edc69898dc",
+      "permutation_seed": 56056,
+      "only_BN_buffers_changed": true,
+      "changed_state_keys": [
+        "net.embedder.cnn_stem.stem.1.running_mean",
+        "net.embedder.cnn_stem.stem.1.running_var",
+        "net.embedder.cnn_stem.stem.4.running_mean",
+        "net.embedder.cnn_stem.stem.4.running_var",
+        "net.embedder.cnn_stem.tokenize.1.running_mean",
+        "net.embedder.cnn_stem.tokenize.1.running_var",
+        "net.embedder.cnn_stem.tokenize.4.running_mean",
+        "net.embedder.cnn_stem.tokenize.4.running_var",
+        "net.embedder.cnn_stem.tokenize.7.running_mean",
+        "net.embedder.cnn_stem.tokenize.7.running_var"
+      ],
+      "ordered_replay_all_tensors_exact": true,
+      "student_and_shadow_preserved": true,
+      "optimizer_updates": 0,
+      "selected_epoch": 40,
+      "source_predictions_sha256": {
+        "B_ordered_source.npz": "8ecc0a5b2dc70a77ae646fbd1da89988c7a9af498ed0bc974c8d1c64226b7c7c",
+        "B_shuffle_source.npz": "c256af894f0799bc7d3911b1a48bc9e4b813f21afc6d80bf05d4c15473a0d768",
+        "EMA_uncalibrated_end40_source.npz": "c70dff636cb2aeec237dfd6697ee91657463f44f0bcba502cd513b5568a28d83",
+        "Student_end40_source.npz": "a9a7d5920eafe08d9f0860956be5a2bdeceb28f0fbe68fc98b789912c5b8352c"
+      }
+    },
+    {
+      "job_id": "W0_HStem_f1_s201",
+      "fold": 1,
+      "seed": 201,
+      "registration_sha256": "8961c56e508cbde6fdc840a26b2f4f10743fd4a5f1a5b4134f9d8aa0435299a0",
+      "original_resume_sha256": "f5d56c2499410060668f8e49b96f0c11b97048de9c44108ce8d0988127650332",
+      "model_sha256": "4cd590a2ac4f5afbf59623510bdb75d71d2f2747be49d42a25c9f5b2d726fca7",
+      "parameters_sha256": "7f4431f06d6b5581f6a6f6ad1223afed60c58fcb2bf129a990fcd106c51d1f5b",
+      "calibration_order_sha256": "6a95f470f4e9b209a8249790f992b5b88ca6647edbd0efaf065af4a6e44e2e91",
+      "permutation_seed": 56056,
+      "only_BN_buffers_changed": true,
+      "changed_state_keys": [
+        "net.embedder.cnn_stem.stem.1.running_mean",
+        "net.embedder.cnn_stem.stem.1.running_var",
+        "net.embedder.cnn_stem.stem.4.running_mean",
+        "net.embedder.cnn_stem.stem.4.running_var",
+        "net.embedder.cnn_stem.tokenize.1.running_mean",
+        "net.embedder.cnn_stem.tokenize.1.running_var",
+        "net.embedder.cnn_stem.tokenize.4.running_mean",
+        "net.embedder.cnn_stem.tokenize.4.running_var",
+        "net.embedder.cnn_stem.tokenize.7.running_mean",
+        "net.embedder.cnn_stem.tokenize.7.running_var"
+      ],
+      "ordered_replay_all_tensors_exact": true,
+      "student_and_shadow_preserved": true,
+      "optimizer_updates": 0,
+      "selected_epoch": 40,
+      "source_predictions_sha256": {
+        "B_ordered_source.npz": "0a3407ff2d95f4328cdc32d2793af71b97d06008112bab23d9c4cbcca4a87cc0",
+        "B_shuffle_source.npz": "db5d134fbaa621917e019d46bfd80d5c6f45120656b9f6b85be110832e88e6b0",
+        "EMA_uncalibrated_end40_source.npz": "a0130789b8e7a9c66edc5c8aebf0db3283b01e4c31eeb270bf3574128a9facae",
+        "Student_end40_source.npz": "2ff4076ebc3be9eb113eca5765e5baff1c17fee12086dc1db1145294136d08fc"
+      }
+    },
+    {
+      "job_id": "W0_HStem_f1_s202",
+      "fold": 1,
+      "seed": 202,
+      "registration_sha256": "8961c56e508cbde6fdc840a26b2f4f10743fd4a5f1a5b4134f9d8aa0435299a0",
+      "original_resume_sha256": "57aed106bdeceb94fa90447a44ee7f442f25a6b65013da127fa3d47106f588a6",
+      "model_sha256": "5e753f977b34b1cf2937cbf4258b5ac30185affe2186477b27cbab354dee184e",
+      "parameters_sha256": "aa3169f9ce96355c4ae1db41203acf84692559c3d4fb7826a5044f0e89a556b8",
+      "calibration_order_sha256": "6a95f470f4e9b209a8249790f992b5b88ca6647edbd0efaf065af4a6e44e2e91",
+      "permutation_seed": 56056,
+      "only_BN_buffers_changed": true,
+      "changed_state_keys": [
+        "net.embedder.cnn_stem.stem.1.running_mean",
+        "net.embedder.cnn_stem.stem.1.running_var",
+        "net.embedder.cnn_stem.stem.4.running_mean",
+        "net.embedder.cnn_stem.stem.4.running_var",
+        "net.embedder.cnn_stem.tokenize.1.running_mean",
+        "net.embedder.cnn_stem.tokenize.1.running_var",
+        "net.embedder.cnn_stem.tokenize.4.running_mean",
+        "net.embedder.cnn_stem.tokenize.4.running_var",
+        "net.embedder.cnn_stem.tokenize.7.running_mean",
+        "net.embedder.cnn_stem.tokenize.7.running_var"
+      ],
+      "ordered_replay_all_tensors_exact": true,
+      "student_and_shadow_preserved": true,
+      "optimizer_updates": 0,
+      "selected_epoch": 40,
+      "source_predictions_sha256": {
+        "B_ordered_source.npz": "e078f357b23de635bd8df0d3346c6d69eab85f438bc0a3535469079f1c79cc9a",
+        "B_shuffle_source.npz": "ceb81a803ec30e566fa7795fed60879aaf3136eac743be68bf21c8da06e67479",
+        "EMA_uncalibrated_end40_source.npz": "3e0ff3be4764a584e20ee9bd881617b4b552763ff9a442c4797b71524e11e2bd",
+        "Student_end40_source.npz": "321a1f119042b22de0a7e84f555077e7f0214e24edffde83ab09d90a2375dd8f"
+      }
+    },
+    {
+      "job_id": "W0_HStem_f1_s203",
+      "fold": 1,
+      "seed": 203,
+      "registration_sha256": "8961c56e508cbde6fdc840a26b2f4f10743fd4a5f1a5b4134f9d8aa0435299a0",
+      "original_resume_sha256": "7525915ddb12957f841d3a192723327c277c83fcdd11a8697a08081b5888d62a",
+      "model_sha256": "d091d2dbc9d5c56fe57babfc951f9f64785c788494b57e1b6690277ad5f068ee",
+      "parameters_sha256": "9b2b57f1740d1cbe1b29655ff6eeb2b4e7cf3dc3ab39ddc9ec22db939e7fd6c0",
+      "calibration_order_sha256": "6a95f470f4e9b209a8249790f992b5b88ca6647edbd0efaf065af4a6e44e2e91",
+      "permutation_seed": 56056,
+      "only_BN_buffers_changed": true,
+      "changed_state_keys": [
+        "net.embedder.cnn_stem.stem.1.running_mean",
+        "net.embedder.cnn_stem.stem.1.running_var",
+        "net.embedder.cnn_stem.stem.4.running_mean",
+        "net.embedder.cnn_stem.stem.4.running_var",
+        "net.embedder.cnn_stem.tokenize.1.running_mean",
+        "net.embedder.cnn_stem.tokenize.1.running_var",
+        "net.embedder.cnn_stem.tokenize.4.running_mean",
+        "net.embedder.cnn_stem.tokenize.4.running_var",
+        "net.embedder.cnn_stem.tokenize.7.running_mean",
+        "net.embedder.cnn_stem.tokenize.7.running_var"
+      ],
+      "ordered_replay_all_tensors_exact": true,
+      "student_and_shadow_preserved": true,
+      "optimizer_updates": 0,
+      "selected_epoch": 40,
+      "source_predictions_sha256": {
+        "B_ordered_source.npz": "e416af0504f7bab87dedc7f4ac622e36da136734507ff5f4e256047e24c94bd9",
+        "B_shuffle_source.npz": "36d300cb2345f603a0b81076ae672da4265c5c65ce5ade589c0263f219f31038",
+        "EMA_uncalibrated_end40_source.npz": "9fd058712584d09523de02d93c6e6a4b2185f1b5a5298002a0412857482a6d66",
+        "Student_end40_source.npz": "1e7deeb4a29a2ab29440f2c407820f736b6e2daa6a49ab133f32e6bd24393f9d"
+      }
+    }
+  ],
+  "finished_at": "2026-12-05T08:47:26+08:00",
+  "new_training_runs": 0,
+  "optimizer_updates": 0
+}

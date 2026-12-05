@@ -1,0 +1,22 @@
+{
+  "status": "REGISTERED_SOURCE_ONLY_POST_DIAGNOSTIC",
+  "registered_at": "2026-12-05T08:52:17+08:00",
+  "code_sha256": "203185b377e411cdbe01c1a6f76f62786a0c1ebbd810b0dd0386b20d1dc81206",
+  "source_roles": "same 8000 original fit packets per model; no Dev access",
+  "models": [
+    "Student_end40",
+    "B_shuffle"
+  ],
+  "jobs": [
+    "W0_HStem_f0_s201",
+    "W0_HStem_f0_s202",
+    "W0_HStem_f0_s203",
+    "W0_HStem_f1_s201",
+    "W0_HStem_f1_s202",
+    "W0_HStem_f1_s203"
+  ],
+  "optimizer_updates": 0,
+  "reason": "Source-validation accuracy alone cannot distinguish poor source fitting from source-validation generalization.",
+  "current_Dev_seal_sha256": "e651893d28202e1571a57f74b41e84400f88a0d4af3e31c143f3a5ec9229d902",
+  "no_Dev_prediction_or_model_selection": true
+}
