@@ -1,0 +1,25 @@
+{
+  "job": {
+    "id": "N210_to_RTL__Shen-CE-common-band__s201",
+    "direction": "N210_to_RTL",
+    "source_rx": "N210_A",
+    "target_rx": "RTL",
+    "arm": "Shen-CE-common-band",
+    "seed_label": 201,
+    "seed": 3660440502,
+    "parameters": 13442954,
+    "initial_full_sha256": "cfe43adc3838bc61d3a0d0bf2ff329f27b57da0afed4b89dbb37fe1e6db3b885",
+    "shared_initial_sha256": null,
+    "epoch_limit": 200,
+    "batch_unique_packets": 64,
+    "updates_per_epoch": 25,
+    "update_limit": 5000,
+    "train_packets": 1600,
+    "validation_packets": 400,
+    "target_packets": 3000,
+    "tokenizer_conv_macs": null
+  },
+  "registration_sha256": "fd52e905fafff34f68fef49dd9b397c323624c5838ba3597e4bf5b31233d374c",
+  "torch": "2.5.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

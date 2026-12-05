@@ -1,0 +1,25 @@
+{
+  "job": {
+    "id": "RTL_to_N210__HStem-MHA__s202",
+    "direction": "RTL_to_N210",
+    "source_rx": "RTL",
+    "target_rx": "N210_A",
+    "arm": "HStem-MHA",
+    "seed_label": 202,
+    "seed": 4040574668,
+    "parameters": 133690,
+    "initial_full_sha256": "75acc9362cba3060f95304a2a9c43bbea4ac220b06dd03c8ec15d0732a84ac28",
+    "shared_initial_sha256": "7f3d04a2cc00a20c44e34b09f4d1a0cbc70e8e83d565986c6d4967910280ff40",
+    "epoch_limit": 200,
+    "batch_unique_packets": 64,
+    "updates_per_epoch": 25,
+    "update_limit": 5000,
+    "train_packets": 1600,
+    "validation_packets": 400,
+    "target_packets": 3000,
+    "tokenizer_conv_macs": 42467328
+  },
+  "registration_sha256": "fd52e905fafff34f68fef49dd9b397c323624c5838ba3597e4bf5b31233d374c",
+  "torch": "2.5.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

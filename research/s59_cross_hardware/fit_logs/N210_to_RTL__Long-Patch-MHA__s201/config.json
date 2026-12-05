@@ -1,0 +1,25 @@
+{
+  "job": {
+    "id": "N210_to_RTL__Long-Patch-MHA__s201",
+    "direction": "N210_to_RTL",
+    "source_rx": "N210_A",
+    "target_rx": "RTL",
+    "arm": "Long-Patch-MHA",
+    "seed_label": 201,
+    "seed": 3660440502,
+    "parameters": 138346,
+    "initial_full_sha256": "25d2233d25dc357a2eacaf8a3f81b162f3df5f062297f5e649b48adc99780307",
+    "shared_initial_sha256": "6b5c1576498ca356b3eb58e94ca9da7718d9698d5f33572a751cd64a83745e53",
+    "epoch_limit": 200,
+    "batch_unique_packets": 64,
+    "updates_per_epoch": 25,
+    "update_limit": 5000,
+    "train_packets": 1600,
+    "validation_packets": 400,
+    "target_packets": 3000,
+    "tokenizer_conv_macs": 2916352
+  },
+  "registration_sha256": "fd52e905fafff34f68fef49dd9b397c323624c5838ba3597e4bf5b31233d374c",
+  "torch": "2.5.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

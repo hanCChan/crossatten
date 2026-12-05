@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-05T21:12:53+08:00",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.5.0+cu124",
+  "source_validation_only": true,
+  "warmup_batches": 10,
+  "batches": [
+    1,
+    128
+  ],
+  "timing": "device-resident raw IQ, synchronized wall time, includes model preprocessing, excludes host-to-device copy",
+  "memory": "PyTorch peak allocated, includes model and shared128-source-sample resident input; excludes CUDA reserved cache and desktop apps",
+  "precision": "FP32, cuDNN TF32 off, matmul TF32 off"
+}

@@ -1,0 +1,35 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "N210_to_RTL__Long-Patch-MHA__s201",
+    "direction": "N210_to_RTL",
+    "source_rx": "N210_A",
+    "target_rx": "RTL",
+    "arm": "Long-Patch-MHA",
+    "seed_label": 201,
+    "seed": 3660440502,
+    "parameters": 138346,
+    "initial_full_sha256": "25d2233d25dc357a2eacaf8a3f81b162f3df5f062297f5e649b48adc99780307",
+    "shared_initial_sha256": "6b5c1576498ca356b3eb58e94ca9da7718d9698d5f33572a751cd64a83745e53",
+    "epoch_limit": 200,
+    "batch_unique_packets": 64,
+    "updates_per_epoch": 25,
+    "update_limit": 5000,
+    "train_packets": 1600,
+    "validation_packets": 400,
+    "target_packets": 3000,
+    "tokenizer_conv_macs": 2916352
+  },
+  "registration_sha256": "fd52e905fafff34f68fef49dd9b397c323624c5838ba3597e4bf5b31233d374c",
+  "epochs_completed": 200,
+  "updates": 5000,
+  "selected_epoch": 194,
+  "source_validation_CE": 0.7432601451873779,
+  "finished_at": "2026-12-05T18:09:59+08:00",
+  "sealed_sha256": {
+    "model.pt": "39ec739166196d23e51a893822f65fc728f793d82c088d8d128438c9e7681244",
+    "config.json": "767ad811582b793ba92bbf323d0743c33af9ef0d73659b72e27ca8a5184b082a",
+    "history.csv": "c39ab9faacf597d06c566674154af5a593e81a22266e62e2058ca80384cffde6",
+    "first_augmented_batch.json": "f14954b822050427d18dbd582741c177a3e142e7fd7ce21df497e0aa0b4d2458"
+  }
+}

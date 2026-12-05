@@ -1,0 +1,26 @@
+{
+  "HStem-MHA": {
+    "conv_linear_macs": 94765696,
+    "attention_matrix_macs": 262144,
+    "counted_total_macs": 95027840,
+    "excluded": "FFT, normalization, activations, pooling, bias addition, memory movement"
+  },
+  "CM-LP-FR-MHA": {
+    "conv_linear_macs": 94765696,
+    "attention_matrix_macs": 262144,
+    "counted_total_macs": 95027840,
+    "excluded": "FFT, normalization, activations, pooling, bias addition, memory movement"
+  },
+  "Long-Patch-MHA": {
+    "conv_linear_macs": 55214720,
+    "attention_matrix_macs": 262144,
+    "counted_total_macs": 55476864,
+    "excluded": "FFT, normalization, activations, pooling, bias addition, memory movement"
+  },
+  "Shen-CE-common-band": {
+    "conv_linear_macs": 290919872,
+    "attention_matrix_macs": 0,
+    "counted_total_macs": 290919872,
+    "excluded": "FFT, normalization, activations, pooling, bias addition, memory movement"
+  }
+}

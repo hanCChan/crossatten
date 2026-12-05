@@ -1,0 +1,10 @@
+{
+  "source": "S59_CONFUSION.csv",
+  "transform": "sum3seeds, normalize each true-TX row by900 decisions; annotate cells >=1% rounded to integer",
+  "uncertainty": "none; descriptive fixed-model counts, not independent packet or RX samples",
+  "color_range_pct": [
+    0,
+    100
+  ],
+  "paper_figure_replaced": false
+}
