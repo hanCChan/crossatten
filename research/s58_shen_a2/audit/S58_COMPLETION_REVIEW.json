@@ -1,0 +1,32 @@
+{
+  "status": "VERIFIED_COMPLETE",
+  "started_at": "2026-12-05T10:35:50+08:00",
+  "completed_at": "2026-12-05T13:50:36+08:00",
+  "elapsed_seconds": 11686.0,
+  "models": 6,
+  "epochs": 1200,
+  "optimizer_updates": 150000,
+  "packet_decisions": 120000,
+  "counts": {
+    "A_original": {
+      "decisions": 60000,
+      "correct": 58400,
+      "errors": 1600
+    },
+    "A2": {
+      "decisions": 60000,
+      "correct": 59177,
+      "errors": 823
+    }
+  },
+  "relative_error_reduction": 0.485625,
+  "improved_RX": 10,
+  "improved_TX": 9,
+  "selected_epoch_min": 170,
+  "selected_epoch_max": 200,
+  "source_accuracy_min_pct": 98.30000400543211,
+  "source_accuracy_max_pct": 99.3000030517578,
+  "new_training_or_inference": false,
+  "manuscript_modified": false,
+  "code_sha256": "9e095dae9d5ec6673d750e933fbc72e7c177e2bde10f1f8da04b7fa09b5dff9a"
+}
