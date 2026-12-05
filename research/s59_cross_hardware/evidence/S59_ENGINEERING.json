@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "models": {
+    "HStem-MHA": {
+      "parameters": 133690,
+      "full_batch_finite_gradients": true
+    },
+    "CM-LP-FR-MHA": {
+      "parameters": 134190,
+      "full_batch_finite_gradients": true
+    },
+    "Long-Patch-MHA": {
+      "parameters": 138346,
+      "full_batch_finite_gradients": true
+    },
+    "Shen-CE-common-band": {
+      "parameters": 13442954,
+      "full_batch_finite_gradients": true
+    }
+  },
+  "source_learning_checks": [
+    {
+      "direction": "N210_to_RTL",
+      "initial_source_ce": 2.455718755722046,
+      "minimum_source_ce": 2.083261489868164,
+      "last_source_ce": 2.102102756500244,
+      "minimum_source_ce_below_initial": true,
+      "meaning": "short source learnability check; not proof of full200 convergence"
+    },
+    {
+      "direction": "RTL_to_N210",
+      "initial_source_ce": 2.4007391929626465,
+      "minimum_source_ce": 2.093884229660034,
+      "last_source_ce": 2.1148369312286377,
+      "minimum_source_ce_below_initial": true,
+      "meaning": "short source learnability check; not proof of full200 convergence"
+    }
+  ],
+  "source_diagnostic_updates": 500,
+  "source_diagnostic_fits": 2,
+  "diagnostic_weights_discarded": true,
+  "inferred_150Hz_rotation_hz": 150.00001525878906,
+  "input_complex_length": 8192,
+  "source_only_checks": true,
+  "paired_augmentation_sha256": "2cc24cf9d9163271752d36b469886140f93e9acd5460138a10fb91f90ff544c7",
+  "optimizer_RNG_model_resume_exact": true,
+  "negative_target_checks": 2,
+  "full_batch_views": 128,
+  "parameters_and_tokenizer_macs_verified": true,
+  "no_EMA": true,
+  "no_BN_recalibration": true,
+  "parent_S58_registration_sha256": "507aeb4b158fa4dc828720692c611bf7f0ea076c3d442e688b90f46422af58e7",
+  "frontend_FS_hz": 1000000.0,
+  "frontend_BW_hz": 125000.0,
+  "TrueIB_half_band_hz": 62500.0,
+  "out_of_band_to_in_band_probe_ratio": 5.695331317667751e-09,
+  "source_learning_check_loss_decreases_both_directions": true
+}

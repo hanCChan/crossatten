@@ -1,0 +1,99 @@
+{
+  "status": "SOURCE_CACHES_AND_ROW_ROLES_FROZEN",
+  "arrays": {
+    "N210_A": {
+      "train": {
+        "packets": 1600,
+        "arrays": {
+          "x": {
+            "path": "D:\\crossatten\\.execution-s59b\\source\\N210_A\\train\\x.npy",
+            "sha256": "9aff43b1e3565da65651d736a4092e67b0536bf638cd0b8390ce93d56dfe1726"
+          },
+          "y": {
+            "path": "D:\\crossatten\\.execution-s59b\\source\\N210_A\\train\\y.npy",
+            "sha256": "0032157e97c306c3c259660157f1ad1377ca7d36415c3c1e801ed4b4d5805d74"
+          },
+          "rows": {
+            "path": "D:\\crossatten\\.execution-s59b\\source\\N210_A\\train\\rows.npy",
+            "sha256": "125bc344881fc4ba683d56b2b452d1e77396b5d9046a18773fe91996412ed0b2"
+          }
+        }
+      },
+      "validation": {
+        "packets": 400,
+        "arrays": {
+          "x": {
+            "path": "D:\\crossatten\\.execution-s59b\\source\\N210_A\\validation\\x.npy",
+            "sha256": "15646dd00493c60aed4070f1055423fe94e548457c2c2df94ab3db80d9bf0228"
+          },
+          "y": {
+            "path": "D:\\crossatten\\.execution-s59b\\source\\N210_A\\validation\\y.npy",
+            "sha256": "272ef2e6f22c4dae34776251ac7bc55bd3a799eb7ebc4b84dba6a4999f20bb41"
+          },
+          "rows": {
+            "path": "D:\\crossatten\\.execution-s59b\\source\\N210_A\\validation\\rows.npy",
+            "sha256": "bfba31d3f3b67c297a38f1ccc87578bb56f64a1275a2b593f101d8e2646ba170"
+          }
+        }
+      }
+    },
+    "RTL": {
+      "train": {
+        "packets": 1600,
+        "arrays": {
+          "x": {
+            "path": "D:\\crossatten\\.execution-s59b\\source\\RTL\\train\\x.npy",
+            "sha256": "404950e4141ce9ef171342be3a0e61a97013514b3e5dfb11198be931db3dee8d"
+          },
+          "y": {
+            "path": "D:\\crossatten\\.execution-s59b\\source\\RTL\\train\\y.npy",
+            "sha256": "0032157e97c306c3c259660157f1ad1377ca7d36415c3c1e801ed4b4d5805d74"
+          },
+          "rows": {
+            "path": "D:\\crossatten\\.execution-s59b\\source\\RTL\\train\\rows.npy",
+            "sha256": "125bc344881fc4ba683d56b2b452d1e77396b5d9046a18773fe91996412ed0b2"
+          }
+        }
+      },
+      "validation": {
+        "packets": 400,
+        "arrays": {
+          "x": {
+            "path": "D:\\crossatten\\.execution-s59b\\source\\RTL\\validation\\x.npy",
+            "sha256": "152d3257c02753268dc052e0f7e28d52fc6fab5dc182baf41fa0376b4cc280a7"
+          },
+          "y": {
+            "path": "D:\\crossatten\\.execution-s59b\\source\\RTL\\validation\\y.npy",
+            "sha256": "272ef2e6f22c4dae34776251ac7bc55bd3a799eb7ebc4b84dba6a4999f20bb41"
+          },
+          "rows": {
+            "path": "D:\\crossatten\\.execution-s59b\\source\\RTL\\validation\\rows.npy",
+            "sha256": "bfba31d3f3b67c297a38f1ccc87578bb56f64a1275a2b593f101d8e2646ba170"
+          }
+        }
+      }
+    }
+  },
+  "raw_root": "D:\\crossatten\\data\\federated_tifs2024\\tifs_2024_dataset",
+  "raw_file_sha256": {
+    "test/n210_A_test.h5": "4ae453000352eb53e3a8dfe679216e4e46eecb8096d3a596482fd3a17fb64a09",
+    "test/rtl_test.h5": "6fe45271970dcea7c0e45e6fd24da4d80e54296e6e8c8ef06fbf71617779f4a5"
+  },
+  "archive_sha256": "4d1d1d77e3a9879be94ea6231dff1de9fa595836c51f27935fd199e71fb6657d",
+  "audit_proposed_rows_sha256": "fd7b2855eac2782819a8bca39c8c1ce7f54b2a0236c5d529537294d61d0170b3",
+  "source_ledger_sha256": "7323fdfe5b8d8bf8fca8eb630e0badc4af88c9b86b829e7c44ade45f84fddc96",
+  "target_ledger_sha256": "b4076f2ab80ab8bb36b59ae40ee560e8a4492f482a5d52dd3b85df1d1bd23216",
+  "unused_locations": [
+    "N210_B",
+    "N210_C",
+    "N210_D"
+  ],
+  "sample_rate_hz": 1000000,
+  "bandwidth_hz": 125000,
+  "sample_rate_basis": "S59-A waveform period1024 and occupied bandwidth plus official loader; not explicit HDF attribute",
+  "complex_samples": 8192,
+  "no_extra_CFO_correction": true,
+  "strict_event_independence_proven": false,
+  "source_validation_is_independent_RX": false,
+  "target_model_metrics_accessed": false
+}
