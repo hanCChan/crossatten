@@ -1,0 +1,6 @@
+dataset,completed_external_methods,completed_external_configurations,planned_additions,scope,evidence
+Shen TMC 2024,Ma Spec+Siamese;Shen-CE;Shen-DANN;FAN;IB-RFF;ASKNet,6,,Shen CE/DANN are two configurations of one paper; Gul federated pilot excluded; A2 HStem vs historical native methods is not a same-recipe ablation,publication\tifs_hstem\tables\external.tex
+Shen TIFS 2022,Ma Spec+Siamese;Shen-CIS-CE;FAN;IB-RFF;WaveMLP-adapted,5,,S53 local fits complete; several source optimization failures retained; ASKNet excluded,research\s53_shen_tifs2022\results\S53_SUMMARY.csv
+WiSig ManyRx,ASKNet;FAN;IB-RFF;WaveMLP,4,,Audited historical native references; source split seeds differ from S55; CR and CRD reuse weights; subsets overlap,research\s55_wisig_hstem\audit\S55_HISTORICAL_SUMMARY.csv
+WiSig ManySig,ASKNet;FAN;IB-RFF;WaveMLP,4,,Audited historical native references; source split seeds differ from S55; CR and CRD reuse weights; subsets overlap,research\s55_wisig_hstem\audit\S55_HISTORICAL_SUMMARY.csv
+Federated TIFS 2024,Shen-CE-common-band,1,Ma-SingleRX;FAN;IB-RFF,"S59 Shen-CE common-band/A2 adapter; FR and Long-Patch are internal controls, not external baselines",research\s59_cross_hardware\results\S59_PER_FIT.csv

@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "checks": {
+    "Ma-SingleRX": {
+      "parameters": 13935882,
+      "loss": 6.730360984802246,
+      "finite_gradients": true,
+      "all_positive_pairs_different_packets_same_source_TX": true
+    },
+    "FAN": {
+      "parameters": 310481,
+      "loss": 2.302598237991333,
+      "finite_gradients": true
+    },
+    "IB-RFF": {
+      "parameters": 310481,
+      "loss": 2.3188812732696533,
+      "finite_gradients": true
+    }
+  },
+  "source_learning": [
+    {
+      "direction": "N210_to_RTL",
+      "arm": "Ma-SingleRX",
+      "initial_source_CE": 2.687662124633789,
+      "last_source_CE": 2.315430164337158,
+      "minimum_source_CE": 2.3014934062957764,
+      "source_check_epochs": 10,
+      "last_source_accuracy_pct": 9.999999403953552,
+      "last_largest_class_fraction": 1.0
+    },
+    {
+      "direction": "N210_to_RTL",
+      "arm": "FAN",
+      "initial_source_CE": 2.3025712966918945,
+      "last_source_CE": 2.309593439102173,
+      "minimum_source_CE": 2.3021163940429688,
+      "source_check_epochs": 10,
+      "last_source_accuracy_pct": 10.999999940395355,
+      "last_largest_class_fraction": 0.36249998211860657
+    },
+    {
+      "direction": "RTL_to_N210",
+      "arm": "Ma-SingleRX",
+      "initial_source_CE": 2.959853172302246,
+      "last_source_CE": 0.5947210192680359,
+      "minimum_source_CE": 0.5947210192680359,
+      "source_check_epochs": 10,
+      "last_source_accuracy_pct": 69.9999988079071,
+      "last_largest_class_fraction": 0.2750000059604645
+    },
+    {
+      "direction": "RTL_to_N210",
+      "arm": "FAN",
+      "initial_source_CE": 2.302570104598999,
+      "last_source_CE": 1.2146457433700562,
+      "minimum_source_CE": 1.2146457433700562,
+      "source_check_epochs": 10,
+      "last_source_accuracy_pct": 57.499998807907104,
+      "last_largest_class_fraction": 0.26499998569488525
+    }
+  ],
+  "exact_optimizer_model_pair_channel_RNG_resume": true,
+  "negative_target_checks": 2,
+  "source_diagnostic_updates": 1260,
+  "diagnostic_weights_discarded": true,
+  "formal_stages_started": 0,
+  "source_check_not_full_convergence_proof": true
+}

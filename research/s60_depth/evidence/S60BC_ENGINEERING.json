@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "models": [
+    {
+      "arm": "H2",
+      "parameters": 133882,
+      "tokenizer_MAC": 42584064,
+      "token_shape": [
+        64,
+        32
+      ],
+      "gradient_support_span": 342,
+      "gradient_active_positions": 342,
+      "finite_all_gradients": true
+    },
+    {
+      "arm": "H3",
+      "parameters": 134358,
+      "tokenizer_MAC": 42483712,
+      "token_shape": [
+        64,
+        32
+      ],
+      "gradient_support_span": 340,
+      "gradient_active_positions": 340,
+      "finite_all_gradients": true
+    },
+    {
+      "arm": "H4",
+      "parameters": 133690,
+      "tokenizer_MAC": 42467328,
+      "token_shape": [
+        64,
+        32
+      ],
+      "gradient_support_span": 340,
+      "gradient_active_positions": 340,
+      "finite_all_gradients": true
+    },
+    {
+      "arm": "H5",
+      "parameters": 133660,
+      "tokenizer_MAC": 42479616,
+      "token_shape": [
+        64,
+        32
+      ],
+      "gradient_support_span": 340,
+      "gradient_active_positions": 340,
+      "finite_all_gradients": true
+    },
+    {
+      "arm": "FR",
+      "parameters": 134190,
+      "tokenizer_MAC": 42467328,
+      "token_shape": [
+        64,
+        32
+      ],
+      "gradient_support_span": 340,
+      "gradient_active_positions": 320,
+      "finite_all_gradients": true
+    }
+  ],
+  "recovery": [
+    {
+      "arm": "H2",
+      "recipe": "A2",
+      "full128_view_or64_input_step": true,
+      "next_epoch_exact": true
+    },
+    {
+      "arm": "FR",
+      "recipe": "A",
+      "full128_view_or64_input_step": true,
+      "next_epoch_exact": true
+    }
+  ],
+  "reused_S58_initializations_exact": true,
+  "protected_negative_role_checks": 20,
+  "formal_fits": 0
+}

@@ -1,0 +1,25 @@
+{
+  "status": "SOURCE_GRID_FROZEN",
+  "registered_at": "2026-12-05T22:13:36+08:00",
+  "seeds": [
+    201
+  ],
+  "epochs": 40,
+  "grid": {
+    "Ma-SingleRX": [
+      0.0003,
+      0.0001,
+      3e-05
+    ],
+    "FAN": [
+      0.001,
+      0.0003,
+      0.0001
+    ]
+  },
+  "scheduler_warmup_epochs": 30,
+  "selection": "minimum mean best clean source CE across the two directions, tie lower learning rate",
+  "no_target_access": true,
+  "weights_discarded": true,
+  "changes": "source-only scheduler delay; no architecture/objective/augmentation change"
+}

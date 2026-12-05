@@ -1,0 +1,54 @@
+{
+  "evaluation_entries": 5,
+  "independent_dataset_families": 4,
+  "WiSig_subsets_overlap": true,
+  "every_entry_already_has_four_external_methods": false,
+  "sources_sha256": {
+    "publication\\tifs_hstem\\tables\\external.tex": "aa78a2b0223eb2be713593aa606c60bfa7816bf2533833a912e4b433e87c75a5",
+    "research\\s53_shen_tifs2022\\results\\S53_SUMMARY.csv": "28f168cb87b5865ec0160c4028b10ef4cbcee8ac0eebb9f446e1670d3a08d99e",
+    "research\\s55_wisig_hstem\\audit\\S55_HISTORICAL_SUMMARY.csv": "29bd91b4f9a4221ec0dbfd8569fd276c38db578f404c05e94266184afe6e13d5",
+    "research\\s59_cross_hardware\\results\\S59_PER_FIT.csv": "35808856c42bb063c339e655902bc7ebf6a8c4f2fa240974f624b8cbce5e3c6a"
+  },
+  "coverage": [
+    {
+      "dataset": "Shen TMC 2024",
+      "completed_external_methods": "Ma Spec+Siamese;Shen-CE;Shen-DANN;FAN;IB-RFF;ASKNet",
+      "completed_external_configurations": 6,
+      "planned_additions": "",
+      "scope": "Shen CE/DANN are two configurations of one paper; Gul federated pilot excluded; A2 HStem vs historical native methods is not a same-recipe ablation",
+      "evidence": "publication\\tifs_hstem\\tables\\external.tex"
+    },
+    {
+      "dataset": "Shen TIFS 2022",
+      "completed_external_methods": "Ma Spec+Siamese;Shen-CIS-CE;FAN;IB-RFF;WaveMLP-adapted",
+      "completed_external_configurations": 5,
+      "planned_additions": "",
+      "scope": "S53 local fits complete; several source optimization failures retained; ASKNet excluded",
+      "evidence": "research\\s53_shen_tifs2022\\results\\S53_SUMMARY.csv"
+    },
+    {
+      "dataset": "WiSig ManyRx",
+      "completed_external_methods": "ASKNet;FAN;IB-RFF;WaveMLP",
+      "completed_external_configurations": 4,
+      "planned_additions": "",
+      "scope": "Audited historical native references; source split seeds differ from S55; CR and CRD reuse weights; subsets overlap",
+      "evidence": "research\\s55_wisig_hstem\\audit\\S55_HISTORICAL_SUMMARY.csv"
+    },
+    {
+      "dataset": "WiSig ManySig",
+      "completed_external_methods": "ASKNet;FAN;IB-RFF;WaveMLP",
+      "completed_external_configurations": 4,
+      "planned_additions": "",
+      "scope": "Audited historical native references; source split seeds differ from S55; CR and CRD reuse weights; subsets overlap",
+      "evidence": "research\\s55_wisig_hstem\\audit\\S55_HISTORICAL_SUMMARY.csv"
+    },
+    {
+      "dataset": "Federated TIFS 2024",
+      "completed_external_methods": "Shen-CE-common-band",
+      "completed_external_configurations": 1,
+      "planned_additions": "Ma-SingleRX;FAN;IB-RFF",
+      "scope": "S59 Shen-CE common-band/A2 adapter; FR and Long-Patch are internal controls, not external baselines",
+      "evidence": "research\\s59_cross_hardware\\results\\S59_PER_FIT.csv"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "status": "SOURCE_REVIEW_REQUIRED",
+  "source_only": true,
+  "formal_stages": 0,
+  "diagnostic_weights_discarded": true,
+  "checks": [
+    {
+      "direction": "N210_to_RTL",
+      "arm": "Ma-SingleRX",
+      "initial_source_CE": 2.687662124633789,
+      "selected_source_epoch": 6,
+      "minimum_source_CE": 2.3014934062957764,
+      "selected_source_accuracy_pct": 9.999999403953552,
+      "source_check_epochs": 40,
+      "readiness_pass": false
+    },
+    {
+      "direction": "N210_to_RTL",
+      "arm": "FAN",
+      "initial_source_CE": 2.3025712966918945,
+      "selected_source_epoch": 1,
+      "minimum_source_CE": 2.3021163940429688,
+      "selected_source_accuracy_pct": 10.999999940395355,
+      "source_check_epochs": 40,
+      "readiness_pass": false
+    },
+    {
+      "direction": "RTL_to_N210",
+      "arm": "Ma-SingleRX",
+      "initial_source_CE": 2.959853172302246,
+      "selected_source_epoch": 40,
+      "minimum_source_CE": 0.40305405855178833,
+      "selected_source_accuracy_pct": 84.99999642372131,
+      "source_check_epochs": 40,
+      "readiness_pass": true
+    },
+    {
+      "direction": "RTL_to_N210",
+      "arm": "FAN",
+      "initial_source_CE": 2.302570104598999,
+      "selected_source_epoch": 40,
+      "minimum_source_CE": 2.8908248239645218e-08,
+      "selected_source_accuracy_pct": 100.0,
+      "source_check_epochs": 40,
+      "readiness_pass": true
+    }
+  ],
+  "updates": 5040,
+  "previous_diagnostic_updates": 1260,
+  "policy": "Run all four checks with the same native recipe; no target inspection or per-seed rescue."
+}

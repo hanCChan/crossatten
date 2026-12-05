@@ -1,0 +1,739 @@
+{
+  "status": "MATH_ONLY_NO_ACCURACY_ACCESS",
+  "target": {
+    "parameters": 133690,
+    "tokenizer_macs": 42467328,
+    "nominal_RF": 350
+  },
+  "candidate_search_counts": {
+    "2": {
+      "configurations_enumerated": 86445,
+      "feasible": 5
+    },
+    "3": {
+      "configurations_enumerated": 13475,
+      "feasible": 3
+    },
+    "5": {
+      "configurations_enumerated": 40425,
+      "feasible": 125
+    }
+  },
+  "dense2_feasibility_proof": {
+    "exact_RF_dense2_max_MAC_per_parameter": 395.6363636363636,
+    "canonical_tokenizer_MAC_per_parameter": 490.33955292813596,
+    "assumptions": "two dense convolutions, stride16/16, RF340, every intermediate position used; k2>=16 ->k1<=100"
+  },
+  "matched_candidates": {
+    "2": {
+      "strides": [
+        16,
+        16
+      ],
+      "kernels": [
+        54,
+        19
+      ],
+      "widths": [
+        48,
+        64
+      ],
+      "groups": [
+        1,
+        16
+      ],
+      "layers": [
+        {
+          "in_channels": 32,
+          "out_channels": 48,
+          "kernel": 54,
+          "stride": 16,
+          "groups": 1,
+          "padding_left": 19,
+          "padding_right": 19,
+          "input_length": 8192,
+          "output_length": 512,
+          "parameters": 83088,
+          "macs": 42467328
+        },
+        {
+          "in_channels": 48,
+          "out_channels": 64,
+          "kernel": 19,
+          "stride": 16,
+          "groups": 16,
+          "padding_left": 1,
+          "padding_right": 2,
+          "input_length": 512,
+          "output_length": 32,
+          "parameters": 3712,
+          "macs": 116736
+        }
+      ],
+      "parameters": 133882,
+      "tokenizer_parameters": 86800,
+      "tokenizer_conv_macs": 42584064,
+      "tokenizer_receptive_field": 342,
+      "nominal_input_receptive_field": 352,
+      "parameter_error_fraction": 0.001436158276610068,
+      "mac_error_fraction": 0.0027488425925925927,
+      "rf_error_fraction": 0.005714285714285714,
+      "depth": 2,
+      "score_accuracy_blind": 0.009899286583488376,
+      "all_intermediate_positions_used": [
+        {
+          "layer_input_length": 512,
+          "used_positions": 512
+        },
+        {
+          "layer_input_length": 8192,
+          "used_positions": 8192
+        }
+      ]
+    },
+    "3": {
+      "strides": [
+        8,
+        8,
+        4
+      ],
+      "kernels": [
+        36,
+        15,
+        4
+      ],
+      "widths": [
+        32,
+        68,
+        64
+      ],
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "layers": [
+        {
+          "in_channels": 32,
+          "out_channels": 32,
+          "kernel": 36,
+          "stride": 8,
+          "groups": 1,
+          "padding_left": 10,
+          "padding_right": 18,
+          "input_length": 8192,
+          "output_length": 1024,
+          "parameters": 36960,
+          "macs": 37748736
+        },
+        {
+          "in_channels": 32,
+          "out_channels": 68,
+          "kernel": 15,
+          "stride": 8,
+          "groups": 1,
+          "padding_left": 4,
+          "padding_right": 3,
+          "input_length": 1024,
+          "output_length": 128,
+          "parameters": 32844,
+          "macs": 4177920
+        },
+        {
+          "in_channels": 68,
+          "out_channels": 64,
+          "kernel": 4,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 0,
+          "padding_right": 0,
+          "input_length": 128,
+          "output_length": 32,
+          "parameters": 17472,
+          "macs": 557056
+        }
+      ],
+      "parameters": 134358,
+      "tokenizer_parameters": 87276,
+      "tokenizer_conv_macs": 42483712,
+      "tokenizer_receptive_field": 340,
+      "nominal_input_receptive_field": 350,
+      "parameter_error_fraction": 0.004996634004039195,
+      "mac_error_fraction": 0.00038580246913580245,
+      "rf_error_fraction": 0.0,
+      "depth": 3,
+      "score_accuracy_blind": 0.0053824364731749974,
+      "all_intermediate_positions_used": [
+        {
+          "layer_input_length": 128,
+          "used_positions": 128
+        },
+        {
+          "layer_input_length": 1024,
+          "used_positions": 1024
+        },
+        {
+          "layer_input_length": 8192,
+          "used_positions": 8192
+        }
+      ]
+    },
+    "5": {
+      "strides": [
+        4,
+        4,
+        4,
+        2,
+        2
+      ],
+      "kernels": [
+        8,
+        8,
+        8,
+        2,
+        2
+      ],
+      "widths": [
+        48,
+        60,
+        80,
+        42,
+        64
+      ],
+      "groups": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "layers": [
+        {
+          "in_channels": 32,
+          "out_channels": 48,
+          "kernel": 8,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 2,
+          "padding_right": 2,
+          "input_length": 8192,
+          "output_length": 2048,
+          "parameters": 12432,
+          "macs": 25165824
+        },
+        {
+          "in_channels": 48,
+          "out_channels": 60,
+          "kernel": 8,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 2,
+          "padding_right": 2,
+          "input_length": 2048,
+          "output_length": 512,
+          "parameters": 23220,
+          "macs": 11796480
+        },
+        {
+          "in_channels": 60,
+          "out_channels": 80,
+          "kernel": 8,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 2,
+          "padding_right": 2,
+          "input_length": 512,
+          "output_length": 128,
+          "parameters": 38640,
+          "macs": 4915200
+        },
+        {
+          "in_channels": 80,
+          "out_channels": 42,
+          "kernel": 2,
+          "stride": 2,
+          "groups": 1,
+          "padding_left": 0,
+          "padding_right": 0,
+          "input_length": 128,
+          "output_length": 64,
+          "parameters": 6846,
+          "macs": 430080
+        },
+        {
+          "in_channels": 42,
+          "out_channels": 64,
+          "kernel": 2,
+          "stride": 2,
+          "groups": 1,
+          "padding_left": 0,
+          "padding_right": 0,
+          "input_length": 64,
+          "output_length": 32,
+          "parameters": 5440,
+          "macs": 172032
+        }
+      ],
+      "parameters": 133660,
+      "tokenizer_parameters": 86578,
+      "tokenizer_conv_macs": 42479616,
+      "tokenizer_receptive_field": 340,
+      "nominal_input_receptive_field": 350,
+      "parameter_error_fraction": -0.00022439973072032313,
+      "mac_error_fraction": 0.00028935185185185184,
+      "rf_error_fraction": 0.0,
+      "depth": 5,
+      "score_accuracy_blind": 0.000513751582572175,
+      "all_intermediate_positions_used": [
+        {
+          "layer_input_length": 64,
+          "used_positions": 64
+        },
+        {
+          "layer_input_length": 128,
+          "used_positions": 128
+        },
+        {
+          "layer_input_length": 512,
+          "used_positions": 512
+        },
+        {
+          "layer_input_length": 2048,
+          "used_positions": 2048
+        },
+        {
+          "layer_input_length": 8192,
+          "used_positions": 8192
+        }
+      ]
+    },
+    "4": {
+      "strides": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "kernels": [
+        8,
+        8,
+        8,
+        4
+      ],
+      "widths": [
+        48,
+        64,
+        64,
+        64
+      ],
+      "groups": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "layers": [
+        {
+          "in_channels": 32,
+          "out_channels": 48,
+          "kernel": 8,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 2,
+          "padding_right": 2,
+          "input_length": 8192,
+          "output_length": 2048,
+          "parameters": 12432,
+          "macs": 25165824
+        },
+        {
+          "in_channels": 48,
+          "out_channels": 64,
+          "kernel": 8,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 2,
+          "padding_right": 2,
+          "input_length": 2048,
+          "output_length": 512,
+          "parameters": 24768,
+          "macs": 12582912
+        },
+        {
+          "in_channels": 64,
+          "out_channels": 64,
+          "kernel": 8,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 2,
+          "padding_right": 2,
+          "input_length": 512,
+          "output_length": 128,
+          "parameters": 32960,
+          "macs": 4194304
+        },
+        {
+          "in_channels": 64,
+          "out_channels": 64,
+          "kernel": 4,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 0,
+          "padding_right": 0,
+          "input_length": 128,
+          "output_length": 32,
+          "parameters": 16448,
+          "macs": 524288
+        }
+      ],
+      "parameters": 133690,
+      "tokenizer_parameters": 86608,
+      "tokenizer_conv_macs": 42467328,
+      "tokenizer_receptive_field": 340,
+      "nominal_input_receptive_field": 350,
+      "parameter_error_fraction": 0.0,
+      "mac_error_fraction": 0.0,
+      "rf_error_fraction": 0.0,
+      "depth": 4,
+      "all_intermediate_positions_used": [
+        {
+          "layer_input_length": 128,
+          "used_positions": 128
+        },
+        {
+          "layer_input_length": 512,
+          "used_positions": 512
+        },
+        {
+          "layer_input_length": 2048,
+          "used_positions": 2048
+        },
+        {
+          "layer_input_length": 8192,
+          "used_positions": 8192
+        }
+      ]
+    }
+  },
+  "natural_candidates_not_formally_scheduled": {
+    "2": {
+      "strides": [
+        16,
+        16
+      ],
+      "kernels": [
+        32,
+        16
+      ],
+      "widths": [
+        48,
+        64
+      ],
+      "groups": [
+        1,
+        1
+      ],
+      "layers": [
+        {
+          "in_channels": 32,
+          "out_channels": 48,
+          "kernel": 32,
+          "stride": 16,
+          "groups": 1,
+          "padding_left": 8,
+          "padding_right": 8,
+          "input_length": 8192,
+          "output_length": 512,
+          "parameters": 49296,
+          "macs": 25165824
+        },
+        {
+          "in_channels": 48,
+          "out_channels": 64,
+          "kernel": 16,
+          "stride": 16,
+          "groups": 1,
+          "padding_left": 0,
+          "padding_right": 0,
+          "input_length": 512,
+          "output_length": 32,
+          "parameters": 49216,
+          "macs": 1572864
+        }
+      ],
+      "parameters": 145594,
+      "tokenizer_parameters": 98512,
+      "tokenizer_conv_macs": 26738688,
+      "tokenizer_receptive_field": 272,
+      "nominal_input_receptive_field": 282,
+      "parameter_error_fraction": 0.08904181314982422,
+      "mac_error_fraction": -0.37037037037037035,
+      "rf_error_fraction": -0.19428571428571428
+    },
+    "3": {
+      "strides": [
+        8,
+        8,
+        4
+      ],
+      "kernels": [
+        16,
+        16,
+        4
+      ],
+      "widths": [
+        48,
+        64,
+        64
+      ],
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "layers": [
+        {
+          "in_channels": 32,
+          "out_channels": 48,
+          "kernel": 16,
+          "stride": 8,
+          "groups": 1,
+          "padding_left": 4,
+          "padding_right": 4,
+          "input_length": 8192,
+          "output_length": 1024,
+          "parameters": 24720,
+          "macs": 25165824
+        },
+        {
+          "in_channels": 48,
+          "out_channels": 64,
+          "kernel": 16,
+          "stride": 8,
+          "groups": 1,
+          "padding_left": 4,
+          "padding_right": 4,
+          "input_length": 1024,
+          "output_length": 128,
+          "parameters": 49344,
+          "macs": 6291456
+        },
+        {
+          "in_channels": 64,
+          "out_channels": 64,
+          "kernel": 4,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 0,
+          "padding_right": 0,
+          "input_length": 128,
+          "output_length": 32,
+          "parameters": 16448,
+          "macs": 524288
+        }
+      ],
+      "parameters": 137594,
+      "tokenizer_parameters": 90512,
+      "tokenizer_conv_macs": 31981568,
+      "tokenizer_receptive_field": 328,
+      "nominal_input_receptive_field": 338,
+      "parameter_error_fraction": 0.02920188495773805,
+      "mac_error_fraction": -0.24691358024691357,
+      "rf_error_fraction": -0.03428571428571429
+    },
+    "4": {
+      "strides": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "kernels": [
+        8,
+        8,
+        8,
+        4
+      ],
+      "widths": [
+        48,
+        64,
+        64,
+        64
+      ],
+      "groups": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "layers": [
+        {
+          "in_channels": 32,
+          "out_channels": 48,
+          "kernel": 8,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 2,
+          "padding_right": 2,
+          "input_length": 8192,
+          "output_length": 2048,
+          "parameters": 12432,
+          "macs": 25165824
+        },
+        {
+          "in_channels": 48,
+          "out_channels": 64,
+          "kernel": 8,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 2,
+          "padding_right": 2,
+          "input_length": 2048,
+          "output_length": 512,
+          "parameters": 24768,
+          "macs": 12582912
+        },
+        {
+          "in_channels": 64,
+          "out_channels": 64,
+          "kernel": 8,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 2,
+          "padding_right": 2,
+          "input_length": 512,
+          "output_length": 128,
+          "parameters": 32960,
+          "macs": 4194304
+        },
+        {
+          "in_channels": 64,
+          "out_channels": 64,
+          "kernel": 4,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 0,
+          "padding_right": 0,
+          "input_length": 128,
+          "output_length": 32,
+          "parameters": 16448,
+          "macs": 524288
+        }
+      ],
+      "parameters": 133690,
+      "tokenizer_parameters": 86608,
+      "tokenizer_conv_macs": 42467328,
+      "tokenizer_receptive_field": 340,
+      "nominal_input_receptive_field": 350,
+      "parameter_error_fraction": 0.0,
+      "mac_error_fraction": 0.0,
+      "rf_error_fraction": 0.0
+    },
+    "5": {
+      "strides": [
+        4,
+        4,
+        4,
+        2,
+        2
+      ],
+      "kernels": [
+        8,
+        8,
+        8,
+        4,
+        2
+      ],
+      "widths": [
+        48,
+        64,
+        64,
+        64,
+        64
+      ],
+      "groups": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "layers": [
+        {
+          "in_channels": 32,
+          "out_channels": 48,
+          "kernel": 8,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 2,
+          "padding_right": 2,
+          "input_length": 8192,
+          "output_length": 2048,
+          "parameters": 12432,
+          "macs": 25165824
+        },
+        {
+          "in_channels": 48,
+          "out_channels": 64,
+          "kernel": 8,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 2,
+          "padding_right": 2,
+          "input_length": 2048,
+          "output_length": 512,
+          "parameters": 24768,
+          "macs": 12582912
+        },
+        {
+          "in_channels": 64,
+          "out_channels": 64,
+          "kernel": 8,
+          "stride": 4,
+          "groups": 1,
+          "padding_left": 2,
+          "padding_right": 2,
+          "input_length": 512,
+          "output_length": 128,
+          "parameters": 32960,
+          "macs": 4194304
+        },
+        {
+          "in_channels": 64,
+          "out_channels": 64,
+          "kernel": 4,
+          "stride": 2,
+          "groups": 1,
+          "padding_left": 1,
+          "padding_right": 1,
+          "input_length": 128,
+          "output_length": 64,
+          "parameters": 16576,
+          "macs": 1048576
+        },
+        {
+          "in_channels": 64,
+          "out_channels": 64,
+          "kernel": 2,
+          "stride": 2,
+          "groups": 1,
+          "padding_left": 0,
+          "padding_right": 0,
+          "input_length": 64,
+          "output_length": 32,
+          "parameters": 8256,
+          "macs": 262144
+        }
+      ],
+      "parameters": 142074,
+      "tokenizer_parameters": 94992,
+      "tokenizer_conv_macs": 43253760,
+      "tokenizer_receptive_field": 468,
+      "nominal_input_receptive_field": 478,
+      "parameter_error_fraction": 0.0627122447453063,
+      "mac_error_fraction": 0.018518518518518517,
+      "rf_error_fraction": 0.3657142857142857
+    }
+  },
+  "limitation": "Depth2 uses grouped final projection; other widths/kernels differ. This tests depth plus compute allocation, not isolated depth or universal optimality."
+}
