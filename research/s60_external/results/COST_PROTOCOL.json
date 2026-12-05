@@ -1,0 +1,8 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "FP32_both_TF32_off": true,
+  "warmup": 10,
+  "repeats": 40,
+  "scope": "device-resident IQ to logits, preprocessing included; transfer excluded; PyTorch allocated peak; shared128 source packets resident",
+  "MAC_exclusions": "FFT/STFT, normalization, activation, pooling, bias, adaptive-filter elementwise operations; counted Conv/Linear only"
+}

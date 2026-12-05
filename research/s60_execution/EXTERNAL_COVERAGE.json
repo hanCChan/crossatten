@@ -2,7 +2,7 @@
   "evaluation_entries": 5,
   "independent_dataset_families": 4,
   "WiSig_subsets_overlap": true,
-  "every_entry_already_has_four_external_methods": false,
+  "every_entry_already_has_four_external_methods": true,
   "sources_sha256": {
     "publication\\tifs_hstem\\tables\\external.tex": "aa78a2b0223eb2be713593aa606c60bfa7816bf2533833a912e4b433e87c75a5",
     "research\\s53_shen_tifs2022\\results\\S53_SUMMARY.csv": "28f168cb87b5865ec0160c4028b10ef4cbcee8ac0eebb9f446e1670d3a08d99e",
@@ -44,9 +44,9 @@
     },
     {
       "dataset": "Federated TIFS 2024",
-      "completed_external_methods": "Shen-CE-common-band",
-      "completed_external_configurations": 1,
-      "planned_additions": "Ma-SingleRX;FAN;IB-RFF",
+      "completed_external_methods": "Shen-CE-common-band;Ma-SingleRX;FAN;IB-RFF",
+      "completed_external_configurations": 4,
+      "planned_additions": "",
       "scope": "S59 Shen-CE common-band/A2 adapter; FR and Long-Patch are internal controls, not external baselines",
       "evidence": "research\\s59_cross_hardware\\results\\S59_PER_FIT.csv"
     }

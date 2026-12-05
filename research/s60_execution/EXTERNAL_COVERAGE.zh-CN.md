@@ -8,7 +8,7 @@
 | Shen TIFS 2022 | 5 | Ma Spec+Siamese;Shen-CIS-CE;FAN;IB-RFF;WaveMLP-adapted | — |
 | WiSig ManyRx | 4 | ASKNet;FAN;IB-RFF;WaveMLP | — |
 | WiSig ManySig | 4 | ASKNet;FAN;IB-RFF;WaveMLP | — |
-| Federated TIFS 2024 | 1 | Shen-CE-common-band | Ma-SingleRX;FAN;IB-RFF |
+| Federated TIFS 2024 | 4 | Shen-CE-common-band;Ma-SingleRX;FAN;IB-RFF | — |
 
 Shen TMC的CE/DANN来自同一论文，六配置对应五种方法家族；另有Gul联邦试验记录，未计入这里的强基线数。
 S53虽完成五种外部方法，但Ma/Shen/WaveMLP部分种子源训练不成功，不能宣称成功复现并全面击败SOTA。
