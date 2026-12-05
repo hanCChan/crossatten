@@ -1,0 +1,283 @@
+{
+  "status": "PASS",
+  "models": [
+    {
+      "depth": 2,
+      "dataset": "TMC",
+      "control": false,
+      "parameters": 133882,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 2,
+      "dataset": "TMC",
+      "control": true,
+      "parameters": 134190,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 2,
+      "dataset": "ManyRx",
+      "control": false,
+      "parameters": 59962,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 2,
+      "dataset": "ManyRx",
+      "control": true,
+      "parameters": 68645,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 2,
+      "dataset": "ManySig",
+      "control": false,
+      "parameters": 59702,
+      "shape": [
+        2,
+        6
+      ]
+    },
+    {
+      "depth": 2,
+      "dataset": "ManySig",
+      "control": true,
+      "parameters": 68385,
+      "shape": [
+        2,
+        6
+      ]
+    },
+    {
+      "depth": 3,
+      "dataset": "TMC",
+      "control": false,
+      "parameters": 134358,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 3,
+      "dataset": "TMC",
+      "control": true,
+      "parameters": 134190,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 3,
+      "dataset": "ManyRx",
+      "control": false,
+      "parameters": 68950,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 3,
+      "dataset": "ManyRx",
+      "control": true,
+      "parameters": 85163,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 3,
+      "dataset": "ManySig",
+      "control": false,
+      "parameters": 68690,
+      "shape": [
+        2,
+        6
+      ]
+    },
+    {
+      "depth": 3,
+      "dataset": "ManySig",
+      "control": true,
+      "parameters": 84903,
+      "shape": [
+        2,
+        6
+      ]
+    },
+    {
+      "depth": 4,
+      "dataset": "TMC",
+      "control": false,
+      "parameters": 133690,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 4,
+      "dataset": "TMC",
+      "control": true,
+      "parameters": 134190,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 4,
+      "dataset": "ManyRx",
+      "control": false,
+      "parameters": 86586,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 4,
+      "dataset": "ManyRx",
+      "control": true,
+      "parameters": 102954,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 4,
+      "dataset": "ManySig",
+      "control": false,
+      "parameters": 86326,
+      "shape": [
+        2,
+        6
+      ]
+    },
+    {
+      "depth": 4,
+      "dataset": "ManySig",
+      "control": true,
+      "parameters": 102694,
+      "shape": [
+        2,
+        6
+      ]
+    },
+    {
+      "depth": 5,
+      "dataset": "TMC",
+      "control": false,
+      "parameters": 133660,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 5,
+      "dataset": "TMC",
+      "control": true,
+      "parameters": 134190,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 5,
+      "dataset": "ManyRx",
+      "control": false,
+      "parameters": 94108,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 5,
+      "dataset": "ManyRx",
+      "control": true,
+      "parameters": 118065,
+      "shape": [
+        2,
+        10
+      ]
+    },
+    {
+      "depth": 5,
+      "dataset": "ManySig",
+      "control": false,
+      "parameters": 93848,
+      "shape": [
+        2,
+        6
+      ]
+    },
+    {
+      "depth": 5,
+      "dataset": "ManySig",
+      "control": true,
+      "parameters": 117805,
+      "shape": [
+        2,
+        6
+      ]
+    }
+  ],
+  "all11_ablations_on_all4_depths_finite_gradients": true,
+  "exact_A2_two_consecutive_minibatch_streams": true,
+  "synthetic_fit_paths": [
+    {
+      "dataset": "TMC",
+      "mode": "A2",
+      "full_epoch_checkpoint_and_completed_reuse": true,
+      "interrupted_epoch_replay_exact": true
+    },
+    {
+      "dataset": "ManySig",
+      "mode": "W0",
+      "full_epoch_checkpoint_and_completed_reuse": true,
+      "interrupted_epoch_replay_exact": true
+    }
+  ],
+  "native_external_adapters": [
+    {
+      "method": "Ma-Spec-Siamese",
+      "finite_native_objective": true,
+      "nonzero_finite_gradients": true
+    },
+    {
+      "method": "Shen-CIS-CE",
+      "finite_native_objective": true,
+      "nonzero_finite_gradients": true
+    },
+    {
+      "method": "WaveMLP-adapted",
+      "finite_native_objective": true,
+      "nonzero_finite_gradients": true
+    }
+  ],
+  "protected_and_new_target_negative_checks": true,
+  "scientific_IQ_loaded": false,
+  "formal_new_fits": 0,
+  "model_code_sha256": "98df6edf4b4a411cd48e5f27fd050dad04bb6e326ccc1332bc1d832fb9495127",
+  "engine_code_sha256": "af0fae4c9fc1bd8a37ffd11c8e0a3f18ebd187ea5ad03c01697de6a8e042d6b6"
+}
