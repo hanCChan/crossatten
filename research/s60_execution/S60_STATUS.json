@@ -1,6 +1,14 @@
 {
   "status": "RUNNING",
-  "stage": "B",
-  "time": "2026-12-05T23:25:13+08:00",
-  "errors": []
+  "stage": "C",
+  "time": "2026-12-06T16:40:10+08:00",
+  "errors": [
+    {
+      "stage": "B",
+      "status": "ERROR_RESUMABLE",
+      "time": "2026-12-06T16:40:10+08:00",
+      "error": "CalledProcessError",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_execution\\run.py\", line 89, in main\n    publish('Report all sealed S60-'+stage+' results including unsuccessful fits')\n  File \"D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_execution\\run.py\", line 33, in publish\n    command(['git','push','origin','HEAD:writing/tifs-hstem-submission'])\n  File \"D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_execution\\run.py\", line 21, in command\n    print(now(),'RUN',args,flush=True);subprocess.run(args,cwd=ROOT,check=True)\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python\\Lib\\subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', 'push', 'origin', 'HEAD:writing/tifs-hstem-submission']' returned non-zero exit status 128.\n"
+    }
+  ]
 }

@@ -1,0 +1,22 @@
+{
+  "job": {
+    "id": "C_FR_A2_f0_s201",
+    "study": "C",
+    "arm": "FR",
+    "recipe": "A2",
+    "fold": 0,
+    "seed_label": 201,
+    "seed": 2808879044,
+    "parameters": 134190,
+    "initial_full_sha256": "795fb4bedc28d396ec9048d2a2c6e02d63b8468b1d26c5f388a11e9ca1e57a30",
+    "epoch_limit": 200,
+    "batch_unique_packets": 64,
+    "updates_per_epoch": 125,
+    "update_limit": 25000,
+    "train_packets": 8000,
+    "validation_packets": 2000
+  },
+  "registration_sha256": "34b0c4c86db6b3f60c4460ba5e207e94d9e52adc707713616128622ea929f8c8",
+  "torch": "2.5.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

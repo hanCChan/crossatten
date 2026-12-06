@@ -1,0 +1,32 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "C_FR_A_f0_s203",
+    "study": "C",
+    "arm": "FR",
+    "recipe": "A",
+    "fold": 0,
+    "seed_label": 203,
+    "seed": 1569434962,
+    "parameters": 134190,
+    "initial_full_sha256": "33ef0ce6758894c37bc2c9480e7d5198b478de7caa36441918803a440b371e70",
+    "epoch_limit": 200,
+    "batch_unique_packets": 64,
+    "updates_per_epoch": 125,
+    "update_limit": 25000,
+    "train_packets": 8000,
+    "validation_packets": 2000
+  },
+  "registration_sha256": "34b0c4c86db6b3f60c4460ba5e207e94d9e52adc707713616128622ea929f8c8",
+  "epochs_completed": 200,
+  "updates": 25000,
+  "selected_epoch": 118,
+  "source_validation_CE": 0.11060012876987457,
+  "original_packet_exposures": 1600000,
+  "network_input_views": 1600000,
+  "sealed_sha256": {
+    "model.pt": "b47707475fba75c5f435a5f982fd2d53e2801bcdff932e57d269875c75ae0756",
+    "config.json": "730ac39c6043345397e2c63fda412274fbd7e0ecc2dd6f6ce9ad0e2c60c12386",
+    "history.csv": "d7195b879ecac6b63d09ee77132ab26b0e0262ad82865dd5a03780a4d0593cf9"
+  }
+}

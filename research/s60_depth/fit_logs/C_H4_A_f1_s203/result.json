@@ -1,0 +1,32 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "C_H4_A_f1_s203",
+    "study": "C",
+    "arm": "H4",
+    "recipe": "A",
+    "fold": 1,
+    "seed_label": 203,
+    "seed": 1501995291,
+    "parameters": 133690,
+    "initial_full_sha256": "2b8c3cf4c97a4c5e343f56595941fa711a69fe72c3853f1c9deac1382c5f2d48",
+    "epoch_limit": 200,
+    "batch_unique_packets": 64,
+    "updates_per_epoch": 125,
+    "update_limit": 25000,
+    "train_packets": 8000,
+    "validation_packets": 2000
+  },
+  "registration_sha256": "34b0c4c86db6b3f60c4460ba5e207e94d9e52adc707713616128622ea929f8c8",
+  "epochs_completed": 200,
+  "updates": 25000,
+  "selected_epoch": 191,
+  "source_validation_CE": 0.06822722405195236,
+  "original_packet_exposures": 1600000,
+  "network_input_views": 1600000,
+  "sealed_sha256": {
+    "model.pt": "232a349c76f74342d433bde7de2793e2a9a241831afb4c26986b66b46f41968f",
+    "config.json": "25dca65e1c81122319415bf297cf71eee6ef200e408b6384e695b696d272f3b0",
+    "history.csv": "e0d19a2077a8f159e95442e5699e6f1e05572894d6ea476b11b5f07cb5e37e6d"
+  }
+}
