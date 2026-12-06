@@ -1,0 +1,14 @@
+item,priority,cells,completed_fits,new_fits_min,new_fits_max,reused_weights_min,reused_weights_max,remaining_optimizer_updates_min,remaining_optimizer_updates_max,epoch_seconds_estimate,continuous_hours_min,continuous_hours_max,timing_basis,dependency
+S60-B,MUST_CONTINUE_FROZEN,18,9,9,9,0,0,201750,201750,9.169809200007876,3.8285598747768166,5.317444270523356,"measured per-arm B; arithmetic-scaled C proxy, not GPU kernel-hours",current S60 queue
+S60-C,MUST_CONTINUE_FROZEN,18,0,18,18,0,0,450000,450000,,12.42766853248366,17.26065073956064,"measured per-arm B; arithmetic-scaled C proxy, not GPU kernel-hours",current S60 queue
+S61 physical/budget4arms,CORE,24,0,24,24,0,0,600000,600000,,12.155460866653206,16.101555680017917,"same200ep/125updates; transfer B per-arm timing, no-channel cheaper not assumed",S60 B/C + queue review
+Selected non4-stage + A,CONDITIONAL_CORE,6,0,0,6,0,0,0,150000,,0,2.7083333333333335,A timing proxy; no unconditional job,only if selected depth is not4 and A-vs-A2 comparison is required
+BN/GELU final-config check,OPTIONAL_AFTER_MAIN,12,0,0,12,0,12,0,300000,,0,8.050777840008958,not launched; only a specifically justified final-config gap can release it,main tables first; use historical mechanism evidence now
+MHA0/1/3 sensitivity,DEFERRED,18,0,0,0,0,0,0,0,,0,0,18 original configs retained; avoided450000updates,"separate future scope, explicit release required"
+Token16/64 sensitivity,DEFERRED,12,0,0,0,0,0,0,0,,0,0,12 original configs retained; avoided300000updates,"separate future scope, explicit release required"
+WiSig source-only A2/W0,CORE,4,0,4,4,0,0,138200,138200,,,,epoch time not recoverable reliably from existing W0 logs; isolated source profile required,frozen LoRa core; source-only
+TIFS22 repaired3methods + Fed Wave,CORE,15,0,0,15,0,0,0,172740,,,,15 planned fits; source eligibility may block whole cohorts; native early stopping conditional; isolated profile pending,source-only fixed grid before any new target evaluation
+External source diagnostics,DIAGNOSTIC_SEPARATE,22,0,0,22,0,0,0,49840,,,,40ep candidate checks; must log discarded weights and updates,bounded source grid; not counted as formal fits
+Final core/FR5entries,CORE_REUSE_FIRST,78,0,46,70,8,32,291000,3179200,,,,"78 evaluation cells, not78 new fits; exact counts use46WiSig fits plus0/9/18/24LoRa fits; chosen mode/depth unknown; profile pending",single final config; exact checkpoint equivalence check
+Qualified historical WiSig baselines,REUSE,96,0,0,0,96,96,0,0,,0,0,"four native methods,4folds,3seeds,2subsets; preserve environment provenance",24 source index hashes already matched
+Protected confirmation,FINAL_EVALUATION_ONLY,0,0,0,0,12,12,0,0,,0,0,"12 frozen TMC core/FR checkpoints,6RX; no training",final config and five-entry tables complete and frozen

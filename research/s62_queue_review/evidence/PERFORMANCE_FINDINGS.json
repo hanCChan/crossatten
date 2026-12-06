@@ -1,0 +1,24 @@
+{
+  "time": "2026-12-06T12:24:22+08:00",
+  "measured_completed_and_active_fit_logs": 10,
+  "mean_recorded_train_plus_validation_epoch_seconds": 9.434880419272151,
+  "mean_save_logging_bookkeeping_proxy_seconds": 0.0179203423430334,
+  "augment_forward_backward_validate_separate_times_available": false,
+  "pure_checkpoint_time_available": false,
+  "attribution_limit": "Only aggregate loop and coarse checkpoint/bookkeeping proxy are identifiable from old logs; separate stages require isolated profile.",
+  "active_math_preserving_changes": [
+    "removed non-core future jobs",
+    "task-scoped idle sleep prevention"
+  ],
+  "not_changed": [
+    "FP32/TF32",
+    "batch",
+    "number of epochs",
+    "validation frequency",
+    "checkpoint frequency",
+    "active formal training code"
+  ],
+  "isolated_profile_status": "PENDING_AFTER_S60",
+  "isolated_profile_sha256": null,
+  "isolated_profile": "profile_after_s60.py, source-only, 210 bounded diagnostic updates, no target data, no reuse of diagnostic weights"
+}

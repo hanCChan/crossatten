@@ -1,0 +1,36 @@
+{
+  "time": "2026-12-06T12:24:22+08:00",
+  "S60_continuous_training_validation_hours_estimate": 18.062476008067193,
+  "S60_timing": {
+    "H2": {
+      "mean": 9.10653268833327,
+      "median": 9.116595649989904,
+      "n": 120,
+      "kind": "measured training+validation wall; checkpoint excluded"
+    },
+    "H3": {
+      "mean": 9.203782512222178,
+      "median": 9.169809200007876,
+      "n": 90,
+      "kind": "measured training+validation wall; checkpoint excluded"
+    },
+    "H5": {
+      "mean": 10.095174032223358,
+      "median": 10.063472300011199,
+      "n": 90,
+      "kind": "measured training+validation wall; checkpoint excluded"
+    }
+  },
+  "canonical_H4_A2_epoch_seconds": 10.0,
+  "FR_A2_epoch_seconds_proxy": 21.558988749966375,
+  "removed_from_pre_freeze_main_fits": 42,
+  "removed_from_pre_freeze_main_updates": 1050000,
+  "avoided_main_loop_hours_range": [
+    21.272056516643108,
+    28.177722440031356
+  ],
+  "GPU_kernel_hours_measured": false,
+  "unmeasured_hours_are_null": true,
+  "total_S61_deadline": "not claimed until chosen depth/recipe, reuse qualification and isolated source profiles are available",
+  "measurement_limit": "Historical logs aggregate train+validation; augment/forward/backward/save cannot be reconstructed separately."
+}

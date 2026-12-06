@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-06T11:58:26+08:00",
+  "local_GPUs": [
+    {
+      "index": "0",
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "memory": "8188 MiB",
+      "utilization": "98 %"
+    }
+  ],
+  "verified_local_GPU_count": 1,
+  "remote_read_only_checks": [
+    {
+      "node": "recent_configured_node_1",
+      "returncode": 255,
+      "GPU_query_succeeded": false,
+      "result": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the ED25519 key sent by the remote host is\nSHA256:Xe3L/8ja9Qo37KrfvElLR58YTOhv0KiEG8idfv/CEr0.\nPlease contact your system administrator.\nAdd correct host key in C:\\\\Users\\\\HanChengcheng/.ssh/known_hosts to get rid of this message.\nOffending ECDSA key in C:\\\\Users\\\\HanChengcheng/.ssh/known_hosts:3\nHost key for [<configured-node>]:27124 has changed and you have requested strict checking.\nHost key verification failed.\n"
+    },
+    {
+      "node": "recent_configured_node_2",
+      "returncode": 255,
+      "GPU_query_succeeded": false,
+      "result": "banner exchange: Connection to UNKNOWN port -1: Connection refused\n"
+    }
+  ],
+  "remote_resources_started": false,
+  "remote_jobs_launched": false,
+  "ssh_config_or_known_hosts_changed": false,
+  "task_parallelism": "Independent registered fold/seed fits can be distributed; only verified idle resources with source caches and equivalent runtime may enter a new dispatcher. No DDP is needed.",
+  "active_S60_parallelism_changed": false
+}

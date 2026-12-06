@@ -1,0 +1,39 @@
+{
+  "cause": "Windows S3 idle sleep, corroborated by Kernel-Power42 System Idle message and Power-Troubleshooter1 timestamps",
+  "sleep_local": "2026-12-06T02:20:17.178877+08:00",
+  "wake_local": "2026-12-06T10:06:04.677840+08:00",
+  "sleep_seconds": 27947.498963,
+  "raw_event": {
+    "recorded_at": "2026-12-06T11:58:20.5339792+08:00",
+    "event_id": 1,
+    "provider": "Microsoft-Windows-Power-Troubleshooter",
+    "recorded_display_time": "2026-12-06T10:06:05.8952701+08:00",
+    "fields": {
+      "SleepTime": "2026-12-05T18:20:17.1788770Z",
+      "WakeTime": "2026-12-06T02:06:04.6778409Z",
+      "SleepDuration": "316",
+      "WakeDuration": "1173",
+      "DriverInitDuration": "758",
+      "BiosInitDuration": "1463",
+      "HiberWriteDuration": "0",
+      "HiberReadDuration": "0",
+      "HiberPagesWritten": "0",
+      "Attributes": "1912624128",
+      "TargetState": "4",
+      "EffectiveState": "4",
+      "WakeSourceType": "5",
+      "WakeSourceTextLength": "45",
+      "WakeSourceText": "Intel(R) USB 3.20 可扩展主机控制器 - 1.20 (Microsoft)",
+      "WakeTimerOwnerLength": "0",
+      "WakeTimerContextLength": "0",
+      "NoMultiStageResumeReason": "0",
+      "WakeTimerOwner": "",
+      "WakeTimerContext": "",
+      "CheckpointDuration": "66"
+    },
+    "source": "Windows System event log",
+    "permanent_power_settings_changed": false
+  },
+  "correction": "Task-scoped AC-only SetThreadExecutionState request while existing S60 PID is alive; no permanent power-plan change",
+  "sleep_duration_field_note": "Windows SleepDuration is transition telemetry, not total asleep interval; duration computed from SleepTime and WakeTime"
+}

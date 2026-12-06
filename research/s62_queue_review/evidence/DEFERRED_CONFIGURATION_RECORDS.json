@@ -1,0 +1,224 @@
+{
+  "original_registration_sha256": "c4a737bc4290c8b16fcf8a057bb6ed6531741252cdcbbf54415094312d73be83",
+  "sensitivity_fits": 30,
+  "sensitivity_updates": 750000,
+  "records": {
+    "MHA0": {
+      "status": "DEFERRED_NOT_STARTED",
+      "delta": {
+        "backend_depth": 0
+      },
+      "fold_seed_units": [
+        {
+          "fold": 0,
+          "seed_label": 201,
+          "seed": 2808879044
+        },
+        {
+          "fold": 0,
+          "seed_label": 202,
+          "seed": 2602222937
+        },
+        {
+          "fold": 0,
+          "seed_label": 203,
+          "seed": 1569434962
+        },
+        {
+          "fold": 1,
+          "seed_label": 201,
+          "seed": 3016222868
+        },
+        {
+          "fold": 1,
+          "seed_label": 202,
+          "seed": 3680940992
+        },
+        {
+          "fold": 1,
+          "seed_label": 203,
+          "seed": 1501995291
+        }
+      ],
+      "epochs": 200,
+      "updates_per_fit": 25000,
+      "fits": 6,
+      "prerequisite": "separate explicit release after primary model and baseline tables"
+    },
+    "MHA1": {
+      "status": "DEFERRED_NOT_STARTED",
+      "delta": {
+        "backend_depth": 1
+      },
+      "fold_seed_units": [
+        {
+          "fold": 0,
+          "seed_label": 201,
+          "seed": 2808879044
+        },
+        {
+          "fold": 0,
+          "seed_label": 202,
+          "seed": 2602222937
+        },
+        {
+          "fold": 0,
+          "seed_label": 203,
+          "seed": 1569434962
+        },
+        {
+          "fold": 1,
+          "seed_label": 201,
+          "seed": 3016222868
+        },
+        {
+          "fold": 1,
+          "seed_label": 202,
+          "seed": 3680940992
+        },
+        {
+          "fold": 1,
+          "seed_label": 203,
+          "seed": 1501995291
+        }
+      ],
+      "epochs": 200,
+      "updates_per_fit": 25000,
+      "fits": 6,
+      "prerequisite": "separate explicit release after primary model and baseline tables"
+    },
+    "MHA3": {
+      "status": "DEFERRED_NOT_STARTED",
+      "delta": {
+        "backend_depth": 3
+      },
+      "fold_seed_units": [
+        {
+          "fold": 0,
+          "seed_label": 201,
+          "seed": 2808879044
+        },
+        {
+          "fold": 0,
+          "seed_label": 202,
+          "seed": 2602222937
+        },
+        {
+          "fold": 0,
+          "seed_label": 203,
+          "seed": 1569434962
+        },
+        {
+          "fold": 1,
+          "seed_label": 201,
+          "seed": 3016222868
+        },
+        {
+          "fold": 1,
+          "seed_label": 202,
+          "seed": 3680940992
+        },
+        {
+          "fold": 1,
+          "seed_label": 203,
+          "seed": 1501995291
+        }
+      ],
+      "epochs": 200,
+      "updates_per_fit": 25000,
+      "fits": 6,
+      "prerequisite": "separate explicit release after primary model and baseline tables"
+    },
+    "token16": {
+      "status": "DEFERRED_NOT_STARTED",
+      "delta": {
+        "token_count": 16
+      },
+      "fold_seed_units": [
+        {
+          "fold": 0,
+          "seed_label": 201,
+          "seed": 2808879044
+        },
+        {
+          "fold": 0,
+          "seed_label": 202,
+          "seed": 2602222937
+        },
+        {
+          "fold": 0,
+          "seed_label": 203,
+          "seed": 1569434962
+        },
+        {
+          "fold": 1,
+          "seed_label": 201,
+          "seed": 3016222868
+        },
+        {
+          "fold": 1,
+          "seed_label": 202,
+          "seed": 3680940992
+        },
+        {
+          "fold": 1,
+          "seed_label": 203,
+          "seed": 1501995291
+        }
+      ],
+      "epochs": 200,
+      "updates_per_fit": 25000,
+      "fits": 6,
+      "prerequisite": "separate explicit release after primary model and baseline tables"
+    },
+    "token64": {
+      "status": "DEFERRED_NOT_STARTED",
+      "delta": {
+        "token_count": 64
+      },
+      "fold_seed_units": [
+        {
+          "fold": 0,
+          "seed_label": 201,
+          "seed": 2808879044
+        },
+        {
+          "fold": 0,
+          "seed_label": 202,
+          "seed": 2602222937
+        },
+        {
+          "fold": 0,
+          "seed_label": 203,
+          "seed": 1569434962
+        },
+        {
+          "fold": 1,
+          "seed_label": 201,
+          "seed": 3016222868
+        },
+        {
+          "fold": 1,
+          "seed_label": 202,
+          "seed": 3680940992
+        },
+        {
+          "fold": 1,
+          "seed_label": 203,
+          "seed": 1501995291
+        }
+      ],
+      "epochs": 200,
+      "updates_per_fit": 25000,
+      "fits": 6,
+      "prerequisite": "separate explicit release after primary model and baseline tables"
+    }
+  },
+  "BN_GELU": {
+    "status": "HISTORICAL_MECHANISM_EVIDENCE_FIRST",
+    "old_12fit_proposal_retained": true,
+    "new_exact_fit_auto_launch": false,
+    "reference": "research/s61_convergence/evidence/ABLATION_REUSE.csv",
+    "limit": "different training recipe/depth remains a historical mechanism reference, not a strict final-config ablation"
+  }
+}
