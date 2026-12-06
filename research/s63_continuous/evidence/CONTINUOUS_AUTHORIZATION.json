@@ -1,0 +1,66 @@
+{
+  "status": "USER_AUTHORIZED_CONTINUATION_WITHIN_PRESENTED_REDUCED_SCOPE",
+  "time": "2026-12-06T15:56:06+08:00",
+  "user_instruction": "2026-12-06 user: 不要让电脑休眠，一直跑，需要多久大概。 Applied to the previously presented reduced S60/S61 queue; automatically continue after successful source-only audit without expanding scope.",
+  "presented_reduced_plan": {
+    "status": "READY_FOR_QUEUE_REVIEW",
+    "time_basis_snapshot_sha256": "76cbc635d665388db0dc0f7d46c671c0f2796041bc887c2288f60ee5cb324802",
+    "previous_S61_registration_sha256": "c4a737bc4290c8b16fcf8a057bb6ed6531741252cdcbbf54415094312d73be83",
+    "core_variants": [
+      "no_CFO",
+      "no_phase",
+      "no_channel",
+      "two_view_AWGN"
+    ],
+    "core_ablation_fits": 24,
+    "core_ablation_updates": 600000,
+    "deferred_sensitivity": [
+      "MHA0",
+      "MHA1",
+      "MHA3",
+      "token16",
+      "token64"
+    ],
+    "deferred_sensitivity_fits": 30,
+    "historical_BN_GELU_first": true,
+    "BN_GELU_auto_launch": false,
+    "final_components_auto_launch": false,
+    "non4_A_conditional_max_fits": 6,
+    "final_core_cells": 78,
+    "final_core_new_fits_range": [
+      46,
+      70
+    ],
+    "final_core_reused_range": [
+      8,
+      32
+    ],
+    "native_external_reuse": true,
+    "no_precision_batch_epoch_or_seed_change_to_S60": true,
+    "prerequisites": [
+      "all S60 B/C fits sealed",
+      "isolated source performance profile",
+      "materialized reuse/budget matrix",
+      "explicit decision tied to this plan hash"
+    ],
+    "review_gate": "REVIEW_REQUIRED before any S61 formal fit",
+    "code_sha256": {
+      "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s62_queue_review\\analyze_logs.py": "c18de0055494140c67168d44704dae35cc4315688edc1cb167c95a45e7c809eb",
+      "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s62_queue_review\\collect_budget.py": "48dfac5794b5702c104061314894f60ac1af867d70a41baf943c20da906c28bc",
+      "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s62_queue_review\\hold_runner.py": "976c9389548139bf1be78835223215b51f75bace11e3437f2ac13568f7839666",
+      "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s62_queue_review\\inspect_environment.py": "75c98441be8289d23c73fff5035b7b080bc3668c169d0cc619594d69e384531d",
+      "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s62_queue_review\\keep_awake.py": "5375ffada3d753d250d42b4a025fee2d65e27562705e9588ded0cad338e1d542",
+      "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s62_queue_review\\prepare_review.py": "5e08f974916edf863de65d167ac86e69036e615320441f0ac8906ead7c8f1b89",
+      "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s62_queue_review\\profile_after_s60.py": "823735d5f7f033a96bb4b25daf546493617340a0f567b416f6ccfac5693ea727",
+      "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s62_queue_review\\qreview_common.py": "408b3a692c65c09382281e2490d6cbdb98a9f59834cd49c9f28f43b0d061e703",
+      "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s62_queue_review\\slim_runner.py": "4c825a7835223250b5d787cb3a8d2b7f466c02d7879685536c0b95f93d509f4f",
+      "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s62_queue_review\\test_review_gate.py": "ccd4aad64ef7d92b8bf8e9281eda2bc4e07557d3ea96afbe7f88a13544656b18"
+    }
+  },
+  "controller_sha256": "eb651c8e803c404f5d358d8316e437d4c79d52af84d027a2e7b95d131cdf8f23",
+  "test_sha256": "9bb9fe2fba2ba24886720699cac1251b30cbd2d5a231321657f8d3ba01699707",
+  "original_S60_pid": 39224,
+  "source_audit_supervisor_pid": 27576,
+  "formal_training_before_source_audit_authorized": false,
+  "additional_sensitivity_or_BN_GELU_fits_authorized": false
+}

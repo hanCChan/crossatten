@@ -1,14 +1,14 @@
 # 精简队列与计算预算
 
-快照：2026-12-06T12:24:22+08:00。S60剩余连续训练/验证墙钟估计18.1小时，不含系统睡眠。
+快照：2026-12-06T15:54:13+08:00。S60剩余连续训练/验证墙钟估计14.5小时，不含系统睡眠。
 
 | 项目 | 优先级 | 新拟合数 | 可复用权重/结果 | 剩余更新 | 连续小时估计 |
 |---|---|---:|---:|---:|---|
-| S60-B | MUST_CONTINUE_FROZEN | 9–9 | 0–0 | 201750–201750 | 3.8–5.3 |
+| S60-B | MUST_CONTINUE_FROZEN | 2–2 | 0–0 | 33000–33000 | 0.6–0.9 |
 | S60-C | MUST_CONTINUE_FROZEN | 18–18 | 0–0 | 450000–450000 | 12.4–17.3 |
-| S61 physical/budget4arms | CORE | 24–24 | 0–0 | 600000–600000 | 12.2–16.1 |
+| S61 physical/budget4arms | CORE | 24–24 | 0–0 | 600000–600000 | 12.0–15.9 |
 | Selected non4-stage + A | CONDITIONAL_CORE | 0–6 | 0–0 | 0–150000 | 0.0–2.7 |
-| BN/GELU final-config check | OPTIONAL_AFTER_MAIN | 0–12 | 0–12 | 0–300000 | 0.0–8.1 |
+| BN/GELU final-config check | OPTIONAL_AFTER_MAIN | 0–12 | 0–12 | 0–300000 | 0.0–7.9 |
 | MHA0/1/3 sensitivity | DEFERRED | 0–0 | 0–0 | 0–0 | 0.0–0.0 |
 | Token16/64 sensitivity | DEFERRED | 0–0 | 0–0 | 0–0 | 0.0–0.0 |
 | WiSig source-only A2/W0 | CORE | 4–4 | 0–0 | 138200–138200 | 待隔离profile |
