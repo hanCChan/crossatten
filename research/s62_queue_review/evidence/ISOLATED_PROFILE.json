@@ -1,0 +1,19 @@
+{
+  "status": "SOURCE_ONLY_PROFILE_COMPLETE",
+  "time": "2026-12-07T05:29:03+08:00",
+  "GPU": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.5.0+cu124",
+  "precision": "same FP32, both TF32 flags off",
+  "formal_fits_started": 0,
+  "diagnostic_updates": 210,
+  "exact_profiled_update_matches_frozen_A2": true,
+  "source_freeze_sha256": "3c3a7d6e4dcdf50f75d9dd5998adfa649b44524008c10783d486a8e3ff050a11",
+  "profile_code_sha256": "823735d5f7f033a96bb4b25daf546493617340a0f567b416f6ccfac5693ea727",
+  "representative_workloads": 16,
+  "no_target_IQ": true,
+  "no_selected_weights_replaced": true,
+  "limits": "CUDA events measure elapsed GPU-stream regions, including possible launch gaps, not isolated kernel time; recording and synchronization alter scheduling. Projected epoch is a proxy, not a measured new formal epoch. Snapshot+save are separately measured wall time.",
+  "files_sha256": {
+    "ISOLATED_COMPONENT_PROFILE.csv": "ca613ffea9d582ae20e5fcd36b8da1db4ef1d91dcceba0882fdb5bdf43a392d0"
+  }
+}

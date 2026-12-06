@@ -1,20 +1,20 @@
 # 精简队列与计算预算
 
-快照：2026-12-06T15:54:13+08:00。S60剩余连续训练/验证墙钟估计14.5小时，不含系统睡眠。
+快照：2026-12-07T05:29:04+08:00。S60剩余连续训练/验证墙钟估计0.0小时，不含系统睡眠。
 
 | 项目 | 优先级 | 新拟合数 | 可复用权重/结果 | 剩余更新 | 连续小时估计 |
 |---|---|---:|---:|---:|---|
-| S60-B | MUST_CONTINUE_FROZEN | 2–2 | 0–0 | 33000–33000 | 0.6–0.9 |
-| S60-C | MUST_CONTINUE_FROZEN | 18–18 | 0–0 | 450000–450000 | 12.4–17.3 |
-| S61 physical/budget4arms | CORE | 24–24 | 0–0 | 600000–600000 | 12.0–15.9 |
+| S60-B | MUST_CONTINUE_FROZEN | 0–0 | 0–0 | 0–0 | 0.0–0.0 |
+| S60-C | MUST_CONTINUE_FROZEN | 0–0 | 0–0 | 0–0 | 0.0–0.0 |
+| S61 physical/budget4arms | CORE | 24–24 | 0–0 | 600000–600000 | 12.0–16.0 |
 | Selected non4-stage + A | CONDITIONAL_CORE | 0–6 | 0–0 | 0–150000 | 0.0–2.7 |
-| BN/GELU final-config check | OPTIONAL_AFTER_MAIN | 0–12 | 0–12 | 0–300000 | 0.0–7.9 |
+| BN/GELU final-config check | OPTIONAL_AFTER_MAIN | 0–12 | 0–12 | 0–300000 | 0.0–8.0 |
 | MHA0/1/3 sensitivity | DEFERRED | 0–0 | 0–0 | 0–0 | 0.0–0.0 |
 | Token16/64 sensitivity | DEFERRED | 0–0 | 0–0 | 0–0 | 0.0–0.0 |
-| WiSig source-only A2/W0 | CORE | 4–4 | 0–0 | 138200–138200 | 待隔离profile |
-| TIFS22 repaired3methods + Fed Wave | CORE | 0–15 | 0–0 | 0–172740 | 待隔离profile |
-| External source diagnostics | DIAGNOSTIC_SEPARATE | 0–22 | 0–0 | 0–49840 | 待隔离profile |
-| Final core/FR5entries | CORE_REUSE_FIRST | 46–70 | 8–32 | 291000–3179200 | 待隔离profile |
+| WiSig source-only A2/W0 | CORE | 4–4 | 0–0 | 138200–138200 | 0.4–0.5 |
+| TIFS22 repaired3methods + Fed Wave | CORE | 0–15 | 0–0 | 0–172740 | 0.0–3.1 |
+| External source diagnostics | DIAGNOSTIC_SEPARATE | 0–22 | 0–0 | 0–49840 | 0.0–0.9 |
+| Final core/FR5entries | CORE_REUSE_FIRST | 46–70 | 8–32 | 291000–3179200 | 0.9–25.0 |
 | Qualified historical WiSig baselines | REUSE | 0–0 | 96–96 | 0–0 | 0.0–0.0 |
 | Protected confirmation | FINAL_EVALUATION_ONLY | 0–0 | 12–12 | 0–0 | 0.0–0.0 |
 

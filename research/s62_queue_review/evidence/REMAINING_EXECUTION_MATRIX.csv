@@ -1,14 +1,14 @@
 item,priority,cells,completed_fits,new_fits_min,new_fits_max,reused_weights_min,reused_weights_max,remaining_optimizer_updates_min,remaining_optimizer_updates_max,epoch_seconds_estimate,continuous_hours_min,continuous_hours_max,timing_basis,dependency
-S60-B,MUST_CONTINUE_FROZEN,18,16,2,2,0,0,33000,33000,9.23276165000425,0.6442041888998793,0.8947280401387212,"measured per-arm B; arithmetic-scaled C proxy, not GPU kernel-hours",current S60 queue
-S60-C,MUST_CONTINUE_FROZEN,18,0,18,18,0,0,450000,450000,,12.42766853248366,17.26065073956064,"measured per-arm B; arithmetic-scaled C proxy, not GPU kernel-hours",current S60 queue
-S61 physical/budget4arms,CORE,24,0,24,24,0,0,600000,600000,,12.009427666664124,15.88736007999396,"same200ep/125updates; transfer B per-arm timing, no-channel cheaper not assumed",S60 B/C + queue review
+S60-B,MUST_CONTINUE_FROZEN,18,18,0,0,0,0,0,0,9.234374099993147,0.0,0.0,"measured per-arm B; arithmetic-scaled C proxy, not GPU kernel-hours",current S60 queue
+S60-C,MUST_CONTINUE_FROZEN,18,18,0,0,0,0,0,0,,0.0,0.0,"measured per-arm B; arithmetic-scaled C proxy, not GPU kernel-hours",current S60 queue
+S61 physical/budget4arms,CORE,24,0,24,24,0,0,600000,600000,,12.009427666664124,15.979310000000988,"same200ep/125updates; transfer B per-arm timing, no-channel cheaper not assumed",S60 B/C + queue review
 Selected non4-stage + A,CONDITIONAL_CORE,6,0,0,6,0,0,0,150000,,0,2.7083333333333335,A timing proxy; no unconditional job,only if selected depth is not4 and A-vs-A2 comparison is required
-BN/GELU final-config check,OPTIONAL_AFTER_MAIN,12,0,0,12,0,12,0,300000,,0,7.94368003999698,not launched; only a specifically justified final-config gap can release it,main tables first; use historical mechanism evidence now
+BN/GELU final-config check,OPTIONAL_AFTER_MAIN,12,0,0,12,0,12,0,300000,,0,7.989655000000494,not launched; only a specifically justified final-config gap can release it,main tables first; use historical mechanism evidence now
 MHA0/1/3 sensitivity,DEFERRED,18,0,0,0,0,0,0,0,,0,0,18 original configs retained; avoided450000updates,"separate future scope, explicit release required"
 Token16/64 sensitivity,DEFERRED,12,0,0,0,0,0,0,0,,0,0,12 original configs retained; avoided300000updates,"separate future scope, explicit release required"
-WiSig source-only A2/W0,CORE,4,0,4,4,0,0,138200,138200,,,,epoch time not recoverable reliably from existing W0 logs; isolated source profile required,frozen LoRa core; source-only
-TIFS22 repaired3methods + Fed Wave,CORE,15,0,0,15,0,0,0,172740,,,,15 planned fits; source eligibility may block whole cohorts; native early stopping conditional; isolated profile pending,source-only fixed grid before any new target evaluation
-External source diagnostics,DIAGNOSTIC_SEPARATE,22,0,0,22,0,0,0,49840,,,,40ep candidate checks; must log discarded weights and updates,bounded source grid; not counted as formal fits
-Final core/FR5entries,CORE_REUSE_FIRST,78,0,46,70,8,32,291000,3179200,,,,"78 evaluation cells, not78 new fits; exact counts use46WiSig fits plus0/9/18/24LoRa fits; chosen mode/depth unknown; profile pending",single final config; exact checkpoint equivalence check
+WiSig source-only A2/W0,CORE,4,0,4,4,0,0,138200,138200,,0.3520493852622005,0.4970108968407536,isolated current source profile; full-screen budgets,frozen LoRa core; source-only
+TIFS22 repaired3methods + Fed Wave,CORE,15,0,0,15,0,0,0,172740,,0.0,3.0652976686077893,"isolated native source profile; max budgets, source eligibility and early stopping remain unknown",source-only fixed grid before any new target evaluation
+External source diagnostics,DIAGNOSTIC_SEPARATE,22,0,0,22,0,0,0,49840,,0.0,0.9278254703881684,"isolated native source profile; max budgets, source eligibility and early stopping remain unknown",bounded source grid; not counted as formal fits
+Final core/FR5entries,CORE_REUSE_FIRST,78,0,46,70,8,32,291000,3179200,,0.89154854408452,25.02121885887851,isolated waveform profiles scaled by actual fold train/val counts; exact reuse scenarios still conditional,single final config; exact checkpoint equivalence check
 Qualified historical WiSig baselines,REUSE,96,0,0,0,96,96,0,0,,0,0,"four native methods,4folds,3seeds,2subsets; preserve environment provenance",24 source index hashes already matched
 Protected confirmation,FINAL_EVALUATION_ONLY,0,0,0,0,12,12,0,0,,0,0,"12 frozen TMC core/FR checkpoints,6RX; no training",final config and five-entry tables complete and frozen
