@@ -1,0 +1,22 @@
+{
+  "job": {
+    "id": "B_H2_A2_f1_s203",
+    "study": "B",
+    "arm": "H2",
+    "recipe": "A2",
+    "fold": 1,
+    "seed_label": 203,
+    "seed": 1501995291,
+    "parameters": 133882,
+    "initial_full_sha256": "2b5096583f603ad23e2d5eb141e6dd38163d64626e41e316af3990af4f04ed78",
+    "epoch_limit": 200,
+    "batch_unique_packets": 64,
+    "updates_per_epoch": 125,
+    "update_limit": 25000,
+    "train_packets": 8000,
+    "validation_packets": 2000
+  },
+  "registration_sha256": "34b0c4c86db6b3f60c4460ba5e207e94d9e52adc707713616128622ea929f8c8",
+  "torch": "2.5.0+cu124",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}
