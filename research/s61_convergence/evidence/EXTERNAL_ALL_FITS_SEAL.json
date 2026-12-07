@@ -1,0 +1,96 @@
+{
+  "status": "ALL_COMPLETE",
+  "registration_sha256": "f6dc5b5c29dec6edfb4765f1939ae3552c871c41ee3a149fdd8623340dffbd67",
+  "fits": [
+    {
+      "status": "COMPLETE",
+      "job": {
+        "method": "Ma-Spec-Siamese",
+        "dataset": "TIFS22",
+        "fold": 0,
+        "seed_label": 5101,
+        "seed": 5101,
+        "batch": 32,
+        "patience": 30,
+        "minimum_epochs": 40,
+        "epochs": 160,
+        "id": "Xfinal_TIFS22_Ma-Spec-Siamese_s5101",
+        "lr": 0.0001
+      },
+      "registration_sha256": "f6dc5b5c29dec6edfb4765f1939ae3552c871c41ee3a149fdd8623340dffbd67",
+      "epochs_completed": 160,
+      "selected_epoch": 160,
+      "source_CE": 1.1483747959136963,
+      "source_accuracy_pct": 58.99999737739563,
+      "source_learning_verified": true,
+      "diagnostic_only": false,
+      "updates": 18080,
+      "network_input_views": 1152000,
+      "sealed_sha256": {
+        "model.pt": "3efac4dc180d293de4af5af2df6a743303d699062fa082734eeec8e3bb82534f",
+        "history.csv": "8af25e4b308dcc260de01adabf479242d0eee6ce2f69a03f6f5536c78a59af35",
+        "config.json": "0df99b205dcadc7d8b6c71f26b994f71d002f73449db586f623b59360a37dad8"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "method": "Ma-Spec-Siamese",
+        "dataset": "TIFS22",
+        "fold": 0,
+        "seed_label": 5102,
+        "seed": 5102,
+        "batch": 32,
+        "patience": 30,
+        "minimum_epochs": 40,
+        "epochs": 160,
+        "id": "Xfinal_TIFS22_Ma-Spec-Siamese_s5102",
+        "lr": 0.0001
+      },
+      "registration_sha256": "f6dc5b5c29dec6edfb4765f1939ae3552c871c41ee3a149fdd8623340dffbd67",
+      "epochs_completed": 160,
+      "selected_epoch": 151,
+      "source_CE": 0.5240100622177124,
+      "source_accuracy_pct": 90.99999666213989,
+      "source_learning_verified": true,
+      "diagnostic_only": false,
+      "updates": 18080,
+      "network_input_views": 1152000,
+      "sealed_sha256": {
+        "model.pt": "4d7a3ef34d36da7b70242e6e545eb394b29e2d97218e6c28bc21284e04bfe64e",
+        "history.csv": "8794e4e95749658a208f9c120b991fe46d107e4dc4b4c40e90a372d70431bbf4",
+        "config.json": "feec0f7d5d912cf74054989892844a77a0c0a95bdb6a177ab28fcb64eaf610e3"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "method": "Ma-Spec-Siamese",
+        "dataset": "TIFS22",
+        "fold": 0,
+        "seed_label": 5103,
+        "seed": 5103,
+        "batch": 32,
+        "patience": 30,
+        "minimum_epochs": 40,
+        "epochs": 160,
+        "id": "Xfinal_TIFS22_Ma-Spec-Siamese_s5103",
+        "lr": 0.0001
+      },
+      "registration_sha256": "f6dc5b5c29dec6edfb4765f1939ae3552c871c41ee3a149fdd8623340dffbd67",
+      "epochs_completed": 160,
+      "selected_epoch": 156,
+      "source_CE": 0.5682241916656494,
+      "source_accuracy_pct": 87.74999976158142,
+      "source_learning_verified": true,
+      "diagnostic_only": false,
+      "updates": 18080,
+      "network_input_views": 1152000,
+      "sealed_sha256": {
+        "model.pt": "5e532f7a624fee78ab07bb9e6a16685d97c63c12bc345b041f66410a2e3da58c",
+        "history.csv": "3765ec45981778c0e14ec396896734c1a8054b2784966399b43e27fa4c24f74c",
+        "config.json": "f1f5399b4fd0c206637c4b9f61e213ff797bbf2700e6b668d232e52ca3f3ee5f"
+      }
+    }
+  ]
+}
