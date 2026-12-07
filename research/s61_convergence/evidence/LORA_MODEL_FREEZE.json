@@ -1,0 +1,255 @@
+{
+  "status": "FROZEN_LORA_AWAITING_SOURCE_ONLY_WISIG_ADAPTATION",
+  "frozen_at": "2026-12-07T17:48:46+08:00",
+  "config": {
+    "depth": 4,
+    "token_count": 32,
+    "backend_depth": 2,
+    "use_bn": true,
+    "use_gelu": true,
+    "augmentation": "A2"
+  },
+  "selection": {
+    "mode": "A2",
+    "accuracy_pct": 98.62833333333334,
+    "macro_f1_pct": 98.62382047020903,
+    "worst_rx_accuracy_pct": 96.05,
+    "seed_SD_pp": 0.09004628439493034,
+    "config": {
+      "depth": 4,
+      "token_count": 32,
+      "backend_depth": 2,
+      "use_bn": true,
+      "use_gelu": true,
+      "augmentation": "A2"
+    }
+  },
+  "candidates": [
+    {
+      "mode": "A2",
+      "accuracy_pct": 98.62833333333334,
+      "macro_f1_pct": 98.62382047020903,
+      "worst_rx_accuracy_pct": 96.05,
+      "seed_SD_pp": 0.09004628439493034,
+      "config": {
+        "depth": 4,
+        "token_count": 32,
+        "backend_depth": 2,
+        "use_bn": true,
+        "use_gelu": true,
+        "augmentation": "A2"
+      }
+    },
+    {
+      "mode": "no_CFO",
+      "accuracy_pct": 98.70666666666665,
+      "macro_f1_pct": 98.70368412890102,
+      "worst_rx_accuracy_pct": 96.01666666666667,
+      "seed_SD_pp": 0.13714347718113637,
+      "config": {
+        "depth": 4,
+        "token_count": 32,
+        "backend_depth": 2,
+        "use_bn": true,
+        "use_gelu": true,
+        "augmentation": "no_CFO"
+      }
+    },
+    {
+      "mode": "no_phase",
+      "accuracy_pct": 98.57333333333334,
+      "macro_f1_pct": 98.56438153100844,
+      "worst_rx_accuracy_pct": 95.41666666666667,
+      "seed_SD_pp": 0.18250570767330102,
+      "config": {
+        "depth": 4,
+        "token_count": 32,
+        "backend_depth": 2,
+        "use_bn": true,
+        "use_gelu": true,
+        "augmentation": "no_phase"
+      }
+    },
+    {
+      "mode": "no_channel",
+      "accuracy_pct": 98.045,
+      "macro_f1_pct": 98.03092620275194,
+      "worst_rx_accuracy_pct": 93.5,
+      "seed_SD_pp": 0.2317865397299865,
+      "config": {
+        "depth": 4,
+        "token_count": 32,
+        "backend_depth": 2,
+        "use_bn": true,
+        "use_gelu": true,
+        "augmentation": "no_channel"
+      }
+    },
+    {
+      "mode": "A",
+      "accuracy_pct": 97.17833333333334,
+      "macro_f1_pct": 97.16755981396435,
+      "worst_rx_accuracy_pct": 93.51666666666667,
+      "seed_SD_pp": 0.1326963953290871,
+      "config": {
+        "depth": 4,
+        "token_count": 32,
+        "backend_depth": 2,
+        "use_bn": true,
+        "use_gelu": true,
+        "augmentation": "A"
+      }
+    }
+  ],
+  "selected_TMC_weights": [
+    {
+      "job": {
+        "id": "reused_A2_HStem_f0_s201",
+        "fold": 0,
+        "seed_label": 201,
+        "seed": 2808879044,
+        "arm": "H4",
+        "parameters": 133690,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 125,
+        "update_limit": 25000,
+        "train_packets": 8000,
+        "validation_packets": 2000,
+        "initial_full_sha256": "0ec3e3b35ea695cb1ba6e8e757581b18d8554487577069d20a3fdaa198896cf2",
+        "initial_shared_sha256": "7f09ec4dae9e839fb52038db75d0f6ca77d803b11c7639574a3ffca59bbca3e4",
+        "recipe": "A2",
+        "study": "B",
+        "path": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f0_s201\\model.pt",
+        "reused": true
+      },
+      "path": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f0_s201\\model.pt",
+      "checkpoint_sha256": "2ab4087040598f52dd7a4f11887b0675af32fd2123f9d19defb8bd14bece2ec2"
+    },
+    {
+      "job": {
+        "id": "reused_A2_HStem_f0_s202",
+        "fold": 0,
+        "seed_label": 202,
+        "seed": 2602222937,
+        "arm": "H4",
+        "parameters": 133690,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 125,
+        "update_limit": 25000,
+        "train_packets": 8000,
+        "validation_packets": 2000,
+        "initial_full_sha256": "c799a937366a805a7ba225e8f83e26d178522ca52fc39fca12d351a44479d902",
+        "initial_shared_sha256": "c9bb5e041429225c4d2c923a9eb1c1e1030270bb23cc9094501fcabb0b5540a2",
+        "recipe": "A2",
+        "study": "B",
+        "path": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f0_s202\\model.pt",
+        "reused": true
+      },
+      "path": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f0_s202\\model.pt",
+      "checkpoint_sha256": "16d2e4fe9450e25aaca2486cbe5db82050e4e67bc7682b21a6dfd628ddc92838"
+    },
+    {
+      "job": {
+        "id": "reused_A2_HStem_f0_s203",
+        "fold": 0,
+        "seed_label": 203,
+        "seed": 1569434962,
+        "arm": "H4",
+        "parameters": 133690,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 125,
+        "update_limit": 25000,
+        "train_packets": 8000,
+        "validation_packets": 2000,
+        "initial_full_sha256": "e459e8a85b2a12dcb4b5453b1e26433829a1473c576382eaff60b3a7064cdc77",
+        "initial_shared_sha256": "74d0770cd518347388d857b6e77df3ed3fdba93ae3d0e926a68b3aa5e34e0ca1",
+        "recipe": "A2",
+        "study": "B",
+        "path": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f0_s203\\model.pt",
+        "reused": true
+      },
+      "path": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f0_s203\\model.pt",
+      "checkpoint_sha256": "be336f54bd5222d48887c67249b796a059575ed15341b1024f7c1ac1d3f00377"
+    },
+    {
+      "job": {
+        "id": "reused_A2_HStem_f1_s201",
+        "fold": 1,
+        "seed_label": 201,
+        "seed": 3016222868,
+        "arm": "H4",
+        "parameters": 133690,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 125,
+        "update_limit": 25000,
+        "train_packets": 8000,
+        "validation_packets": 2000,
+        "initial_full_sha256": "cd8ebf63557c27d3fa541143bfe8c624a9398d9c538997f8b8305b1923ed8154",
+        "initial_shared_sha256": "359d54f5b5b94d4c052feb2f4f258dd323199624bd09456722ca51435548b4df",
+        "recipe": "A2",
+        "study": "B",
+        "path": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f1_s201\\model.pt",
+        "reused": true
+      },
+      "path": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f1_s201\\model.pt",
+      "checkpoint_sha256": "291893681068d4a614859e43933797b57ef806759afeb9952465d6fcaf1ad049"
+    },
+    {
+      "job": {
+        "id": "reused_A2_HStem_f1_s202",
+        "fold": 1,
+        "seed_label": 202,
+        "seed": 3680940992,
+        "arm": "H4",
+        "parameters": 133690,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 125,
+        "update_limit": 25000,
+        "train_packets": 8000,
+        "validation_packets": 2000,
+        "initial_full_sha256": "5ad7332ab988892328cdd9786e18d97f881e6bc79718eb641c3762a31c8b0418",
+        "initial_shared_sha256": "d366338bbec448225957cf48b493979527f015dfb0263a3c4e530fad52986a0b",
+        "recipe": "A2",
+        "study": "B",
+        "path": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f1_s202\\model.pt",
+        "reused": true
+      },
+      "path": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f1_s202\\model.pt",
+      "checkpoint_sha256": "df298161e38fe32c4dc181d00ce73b08f5208d08c4a24c05b625dcefbc3294fd"
+    },
+    {
+      "job": {
+        "id": "reused_A2_HStem_f1_s203",
+        "fold": 1,
+        "seed_label": 203,
+        "seed": 1501995291,
+        "arm": "H4",
+        "parameters": 133690,
+        "batch_unique_packets": 64,
+        "epoch_limit": 200,
+        "updates_per_epoch": 125,
+        "update_limit": 25000,
+        "train_packets": 8000,
+        "validation_packets": 2000,
+        "initial_full_sha256": "2b8c3cf4c97a4c5e343f56595941fa711a69fe72c3853f1c9deac1382c5f2d48",
+        "initial_shared_sha256": "1c7b577bf67802c90e18bd087141a83f6c9162d609e75136a41ddde28db1f8c9",
+        "recipe": "A2",
+        "study": "B",
+        "path": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f1_s203\\model.pt",
+        "reused": true
+      },
+      "path": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f1_s203\\model.pt",
+      "checkpoint_sha256": "8a7cd1b46a71d6ee33a59f899ad8a698b611f81920821d85fab43306e6660dd9"
+    }
+  ],
+  "selected_on": "TMC historical development only; no other dataset target used",
+  "B_depth_decision_sha256": "7570428c1d64a6fb8f05b67a2faaa7b980d6089f2f9d28ab6bc6adec348f6d00",
+  "D_all_fit_seal_sha256": "ac58a49c0affbccd044dc206f12d7b4511fe802780d1c46686b7146d10e483d9",
+  "C_factorial_sha256": "e13521815210665ff3d7c29da9d4dc2d16a607da5f9b332a10b20b3852602946",
+  "protocol_sha256": "b78dfa8a2028a60c83371b3c8c2e409dd23094e887ed58f75fd37ca2d0750a48"
+}
