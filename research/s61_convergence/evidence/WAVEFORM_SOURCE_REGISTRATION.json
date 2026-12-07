@@ -1,0 +1,122 @@
+{
+  "status": "FROZEN_AUTHORIZED",
+  "phase": "WAVEFORM_SOURCE",
+  "authority": "User supplied single-main-dataset convergence and reuse instruction",
+  "registered_at": "2026-12-07T17:48:56+08:00",
+  "jobs": [
+    {
+      "id": "WAVEFORM_SOURCE_ManyRx_f0_s2023_H_8486e5982e_A2",
+      "phase": "WAVEFORM_SOURCE",
+      "dataset": "ManyRx",
+      "fold": 0,
+      "seed_label": 2023,
+      "seed": 530541746,
+      "config": {
+        "depth": 4,
+        "token_count": 32,
+        "backend_depth": 2,
+        "use_bn": true,
+        "use_gelu": true,
+        "augmentation": "A2"
+      },
+      "control": false,
+      "mode": "A2",
+      "epochs": 200,
+      "batch": 64,
+      "selection": "earliest minimum clean source RX-equal CE",
+      "precision": "FP32, both TF32 off"
+    },
+    {
+      "id": "WAVEFORM_SOURCE_ManyRx_f0_s2023_H_8486e5982e_W0",
+      "phase": "WAVEFORM_SOURCE",
+      "dataset": "ManyRx",
+      "fold": 0,
+      "seed_label": 2023,
+      "seed": 530541746,
+      "config": {
+        "depth": 4,
+        "token_count": 32,
+        "backend_depth": 2,
+        "use_bn": true,
+        "use_gelu": true,
+        "augmentation": "A2"
+      },
+      "control": false,
+      "mode": "W0",
+      "epochs": 40,
+      "batch": 128,
+      "selection": "earliest minimum clean source RX-equal CE",
+      "precision": "FP32, both TF32 off"
+    },
+    {
+      "id": "WAVEFORM_SOURCE_ManySig_f0_s2023_H_8486e5982e_A2",
+      "phase": "WAVEFORM_SOURCE",
+      "dataset": "ManySig",
+      "fold": 0,
+      "seed_label": 2023,
+      "seed": 1494676776,
+      "config": {
+        "depth": 4,
+        "token_count": 32,
+        "backend_depth": 2,
+        "use_bn": true,
+        "use_gelu": true,
+        "augmentation": "A2"
+      },
+      "control": false,
+      "mode": "A2",
+      "epochs": 200,
+      "batch": 64,
+      "selection": "earliest minimum clean source RX-equal CE",
+      "precision": "FP32, both TF32 off"
+    },
+    {
+      "id": "WAVEFORM_SOURCE_ManySig_f0_s2023_H_8486e5982e_W0",
+      "phase": "WAVEFORM_SOURCE",
+      "dataset": "ManySig",
+      "fold": 0,
+      "seed_label": 2023,
+      "seed": 1494676776,
+      "config": {
+        "depth": 4,
+        "token_count": 32,
+        "backend_depth": 2,
+        "use_bn": true,
+        "use_gelu": true,
+        "augmentation": "A2"
+      },
+      "control": false,
+      "mode": "W0",
+      "epochs": 40,
+      "batch": 128,
+      "selection": "earliest minimum clean source RX-equal CE",
+      "precision": "FP32, both TF32 off"
+    }
+  ],
+  "parent_registration_sha256": "c4a737bc4290c8b16fcf8a057bb6ed6531741252cdcbbf54415094312d73be83",
+  "code_sha256": {
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\alignment.py": "60007fc9bf38ac6679b41dac9390af566a873c5085577d62a46cb9f560a8cc19",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\c61_common.py": "9aa013d52a3692b497e913dac8d3997343076dd7ad22f71288296d1a89c7336a",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\cohort_data.py": "3e70b5090c129c1e0f9614d7864b6cec8b3a873b265e06b8c46d25c64be20096",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\confirm.py": "9c3a36257eb2a6c28fd9b5a3cc06a157d711090420753edf6d7750416b3c8f3a",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\converge.py": "5209823c4b51fc67e729436dce14da86501f6d1caaf548af9e1a696061299cee",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\core_models.py": "98df6edf4b4a411cd48e5f27fd050dad04bb6e326ccc1332bc1d832fb9495127",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\engine.py": "af0fae4c9fc1bd8a37ffd11c8e0a3f18ebd187ea5ad03c01697de6a8e042d6b6",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\engineering.py": "380ee0247bd6fea8037aa3dcc67f0d40215853075461d742a46cf2b227384f0f",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\export.py": "aa958c5849bfc23dd93dbdc5ab943b356b8bc308128987651825526115c981de",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\external_baselines.py": "1541370acf377f9b6a296d6c5b5fefcd3aa8e1fa1857a012c29aacc5b9d0c7ea",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\reuse_audit.py": "e272f6631838e48ccc128b5c8a3f1c85626137eb6155690f7f1f65586a7954b4",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\run.py": "217ec2dca9322e2b13894c91bed0d4239c08452877b06acdd6f0f5b513f9bffa",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\test_rules.py": "5b16b7355e18e94c99969d4c1a89165adf79d12cfbd995dd3c8df3f2c07e2b22"
+  },
+  "scope_amendment_sha256": "33e9b5e04ea1ad21149d14c71ba446cf45bca558c7df665a66c60b62e5834fa5",
+  "reviewed_adapter_sha256": "4c825a7835223250b5d787cb3a8d2b7f466c02d7879685536c0b95f93d509f4f",
+  "deferred_variants": [
+    "MHA0",
+    "MHA1",
+    "MHA3",
+    "token16",
+    "token64"
+  ],
+  "BN_GELU_auto_launch": false
+}

@@ -1,0 +1,159 @@
+{
+  "status": "ALL_COMPLETE",
+  "registration_sha256": "a9db90366b6866682e680057cbd199151b59e281a455ec7ed8e6001c03e0d0bb",
+  "fits": [
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "WAVEFORM_SOURCE_ManyRx_f0_s2023_H_8486e5982e_A2",
+        "phase": "WAVEFORM_SOURCE",
+        "dataset": "ManyRx",
+        "fold": 0,
+        "seed_label": 2023,
+        "seed": 530541746,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "a9db90366b6866682e680057cbd199151b59e281a455ec7ed8e6001c03e0d0bb",
+      "selected_epoch": 43,
+      "source_RX_equal_CE": 0.13911040127277374,
+      "source_accuracy_pct": 95.94720602035522,
+      "updates": 101800,
+      "original_packet_exposures": 6505400,
+      "network_input_views": 13010800,
+      "sealed_sha256": {
+        "config.json": "e144feb3417b978604233b28270bd8fa9424908309a1695b00df9239e97eff7e",
+        "history.csv": "565e6bc3fba332684d630f50ad6eb5d5009da3973a0d3db7fab53d7f4af2b84b",
+        "model.pt": "1cbbc08b6829e60006f95b2e2dde96af5b38b32e9ed1bf7fc60dbd8acb805489"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "WAVEFORM_SOURCE_ManyRx_f0_s2023_H_8486e5982e_W0",
+        "phase": "WAVEFORM_SOURCE",
+        "dataset": "ManyRx",
+        "fold": 0,
+        "seed_label": 2023,
+        "seed": 530541746,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "W0",
+        "epochs": 40,
+        "batch": 128,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 40,
+      "phase_registration_sha256": "a9db90366b6866682e680057cbd199151b59e281a455ec7ed8e6001c03e0d0bb",
+      "selected_epoch": 12,
+      "source_RX_equal_CE": 0.1741729974746704,
+      "source_accuracy_pct": 94.51258778572083,
+      "updates": 10200,
+      "original_packet_exposures": 1301080,
+      "network_input_views": 1301080,
+      "sealed_sha256": {
+        "config.json": "f9fd37187d6f2b20fe9a1d8e3f2ef36661cb9c998ad44ec2e68b1451f7b65ac5",
+        "history.csv": "4bbce9e550f61b45a02f05bb5c30e35fd09cb2916c2c57d96175ecb9acfaddc8",
+        "model.pt": "94107a3288b34c6755bf55d4ab45bbe4c5fbba735e1e3be6f933d67054437dc2"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "WAVEFORM_SOURCE_ManySig_f0_s2023_H_8486e5982e_A2",
+        "phase": "WAVEFORM_SOURCE",
+        "dataset": "ManySig",
+        "fold": 0,
+        "seed_label": 2023,
+        "seed": 1494676776,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "a9db90366b6866682e680057cbd199151b59e281a455ec7ed8e6001c03e0d0bb",
+      "selected_epoch": 71,
+      "source_RX_equal_CE": 0.03220338001847267,
+      "source_accuracy_pct": 99.22839999198914,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "3fb063e3aec9754c11f539d3ea42f07b20c81ebdd33fc1274690aa2e3540d98f",
+        "history.csv": "8c92ab9216c44b0e3bc350b170d4ae68c7fa50198352bf630898d581b8f94af9",
+        "model.pt": "8b38f9133d4c7a2f5ab99085bca00155e8af1dbfd5abe8be874af1dae6fbb896"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "WAVEFORM_SOURCE_ManySig_f0_s2023_H_8486e5982e_W0",
+        "phase": "WAVEFORM_SOURCE",
+        "dataset": "ManySig",
+        "fold": 0,
+        "seed_label": 2023,
+        "seed": 1494676776,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "W0",
+        "epochs": 40,
+        "batch": 128,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 40,
+      "phase_registration_sha256": "a9db90366b6866682e680057cbd199151b59e281a455ec7ed8e6001c03e0d0bb",
+      "selected_epoch": 40,
+      "source_RX_equal_CE": 0.066438227891922,
+      "source_accuracy_pct": 98.33333492279053,
+      "updates": 2400,
+      "original_packet_exposures": 302400,
+      "network_input_views": 302400,
+      "sealed_sha256": {
+        "config.json": "81a1c8d485866e657e04eb3bea1096e21001a1719746d66c26acbe4ea45c4bfe",
+        "history.csv": "4ec532043d2c5ed21a7fa65913a7f051cfac43e1ec5505314f29a0275dd8a134",
+        "model.pt": "5a69218a17aacdd5f95ec2440c2b06ec649fc6c74a54027592b3512d976d72b1"
+      }
+    }
+  ],
+  "time": "2026-12-07T18:13:31+08:00"
+}
