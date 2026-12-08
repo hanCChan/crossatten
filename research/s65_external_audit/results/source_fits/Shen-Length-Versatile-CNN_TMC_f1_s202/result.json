@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "TMC",
+    "fold": 1,
+    "seed": 202,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_TMC_f1_s202",
+    "cohort": "Shen-Length-Versatile-CNN_TMC"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 11,
+  "selected_epoch": 1,
+  "selected_source_objective": 2.302560329437256,
+  "actual_updates": 2750,
+  "parameters": 675594,
+  "training": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,0,0,0,800,0,0],[0,0,0,0,0,0,0,800,0,0],[0,0,0,0,0,0,0,800,0,0],[0,0,0,0,0,0,0,800,0,0],[0,0,0,0,0,0,0,800,0,0],[0,0,0,0,0,0,0,800,0,0],[0,0,0,0,0,0,0,800,0,0],[0,0,0,0,0,0,0,800,0,0],[0,0,0,0,0,0,0,800,0,0],[0,0,0,0,0,0,0,800,0,0]]"
+  },
+  "validation": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,0,0,0,200,0,0],[0,0,0,0,0,0,0,200,0,0],[0,0,0,0,0,0,0,200,0,0],[0,0,0,0,0,0,0,200,0,0],[0,0,0,0,0,0,0,200,0,0],[0,0,0,0,0,0,0,200,0,0],[0,0,0,0,0,0,0,200,0,0],[0,0,0,0,0,0,0,200,0,0],[0,0,0,0,0,0,0,200,0,0],[0,0,0,0,0,0,0,200,0,0]]"
+  },
+  "G3_diagnostic_pass": false,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 154.72299330000533,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "060390addc1eb5e5ec3c78e4cde5d8c38ce8e6a840a66f1dca4271e84c6f418f",
+    "history.csv": "eee89ec15593b163da736e2a349d6dbaf90d69bc41ad48edac4dcebfbc768951",
+    "config.json": "4f869f4e592f5401bff955a1f9a2a2d004c9a3164ab5021e91b1d91242894b4a",
+    "source_predictions.npz": "35f0d48b73e027e818a6e8dc388a21af58deee9b0e0c9ae66e56771d06b6dfb8"
+  }
+}

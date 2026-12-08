@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "TIFS22",
+    "fold": 0,
+    "seed": 5102,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_TIFS22_f0_s5102",
+    "cohort": "Shen-Length-Versatile-CNN_TIFS22"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 36,
+  "selected_epoch": 26,
+  "selected_source_objective": 2.3025853633880615,
+  "actual_updates": 4068,
+  "parameters": 675594,
+  "training": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,360,0,0,0,0,0,0,0,0],[0,360,0,0,0,0,0,0,0,0],[0,360,0,0,0,0,0,0,0,0],[0,360,0,0,0,0,0,0,0,0],[0,360,0,0,0,0,0,0,0,0],[0,360,0,0,0,0,0,0,0,0],[0,360,0,0,0,0,0,0,0,0],[0,360,0,0,0,0,0,0,0,0],[0,360,0,0,0,0,0,0,0,0],[0,360,0,0,0,0,0,0,0,0]]"
+  },
+  "validation": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,40,0,0,0,0,0,0,0,0],[0,40,0,0,0,0,0,0,0,0],[0,40,0,0,0,0,0,0,0,0],[0,40,0,0,0,0,0,0,0,0],[0,40,0,0,0,0,0,0,0,0],[0,40,0,0,0,0,0,0,0,0],[0,40,0,0,0,0,0,0,0,0],[0,40,0,0,0,0,0,0,0,0],[0,40,0,0,0,0,0,0,0,0],[0,40,0,0,0,0,0,0,0,0]]"
+  },
+  "G3_diagnostic_pass": false,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 111.90365019999444,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "adff1de4a118ef1a1912742d6d002129e9e15f86ecaa852e7cd0a3c54e906c43",
+    "history.csv": "e85953b3483b26dc1874d331a7255c6a16644f150d448a0594414545227ad4d2",
+    "config.json": "eedd2c89603bf86a428d6959768af491a093e4ed0bbf621e5bf72e54585fc292",
+    "source_predictions.npz": "ae6c607fe79f68ba24a4c428e799bf171390b8396f121f8382d81f9d0a0eea24"
+  }
+}

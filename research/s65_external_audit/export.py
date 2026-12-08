@@ -52,8 +52,26 @@ def source_rows():
         history = pd.read_csv(path.parent/'history.csv')
         columns = ['train_objective','native_validation_objective','lr'] if job['method']=='Ma-Siamese-NativeValidation' else ['train_objective','source_validation_objective','learning_rate']
         finite = np.isfinite(history[columns].to_numpy()).all()
-        g3 = result['G3_diagnostic_pass'] and finite and result['stop_reason']=='NATIVE_PATIENCE'
-        rows.append(dict(dataset='Federated' if job['dataset'].startswith('Fed_') else job['dataset'], method=job['method'], paper_id=identity(job['method'])['paper_id'], method_family_id=identity(job['method'])['method_family_id'], fold=job['dataset'] if job['dataset'].startswith('Fed_') else job['fold'], seed=job['seed'], source_accuracy_pct=stats['accuracy_pct'], source_macro_f1_pct=stats['macro_f1_pct'], dominant_fraction=stats['dominant_fraction'], minimum_class_recall=stats['minimum_class_recall'], epochs_completed=result['epochs_completed'], selected_epoch=result['selected_epoch'], G3='PASS' if g3 else 'PENDING' if result['G3_diagnostic_pass'] else 'FAIL', reason='Native patience reached and registered source classifier diagnostics passed' if g3 else 'Needs source convergence review; no target score used for this decision', evidence=str(path)))
+        native_stop=result['stop_reason']=='NATIVE_PATIENCE' or (job['method'].startswith('Cai-') and result['stop_reason']=='NATIVE_FIXED100' and result['epochs_completed']==100)
+        g3 = result['G3_diagnostic_pass'] and finite and native_stop
+        if job['method'].startswith('Cai-'):
+            for stage,expected in result['stage_result_sha256'].items():
+                stage_result=path.parent/stage/'result.json'
+                if digest(stage_result)!=expected:
+                    raise ValueError('Cai teacher/student stage evidence changed')
+                for name,checksum in read(stage_result)['sealed_sha256'].items():
+                    stage_file=stage_result.parent/name
+                    if digest(stage_file)!=checksum:
+                        raise ValueError('Cai teacher/student stage seal differs')
+                    if name!='model.pt':
+                        destination=snapshot/stage/name
+                        destination.parent.mkdir(parents=True,exist_ok=True)
+                        if destination.exists() and digest(destination)!=checksum:
+                            raise ValueError('Preserve Cai stage snapshot')
+                        if not destination.exists():
+                            shutil.copyfile(stage_file,destination)
+                shutil.copyfile(stage_result,snapshot/stage/'result.json')
+        rows.append(dict(dataset='Federated' if job['dataset'].startswith('Fed_') else job['dataset'], method=job['method'], paper_id=identity(job['method'])['paper_id'], method_family_id=identity(job['method'])['method_family_id'], fold=job['dataset'] if job['dataset'].startswith('Fed_') else job['fold'], seed=job['seed'], source_accuracy_pct=stats['accuracy_pct'], source_macro_f1_pct=stats['macro_f1_pct'], dominant_fraction=stats['dominant_fraction'], minimum_class_recall=stats['minimum_class_recall'], epochs_completed=result['epochs_completed'], selected_epoch=result['selected_epoch'], G3='PASS' if g3 else 'PENDING' if result['G3_diagnostic_pass'] else 'FAIL', reason='Native stopping budget and registered source classifier diagnostics passed' if g3 else 'Needs source convergence review; no target score used for this decision', evidence=str(path)))
     return rows
 
 
@@ -64,6 +82,9 @@ def new_rows(source):
     ma_registration=EVIDENCE/'MA_REPAIR_REGISTRATION.json'
     if ma_registration.exists():
         all_jobs.extend(dict(job,cohort='Ma-Siamese-NativeValidation_TIFS22') for job in read(ma_registration)['jobs'])
+    cai_registration=EVIDENCE/'CAI_REGISTRATION.json'
+    if cai_registration.exists():
+        all_jobs.extend(job for job in read(cai_registration)['jobs'] if job['dataset'] in ENTRIES)
     source = pd.DataFrame(source)
     for cohort in dict.fromkeys(job['cohort'] for job in all_jobs):
         jobs = [job for job in all_jobs if job['cohort']==cohort]
@@ -109,6 +130,14 @@ def export():
     if ma.exists():
         ma_jobs=read(ma)['jobs']
         check.update(additional_Ma_source_repair_fits=3,Ma_source_repair_fits_complete=sum((RUNS/job['id']/'result.json').exists() for job in ma_jobs))
+    cai=EVIDENCE/'CAI_REGISTRATION.json'
+    if cai.exists():
+        cai_jobs=read(cai)['jobs']
+        check.update(additional_Cai_fits_registered=len(cai_jobs),Cai_fits_complete=sum((RUNS/job['id']/'result.json').exists() for job in cai_jobs),Cai_native_equalized_excluded_from_main_table=True,Cai_adapted_w0_fits_registered=sum(job['dataset'] in ENTRIES for job in cai_jobs))
+        native=EVIDENCE/'CAI_NATIVE_REPRODUCTION.json'
+        if native.exists():
+            record=read(native)
+            write_csv(RESULTS/'NATIVE_REPRODUCTION_CAI.csv',[dict(paper_id='cai_lcomm2025',method_family_id='cai_domain_invariant',scenario='R6:6',protocol='equalized ManySig; first day;200 packets/TX/RX; archive-order6:6 reconstruction',original_paper_accuracy_pct=92.5,reproduced_accuracy_pct=record['reproduced_RX_equal_accuracy_pct'],difference_pp=record['difference_pp'],validation_type='REPRESENTATIVE_RECONSTRUCTION_NOT_EXACT_MAPPING',limitation=record['limitation'])])
     write(RESULTS/'EXTERNAL_COMPLETION_CHECK.json', check)
     lines=['# S65+ 外部基线原生复现审计与补全','',f'状态：**{check["status"]}**。本地固定队列已完成 {completed}/{len(jobs)} 个 fit。','',
         'HStem、A2、FR、既有数据划分及历史结果冻结。旧资格仅表示未完全塌缩，不能证明强基线复现合格。历史指标原样披露；只有适用且 G1–G4 证据齐全的独立论文家族计数。', '',
@@ -120,7 +149,7 @@ def export():
         'Shen TIFS22 已独立实现 STFT256、hop128、round 裁剪、102×62 CIS、512 维 ResNet/L2、Triplet0.1、RMSprop 和 KNN15。前端直接对照作者 SciPy；网络及优化器直接对照 TensorFlow。详见 `evidence/ENGINEERING.json`。', '',
         '历史 S65“原生修复”仍使用128点前端且缩短训练，保留失败记录，不作为合格 TIFS22 原方法。新队列保持1000轮上限及20轮早停；不使用目标域选模。', '',
         '## 待完成审计', '',
-        'Ma 需继续核验谱图、配对、损失、增强、原生验证和完整收敛；单 RX 版本不能等同跨 RX 配对的完整算法。IB-RFF、ASKNet、WaveMLP 需核验原始实现、作者权重及 LoRa 适配。Cai 需取得足以消除特征维度歧义的原文/作者证据，保留蒸馏和统计对齐；均衡与未均衡结果分开。ASA 的公开代码另有缺失导入和数据前端问题，尚未通过适用性审查。', '',
+        'Ma 的三个源验证种子为75.75%、10.00%、99.75%，完整cohort未通过；十场景评价保留全部三个种子。IB-RFF、ASKNet、WaveMLP 的完整历史训练和LoRa适配仍需审计。Cai 全文已取得，按等长特征分支及256维教师推导学生512维；两个损失均保留，官方逐输出及独立CORAL数值/梯度检查通过。先验证原生均衡6:6重建，再运行固定w0适配；作者精确物理RX/抽包映射未发布，原生重建不能冒充精确复现。ASA 尚未通过适用性审查。', '',
         '## 证据文件', '',
         '- `BASELINE_PAPER_REGISTRY.csv`：论文、DOI、仓库和固定提交。',
         '- `NATIVE_REPRODUCTION.csv`：原协议验证，未提取的发表值留空。',

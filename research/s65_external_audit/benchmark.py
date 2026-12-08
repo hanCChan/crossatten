@@ -7,11 +7,22 @@ from sklearn.neighbors import KNeighborsClassifier
 from data import prepare_source,source_tensors
 from train import setup,build,features
 from evaluate import predict
+from cai_models import Student,materialize
+from cai_data import source as cai_source
+from ma_repair import implementation,clean_logits
 
 
 def main():
+    from finish_run import running
+    for name in ('STATUS.json','MA_STATUS.json','CAI_STATUS.json'):
+        path=EXEC/name
+        if path.exists() and running(read(path).get('pid')):
+            raise RuntimeError('Inference timing requires stopped training workers: '+name)
     setup(65068)
     jobs=read(REGISTRATION)['jobs']
+    for name in ('MA_REPAIR_REGISTRATION.json','CAI_REGISTRATION.json'):
+        if (EVIDENCE/name).exists():
+            jobs.extend(read(EVIDENCE/name)['jobs'])
     representatives={}
     for job in jobs:
         key=(job['dataset'],job['method'])
@@ -24,10 +35,16 @@ def main():
         for name,expected in result['sealed_sha256'].items():
             if digest(RUNS/job['id']/name)!=expected:
                 raise ValueError('Benchmark weights changed')
-        source,_=prepare_source(job)
+        source,_=cai_source(job) if method.startswith('Cai-') else prepare_source(job)
         raw=np.ascontiguousarray(source['validation']['x'][:128])
         del source
-        model=build(job).cuda().eval()
+        ma_module=implementation() if method.startswith('Ma-') else None
+        if ma_module:
+            model=ma_module.SpecSiamese().cuda().eval()
+        elif method.startswith('Cai-'):
+            model=materialize(Student(10 if job['dataset']=='ManyRx' else 6),device='cuda').eval()
+        else:
+            model=build(job).cuda().eval()
         model.load_state_dict(torch.load(RUNS/job['id']/'model.pt',map_location='cpu',weights_only=True))
         knn=None
         if method=='Shen-TIFS22-Triplet-CIS':
@@ -35,17 +52,27 @@ def main():
             knn=KNeighborsClassifier(n_neighbors=15,metric='euclidean',n_jobs=2)
             knn.fit(features(model,arrays['train']['clean']),arrays['train']['y'])
             del arrays
+        def infer(values):
+            if ma_module:
+                tensor=torch.from_numpy(values).cuda()
+                with torch.inference_mode():
+                    return clean_logits(model,ma_module,tensor).softmax(1).cpu().numpy()
+            if method.startswith('Cai-'):
+                tensor=torch.from_numpy(values).cuda()
+                with torch.inference_mode():
+                    return model(tensor)[1].softmax(1).cpu().numpy()
+            return predict(model,job,values,knn)
         for batch in (1,128):
             data=raw[:batch]
             for _ in range(5):
-                predict(model,job,data,knn)
+                infer(data)
             torch.cuda.synchronize()
             torch.cuda.reset_peak_memory_stats()
             timings=[]
             for _ in range(20):
                 torch.cuda.synchronize()
                 started=time.perf_counter()
-                predict(model,job,data,knn)
+                infer(data)
                 torch.cuda.synchronize()
                 timings.append(1000*(time.perf_counter()-started))
             rows.append(dict(dataset=job['dataset'],method=method,batch=batch,parameters=sum(parameter.numel() for parameter in model.parameters()),p50_batch_ms=float(np.median(timings)),p95_batch_ms=float(np.percentile(timings,95)),packets_per_second=1000*batch/float(np.mean(timings)),peak_allocated_MiB=torch.cuda.max_memory_allocated()/2**20,hardware=gpu,precision='FP32; TF32 off',timing_boundary='decoded host IQ to host probabilities; includes host-device copies, native frontend/resampling and source KNN when applicable; excludes data loading and KNN enrollment',checkpoint_sha256=digest(RUNS/job['id']/'model.pt'),warmup=5,repetitions=20))

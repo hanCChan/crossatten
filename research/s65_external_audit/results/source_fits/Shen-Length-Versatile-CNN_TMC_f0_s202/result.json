@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "TMC",
+    "fold": 0,
+    "seed": 202,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_TMC_f0_s202",
+    "cohort": "Shen-Length-Versatile-CNN_TMC"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 93,
+  "selected_epoch": 83,
+  "selected_source_objective": 0.10699690133333206,
+  "actual_updates": 23250,
+  "parameters": 675594,
+  "training": {
+    "accuracy_pct": 97.7125,
+    "macro_f1_pct": 97.70623353968284,
+    "dominant_fraction": 0.111,
+    "minimum_class_recall": 0.87125,
+    "confusion_json": "[[788,12,0,0,0,0,0,0,0,0],[8,771,0,0,21,0,0,0,0,0],[0,1,697,102,0,0,0,0,0,0],[0,0,14,786,0,0,0,0,0,0],[1,2,0,0,797,0,0,0,0,0],[0,0,0,0,0,799,0,0,0,1],[0,0,0,0,0,0,793,6,1,0],[0,0,0,0,0,0,4,795,1,0],[0,0,0,0,0,0,0,3,793,4],[0,0,0,0,0,1,0,0,1,798]]"
+  },
+  "validation": {
+    "accuracy_pct": 96.6,
+    "macro_f1_pct": 96.58922182355916,
+    "dominant_fraction": 0.1055,
+    "minimum_class_recall": 0.9,
+    "confusion_json": "[[197,3,0,0,0,0,0,0,0,0],[10,183,0,0,7,0,0,0,0,0],[0,0,180,20,0,0,0,0,0,0],[0,1,7,191,1,0,0,0,0,0],[0,3,1,0,196,0,0,0,0,0],[0,0,0,0,0,196,0,0,0,4],[0,1,0,0,0,0,199,0,0,0],[0,0,0,0,0,0,4,191,5,0],[0,0,0,0,0,0,0,1,199,0],[0,0,0,0,0,0,0,0,0,200]]"
+  },
+  "G3_diagnostic_pass": true,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 659.9761523000197,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "277966800ccb461b7a35384976d324f9a47500ce656d6cbbc5f53e10d4fe693a",
+    "history.csv": "fa4f4dd8de6882f2a7fcfae4b62c050f537669cd4920d93b519e6c5b0e7f5be7",
+    "config.json": "fcd8797590d7db9e356efaeee10eb73c5e4e7e73d5ffaf4bf03ad1426eff9e67",
+    "source_predictions.npz": "9c48bde72e8ff0085de8bf808d9f8f00261b17cdc3f23819800c932760811f48"
+  }
+}

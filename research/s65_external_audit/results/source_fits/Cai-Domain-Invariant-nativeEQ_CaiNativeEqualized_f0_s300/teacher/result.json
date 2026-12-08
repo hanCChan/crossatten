@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Cai-Domain-Invariant-nativeEQ_CaiNativeEqualized_f0_s300",
+    "dataset": "CaiNativeEqualized",
+    "fold": 0,
+    "seed": 300,
+    "method": "Cai-Domain-Invariant-nativeEQ",
+    "cohort": "Cai-Domain-Invariant-nativeEQ_CaiNativeEqualized",
+    "per_receiver_batch": 32,
+    "lambda": 0.05,
+    "beta": 0.01
+  },
+  "stage": "teacher",
+  "epochs_completed": 100,
+  "selected_epoch": 22,
+  "actual_updates": 18000,
+  "parameters": 2294150,
+  "training": {
+    "accuracy_pct": 99.98263888888889,
+    "macro_f1_pct": 99.98207822623003,
+    "dominant_fraction": 0.18229166666666666,
+    "minimum_class_recall": 0.9989316239316239,
+    "confusion_json": "[[924,0,0,0,0,0],[0,918,0,0,0,0],[1,0,935,0,0,0],[0,0,0,1050,0,0],[0,0,0,0,1002,0],[0,0,0,0,0,930]]"
+  },
+  "validation": {
+    "accuracy_pct": 98.95833333333334,
+    "macro_f1_pct": 98.84979957672006,
+    "dominant_fraction": 0.1951388888888889,
+    "minimum_class_recall": 0.9666666666666667,
+    "confusion_json": "[[272,0,0,3,0,1],[1,279,1,1,0,0],[0,1,263,0,0,0],[3,1,0,145,1,0],[0,0,0,0,198,0],[1,0,1,0,0,268]]"
+  },
+  "registration_sha256": "01470590f683c731e602fa191be45692275e8e98c7784fc08c84dc7f946a2da2",
+  "source_learning_diagnostic": true,
+  "source_only": true,
+  "sealed_sha256": {
+    "model.pt": "f9d589703fc52f8331be0ddb893f1fe55fe5e09dd3b232e68542d03e3d0f8cbe",
+    "history.csv": "833174fa39ae0274812c9e9eb91a4a433e5fda0e9915a2f2310ece1414cc8015",
+    "config.json": "82b5d00b6e2f43a515df9fa3dd5e187d89b0e0554a4f4f5c5df519ec3dcff76b",
+    "source_predictions.npz": "62975fcac6503ca07351bec73eda8f604d8b4d597c247566b7f31a8c61d38290"
+  }
+}

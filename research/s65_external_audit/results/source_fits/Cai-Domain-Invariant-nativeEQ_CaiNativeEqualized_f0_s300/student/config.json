@@ -1,0 +1,20 @@
+{
+  "job": {
+    "id": "Cai-Domain-Invariant-nativeEQ_CaiNativeEqualized_f0_s300",
+    "dataset": "CaiNativeEqualized",
+    "fold": 0,
+    "seed": 300,
+    "method": "Cai-Domain-Invariant-nativeEQ",
+    "cohort": "Cai-Domain-Invariant-nativeEQ_CaiNativeEqualized",
+    "per_receiver_batch": 32,
+    "lambda": 0.05,
+    "beta": 0.01
+  },
+  "stage": "student",
+  "epochs": 100,
+  "registration_sha256": "01470590f683c731e602fa191be45692275e8e98c7784fc08c84dc7f946a2da2",
+  "source_manifest_sha256": "e1cfaf4cf9835341899f1e23baad5a4865bd2a8b4fed710e5c52cd623b9fb0bd",
+  "parameters": 4784006,
+  "selection": "earliest strict maximum source-validation accuracy",
+  "teacher_model_sha256": "f9d589703fc52f8331be0ddb893f1fe55fe5e09dd3b232e68542d03e3d0f8cbe"
+}

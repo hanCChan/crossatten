@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "Fed_N210_to_RTL",
+    "fold": 0,
+    "seed": 203,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_Fed_N210_to_RTL_f0_s203",
+    "cohort": "Shen-Length-Versatile-CNN_Federated"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 56,
+  "selected_epoch": 46,
+  "selected_source_objective": 2.3025734424591064,
+  "actual_updates": 2800,
+  "parameters": 675594,
+  "training": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,0,0,0,160,0,0],[0,0,0,0,0,0,0,160,0,0],[0,0,0,0,0,0,0,160,0,0],[0,0,0,0,0,0,0,160,0,0],[0,0,0,0,0,0,0,160,0,0],[0,0,0,0,0,0,0,160,0,0],[0,0,0,0,0,0,0,160,0,0],[0,0,0,0,0,0,0,160,0,0],[0,0,0,0,0,0,0,160,0,0],[0,0,0,0,0,0,0,160,0,0]]"
+  },
+  "validation": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,0,0,0,40,0,0]]"
+  },
+  "G3_diagnostic_pass": false,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 82.32822919997852,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "79c4220cca9e8043cbe31470729d0000e11a05978dafd14e8037a4eabe5424a5",
+    "history.csv": "1d8ccd6b9fee9f5adbc067c4d9df9e5f78d80fef5ffdff975ba3cbac2a1b09b4",
+    "config.json": "f0a2e03160a7f1cd2ded62739fd993da8cb2943c7879676b661d865b3829232f",
+    "source_predictions.npz": "0cdb08c9affbeaf3bee2afb49a62ae5198c9d4f602c94341ce9deb6de59daeca"
+  }
+}

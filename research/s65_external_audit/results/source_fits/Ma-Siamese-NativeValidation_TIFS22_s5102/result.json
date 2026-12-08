@@ -1,0 +1,45 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Ma-Siamese-NativeValidation_TIFS22_s5102",
+    "dataset": "TIFS22",
+    "fold": 0,
+    "seed": 5102,
+    "method": "Ma-Siamese-NativeValidation",
+    "batch": 32,
+    "maximum_epochs": 1000,
+    "patience": 30,
+    "lr": 0.0003
+  },
+  "registration_sha256": "3ebdebf443357ebd03e1702b3124ca4e750745e7b0d86b348a9e10cb898f6dac",
+  "epochs_completed": 64,
+  "selected_epoch": 34,
+  "selected_source_objective": 6.400996131896973,
+  "actual_updates": 7232,
+  "parameters": 13935882,
+  "training": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,0,0,0,0,0,360],[0,0,0,0,0,0,0,0,0,360],[0,0,0,0,0,0,0,0,0,360],[0,0,0,0,0,0,0,0,0,360],[0,0,0,0,0,0,0,0,0,360],[0,0,0,0,0,0,0,0,0,360],[0,0,0,0,0,0,0,0,0,360],[0,0,0,0,0,0,0,0,0,360],[0,0,0,0,0,0,0,0,0,360],[0,0,0,0,0,0,0,0,0,360]]"
+  },
+  "validation": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,0,0,0,0,0,40],[0,0,0,0,0,0,0,0,0,40],[0,0,0,0,0,0,0,0,0,40],[0,0,0,0,0,0,0,0,0,40],[0,0,0,0,0,0,0,0,0,40],[0,0,0,0,0,0,0,0,0,40],[0,0,0,0,0,0,0,0,0,40],[0,0,0,0,0,0,0,0,0,40],[0,0,0,0,0,0,0,0,0,40],[0,0,0,0,0,0,0,0,0,40]]"
+  },
+  "G3_diagnostic_pass": false,
+  "stop_reason": "NATIVE_PATIENCE",
+  "G1": "PARTIAL",
+  "G2": "PENDING",
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "56d884bafaa4975b1b2e829f8fdafe88e2b6d7908465108de4d3098065a9a140",
+    "history.csv": "69262891fde1932dedfdfa3b58ac480bb13f0d4585bc13a406a710b04a56d232",
+    "config.json": "d6340736c8c4ffb442c130a313e939c1003ff97ba75431f93baf55914d45524e",
+    "source_predictions.npz": "716654eebf3114c2b54c6d32526dc70cd11fbe47672de8bec3a9169ed990c2ca"
+  }
+}

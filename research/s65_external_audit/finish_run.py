@@ -13,7 +13,7 @@ import ctypes
 
 def running(pid):
     if not pid:
-        return True
+        return False
     kernel=ctypes.WinDLL('kernel32',use_last_error=True)
     kernel.OpenProcess.restype=ctypes.c_void_p
     kernel.OpenProcess.argtypes=[ctypes.c_uint32,ctypes.c_int,ctypes.c_uint32]
@@ -41,14 +41,21 @@ def archive():
     for folder in RUNS.iterdir():
         if not folder.is_dir():
             continue
-        for name in ('model.pt','result.json','history.csv','config.json','source_predictions.npz'):
-            path=folder/name
-            if path.is_file():
-                paths['execution/runs/'+folder.name+'/'+name]=path
+        for stage in (folder,folder/'teacher',folder/'student'):
+            for name in ('model.pt','result.json','history.csv','config.json','source_predictions.npz'):
+                path=stage/name
+                if path.is_file():
+                    paths['execution/runs/'+path.relative_to(RUNS).as_posix()]=path
     for path in EXEC.glob('*.log'):
         paths['execution/logs/'+path.name]=path
     for path in (EXEC/'v1_startup_failures').glob('*.json'):
         paths['execution/startup_failures/'+path.name]=path
+    for name in ('failures','ma_failures','cai_failures'):
+        for path in (EXEC/name).glob('*.json'):
+            paths['execution/'+name+'/'+path.name]=path
+    for name in ('ACCESS.jsonl','STATUS.json','MA_STATUS.json','CAI_STATUS.json'):
+        if (EXEC/name).is_file():
+            paths['execution/'+name]=EXEC/name
     inventory=[dict(archive_path=name,bytes=path.stat().st_size,sha256=digest(path)) for name,path in sorted(paths.items())]
     output=EXEC/'archive'
     output.mkdir(exist_ok=True)
@@ -93,17 +100,21 @@ def main():
     parser.add_argument('--watch',action='store_true')
     args=parser.parse_args()
     if args.watch:
-        main_pid=ma_pid=None
+        main_pid=ma_pid=cai_pid=None
         while True:
             main_state=read(EXEC/'STATUS.json') if (EXEC/'STATUS.json').exists() else {}
             ma_state=read(EXEC/'MA_STATUS.json') if (EXEC/'MA_STATUS.json').exists() else {}
+            cai_registered=(EVIDENCE/'CAI_REGISTRATION.json').exists()
+            cai_state=read(EXEC/'CAI_STATUS.json') if (EXEC/'CAI_STATUS.json').exists() else {}
             main_pid=main_state.get('pid',main_pid)
             ma_pid=ma_state.get('pid',ma_pid)
-            main_finished=main_state.get('phase')=='REGISTERED_QUEUE_FINISHED_ACCEPTANCE_SEPARATE' or not running(main_pid)
-            ma_finished=ma_state.get('phase')=='MA_SOURCE_QUEUE_FINISHED' or not running(ma_pid)
-            if main_finished and ma_finished and not running(main_pid) and not running(ma_pid):
+            cai_pid=cai_state.get('pid',cai_pid)
+            main_finished=main_state.get('phase')=='REGISTERED_QUEUE_FINISHED_ACCEPTANCE_SEPARATE' or bool(main_pid and not running(main_pid))
+            ma_finished=ma_state.get('phase')=='MA_SOURCE_QUEUE_FINISHED' or bool(ma_pid and not running(ma_pid))
+            cai_finished=not cai_registered or (bool(cai_state) and not running(cai_pid))
+            if main_finished and ma_finished and cai_finished and not running(main_pid) and not running(ma_pid):
                 break
-            write(EXEC/'REPORTING_STATUS.json',dict(time=now(),phase='WAITING_FOR_REGISTERED_LOCAL_WORKERS',main_phase=main_state.get('phase'),ma_phase=ma_state.get('phase'),automatic_scientific_completion_claim=False))
+            write(EXEC/'REPORTING_STATUS.json',dict(time=now(),phase='WAITING_FOR_REGISTERED_LOCAL_WORKERS',main_phase=main_state.get('phase'),ma_phase=ma_state.get('phase'),cai_phase=cai_state.get('phase'),automatic_scientific_completion_claim=False))
             time.sleep(30)
     failures=[]
     for script in ('ma_evaluate.py','verify_frozen.py','profile_models.py','benchmark.py','export.py'):

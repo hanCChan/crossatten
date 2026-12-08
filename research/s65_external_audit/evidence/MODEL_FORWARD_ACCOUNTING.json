@@ -1,6 +1,6 @@
 {
   "status": "ACTUAL_FORWARD_COUNTS_COMPLETE_TIMING_PENDING",
-  "time": "2026-12-08T12:29:54+08:00",
+  "time": "2026-12-08T16:34:45+08:00",
   "layers": {
     "Shen-TIFS22-Triplet-CIS": [
       {
@@ -782,6 +782,534 @@
           10
         ],
         "MACs": 2560
+      }
+    ],
+    "Cai-Student-ManySig": [
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          32,
+          256
+        ],
+        "MACs": 24576
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          32,
+          256
+        ],
+        "MACs": 24576
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          32,
+          256
+        ],
+        "MACs": 24576
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          32,
+          256
+        ],
+        "MACs": 24576
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          32,
+          128
+        ],
+        "output_shape": [
+          1,
+          64,
+          128
+        ],
+        "MACs": 786432
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          32,
+          128
+        ],
+        "output_shape": [
+          1,
+          64,
+          128
+        ],
+        "MACs": 786432
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          32,
+          128
+        ],
+        "output_shape": [
+          1,
+          64,
+          128
+        ],
+        "MACs": 786432
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          32,
+          128
+        ],
+        "output_shape": [
+          1,
+          64,
+          128
+        ],
+        "MACs": 786432
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          64,
+          64
+        ],
+        "output_shape": [
+          1,
+          128,
+          64
+        ],
+        "MACs": 1572864
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          64,
+          64
+        ],
+        "output_shape": [
+          1,
+          128,
+          64
+        ],
+        "MACs": 1572864
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          64,
+          64
+        ],
+        "output_shape": [
+          1,
+          128,
+          64
+        ],
+        "MACs": 1572864
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          64,
+          64
+        ],
+        "output_shape": [
+          1,
+          128,
+          64
+        ],
+        "MACs": 1572864
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          8192
+        ],
+        "output_shape": [
+          1,
+          512
+        ],
+        "MACs": 4194304
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          512
+        ],
+        "MACs": 262144
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          128
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          6
+        ],
+        "MACs": 768
+      }
+    ],
+    "Cai-Student-ManyRx": [
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          32,
+          256
+        ],
+        "MACs": 24576
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          32,
+          256
+        ],
+        "MACs": 24576
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          32,
+          256
+        ],
+        "MACs": 24576
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          32,
+          256
+        ],
+        "MACs": 24576
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          32,
+          128
+        ],
+        "output_shape": [
+          1,
+          64,
+          128
+        ],
+        "MACs": 786432
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          32,
+          128
+        ],
+        "output_shape": [
+          1,
+          64,
+          128
+        ],
+        "MACs": 786432
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          32,
+          128
+        ],
+        "output_shape": [
+          1,
+          64,
+          128
+        ],
+        "MACs": 786432
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          32,
+          128
+        ],
+        "output_shape": [
+          1,
+          64,
+          128
+        ],
+        "MACs": 786432
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          64,
+          64
+        ],
+        "output_shape": [
+          1,
+          128,
+          64
+        ],
+        "MACs": 1572864
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          64,
+          64
+        ],
+        "output_shape": [
+          1,
+          128,
+          64
+        ],
+        "MACs": 1572864
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          64,
+          64
+        ],
+        "output_shape": [
+          1,
+          128,
+          64
+        ],
+        "MACs": 1572864
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          64,
+          64
+        ],
+        "output_shape": [
+          1,
+          128,
+          64
+        ],
+        "MACs": 1572864
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          8192
+        ],
+        "output_shape": [
+          1,
+          512
+        ],
+        "MACs": 4194304
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          512
+        ],
+        "MACs": 262144
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          128
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          10
+        ],
+        "MACs": 1280
+      }
+    ],
+    "Cai-Teacher-TrainingOnly": [
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          32,
+          256
+        ],
+        "MACs": 24576
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          32,
+          128
+        ],
+        "output_shape": [
+          1,
+          64,
+          128
+        ],
+        "MACs": 786432
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          64,
+          64
+        ],
+        "output_shape": [
+          1,
+          128,
+          64
+        ],
+        "MACs": 1572864
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          512
+        ],
+        "MACs": 2097152
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          256
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          128
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          6
+        ],
+        "MACs": 768
       }
     ]
   },

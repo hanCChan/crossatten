@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "TIFS22",
+    "fold": 0,
+    "seed": 5103,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_TIFS22_f0_s5103",
+    "cohort": "Shen-Length-Versatile-CNN_TIFS22"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 16,
+  "selected_epoch": 6,
+  "selected_source_objective": 2.302586078643799,
+  "actual_updates": 1808,
+  "parameters": 675594,
+  "training": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,360,0,0,0,0,0],[0,0,0,0,360,0,0,0,0,0],[0,0,0,0,360,0,0,0,0,0],[0,0,0,0,360,0,0,0,0,0],[0,0,0,0,360,0,0,0,0,0],[0,0,0,0,360,0,0,0,0,0],[0,0,0,0,360,0,0,0,0,0],[0,0,0,0,360,0,0,0,0,0],[0,0,0,0,360,0,0,0,0,0],[0,0,0,0,360,0,0,0,0,0]]"
+  },
+  "validation": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0]]"
+  },
+  "G3_diagnostic_pass": false,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 50.34458109998377,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "998469139cea68592edbbdbced95b1ffa5a8e3d844f62bf5d75a923725ba44a6",
+    "history.csv": "ec0a0292354ea9834d9ab792eb768c77cf5045480758f9705dde060d66457035",
+    "config.json": "6c053af82fc24db004b96abe34c87816ed08900b6b585fb1504441ee8697bf06",
+    "source_predictions.npz": "07dab9752b8d9ac554c1bf1be0173835f2ec457c0714fa72eb513edcdf930b78"
+  }
+}

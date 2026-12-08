@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "Fed_RTL_to_N210",
+    "fold": 0,
+    "seed": 202,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_Fed_RTL_to_N210_f0_s202",
+    "cohort": "Shen-Length-Versatile-CNN_Federated"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 24,
+  "selected_epoch": 14,
+  "selected_source_objective": 2.3025693893432617,
+  "actual_updates": 1200,
+  "parameters": 675594,
+  "training": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,160,0,0,0,0,0],[0,0,0,0,160,0,0,0,0,0],[0,0,0,0,160,0,0,0,0,0],[0,0,0,0,160,0,0,0,0,0],[0,0,0,0,160,0,0,0,0,0],[0,0,0,0,160,0,0,0,0,0],[0,0,0,0,160,0,0,0,0,0],[0,0,0,0,160,0,0,0,0,0],[0,0,0,0,160,0,0,0,0,0],[0,0,0,0,160,0,0,0,0,0]]"
+  },
+  "validation": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0]]"
+  },
+  "G3_diagnostic_pass": false,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 35.793273799994495,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "9bc63a9d091ffac257654108e8074675ab2d305d2f69300614dabbaf3921c2b5",
+    "history.csv": "e9d54c8731a5eb0a28085c8fd34fdc4b3cb74b5e39e0c31a4db5b315acc8dd39",
+    "config.json": "1e3947f06983b0ecfe40f6c0c967149b3dd20e21c3770d188c2a3113e4f54379",
+    "source_predictions.npz": "43890ea15c514659cbe330ead6c86a833ba0ba1131e7defc940a996b59bc3004"
+  }
+}

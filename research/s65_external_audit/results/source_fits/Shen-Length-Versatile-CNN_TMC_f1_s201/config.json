@@ -1,0 +1,20 @@
+{
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "TMC",
+    "fold": 1,
+    "seed": 201,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_TMC_f1_s201",
+    "cohort": "Shen-Length-Versatile-CNN_TMC"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "source_manifest_sha256": "10a60a055c6b80a72b2d38af9118ede6142aa8f51a57e020e3b87c2a4a9c4432",
+  "parameters": 675594,
+  "precision": "FP32, TF32 disabled"
+}

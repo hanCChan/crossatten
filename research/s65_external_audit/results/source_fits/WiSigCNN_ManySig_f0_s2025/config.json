@@ -1,0 +1,20 @@
+{
+  "job": {
+    "method": "WiSigCNN",
+    "dataset": "ManySig",
+    "fold": 0,
+    "seed": 2025,
+    "batch": 32,
+    "epochs": 100,
+    "patience": 5,
+    "lr": 0.0005,
+    "lr_patience": null,
+    "lr_factor": 1.0,
+    "id": "WiSigCNN_ManySig_f0_s2025",
+    "cohort": "WiSigCNN_ManySig"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "source_manifest_sha256": "24b69f5dcf877550464d0cbb9db82240e01b9078f4c8a10ebfe809b43462f97f",
+  "parameters": 39778,
+  "precision": "FP32, TF32 disabled"
+}

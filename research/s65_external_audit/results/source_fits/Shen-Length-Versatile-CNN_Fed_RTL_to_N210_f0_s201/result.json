@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "Fed_RTL_to_N210",
+    "fold": 0,
+    "seed": 201,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_Fed_RTL_to_N210_f0_s201",
+    "cohort": "Shen-Length-Versatile-CNN_Federated"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 33,
+  "selected_epoch": 23,
+  "selected_source_objective": 2.302435874938965,
+  "actual_updates": 1650,
+  "parameters": 675594,
+  "training": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,160,0,0,0,0,0,0,0],[0,0,160,0,0,0,0,0,0,0],[0,0,160,0,0,0,0,0,0,0],[0,0,160,0,0,0,0,0,0,0],[0,0,160,0,0,0,0,0,0,0],[0,0,160,0,0,0,0,0,0,0],[0,0,160,0,0,0,0,0,0,0],[0,0,160,0,0,0,0,0,0,0],[0,0,160,0,0,0,0,0,0,0],[0,0,160,0,0,0,0,0,0,0]]"
+  },
+  "validation": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,40,0,0,0,0,0,0,0],[0,0,40,0,0,0,0,0,0,0],[0,0,40,0,0,0,0,0,0,0],[0,0,40,0,0,0,0,0,0,0],[0,0,40,0,0,0,0,0,0,0],[0,0,40,0,0,0,0,0,0,0],[0,0,40,0,0,0,0,0,0,0],[0,0,40,0,0,0,0,0,0,0],[0,0,40,0,0,0,0,0,0,0],[0,0,40,0,0,0,0,0,0,0]]"
+  },
+  "G3_diagnostic_pass": false,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 48.82886710000457,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "50244bba3012cd6e9a46bf4bb1d397f7cac459f31b749c19f9fc58cbfe1eb2f8",
+    "history.csv": "f85b5fff7ef77da4f603f288fedf905f8a57a3a9bf9ccdf24ae634bf4c979372",
+    "config.json": "c8412825c4f79f4332007c9a84647539ac4935daa7c33ac385f6ea3b52b3e873",
+    "source_predictions.npz": "cc4ae1389dba41b429c25f499d79c2227282298a1da1a2b266e355453205d008"
+  }
+}

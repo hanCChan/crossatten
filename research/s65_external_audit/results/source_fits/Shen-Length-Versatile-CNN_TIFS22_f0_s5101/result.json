@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "TIFS22",
+    "fold": 0,
+    "seed": 5101,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_TIFS22_f0_s5101",
+    "cohort": "Shen-Length-Versatile-CNN_TIFS22"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 13,
+  "selected_epoch": 3,
+  "selected_source_objective": 2.3025853633880615,
+  "actual_updates": 1469,
+  "parameters": 675594,
+  "training": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,0,0,0,0,360,0],[0,0,0,0,0,0,0,0,360,0],[0,0,0,0,0,0,0,0,360,0],[0,0,0,0,0,0,0,0,360,0],[0,0,0,0,0,0,0,0,360,0],[0,0,0,0,0,0,0,0,360,0],[0,0,0,0,0,0,0,0,360,0],[0,0,0,0,0,0,0,0,360,0],[0,0,0,0,0,0,0,0,360,0],[0,0,0,0,0,0,0,0,360,0]]"
+  },
+  "validation": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,0,0,0,0,40,0],[0,0,0,0,0,0,0,0,40,0],[0,0,0,0,0,0,0,0,40,0],[0,0,0,0,0,0,0,0,40,0],[0,0,0,0,0,0,0,0,40,0],[0,0,0,0,0,0,0,0,40,0],[0,0,0,0,0,0,0,0,40,0],[0,0,0,0,0,0,0,0,40,0],[0,0,0,0,0,0,0,0,40,0],[0,0,0,0,0,0,0,0,40,0]]"
+  },
+  "G3_diagnostic_pass": false,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 41.4223420000053,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "137ff48fcb5816ec9fba34a89a870eb37334d7acd90a15b8778cde65ae0718c2",
+    "history.csv": "421a1bbce44b082f1773216c3dba4a1e39a09b06ba41146720bdde1970771d99",
+    "config.json": "132066e06addd63e7a6126dbf982e6776e44faf94824b8ef863e118be0d015ec",
+    "source_predictions.npz": "b19ae82f6d7b2b46ddce4424bc782f3bccf0e28241b46f0d38f9f6d52e675254"
+  }
+}

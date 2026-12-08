@@ -1,0 +1,20 @@
+{
+  "job": {
+    "method": "Shen-TIFS22-Triplet-CIS",
+    "dataset": "TIFS22",
+    "fold": 0,
+    "seed": 5103,
+    "batch": 32,
+    "epochs": 1000,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.2,
+    "id": "Shen-TIFS22-Triplet-CIS_TIFS22_f0_s5103",
+    "cohort": "Shen-TIFS22-Triplet-CIS_TIFS22"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "source_manifest_sha256": "5e6781f82f4194a0d202b659482828a9590352dcfdd478bfc4de1bbfa9924cfa",
+  "parameters": 12458496,
+  "precision": "FP32, TF32 disabled"
+}

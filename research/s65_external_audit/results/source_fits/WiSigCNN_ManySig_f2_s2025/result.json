@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "WiSigCNN",
+    "dataset": "ManySig",
+    "fold": 2,
+    "seed": 2025,
+    "batch": 32,
+    "epochs": 100,
+    "patience": 5,
+    "lr": 0.0005,
+    "lr_patience": null,
+    "lr_factor": 1.0,
+    "id": "WiSigCNN_ManySig_f2_s2025",
+    "cohort": "WiSigCNN_ManySig"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 25,
+  "selected_epoch": 20,
+  "selected_source_objective": 0.19948275573551655,
+  "actual_updates": 5925,
+  "parameters": 39778,
+  "training": {
+    "accuracy_pct": 98.35978835978835,
+    "macro_f1_pct": 98.36114924522869,
+    "dominant_fraction": 0.1697089947089947,
+    "minimum_class_recall": 0.9711769415532426,
+    "confusion_json": "[[1255,7,2,11,11,0],[4,1229,1,10,2,0],[4,5,1246,1,0,2],[1,12,2,1249,3,0],[8,12,4,12,1213,0],[0,2,8,0,0,1244]]"
+  },
+  "validation": {
+    "accuracy_pct": 95.70987654320989,
+    "macro_f1_pct": 95.7041274606737,
+    "dominant_fraction": 0.17098765432098764,
+    "minimum_class_recall": 0.944043321299639,
+    "confusion_json": "[[488,7,2,11,6,0],[7,523,1,19,4,0],[4,1,532,0,2,3],[5,11,4,504,8,1],[11,9,1,7,522,1],[1,3,6,4,0,532]]"
+  },
+  "G3_diagnostic_pass": true,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 91.86675069999183,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "157e97ff0d296229d206e681aa84367fe136d94c0572ae53721028578f1ff5b0",
+    "history.csv": "3d3903fb1a2ef88d851122d6e8b3f9c1dd511a80773e7bd91019d555e62c6076",
+    "config.json": "38e3bbc7fa3cf5de919bc9f03530c6cffcf4c3fb9b441ab18372fd3f7956ef81",
+    "source_predictions.npz": "2abb0b57f4fc372012773814a10c2983319285bab18111140d7d5ee6645e0596"
+  }
+}

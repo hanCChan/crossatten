@@ -1,0 +1,20 @@
+{
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "TIFS22",
+    "fold": 0,
+    "seed": 5101,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_TIFS22_f0_s5101",
+    "cohort": "Shen-Length-Versatile-CNN_TIFS22"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "source_manifest_sha256": "84f7536e0e08942ca6312eff185086a383c9f0fa804e62e2afb608326049567e",
+  "parameters": 675594,
+  "precision": "FP32, TF32 disabled"
+}

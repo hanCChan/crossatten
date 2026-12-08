@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "WiSigCNN",
+    "dataset": "ManyRx",
+    "fold": 1,
+    "seed": 2023,
+    "batch": 32,
+    "epochs": 100,
+    "patience": 5,
+    "lr": 0.0005,
+    "lr_patience": null,
+    "lr_factor": 1.0,
+    "id": "WiSigCNN_ManyRx_f1_s2023",
+    "cohort": "WiSigCNN_ManyRx"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 27,
+  "selected_epoch": 22,
+  "selected_source_objective": 0.2809598185122013,
+  "actual_updates": 27459,
+  "parameters": 40102,
+  "training": {
+    "accuracy_pct": 94.6352261198389,
+    "macro_f1_pct": 94.635231323431,
+    "dominant_fraction": 0.11630337873151536,
+    "minimum_class_recall": 0.8974017321785477,
+    "confusion_json": "[[2930,14,78,9,0,1,61,8,18,2],[64,3173,37,10,0,0,7,7,20,0],[194,15,2694,33,0,0,29,26,7,4],[115,8,39,3126,0,1,71,3,19,0],[17,0,4,1,3313,20,0,0,1,10],[81,9,16,0,7,3248,1,4,0,9],[123,11,36,7,0,1,2995,6,39,0],[112,17,32,6,0,0,7,3046,10,4],[100,8,13,6,0,1,20,3,3005,1],[47,2,35,0,12,2,0,1,3,3252]]"
+  },
+  "validation": {
+    "accuracy_pct": 92.1239509360878,
+    "macro_f1_pct": 92.09680318172217,
+    "dominant_fraction": 0.11727996556918442,
+    "minimum_class_recall": 0.8343605546995377,
+    "confusion_json": "[[1198,16,58,18,1,1,31,9,12,3],[44,1352,42,7,1,1,13,8,11,3],[126,12,1083,27,4,3,19,19,4,1],[42,6,28,1289,1,0,38,8,6,0],[1,1,1,1,1402,16,0,1,1,10],[27,1,13,0,12,1365,0,0,0,7],[70,10,20,10,0,0,1153,4,15,0],[38,12,25,11,0,2,3,1271,4,0],[54,4,7,5,0,0,13,3,1355,2],[35,1,15,0,14,3,0,2,1,1375]]"
+  },
+  "G3_diagnostic_pass": true,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 419.28240460000234,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "31de6e3e5108e8ae5f411b4aa56a998b9e8a1887ec6f67e9c6e9d3f6a29973f1",
+    "history.csv": "18a8643b12708aab520e134d796c17f5fd5071caedc0b6d1ddda9159fcbdc019",
+    "config.json": "8d33aa146f77556ad19db807975f74aa4a17473a46f9a516bc700d8a1945e259",
+    "source_predictions.npz": "d8ad57fe37dece93739919bed5f2385eb506449f52e317aeba676620905e7e82"
+  }
+}

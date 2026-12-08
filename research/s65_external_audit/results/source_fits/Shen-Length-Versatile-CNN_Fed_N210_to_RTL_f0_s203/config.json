@@ -1,0 +1,20 @@
+{
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "Fed_N210_to_RTL",
+    "fold": 0,
+    "seed": 203,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_Fed_N210_to_RTL_f0_s203",
+    "cohort": "Shen-Length-Versatile-CNN_Federated"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "source_manifest_sha256": "11f927d406d0af491e210b5e25373136aeec6ead23921a5bb36f3715c19ab0ae",
+  "parameters": 675594,
+  "precision": "FP32, TF32 disabled"
+}

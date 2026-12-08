@@ -1,0 +1,20 @@
+{
+  "job": {
+    "method": "WiSigCNN",
+    "dataset": "ManyRx",
+    "fold": 3,
+    "seed": 2024,
+    "batch": 32,
+    "epochs": 100,
+    "patience": 5,
+    "lr": 0.0005,
+    "lr_patience": null,
+    "lr_factor": 1.0,
+    "id": "WiSigCNN_ManyRx_f3_s2024",
+    "cohort": "WiSigCNN_ManyRx"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "source_manifest_sha256": "b301424a9fafa45b5644a8d06ffd4b3bdfd324bc124e02df16a5acc382b7d6d6",
+  "parameters": 40102,
+  "precision": "FP32, TF32 disabled"
+}

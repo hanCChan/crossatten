@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "TMC",
+    "fold": 0,
+    "seed": 201,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_TMC_f0_s201",
+    "cohort": "Shen-Length-Versatile-CNN_TMC"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 13,
+  "selected_epoch": 3,
+  "selected_source_objective": 2.2741565704345703,
+  "actual_updates": 3250,
+  "parameters": 675594,
+  "training": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,0,0,0,0,800,0],[0,0,0,0,0,0,0,0,800,0],[0,0,0,0,0,0,0,0,800,0],[0,0,0,0,0,0,0,0,800,0],[0,0,0,0,0,0,0,0,800,0],[0,0,0,0,0,0,0,0,800,0],[0,0,0,0,0,0,0,0,800,0],[0,0,0,0,0,0,0,0,800,0],[0,0,0,0,0,0,0,0,800,0],[0,0,0,0,0,0,0,0,800,0]]"
+  },
+  "validation": {
+    "accuracy_pct": 10.0,
+    "macro_f1_pct": 1.8181818181818181,
+    "dominant_fraction": 1.0,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[0,0,0,0,0,0,0,0,200,0],[0,0,0,0,0,0,0,0,200,0],[0,0,0,0,0,0,0,0,200,0],[0,0,0,0,0,0,0,0,200,0],[0,0,0,0,0,0,0,0,200,0],[0,0,0,0,0,0,0,0,200,0],[0,0,0,0,0,0,0,0,200,0],[0,0,0,0,0,0,0,0,200,0],[0,0,0,0,0,0,0,0,200,0],[0,0,0,0,0,0,0,0,200,0]]"
+  },
+  "G3_diagnostic_pass": false,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 93.83447430003434,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "025262c3d278b0734cec397c44ea63bb108b95ba7966dded8c089abf79df12ec",
+    "history.csv": "ce26267df93555e61ad12f34d0fad587840c1de23e20c1feeff42bdbb688bcc6",
+    "config.json": "023eec8887b89346cf9a852f015b68588ecf8b0ef352f1975ad0be465c23f357",
+    "source_predictions.npz": "93474e7ccad69d8bf9fe995835a8e4b1bd36b56a93a2b60f4e39980322765b11"
+  }
+}
