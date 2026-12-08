@@ -1,4 +1,4 @@
-"""Single local GPU. A fit failure is recorded without cancelling independent cohorts."""
+"""Single local GPU; failures do not cancel independent registered cohorts."""
 from common import *
 import argparse
 import traceback

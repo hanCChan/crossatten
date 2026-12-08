@@ -1,0 +1,49 @@
+{
+  "status": "FROZEN_NATIVE_AUTHOR_CHECKPOINT_VALIDATION",
+  "checkpoint": {
+    "member": "models/Extractor_1.h5",
+    "bytes": 49898872,
+    "CRC32": 3662816878,
+    "sha256": "2ecc5a4b7b445c10ed6f563c976ce58dc4b8a49ae136935d794247b46759b5c2"
+  },
+  "inputs_sha256": {
+    "enrollment": "f764f612a07162efdcbc3ea9af874d59e9dfac143f0a74149e17f0c7f0ccc85c",
+    "D1": "62cccfc44e68de389674f93ca3a23c2dd8539b97b91a06ba40a4952b5f8b7253",
+    "D2": "885eb394f1e78e4e4242cbcdb3901ae3abb75f5837f0106febc40e5a690e8f6d",
+    "D3": "240e253d904826c88d8055b22f7f4c8d1b3b59d6b23eb36a71d816b38b39b428",
+    "D4": "ff69f6454b8412ec79e0aa07f5f740ccf6731a90abdc6bca54390a697e1f0188",
+    "D5": "f05743c41dcc957cf492b82b13c6d7a7c7126481b0ddb4a461e8bb13d41e6e4f",
+    "D6": "078dc3a8468a33b340077b6b4c9537ffa736720ec873860f6ead6f3b23b917ec",
+    "D7": "636e87cbce2c4d54abf382a28640c9b94b32a94acaaa73c7e56a7142b17ffb22",
+    "D8": "d84518775f482d5eb23eb888e97cdfb73ccb7c5bfb22597baf2f952cd3506cbb",
+    "D9": "3782e182f564fce1bd0fe5d3bedbef33e6f0c2cd708325af4a3fb960677ea665",
+    "D10": "8783d1857205a2b0e264d6f6dae4c1ec7588be50bb755f8cb3bba0847d62e59e"
+  },
+  "source_devices": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "enrollment_packets_per_device": 100,
+  "enrollment_range": [
+    0,
+    100
+  ],
+  "test_packets_per_device": 100,
+  "test_range": [
+    0,
+    100
+  ],
+  "K": 15,
+  "benchmark_registration_sha256": "5d281b1bb90d111313d6b4e3cd670a1d6511e1842fecfa8c2a816b74ab44e700",
+  "benchmark_checkpoint_initialization": "from scratch, author weights never transferred",
+  "published_accuracy_comparison": "pending extraction of matching native paper condition; no invented numeric reference",
+  "protected_RX_access": false
+}
