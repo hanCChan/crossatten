@@ -49,11 +49,13 @@
 & D:\crossatten\.venv\Scripts\python.exe research\s65_external_audit\run_queue.py
 & D:\crossatten\.venv\Scripts\python.exe research\s65_external_audit\ma_repair.py
 & D:\crossatten\.venv\Scripts\python.exe research\s65_external_audit\run_cai.py
-& D:\crossatten\.venv\Scripts\python.exe research\s65_external_audit\run_lora_supplement.py --watch-cai
+& D:\crossatten\.venv\Scripts\python.exe research\s65_external_audit\resume_lora_supplement.py --watch-cai
 & D:\crossatten\.venv\Scripts\python.exe research\s65_external_audit\finish_run.py --watch
 ```
 
 训练逐epoch保存模型、优化器和随机状态；已完成且SHA一致的fit直接复用。`run_queue.py`有独占锁。已取消的`run_wifi_repair.py`不作为默认后续任务。Cai曾发生一次CUDA非法访存，旧日志和失败记录完整保留，并按原配置从最后完整检查点恢复，详见`evidence/CAI_CUDA_RECOVERY_1.json`。
+
+2026-12-08晚间续跑入口使用`resume_lora_supplement.py`：它保留已登记科学代码与训练配置，只将补充队列评价器的登记文件指向`LORA_SUPPLEMENT_REGISTRATION.json`，避免误用42-fit主队列的哈希。修正有正反例测试，证据见`LORA_EVALUATION_BINDING_REPAIR.json`。第一个TMC Triplet任务从完整第62轮检查点恢复，原中断日志和随机状态均保留。
 
 `STATUS.json`、`MA_STATUS.json`、`CAI_STATUS.json`、`WIFI_STATUS.json`及`REPORTING_STATUS.json`位于执行目录。主训练日志为`stdout_v2.log`/`stderr_v2.log`，Ma日志为`ma_stdout.log`/`ma_stderr.log`，Cai日志为`cai_stdout.log`/`cai_stderr.log`，原生WiSig恢复日志为`wifi_repair_stdout.log`/`wifi_repair_stderr.log`。
 
@@ -61,6 +63,6 @@
 
 ## 尚未完成
 
-Ma三个种子的源验证准确率为75.75%、10.00%、99.75%，完整cohort仍未通过；十场景均值为49.683%，全部种子都保留。TIFS23 FCN亦有源塌缩，不能作为成功复现计数；有限6次短诊断已结束，不继续盲目扩大网格。历史审计后合格家族为TMC3/TIFS22二/Federated3/ManyRx4/ManySig4，仍需Cai固定w0及33个缺口fit完成并验收。登记不等于保证通过，以`EXTERNAL_COMPLETION_CHECK.json`为准。
+本轮Ma原生验证队列三个种子的源验证准确率为75.75%、10.00%、99.75%，该完整cohort未通过；十场景均值49.683%，全部种子保留。S61独立完整修复的76.838%另行复核与计数，旧S53不混入该结果。TIFS23 FCN亦有源塌缩，不能作为成功复现计数；有限6次短诊断已结束，不继续盲目扩大网格。Cai固定w0的24个fit完成后，当前合格家族为TMC3/TIFS22三/Federated3/ManyRx5/ManySig5。33个LoRa缺口fit继续执行。登记不等于保证通过，以持续更新的`EXTERNAL_COMPLETION_CHECK.json`为准。
 
 网络结构、算子及研究思路分别来自注册表内的作者工作；参考源代码和权重的许可由各官方仓库定义。原始数据不随本轮代码/权重归档发布。

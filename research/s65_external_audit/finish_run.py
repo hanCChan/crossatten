@@ -146,6 +146,7 @@ def main():
     args=parser.parse_args()
     if args.watch:
         main_pid=ma_pid=cai_pid=None
+        previous_supplement_count=None
         while True:
             main_state=read(EXEC/'STATUS.json') if (EXEC/'STATUS.json').exists() else {}
             ma_state=read(EXEC/'MA_STATUS.json') if (EXEC/'MA_STATUS.json').exists() else {}
@@ -166,9 +167,19 @@ def main():
             supplement_registered=(EVIDENCE/'LORA_SUPPLEMENT_REGISTRATION.json').exists()
             supplement_state=read(EXEC/'LORA_SUPPLEMENT_STATUS.json') if (EXEC/'LORA_SUPPLEMENT_STATUS.json').exists() else {}
             supplement_finished=not supplement_registered or (bool(supplement_state) and not running(supplement_state.get('pid')))
+            supplement_jobs=read(EVIDENCE/'LORA_SUPPLEMENT_REGISTRATION.json')['jobs'] if supplement_registered else []
+            supplement_count=sum((RUNS/job['id']/'result.json').exists() for job in supplement_jobs)
             if main_finished and ma_finished and cai_finished and probe_finished and wifi_finished and supplement_finished and not running(main_pid) and not running(ma_pid):
                 break
-            write(EXEC/'REPORTING_STATUS.json',dict(time=now(),phase='WAITING_FOR_REGISTERED_LOCAL_WORKERS',main_phase=main_state.get('phase'),ma_phase=ma_state.get('phase'),cai_phase=cai_state.get('phase'),source_probe_phase=probe_state.get('phase'),wifi_phase=wifi_state.get('phase'),lora_supplement_phase=supplement_state.get('phase'),automatic_scientific_completion_claim=False))
+            # Keep source evidence and coverage current during long local queues.
+            # At the last fit the runner exports itself; avoid competing writers.
+            if supplement_count!=previous_supplement_count and 0<supplement_count<len(supplement_jobs):
+                try:
+                    command('export.py')
+                except Exception as error:
+                    write(EXEC/'PROGRESS_EXPORT_FAILURE.json',dict(time=now(),error=repr(error),completed=supplement_count))
+                previous_supplement_count=supplement_count
+            write(EXEC/'REPORTING_STATUS.json',dict(time=now(),phase='WAITING_FOR_REGISTERED_LOCAL_WORKERS',main_phase=main_state.get('phase'),ma_phase=ma_state.get('phase'),cai_phase=cai_state.get('phase'),source_probe_phase=probe_state.get('phase'),wifi_phase=wifi_state.get('phase'),lora_supplement_phase=supplement_state.get('phase'),lora_supplement_completed=supplement_count,lora_supplement_registered=len(supplement_jobs),automatic_scientific_completion_claim=False))
             time.sleep(30)
     failures=[]
     for script in ('ma_evaluate.py','verify_frozen.py','review_cai_native.py','audit_historical_wifi.py','review_historical_wifi.py','review_historical_lora.py','profile_models.py','benchmark.py','export.py'):

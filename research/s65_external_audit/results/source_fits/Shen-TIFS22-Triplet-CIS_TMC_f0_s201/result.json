@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Shen-TIFS22-Triplet-CIS_TMC_f0_s201",
+    "method": "Shen-TIFS22-Triplet-CIS",
+    "dataset": "TMC",
+    "fold": 0,
+    "seed": 201,
+    "cohort": "Shen-TIFS22-Triplet-CIS_TMC",
+    "batch": 32,
+    "epochs": 1000,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.2
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "epochs_completed": 90,
+  "selected_epoch": 70,
+  "selected_source_objective": 0.01151658516121848,
+  "actual_updates": 22500,
+  "parameters": 12458496,
+  "training": {
+    "accuracy_pct": 97.91250000000001,
+    "macro_f1_pct": 97.91281727134773,
+    "dominant_fraction": 0.10225,
+    "minimum_class_recall": 0.9575,
+    "confusion_json": "[[781,19,0,0,0,0,0,0,0,0],[19,775,0,0,6,0,0,0,0,0],[1,0,766,33,0,0,0,0,0,0],[0,0,21,772,7,0,0,0,0,0],[0,6,1,3,790,0,0,0,0,0],[0,0,0,0,0,796,0,0,0,4],[0,0,0,0,0,1,777,22,0,0],[0,0,0,0,0,0,4,790,6,0],[0,0,0,0,0,0,0,6,787,7],[0,0,0,0,0,0,0,0,1,799]]"
+  },
+  "validation": {
+    "accuracy_pct": 96.15,
+    "macro_f1_pct": 96.1495761545435,
+    "dominant_fraction": 0.1035,
+    "minimum_class_recall": 0.91,
+    "confusion_json": "[[189,11,0,0,0,0,0,0,0,0],[7,190,1,0,2,0,0,0,0,0],[0,0,192,8,0,0,0,0,0,0],[0,0,14,182,4,0,0,0,0,0],[0,3,0,5,192,0,0,0,0,0],[0,0,0,0,0,200,0,0,0,0],[0,0,0,0,0,0,195,5,0,0],[0,0,0,0,2,0,1,187,10,0],[0,0,0,0,0,0,0,4,196,0],[0,0,0,0,0,0,0,0,0,200]]"
+  },
+  "G3_diagnostic_pass": true,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 191.8320999,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "d69acb31279af6492cce66a786b061bba3afe6607d61c1a53daf4bdd0e19723f",
+    "history.csv": "fec95e4e8c5ac4cfce1a0d7d6ac4a2cc1f33243d4912360b91107c532927b21f",
+    "config.json": "2f79efd722a0309f56a4ec1255c4ace289a9d20827adc6d5d5a2aef0e01ba598",
+    "source_predictions.npz": "8e60a85c803ecd6c354b167cba4493ceb0d25189270afe224b90610918edd12b"
+  }
+}
