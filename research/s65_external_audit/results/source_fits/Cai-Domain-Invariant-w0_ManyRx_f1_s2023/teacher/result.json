@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Cai-Domain-Invariant-w0_ManyRx_f1_s2023",
+    "dataset": "ManyRx",
+    "fold": 1,
+    "seed": 2023,
+    "method": "Cai-Domain-Invariant-w0",
+    "cohort": "Cai-Domain-Invariant-w0_ManyRx",
+    "per_receiver_batch": 32,
+    "lambda": 0.05,
+    "beta": 0.01
+  },
+  "stage": "teacher",
+  "epochs_completed": 100,
+  "selected_epoch": 94,
+  "actual_updates": 101700,
+  "parameters": 2294666,
+  "training": {
+    "accuracy_pct": 99.93236388231315,
+    "macro_f1_pct": 99.93093416999518,
+    "dominant_fraction": 0.10409813385802565,
+    "minimum_class_recall": 0.9968324358568261,
+    "confusion_json": "[[3121,0,0,0,0,0,0,0,0,0],[1,3316,0,0,0,0,0,0,0,1],[0,0,2997,4,0,0,1,0,0,0],[0,0,1,3381,0,0,0,0,0,0],[0,0,0,0,3366,0,0,0,0,0],[2,0,0,0,1,3372,0,0,0,0],[0,0,1,0,0,0,3217,0,0,0],[0,0,0,0,0,0,0,3234,0,0],[1,0,3,1,0,0,1,4,3147,0],[0,0,0,0,0,0,0,0,0,3354]]"
+  },
+  "validation": {
+    "accuracy_pct": 94.88558926906248,
+    "macro_f1_pct": 94.83285034111037,
+    "dominant_fraction": 0.10372283193458146,
+    "minimum_class_recall": 0.8998459167950693,
+    "confusion_json": "[[1223,14,72,5,0,4,3,13,7,6],[28,1387,41,3,0,1,14,1,3,4],[53,19,1168,25,1,6,8,4,2,12],[11,5,38,1337,0,3,22,1,0,1],[1,0,2,0,1421,7,1,0,1,1],[14,3,6,0,5,1385,1,1,0,10],[15,12,34,4,0,1,1212,3,0,1],[17,2,13,1,0,5,2,1323,2,1],[27,3,26,2,1,3,4,8,1368,1],[15,1,11,1,3,9,0,2,0,1404]]"
+  },
+  "registration_sha256": "01470590f683c731e602fa191be45692275e8e98c7784fc08c84dc7f946a2da2",
+  "source_learning_diagnostic": true,
+  "source_only": true,
+  "sealed_sha256": {
+    "model.pt": "d429f3577ee5e960a8366c10cdefb0169ceaae2dbad1a90c2bdbfa9ff94aec98",
+    "history.csv": "ba2784e62bea3516c1003fd33bcab97e03cbaed04d19ee51596d1fabd5684146",
+    "config.json": "37befe9a57dbf3145fad1d217a2edb0d0cd8eac16dd2164aca68df58b094bc69",
+    "source_predictions.npz": "36fb829da7c0525fd1272912b537a1f72528465512d9f47bb911a423e19dd4c6"
+  }
+}

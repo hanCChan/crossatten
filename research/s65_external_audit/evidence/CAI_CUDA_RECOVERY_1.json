@@ -1,0 +1,24 @@
+{
+  "time": "2026-12-08T17:33:36+08:00",
+  "reason": "Worker exited after CUDA illegal memory access; cause undetermined. New process resumes the last fully saved epoch with unchanged scientific code/config.",
+  "job_id": "Cai-Domain-Invariant-w0_ManyRx_f0_s2025",
+  "last_status": {
+    "time": "2026-12-08T17:19:16+08:00",
+    "phase": "CAI_SOURCE_TRAINING",
+    "pid": 39564,
+    "job_id": "Cai-Domain-Invariant-w0_ManyRx_f0_s2025",
+    "stage": "student",
+    "epoch": 72,
+    "maximum_epochs": 100,
+    "source_accuracy_pct": 92.24589340793344
+  },
+  "resume_sha256": "3bf2283573df616443dd935bb3cacc6b8bd6672ab5ba2832f2f025fa8fcf1056",
+  "existing_error_record_sha256": "55259bba6b12cec2b78509dee751650fa6f9d5966001d5c7a382c380b90371f1",
+  "source_or_target_hyperparameters_changed": false,
+  "failure_record_preserved": true,
+  "last_partial_epoch_updates": "unknown; not claimed as zero",
+  "new_log_files": [
+    "cai_resume1_stdout.log",
+    "cai_resume1_stderr.log"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "ASKNet-PaperNative_ManySig_f0_s2024",
+    "method": "ASKNet-PaperNative",
+    "dataset": "ManySig",
+    "fold": 0,
+    "seed": 2024,
+    "cohort": "ASKNet-PaperNative_ManySig"
+  },
+  "registration_sha256": "b527ac4960ea1361c55e1ae237ace09b3c6dcfe9c4337a7265050631f7c162ee",
+  "epochs_completed": 35,
+  "selected_epoch": 25,
+  "selected_source_objective": 0.11245607409948184,
+  "actual_updates": 2100,
+  "parameters": 99724,
+  "training": {
+    "accuracy_pct": 99.69576719576719,
+    "macro_f1_pct": 99.69613686943079,
+    "dominant_fraction": 0.1712962962962963,
+    "minimum_class_recall": 0.9959612277867528,
+    "confusion_json": "[[1281,2,0,1,1,0],[1,1233,1,1,2,0],[1,0,1290,1,0,2],[0,1,2,1268,0,0],[0,2,0,2,1253,0],[0,0,2,1,0,1212]]"
+  },
+  "validation": {
+    "accuracy_pct": 97.53086419753086,
+    "macro_f1_pct": 97.51719678911833,
+    "dominant_fraction": 0.17901234567901234,
+    "minimum_class_recall": 0.9565217391304348,
+    "confusion_json": "[[507,0,1,2,1,4],[2,546,6,4,3,1],[4,2,496,2,1,1],[4,9,5,506,3,2],[2,3,2,1,534,1],[2,1,10,1,0,571]]"
+  },
+  "G3_diagnostic_pass": true,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "ecd150c9c3ce60736df65b74f55ce11a070adfbd0a89f828a0e3924060e3e343",
+    "history.csv": "43c155da370314b815e03d872fd67534797b4c77a98db91a270062de03068ee0",
+    "config.json": "0f838f76f4e6a2bc7bcedb78445a60ffd2ae9b6ec78216ceedfe9e44f96df833",
+    "source_predictions.npz": "df08700e9b0d286861f79d48297387cd18d9b743b984e1af6c4524dd7265a6a0"
+  }
+}

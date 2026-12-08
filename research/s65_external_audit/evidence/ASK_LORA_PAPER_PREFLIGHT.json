@@ -1,0 +1,36 @@
+{
+  "status": "PASS_PAPER_LORA_CONFIGURATION_PREFLIGHT",
+  "time": "2026-12-08T17:17:47+08:00",
+  "paper_path": "D:/crossatten/ASKNet.pdf",
+  "paper_sha256": "508fe5b8513e6c18784d1792869c2d77b875d4ba9a12351e9bb787f8f253eb16",
+  "published_candidates": [
+    256,
+    512,
+    768,
+    1024,
+    1280,
+    1536,
+    1792,
+    2048
+  ],
+  "max_frequency_modes": 4095,
+  "output_shape": [
+    2,
+    10
+  ],
+  "parameters": 23826322,
+  "complex_parameter_elements": 16769025,
+  "all_gradients_finite": true,
+  "LSG_and_SKO_gradients_nonzero": true,
+  "paper_table_tau": 1.0,
+  "released_LoRa_tau_difference": "TableI states tau1; released LoRa training entry defaults to linear5->0.1. Any formal fit must pre-register which recipe it follows, without target-based choice.",
+  "scientific_IQ_loaded": false,
+  "optimizer_updates": 0,
+  "training_performed": false,
+  "inference_timing_performed": false,
+  "code_sha256": {
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\check_ask_lora.py": "45e2cfcbf7ec8fb2d137809b2b3164887cdd2e6fb0f194c93e7889b9dca01bd9",
+    "D:\\crossatten\\.execution-s65plus\\upstream\\ASKNet-RFF\\Lora\\backbones\\ResCISNet.py": "bd51fbb7c12656308ae352a2a9b82eca7890d05356f24eb4abd31f17a945d946",
+    "D:\\crossatten\\.execution-s65plus\\upstream\\ASKNet-RFF\\Lora\\run_CIS.py": "8c9e13a87921b9db6129aafb94f80c75cb5c62fe1e1b1c01140b25a65fc366e0"
+  }
+}

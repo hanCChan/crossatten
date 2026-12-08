@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "Shen-Length-Versatile-CNN",
+    "dataset": "TMC",
+    "fold": 1,
+    "seed": 203,
+    "batch": 32,
+    "epochs": 500,
+    "patience": 10,
+    "lr": 0.001,
+    "lr_patience": 5,
+    "lr_factor": 0.2,
+    "id": "Shen-Length-Versatile-CNN_TMC_f1_s203",
+    "cohort": "Shen-Length-Versatile-CNN_TMC"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 135,
+  "selected_epoch": 125,
+  "selected_source_objective": 0.2578282654285431,
+  "actual_updates": 33750,
+  "parameters": 675594,
+  "training": {
+    "accuracy_pct": 92.825,
+    "macro_f1_pct": 92.73459872049443,
+    "dominant_fraction": 0.118625,
+    "minimum_class_recall": 0.72375,
+    "confusion_json": "[[774,24,0,0,2,0,0,0,0,0],[55,579,2,1,163,0,0,0,0,0],[0,0,704,96,0,0,0,0,0,0],[0,0,79,713,8,0,0,0,0,0],[2,20,0,2,776,0,0,0,0,0],[0,0,0,0,0,785,0,0,0,15],[0,0,0,1,0,0,762,33,4,0],[0,0,0,0,0,0,12,764,24,0],[0,0,0,0,0,0,2,16,778,4],[0,0,0,0,0,3,2,0,4,791]]"
+  },
+  "validation": {
+    "accuracy_pct": 91.14999999999999,
+    "macro_f1_pct": 91.07030805232596,
+    "dominant_fraction": 0.113,
+    "minimum_class_recall": 0.755,
+    "confusion_json": "[[191,7,1,0,1,0,0,0,0,0],[17,163,1,1,18,0,0,0,0,0],[0,2,179,19,0,0,0,0,0,0],[0,0,45,151,4,0,0,0,0,0],[0,7,0,1,192,0,0,0,0,0],[0,0,0,0,0,177,2,0,0,21],[0,0,0,0,0,0,196,4,0,0],[0,0,0,0,0,0,16,177,7,0],[0,0,0,0,0,0,0,3,197,0],[0,0,0,0,0,0,0,0,0,200]]"
+  },
+  "G3_diagnostic_pass": true,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 2510.609975599975,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "c5782111be103b2f6454ce21e65f8469b188709f7b6fe22fd9fd9b55bfbe62d2",
+    "history.csv": "d42abe3c9115b12781b982488eb3e2e0cab6ab1eb5e0587386f8455811f67077",
+    "config.json": "1570e2d21f880db7061af32ab2262c9129b78dae0f538359de94ed633fe43330",
+    "source_predictions.npz": "f822ebe3372d0deea397d4ed5a48c0d9edf19a161661728ec6ec67098976d311"
+  }
+}

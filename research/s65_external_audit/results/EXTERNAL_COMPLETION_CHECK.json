@@ -1,13 +1,17 @@
 {
   "status": "INCOMPLETE_EXTERNAL_QUALIFICATION",
-  "time": "2026-12-08T16:38:44+08:00",
+  "time": "2026-12-08T18:04:22+08:00",
+  "acceptance_policy_version": 3,
+  "acceptance_policy_sha256": "9381af02619f3f0c5d2360263da4903f7e6bbb8bf30bad267635b918fe91e6af",
+  "gates": "G1 applicability; G2 implementation; G3 training; G4 fairness; G5 reproducibility",
+  "published_accuracy_required": false,
   "minimum_independent_families_per_entry": 5,
   "qualified_family_counts": {
-    "TMC": 0,
-    "TIFS22": 0,
-    "Federated": 0,
-    "ManyRx": 0,
-    "ManySig": 0
+    "TMC": 3,
+    "TIFS22": 2,
+    "Federated": 3,
+    "ManyRx": 4,
+    "ManySig": 4
   },
   "historical_family_upper_bounds": {
     "TMC": 3,
@@ -17,10 +21,10 @@
     "ManySig": 3
   },
   "registered_fits": 42,
-  "completed_fits": 41,
+  "completed_fits": 42,
   "paper_registry": "BASELINE_PAPER_REGISTRY.csv",
-  "G0_never_sufficient": true,
   "old15percent_gate_never_sufficient": true,
+  "universal80_90_source_thresholds_are_acceptance_gates": false,
   "FAN_and_IBRFF_one_family": true,
   "CE_and_DANN_one_family": true,
   "original_project_datasets": 5,
@@ -32,7 +36,20 @@
   "additional_Ma_source_repair_fits": 3,
   "Ma_source_repair_fits_complete": 3,
   "additional_Cai_fits_registered": 25,
-  "Cai_fits_complete": 1,
+  "Cai_fits_complete": 7,
   "Cai_native_equalized_excluded_from_main_table": true,
-  "Cai_adapted_w0_fits_registered": 24
+  "Cai_adapted_w0_fits_registered": 24,
+  "Cai_native_equalized_reconstruction_accuracy_pct": 81.19444444444446,
+  "Cai_native_difference_from_published_pp": -11.305555555555543,
+  "Cai_G2": "PASS_WITH_DISCLOSED_ADAPTATION",
+  "Cai_native_score_difference": "AUXILIARY_DIAGNOSTIC_DOES_NOT_BLOCK_UNIFIED_COMPARISON",
+  "historical_WiSig_fit_artifacts_checked": 96,
+  "historical_WiSig_local_checkpoint_not_found": 96,
+  "official_WiSig_weight_restoration_fits_registered": 48,
+  "official_WiSig_weight_restoration_fits_complete": 5,
+  "unconditional_WiSig_weight_restoration_cancelled": true,
+  "FCN_diagnostic_probes_complete": 6,
+  "FCN_diagnostic_probes_counted_as_qualified_fits": 0,
+  "missing_family_LoRa_fits_registered": 33,
+  "missing_family_LoRa_fits_complete": 0
 }

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "time": "2026-12-08T17:56:22+08:00",
+  "fed_CIS_shape": [
+    2,
+    1,
+    26,
+    126
+  ],
+  "fed_CIS_scipy_error": 1.1850838443905332e-07,
+  "official_NTXent_value_error": 0.0,
+  "official_NTXent_gradient_error": 6.938893903907228e-17,
+  "ASK_full_QR_association_value_error": 4.965068306494546e-16,
+  "ASK_full_QR_association_gradient_error": 4.0272795049939114e-14,
+  "Wave8192_output_shape": [
+    2,
+    10
+  ],
+  "Wave_all_filter_gradients_finite": true,
+  "source_only_adaptations": [
+    "Federated centralized unsupervised pretraining and source-label fine tuning; approximate channel simulator disclosed; no other client data",
+    "Wave full8192 samples, native learned complex5level32tap filters and patch64/stride32/128width retained",
+    "ASK paper8candidates and tau1; full QR retained, exact algebra association and parameter-versioned eval cache"
+  ],
+  "scientific_IQ_loaded": false,
+  "optimizer_updates": 0,
+  "code_sha256": {
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\lora_supplement_models.py": "866d4c1e7eb3799d5eeccfcfd3076f5c2a46af6112c62d95d4106e73541e9844"
+  }
+}

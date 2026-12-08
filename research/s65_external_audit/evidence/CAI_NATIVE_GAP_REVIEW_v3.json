@@ -1,0 +1,86 @@
+{
+  "status": "AUXILIARY_NATIVE_DIAGNOSTIC_NOT_AN_ACCEPTANCE_GATE",
+  "time": "2026-12-08T17:42:15+08:00",
+  "native_reconstruction_accuracy_pct": 81.19444444444446,
+  "published_reference_pct": 92.5,
+  "difference_pp": -11.305555555555543,
+  "source_stages": {
+    "teacher": {
+      "epochs": 100,
+      "selected_epoch": 22,
+      "training_accuracy_pct": 99.98263888888889,
+      "validation_accuracy_pct": 98.95833333333334,
+      "minimum_validation_class_recall": 0.9666666666666667
+    },
+    "student": {
+      "epochs": 100,
+      "selected_epoch": 50,
+      "training_accuracy_pct": 100.0,
+      "validation_accuracy_pct": 99.23611111111111,
+      "minimum_validation_class_recall": 0.98
+    }
+  },
+  "all_source_diagnostics_pass": true,
+  "per_target_RX": [
+    {
+      "rx_index": 6,
+      "rx_name": "2-19",
+      "accuracy_pct": 73.91666666666666,
+      "macro_f1_pct": 71.39375000882995,
+      "minimum_class_recall": 0.13
+    },
+    {
+      "rx_index": 7,
+      "rx_name": "20-1",
+      "accuracy_pct": 80.0,
+      "macro_f1_pct": 79.79145209905661,
+      "minimum_class_recall": 0.38
+    },
+    {
+      "rx_index": 8,
+      "rx_name": "3-19",
+      "accuracy_pct": 79.08333333333334,
+      "macro_f1_pct": 78.40311845556221,
+      "minimum_class_recall": 0.53
+    },
+    {
+      "rx_index": 9,
+      "rx_name": "7-14",
+      "accuracy_pct": 94.16666666666669,
+      "macro_f1_pct": 94.03594886800389,
+      "minimum_class_recall": 0.67
+    },
+    {
+      "rx_index": 10,
+      "rx_name": "7-7",
+      "accuracy_pct": 75.16666666666667,
+      "macro_f1_pct": 71.11474677359327,
+      "minimum_class_recall": 0.07
+    },
+    {
+      "rx_index": 11,
+      "rx_name": "8-8",
+      "accuracy_pct": 84.83333333333334,
+      "macro_f1_pct": 83.33939791746198,
+      "minimum_class_recall": 0.26
+    }
+  ],
+  "source_and_target_RX_disjoint": true,
+  "dimension_and_operator_evidence": "CAI_IMPLEMENTATION_CHECK.json",
+  "documented_protocol_differences": [
+    "Exact author physical-RX numbering and packet draw were not released; native6:6 uses frozen compact-archive RX ordering and deterministic200-packet draws.",
+    "Author runnable example is hardcoded10source/2test. Teacher here uses only the6registered sourceRX for the paper6:6 condition; targetRX are never used to train the teacher.",
+    "Paper Eq5 sum used; upstream scalar divisor1.06 omitted as explicitly registered.",
+    "Official fixed contiguous per-RX student batches replaced by registered per-epoch within-source permutations; no target-based sampler choice.",
+    "Paper gives no complete initialization/data split seed recipe. The registered student seed offset69000 differs from the source code example; native score matching never selects a seed."
+  ],
+  "causal_attribution": "None of these differences has been isolated experimentally; they are limitations, not proven explanations of the11.31pp gap.",
+  "target_based_model_or_hyperparameter_changes": 0,
+  "native_target_reruns": 0,
+  "adapted_w0_protocol_changed_after_native_score": false,
+  "scientific_acceptance_complete": false,
+  "review_code_sha256": "2d731e8f8868db3bb0d989ea48afc3bee7b119b61340095bef478fc0f87e1650",
+  "blocks_unified_protocol": false,
+  "implementation_G2": "PASS_WITH_DISCLOSED_ADAPTATION",
+  "authority_policy_sha256": "9381af02619f3f0c5d2360263da4903f7e6bbb8bf30bad267635b918fe91e6af"
+}

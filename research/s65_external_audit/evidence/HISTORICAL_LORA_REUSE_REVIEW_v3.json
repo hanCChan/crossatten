@@ -1,0 +1,3285 @@
+{
+  "status": "REVIEW_COMPLETE",
+  "time": "2026-12-08T17:52:38+08:00",
+  "authority_policy_sha256": "9381af02619f3f0c5d2360263da4903f7e6bbb8bf30bad267635b918fe91e6af",
+  "fits": 75,
+  "target_RX_fit_cells": 354,
+  "source_gate_counts": {
+    "PASS": 69,
+    "FAIL": 6
+  },
+  "core_evidence": [
+    "phase2/DANN_PARITY.json",
+    "phase2/ENGINEERING_TESTS.json",
+    "IBRFF_IMPLEMENTATION_CHECK.json",
+    "MA_IMPLEMENTATION_CHECK.json",
+    "WIFI_OFFICIAL_IMPLEMENTATION_CHECK.json"
+  ],
+  "archive_files": [
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\budget_update\\FINAL_INTEGRITY.json",
+      "sha256": "b1c63ed610a1cf87a32afbb4541ad863ae24e5c9d6bee2b6a54aee22e6401af0",
+      "relative_path": "24-lora-external-audit/phase2/budget_update/FINAL_INTEGRITY.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s201\\b200_mini_1.npz",
+      "sha256": "ed76ca9b83b09bc7221e91163eb1bfd2b7c28c75da39c3d942b5525d10c2e019",
+      "relative_path": "execution/h0__native__f0__s201/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s201\\pluto_1.npz",
+      "sha256": "9b709f88b62a257fae88185a2e5cabca720976692df8e019dbcd8f846c21d0dd",
+      "relative_path": "execution/h0__native__f0__s201/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s201\\rtl_2.npz",
+      "sha256": "eee579b5958042bbebf2508ecd1fa9478ed13792a3af258c47777d8d8b6ad33c",
+      "relative_path": "execution/h0__native__f0__s201/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s201\\rtl_5.npz",
+      "sha256": "67b924b26cc692f90363418a4e06acab1bbc17106913656dbf973cfea2af3aeb",
+      "relative_path": "execution/h0__native__f0__s201/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s201\\rtl_7.npz",
+      "sha256": "0644618d4927baaaebb81549ec30ce00caa6a61e8ec966f4b5a127f2a7e73da2",
+      "relative_path": "execution/h0__native__f0__s201/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s202\\b200_mini_1.npz",
+      "sha256": "52b68b5299ff0799de5bd7250677a4239ec345647fd0923a98dbe0faaebe028a",
+      "relative_path": "execution/h0__native__f0__s202/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s202\\pluto_1.npz",
+      "sha256": "a99bc4aac8545c1a12971de546b4d4479e2dd8e7da6d9ff4424ad10f129e2e64",
+      "relative_path": "execution/h0__native__f0__s202/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s202\\rtl_2.npz",
+      "sha256": "abb06a1c27f12c372598351153676161628b8e7ec8e8eae14bb78721eb3da5af",
+      "relative_path": "execution/h0__native__f0__s202/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s202\\rtl_5.npz",
+      "sha256": "0ab0143f1a299ae96594573ef60b3cc751afb9cba1c08f03726bafbc163c07b7",
+      "relative_path": "execution/h0__native__f0__s202/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s202\\rtl_7.npz",
+      "sha256": "51c7399ef0536e1484181e3102ac19b1b3b52cebf5fb2be8b49c1545331a0a9f",
+      "relative_path": "execution/h0__native__f0__s202/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s203\\b200_mini_1.npz",
+      "sha256": "8100ad178e986298c3bc9c7db0fab49f94799f29dfb824b730bfce47642f55eb",
+      "relative_path": "execution/h0__native__f0__s203/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s203\\pluto_1.npz",
+      "sha256": "3809422148358665fa84802e83a9d40d0a0f810787c74fa38ada4a99885c5beb",
+      "relative_path": "execution/h0__native__f0__s203/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s203\\rtl_2.npz",
+      "sha256": "4b907fef764b0ef70f394977cfddc5c8c8198cab645496680e9b5bba99253aee",
+      "relative_path": "execution/h0__native__f0__s203/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s203\\rtl_5.npz",
+      "sha256": "dd9c843cc53622576e00255c838058e4f7c4e9d33bbcf769ce0b2a19fbb2aaf4",
+      "relative_path": "execution/h0__native__f0__s203/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f0__s203\\rtl_7.npz",
+      "sha256": "0ab518ddef359594c8eef6124d5a079acbd4cba5ad5557c1bd4622b903577fe8",
+      "relative_path": "execution/h0__native__f0__s203/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s201\\b210_1.npz",
+      "sha256": "22ab691b7bcf6cfbf01c52a8bb6566bf779029401549b8f7c252b9c64eb2f118",
+      "relative_path": "execution/h0__native__f1__s201/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s201\\rtl_1.npz",
+      "sha256": "79edbbcef89b37b47ef59ceff2afb65f0503aa06d883297628f4a8cdde52225f",
+      "relative_path": "execution/h0__native__f1__s201/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s201\\rtl_3.npz",
+      "sha256": "ec1c7c098ba463e5e5f8698360c71e8294a3daa22bbddffc96e00a3648b7f42c",
+      "relative_path": "execution/h0__native__f1__s201/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s201\\rtl_6.npz",
+      "sha256": "6a44ea250742adbe026b2310281d191f6f29e46cc61f726753b140a137fffcc1",
+      "relative_path": "execution/h0__native__f1__s201/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s201\\rtl_9.npz",
+      "sha256": "45057dcf7465bdd4053541f9f66965a6635c0a5104b1563243dc3fe14f1022e7",
+      "relative_path": "execution/h0__native__f1__s201/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s202\\b210_1.npz",
+      "sha256": "96613bf50f51e4a0bd3fcd11aee273a23ae1b7cdc91e7bc57ceb4f8209829ca7",
+      "relative_path": "execution/h0__native__f1__s202/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s202\\rtl_1.npz",
+      "sha256": "2c801fd2225e272889e347cacbd0cd15ff1a5581f83a1c094f482e81fd381962",
+      "relative_path": "execution/h0__native__f1__s202/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s202\\rtl_3.npz",
+      "sha256": "e0f8eb78c34606f297eeffd25a183ac087cc6ed7dae0ce7d0c4944aa98dae4e1",
+      "relative_path": "execution/h0__native__f1__s202/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s202\\rtl_6.npz",
+      "sha256": "05bf71a6fd3905a65007b2ba8bbaac2047594c121230ebf5c53965536255f13b",
+      "relative_path": "execution/h0__native__f1__s202/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s202\\rtl_9.npz",
+      "sha256": "aff62bed1ea4ca6f45457d2d8de26c6314e991d3d8244caa3cddc3b9b35194bb",
+      "relative_path": "execution/h0__native__f1__s202/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s203\\b210_1.npz",
+      "sha256": "b8e037175f05b7a8d60dccab9e44e1d2c26f7bb64a99cbb8051f4bbaf26b849a",
+      "relative_path": "execution/h0__native__f1__s203/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s203\\rtl_1.npz",
+      "sha256": "5f2898335f05a0c1adcf42284a2033640cb93d9c7895a394e986415c533ff7c8",
+      "relative_path": "execution/h0__native__f1__s203/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s203\\rtl_3.npz",
+      "sha256": "24f498c90df6678b6f2218318c99a73338c96fdfeada2bf7ed7658e36348f99e",
+      "relative_path": "execution/h0__native__f1__s203/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s203\\rtl_6.npz",
+      "sha256": "f521efc799181416119055b43a3ba769ca6a782a2bee80f232ac390ce466e9b4",
+      "relative_path": "execution/h0__native__f1__s203/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\h0__native__f1__s203\\rtl_9.npz",
+      "sha256": "43d654afcc26f2f27092efd985b8abcde5878067b49a61b61e9423b8f986f8dd",
+      "relative_path": "execution/h0__native__f1__s203/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ce__native__f0__s201\\best.pt",
+      "sha256": "7eeec191a611843ef817626502b663cac083e5b85de8abb067d36f02b4d4b382",
+      "relative_path": "execution/ce__native__f0__s201/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f0__s201\\metrics.json",
+      "sha256": "48242677f59a7273cd8c16ddee6b402d9d1edb9c48b474c42464181f8aef8c35",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f0__s201/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f0__s201\\config.json",
+      "sha256": "80ceb1df09fc4b445694b3d0de6afbea8f7ce08d935049b1a10f797174c6488c",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f0__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f0__s201\\history_attempt1.csv",
+      "sha256": "9dcd6fe1952ee8796a661f77c9f911e500356e868bfa36822d18db40f1e72025",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f0__s201/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s201\\b200_mini_1.npz",
+      "sha256": "41005ddb919d56629669e109219493aec44b58e49b114bbd733bea814b7a3ccc",
+      "relative_path": "execution/ce__native__f0__s201/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s201\\pluto_1.npz",
+      "sha256": "f016e70b06e25b830922ea1deff9e3e1ca595b765e2d45ad23a1b480202688ed",
+      "relative_path": "execution/ce__native__f0__s201/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s201\\rtl_2.npz",
+      "sha256": "f31e4ea5fc3cd506e4c0b3bc68fe923853b200d5b9c2ab37e4f0bb3906ab6411",
+      "relative_path": "execution/ce__native__f0__s201/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s201\\rtl_5.npz",
+      "sha256": "a61a3ea008e820564278c64bad0bd1f276d43c5aea09efc2cfdfb9a6e6ddb668",
+      "relative_path": "execution/ce__native__f0__s201/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s201\\rtl_7.npz",
+      "sha256": "8281ed3d7b439bf8374e35579a902dd1bf55d0f2cb0d8fad2c222282bcabbdb6",
+      "relative_path": "execution/ce__native__f0__s201/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ce__native__f0__s202\\best.pt",
+      "sha256": "5c7c7834be7c62d4d126f141dc05b321d120847e39cc4a0f74451189d8ddcae3",
+      "relative_path": "execution/ce__native__f0__s202/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f0__s202\\metrics.json",
+      "sha256": "e52026e5411d724c98164f2048286b8e0d91c0411da13388009446dab46c3e05",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f0__s202/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f0__s202\\config.json",
+      "sha256": "b1e5e0f88dca486df63d45876990df57d8e0b10b844470a0cdd9581c43785fae",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f0__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f0__s202\\history_attempt1.csv",
+      "sha256": "b4ef08da5278605dd1c343d7ebfc45a81f8516f231a9a2b4a711ec021a5ac058",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f0__s202/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s202\\b200_mini_1.npz",
+      "sha256": "f17df68310c90e7fddb72ea6f696022d53bdcf4a5f6a5ec191997cb71fee0d91",
+      "relative_path": "execution/ce__native__f0__s202/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s202\\pluto_1.npz",
+      "sha256": "a4bdd7c66930cb443769329507dfb8c457e8cb237b63b2500eb6edc7445debc7",
+      "relative_path": "execution/ce__native__f0__s202/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s202\\rtl_2.npz",
+      "sha256": "a44459725fcb93150942e9984c3417f1dd6ea1dc46b0f9257d9f3b3661e92114",
+      "relative_path": "execution/ce__native__f0__s202/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s202\\rtl_5.npz",
+      "sha256": "be75a9fddf8b2308294d7bd4c958d1efd9774ef0962536f8a917d7c4a0258692",
+      "relative_path": "execution/ce__native__f0__s202/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s202\\rtl_7.npz",
+      "sha256": "275898149a76ed581d6590b0f771edfa16c4b4a3b75829c3bd648cb39dc84e69",
+      "relative_path": "execution/ce__native__f0__s202/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ce__native__f0__s203\\best.pt",
+      "sha256": "48af3ca65e561ea99201cb4fc07e5f08d8e338185244d1d8a14782dc506570b5",
+      "relative_path": "execution/ce__native__f0__s203/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f0__s203\\metrics.json",
+      "sha256": "8ed27ff44f2ffda5806df43d51938d65456f359752fbd8098fd52903b541ce8f",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f0__s203/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f0__s203\\config.json",
+      "sha256": "fb9fec697442fa7ced3886caf5260f052e72450780fcc894a8ec0606fc2f83ed",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f0__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f0__s203\\history_attempt1.csv",
+      "sha256": "9de12966eeb368b0bbb4e5c10e06ed91f30f7229c6bf6a5bdbea30bcc0bdf50d",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f0__s203/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s203\\b200_mini_1.npz",
+      "sha256": "a15e5b049299cf790ea82aced7cbe010f13e2e47bfc8178ac22c0e7efff319f4",
+      "relative_path": "execution/ce__native__f0__s203/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s203\\pluto_1.npz",
+      "sha256": "57ca2897f3a334cb1b41ad6316b9eb6c90dc03c8d62c08cbe721124cfb8e5269",
+      "relative_path": "execution/ce__native__f0__s203/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s203\\rtl_2.npz",
+      "sha256": "16cb1db46724b1d15024be0c506f47080011bf3aa99689cd4990986a65fa6ea8",
+      "relative_path": "execution/ce__native__f0__s203/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s203\\rtl_5.npz",
+      "sha256": "b98b5a11e1f438098b78c0db64c8bd0262e3a0d5b1d7a75f620766d8560c325e",
+      "relative_path": "execution/ce__native__f0__s203/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f0__s203\\rtl_7.npz",
+      "sha256": "9fe81d12eb69ea5dd8cfc7a28bba739716e0d7b6cc4a47a1558c9690616fcf14",
+      "relative_path": "execution/ce__native__f0__s203/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ce__native__f1__s201\\best.pt",
+      "sha256": "bef69677b377416af7295c53c8646c997796bb96037766c48baee78acfd02353",
+      "relative_path": "execution/ce__native__f1__s201/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f1__s201\\metrics.json",
+      "sha256": "f5f9a8ba72d71f1b8f3e4f599bf1000299f919e8005b2165cda3f867d6766011",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f1__s201/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f1__s201\\config.json",
+      "sha256": "8ae875db0987014b454069b71231857898f6e82f2792edf8a970ecc6d94c83ac",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f1__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f1__s201\\history_attempt1.csv",
+      "sha256": "7156855b0e6d5d497ebd3e6153d68ca44c7a4cf16754ebcb0e6f62fa9b433855",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f1__s201/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s201\\b210_1.npz",
+      "sha256": "4d3af4c69f60d0edd836a90dc4acbda0ba41c11c2b45050905544fa8e43cc822",
+      "relative_path": "execution/ce__native__f1__s201/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s201\\rtl_1.npz",
+      "sha256": "bd78ea8f48d769f9c42053f0ed189ab9ebb81c71d06aaa50b674ac2028512d63",
+      "relative_path": "execution/ce__native__f1__s201/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s201\\rtl_3.npz",
+      "sha256": "0b39973cb00ac49f03665509ddc7d55a430ed54404476f21241aeb541c577e53",
+      "relative_path": "execution/ce__native__f1__s201/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s201\\rtl_6.npz",
+      "sha256": "5b10a19d3767605c95f21c69d493846abc2d2efb0450e7c53b1899e19c1aa04b",
+      "relative_path": "execution/ce__native__f1__s201/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s201\\rtl_9.npz",
+      "sha256": "e2e90ad3496e8ea6e71527e2e358db9ae68d4cc74f118580cf7dfe0fd5c68a9b",
+      "relative_path": "execution/ce__native__f1__s201/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ce__native__f1__s202\\best.pt",
+      "sha256": "f72c2a4669b74415386eec1bc23a9170eb143b4514a9ff1190a45b3bb143bbd8",
+      "relative_path": "execution/ce__native__f1__s202/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f1__s202\\metrics.json",
+      "sha256": "7bbd2066b40a9d6426ade6ec24de4f67c96d49663a86c1e494f9a34190d2f048",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f1__s202/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f1__s202\\config.json",
+      "sha256": "c7b7486444ce957f2798e11c6bfeb270a4f8758fcf5814cb45f86b7df61de00e",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f1__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f1__s202\\history_attempt1.csv",
+      "sha256": "b09f5cfa17e10799557dd42d5af00ac877a98af4ad37d01c106fb24f2e4094c7",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f1__s202/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s202\\b210_1.npz",
+      "sha256": "72648c835f16590f7a3439ff3e3263ed6c2f5609a0f7c8e4aa62e9053a9b330c",
+      "relative_path": "execution/ce__native__f1__s202/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s202\\rtl_1.npz",
+      "sha256": "98fb611743c5b7d1f26385f3e7df1108127e6f66c3fc2c6f57bf37bd25f44910",
+      "relative_path": "execution/ce__native__f1__s202/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s202\\rtl_3.npz",
+      "sha256": "be5879e3b0055d281b099828d7ae4664b08a67e5ddc2f2efac7a5a1975162b9e",
+      "relative_path": "execution/ce__native__f1__s202/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s202\\rtl_6.npz",
+      "sha256": "09df5a3d03a309820891e9d27c670b3842997d5d4da5a9f11f8c1c2b389e4b2c",
+      "relative_path": "execution/ce__native__f1__s202/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s202\\rtl_9.npz",
+      "sha256": "674fa737ca580d8056518056b1d1fad2fa0d2aa263d66cdcb5afde4257f5389a",
+      "relative_path": "execution/ce__native__f1__s202/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ce__native__f1__s203\\best.pt",
+      "sha256": "9127eae772d406c77b05e45af6727d6df7c8dfe2965be9bd145ad39d6fe61f44",
+      "relative_path": "execution/ce__native__f1__s203/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f1__s203\\metrics.json",
+      "sha256": "d9aebdcd424235cd8044718751709411dc447669a31909088bd9d52e9136c4e7",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f1__s203/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f1__s203\\config.json",
+      "sha256": "c3ca2cb98c6e2f8d1cb7525908499b1742b3531472a622929f8c6d2d8be66202",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f1__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ce__native__f1__s203\\history_attempt1.csv",
+      "sha256": "671e7e8e91ad83e22b8ab84910a042d02f7da8ea00edb54f6fc612b79d4be722",
+      "relative_path": "24-lora-external-audit/phase2/runs/ce__native__f1__s203/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s203\\b210_1.npz",
+      "sha256": "6846d848a5894b08d361048eba85b49c7eccc56acf53cd0b6d6e5766796ba437",
+      "relative_path": "execution/ce__native__f1__s203/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s203\\rtl_1.npz",
+      "sha256": "d4fdb1d57f57b7b17fa5b3a3080c7f2cf6a6c42142e34b733e3de68b413a0507",
+      "relative_path": "execution/ce__native__f1__s203/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s203\\rtl_3.npz",
+      "sha256": "5d0437623f0d0057c16160bfd04c4abf3da085d69a06b50cc2cb48c207c83f5f",
+      "relative_path": "execution/ce__native__f1__s203/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s203\\rtl_6.npz",
+      "sha256": "59b0d9a3ae0253b89dd74f5e96a9364a2e66fd1216217bfc594684417449ce4c",
+      "relative_path": "execution/ce__native__f1__s203/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ce__native__f1__s203\\rtl_9.npz",
+      "sha256": "3cd0091385bddab619c8996a2a24b36fb42c236d6428a57d4cebfd3956f46529",
+      "relative_path": "execution/ce__native__f1__s203/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\dann__native__f0__s201\\best.pt",
+      "sha256": "33f1154c2d015cb5db8f2aca1fe07fca8c1883d09356f4c8c9b58d03aac435e2",
+      "relative_path": "execution/dann__native__f0__s201/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f0__s201\\metrics.json",
+      "sha256": "15922f0cb9a75da97f611101219a8af5853fca2143d788ec1f14cc9287d07dac",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f0__s201/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f0__s201\\config.json",
+      "sha256": "e96e22e0bd063449b6335bc6681aafe3230c38fbabdce19094a987e55712957d",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f0__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f0__s201\\history_attempt1.csv",
+      "sha256": "f3e4c973c642f8b7950572f05d3da1cb7de9a08b2453a5473d9446f9a9f0a297",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f0__s201/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s201\\b200_mini_1.npz",
+      "sha256": "2ec0283898103834d71db465df1b826eb745eb162846565f98c9955056af28be",
+      "relative_path": "execution/dann__native__f0__s201/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s201\\pluto_1.npz",
+      "sha256": "65cbdf5a096c267a0860df379f17cc184e53ab773c72c5866fc94b6a88231eb1",
+      "relative_path": "execution/dann__native__f0__s201/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s201\\rtl_2.npz",
+      "sha256": "bdabb67a9ed2010445605cbd20584663d5bcae797aac073a376a0609e5321b5b",
+      "relative_path": "execution/dann__native__f0__s201/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s201\\rtl_5.npz",
+      "sha256": "31b9da9f51dde07556eb201793a69737b35927c0f7d9c6d2ffe393b3f31c2c79",
+      "relative_path": "execution/dann__native__f0__s201/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s201\\rtl_7.npz",
+      "sha256": "8182e7748bd577f1089c83c9ca7bc3ecf625b3d9b0da308dce6914349a20be63",
+      "relative_path": "execution/dann__native__f0__s201/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\dann__native__f0__s202\\best.pt",
+      "sha256": "7ce62845987627dc753a636c4505d15f8da50b29f2d36e125888f5bb8bba1f8b",
+      "relative_path": "execution/dann__native__f0__s202/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f0__s202\\metrics.json",
+      "sha256": "404912ffecf82afe4f23e7eb54ff892e5fef0bfe8e1413e4ad17f74c82c63003",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f0__s202/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f0__s202\\config.json",
+      "sha256": "6d97e3abd5c4438563815bc51fcb42852c4a78b480f8104c4b6cec4b1ea0c0a6",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f0__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f0__s202\\history_attempt1.csv",
+      "sha256": "76790361fb72384b75010142efa5db97e96274067c72019f67fe29d946a1e388",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f0__s202/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s202\\b200_mini_1.npz",
+      "sha256": "a70e45dec0ea48d57f9c95620f215156f930223b16f3c0e3e6a25ac9b0fbd669",
+      "relative_path": "execution/dann__native__f0__s202/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s202\\pluto_1.npz",
+      "sha256": "7810d133a7b47b8818ff69ed2fe30bace0f8192c7c320f4ecdf6153da7f8cac2",
+      "relative_path": "execution/dann__native__f0__s202/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s202\\rtl_2.npz",
+      "sha256": "bc8127cea8de17cbfaf98773b96eca506b920d0a4d63cff2ee39c69dbd1e2114",
+      "relative_path": "execution/dann__native__f0__s202/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s202\\rtl_5.npz",
+      "sha256": "69d2d6cf667d94396a135702cac31be430e94e15f0e5a6a1067a2427c357999f",
+      "relative_path": "execution/dann__native__f0__s202/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s202\\rtl_7.npz",
+      "sha256": "eb1726c4e20a1836aa52ec8726cc85d876bfd1016ba98a97e72b2c497753d664",
+      "relative_path": "execution/dann__native__f0__s202/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\dann__native__f0__s203\\best.pt",
+      "sha256": "5db4f1a4b6088e8df1f7512ea43353932bd31989b323cc771cd4790071dda8bc",
+      "relative_path": "execution/dann__native__f0__s203/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f0__s203\\metrics.json",
+      "sha256": "7eb3f29a3f806f0847a42d62642161b3f6ab8b1899c0ebc892cd30b774d4d862",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f0__s203/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f0__s203\\config.json",
+      "sha256": "c528ea9eedca862b9baccddd1d629d5c5632b6493b17f03eb9b4b065c9f4000f",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f0__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f0__s203\\history_attempt1.csv",
+      "sha256": "2d3719dda0f4ed855914b2fb8c36d1a8f5ea98a25158591179bf89a1cffc9567",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f0__s203/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s203\\b200_mini_1.npz",
+      "sha256": "6e417922722568524cf556de9206b596b5e9c01717d1830e9572c195c06e96e0",
+      "relative_path": "execution/dann__native__f0__s203/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s203\\pluto_1.npz",
+      "sha256": "6bb4137443f4c5349d27f9b927a7e7aff3f25a42b4503090a9bd7eda3de17ebc",
+      "relative_path": "execution/dann__native__f0__s203/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s203\\rtl_2.npz",
+      "sha256": "3b48dadbddd5ca72e01be7384725078e3f65f69bd1ebe4d52ca9df62aa94b728",
+      "relative_path": "execution/dann__native__f0__s203/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s203\\rtl_5.npz",
+      "sha256": "474bcefba8bdc945859318ad7ade29f0b383a78d4ebf3a7800d99830a9884fe0",
+      "relative_path": "execution/dann__native__f0__s203/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f0__s203\\rtl_7.npz",
+      "sha256": "4bbecc6b4fa862c316275fda264eeed11ebae1126eb554952291626d3961e723",
+      "relative_path": "execution/dann__native__f0__s203/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\dann__native__f1__s201\\best.pt",
+      "sha256": "a843f41c309b7c0961dd6b7e0a2093ad7702980ae93c26a13c5d87aab04185fe",
+      "relative_path": "execution/dann__native__f1__s201/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f1__s201\\metrics.json",
+      "sha256": "c56085bf635e1024285180eba738f37763aa2b50e9474ea12944b122b648e5a0",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f1__s201/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f1__s201\\config.json",
+      "sha256": "75a2186cec0967e0cb28dc9a9c69a08ffa5361c99e29d08e5db66f8e7aa980c7",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f1__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f1__s201\\history_attempt1.csv",
+      "sha256": "7f8541dceb9ec17b236be579eb0524911075df1f36f75481b888ed0bf3cebca2",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f1__s201/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s201\\b210_1.npz",
+      "sha256": "5b0374f274e32c02aa163399c14115386b0ca87884b7789d007a7eb52acc4c91",
+      "relative_path": "execution/dann__native__f1__s201/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s201\\rtl_1.npz",
+      "sha256": "fe07df845eed0868225a582338f4e5ff0b1dc03dfb972fa2519531d0c9225525",
+      "relative_path": "execution/dann__native__f1__s201/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s201\\rtl_3.npz",
+      "sha256": "d5f1fe198fa08351c6a8829688ae5f7160bd5c9495f50952ccee4184f836cb00",
+      "relative_path": "execution/dann__native__f1__s201/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s201\\rtl_6.npz",
+      "sha256": "71610e915e9bfb73d7060e0cbd320e60f14cd2edd34576225723e56a2bf78256",
+      "relative_path": "execution/dann__native__f1__s201/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s201\\rtl_9.npz",
+      "sha256": "0411b1e8aef04cf8d001c3eed251d7cb39dabbe826e34c78e06b4bd4a43903ec",
+      "relative_path": "execution/dann__native__f1__s201/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\dann__native__f1__s202\\best.pt",
+      "sha256": "fe7748e947bed093ccc2a06527604fcbc2bab75948c650031914973a24c0d775",
+      "relative_path": "execution/dann__native__f1__s202/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f1__s202\\metrics.json",
+      "sha256": "7ee7f6140ba5742003da2d0995e29d55d344e675d8007c9a37f6e47a7366bd4e",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f1__s202/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f1__s202\\config.json",
+      "sha256": "dd237efe3b45880e1bd25f11e38be11ef0c45fbc69d050611c46ed6272bfc3c5",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f1__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f1__s202\\history_attempt1.csv",
+      "sha256": "2c1dd004f2631908c1c9c57cbed1fd70dff776a712a8161ff95a4eb9e5cb5dd2",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f1__s202/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s202\\b210_1.npz",
+      "sha256": "47b80d1f7d4e42b513ab9b905e28f65a232ce4f925cd1aabd608399c296465cc",
+      "relative_path": "execution/dann__native__f1__s202/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s202\\rtl_1.npz",
+      "sha256": "7a344069d0a1b8c14cdfb70d42ff686873018f85afd415aabf94e88939689c37",
+      "relative_path": "execution/dann__native__f1__s202/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s202\\rtl_3.npz",
+      "sha256": "8fe8dd68ea909f998cc7a6cb990f8528bb1f153efe35cb1ff550ccf7f63ecb16",
+      "relative_path": "execution/dann__native__f1__s202/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s202\\rtl_6.npz",
+      "sha256": "1f735ee6c092ef8182a278fed13f372bb23c801123bf3da38a28aa3e606dd8cd",
+      "relative_path": "execution/dann__native__f1__s202/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s202\\rtl_9.npz",
+      "sha256": "b5acc44571ce3902b1170caeaabb15992952962622a8f7038930b46fdb6e7b74",
+      "relative_path": "execution/dann__native__f1__s202/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\dann__native__f1__s203\\best.pt",
+      "sha256": "328867dca2a43874f53bcaf154d3bf82074f9bf8afdbd3949295d52f83a3e9c9",
+      "relative_path": "execution/dann__native__f1__s203/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f1__s203\\metrics.json",
+      "sha256": "f7ed33817751ed85e19ec62f318ae87d4b11d9da3537c11d88b139e9f166c85d",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f1__s203/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f1__s203\\config.json",
+      "sha256": "e33810ddc237690efd647b1a574d518ab74859affe95b15f515d2adb6b2ea405",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f1__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\dann__native__f1__s203\\history_attempt1.csv",
+      "sha256": "af3a56c9b12461713ec37d04268cdb8b263e996b75d6c0330c3d0476f9ba8bf1",
+      "relative_path": "24-lora-external-audit/phase2/runs/dann__native__f1__s203/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s203\\b210_1.npz",
+      "sha256": "82125ccb2bf23663e1b4c843d6aa8d9f3471b8033a9ff7856af249e091561299",
+      "relative_path": "execution/dann__native__f1__s203/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s203\\rtl_1.npz",
+      "sha256": "9ffa406e3fb2721dbf60794c2dc8679e9a42e6470fe5cd2df96fd155e017193c",
+      "relative_path": "execution/dann__native__f1__s203/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s203\\rtl_3.npz",
+      "sha256": "92453435435df145a9a12315394481e4d016f1a6fda814a325ea86a5665f96d0",
+      "relative_path": "execution/dann__native__f1__s203/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s203\\rtl_6.npz",
+      "sha256": "5db8f24c58fd785cf1fab8e272cae9d741e85c6fb7a085ea16167619fdc127a1",
+      "relative_path": "execution/dann__native__f1__s203/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\dann__native__f1__s203\\rtl_9.npz",
+      "sha256": "7deda4b19580ae4aaff2d41a4b8671d5547c1ee49cda54c60adff7a11170510d",
+      "relative_path": "execution/dann__native__f1__s203/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\fan__native__f0__s201\\best.pt",
+      "sha256": "42b82462480e04c620d08306c1a6a68f4feb7caedc77ab1a09e8e581b88acea0",
+      "relative_path": "execution/fan__native__f0__s201/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f0__s201\\metrics.json",
+      "sha256": "407623a6a96272acbc2afa7bc87ae1708831b8c0af445aec17a078af751bf4d6",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f0__s201/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f0__s201\\config.json",
+      "sha256": "133121953664a3c35cf85ac50939cb402f58560e2a3cde2e9979296291c156de",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f0__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f0__s201\\history_attempt1.csv",
+      "sha256": "c0c77cc3b5512e42b9fab5e82b90d44e0ef8aee0d9d94380925728d726fd5c2a",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f0__s201/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s201\\b200_mini_1.npz",
+      "sha256": "2c9417e8fb52e1cd0435b30d27f75f0946a81bc64a9da639a455606ba566c20d",
+      "relative_path": "execution/fan__native__f0__s201/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s201\\pluto_1.npz",
+      "sha256": "9bb693cb68281e6095fe43b18740a1af35d27a547010dc4bd18f33cc124a3e61",
+      "relative_path": "execution/fan__native__f0__s201/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s201\\rtl_2.npz",
+      "sha256": "e2ee6ca7889f78b205812f13be9967d8de9ef186c2e2fa99dab075238b3eea28",
+      "relative_path": "execution/fan__native__f0__s201/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s201\\rtl_5.npz",
+      "sha256": "ac7c9f9068f2ec39986b4359845e037ce6a85180041d8460f1e1920cd5d2a508",
+      "relative_path": "execution/fan__native__f0__s201/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s201\\rtl_7.npz",
+      "sha256": "c408d9cda9fd8540f1e1ab5b4f673f9118fbebee13f0db242f446501887ac2da",
+      "relative_path": "execution/fan__native__f0__s201/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\fan__native__f0__s202\\best.pt",
+      "sha256": "e7f23253291070afbf7a6076a2d51fd8d29913e4f06286f65f2a779039e0901e",
+      "relative_path": "execution/fan__native__f0__s202/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f0__s202\\metrics.json",
+      "sha256": "f309741418a2ab7e671575ccad1985c12c0dc2d5bb04451af39cd5bad60abdd8",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f0__s202/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f0__s202\\config.json",
+      "sha256": "8a035200ee28b8d53063b16c263f8f5733066d68d08702a4730ed2321d7b4672",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f0__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f0__s202\\history_attempt1.csv",
+      "sha256": "2603162f0945469a03c2b79153066e21aa2f575d77b7b3b9ad3db5e642a856b9",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f0__s202/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s202\\b200_mini_1.npz",
+      "sha256": "7145145ea6825bbfcc8558aad283dd05986343c6fa89d86392775e93daa3757a",
+      "relative_path": "execution/fan__native__f0__s202/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s202\\pluto_1.npz",
+      "sha256": "99b417eb3a43d30f08f422088fe5b01af8144bbaa8e802a60bf98dbdae679f4e",
+      "relative_path": "execution/fan__native__f0__s202/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s202\\rtl_2.npz",
+      "sha256": "d05d169b92e73acd9b15fdb5272ef09d535aca7e5f342830ee136d4fddbe1014",
+      "relative_path": "execution/fan__native__f0__s202/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s202\\rtl_5.npz",
+      "sha256": "40ea1421ca5ef14a8fc136f51bb45756a11a7d407cce0f58ef1a7413bb4a98b3",
+      "relative_path": "execution/fan__native__f0__s202/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s202\\rtl_7.npz",
+      "sha256": "3d322e52ecb7cdfb57d0cab2ff5a2dbe515be657adada59ce579747e9bc17d96",
+      "relative_path": "execution/fan__native__f0__s202/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\fan__native__f0__s203\\best.pt",
+      "sha256": "98632608fe20d45a2226507f3b3996ba0b763ceb6ba425c71a85155205219fef",
+      "relative_path": "execution/fan__native__f0__s203/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f0__s203\\metrics.json",
+      "sha256": "d522f5eda97c2d9214ee64362d4755e2fcceafcd7618d4e35f98dcf75ca4bd09",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f0__s203/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f0__s203\\config.json",
+      "sha256": "4896d8ffd3accd6749ba0eac31b812852545cf02955e374b96af18d05033cfe2",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f0__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f0__s203\\history_attempt1.csv",
+      "sha256": "19839d09937e1f531ef844cd7c0dc8239c7dc083f8bf41b2bfdf1cedb9b06f9b",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f0__s203/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s203\\b200_mini_1.npz",
+      "sha256": "affd514faa6193d84a9e920b3c9a8368517e760bf294dae2608a1e4287fbf0f1",
+      "relative_path": "execution/fan__native__f0__s203/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s203\\pluto_1.npz",
+      "sha256": "75f76f6278a1ab63607979b76e28afce93442ebe8e531270c5f6cae2a5a097a1",
+      "relative_path": "execution/fan__native__f0__s203/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s203\\rtl_2.npz",
+      "sha256": "921abc1529c0677856d43d2aa1351046f57bc3e881a38fe05e96b5671b28a084",
+      "relative_path": "execution/fan__native__f0__s203/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s203\\rtl_5.npz",
+      "sha256": "b9e715ed646e2ae98ff3b90838496635d4e789028ebe41023af38f9f08e58ba9",
+      "relative_path": "execution/fan__native__f0__s203/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f0__s203\\rtl_7.npz",
+      "sha256": "cd5771f6b9e856a6b8e8d20836aba3a49e3f044878d18bda74b9032e5ada9810",
+      "relative_path": "execution/fan__native__f0__s203/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\fan__native__f1__s201\\best.pt",
+      "sha256": "fb74294eacb55f2a058d25547281c64e8c00999954c097ab43a95aebb1ecd934",
+      "relative_path": "execution/fan__native__f1__s201/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f1__s201\\metrics.json",
+      "sha256": "60f95405be1496b498c0df6a1fdea8a9b4bf53eb51185acd31e32620d5f1b929",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f1__s201/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f1__s201\\config.json",
+      "sha256": "6224abbc2f6778b86397b45906f03a0485cce239f4da008ad6c868420fda7d00",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f1__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f1__s201\\history_attempt1.csv",
+      "sha256": "859d69ad07930e4389807b17219da9f1832a653d44ce57917da01dd4ee08ccac",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f1__s201/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s201\\b210_1.npz",
+      "sha256": "7e7759038f6f367e68f887ce5fefe9825c7932628551e93e4cd1050f7293d826",
+      "relative_path": "execution/fan__native__f1__s201/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s201\\rtl_1.npz",
+      "sha256": "6bf0d6443731178f9aa736aff6a5f9056a5b2b35a4fd2e2d49846fc023a1ab57",
+      "relative_path": "execution/fan__native__f1__s201/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s201\\rtl_3.npz",
+      "sha256": "ae4ee977e05ec0153421aea6f542acffe2efc85cc2ed489ae85983d083447da8",
+      "relative_path": "execution/fan__native__f1__s201/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s201\\rtl_6.npz",
+      "sha256": "10b257cfec2043af05e51cfb13f46db82f040c8b926687157822c2358405e121",
+      "relative_path": "execution/fan__native__f1__s201/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s201\\rtl_9.npz",
+      "sha256": "a9dde9606ce312ac03dd6a6d6c43e5c8eb418b2c7e54b5e9d69432470249ebed",
+      "relative_path": "execution/fan__native__f1__s201/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\fan__native__f1__s202\\best.pt",
+      "sha256": "7114eebf86b363f794ea9f7bc7e46e293bc43ee691c090edf6e74ca4167bd57f",
+      "relative_path": "execution/fan__native__f1__s202/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f1__s202\\metrics.json",
+      "sha256": "3afbd73c94b56f91e9176432067ccb26d692c6e82e0bf7c7aaa00c40918445d8",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f1__s202/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f1__s202\\config.json",
+      "sha256": "e7227898c149e9b1476670662960d27a9e5375eedbc9a497dc327a21d5405d11",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f1__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f1__s202\\history_attempt1.csv",
+      "sha256": "545c49488c25721a5276993efb60284d76c4a1087d67a1cb5bb3b92d7fb5dfe2",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f1__s202/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s202\\b210_1.npz",
+      "sha256": "73bb44232a4ee26286bbb25484a52130206d4e95ad351cd151994d6bff0058ef",
+      "relative_path": "execution/fan__native__f1__s202/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s202\\rtl_1.npz",
+      "sha256": "e5b6c8c8b3e3f436d1a83ea6cdd2f586506a3e8a10cbe9b0d0ef35963033cfc4",
+      "relative_path": "execution/fan__native__f1__s202/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s202\\rtl_3.npz",
+      "sha256": "e84a347c1dce0ecdc7d5f1d6b50fa6bc4d10b2768af1599266b6cdfeb29cbdf7",
+      "relative_path": "execution/fan__native__f1__s202/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s202\\rtl_6.npz",
+      "sha256": "947990a8cd41a8b69d0d843f00aa354cb5296423113087a9ed80949c3fb166ce",
+      "relative_path": "execution/fan__native__f1__s202/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s202\\rtl_9.npz",
+      "sha256": "1b6de4f3f288f94cd2874baf727d5d0919fd1e52461d4330e4a0695aa3ad4bf5",
+      "relative_path": "execution/fan__native__f1__s202/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\fan__native__f1__s203\\best.pt",
+      "sha256": "8f157a474f5d747d043485ef3ce6d36c781594973cfb4a57d748cb0c0bdacc26",
+      "relative_path": "execution/fan__native__f1__s203/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f1__s203\\metrics.json",
+      "sha256": "8c9f4c87c1aec60498abecee7a27bb1bebacb30aa3aa6de1f1deea7317a48219",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f1__s203/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f1__s203\\config.json",
+      "sha256": "db89dec0e2973f687422c29bef2b2a87d85afe7513c56ba13f9e1717939ccafe",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f1__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\fan__native__f1__s203\\history_attempt1.csv",
+      "sha256": "d45737398ea8c914e0e3eb74b563b0aed33feb2a6bf3dff0de01397b786aac64",
+      "relative_path": "24-lora-external-audit/phase2/runs/fan__native__f1__s203/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s203\\b210_1.npz",
+      "sha256": "2b2a1db2044e08941bd68d2cce804d8c30aa8dc3e8607b5c745ebf0cb0bbbfac",
+      "relative_path": "execution/fan__native__f1__s203/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s203\\rtl_1.npz",
+      "sha256": "8f8fca6428b07f15dd98c16e2f53e40dc95b9a5f3ce6dccf37d54d9328d69b73",
+      "relative_path": "execution/fan__native__f1__s203/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s203\\rtl_3.npz",
+      "sha256": "26e8454fe3ad34278cf48f4793eab7b9919c4ae475c783dff1465affff40bf76",
+      "relative_path": "execution/fan__native__f1__s203/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s203\\rtl_6.npz",
+      "sha256": "e2aa99626b8a917eea99a6207dcedd22b1b6f152638d78289505fc94dc1f5ba5",
+      "relative_path": "execution/fan__native__f1__s203/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\fan__native__f1__s203\\rtl_9.npz",
+      "sha256": "0233bedb449f729c26e2ef0a8fa9c8a1855b7934e37087b5abc5b2f64147e3e8",
+      "relative_path": "execution/fan__native__f1__s203/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ib__native__f0__s201\\best.pt",
+      "sha256": "7b393711be90376e04411522df039c14aadb189c1500288c7a36f7b2aef525e9",
+      "relative_path": "execution/ib__native__f0__s201/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f0__s201\\metrics.json",
+      "sha256": "17d4a8aa6b60683984fb726a250b3f5608af084adc78ecab931a1c8c889b9f85",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f0__s201/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f0__s201\\config.json",
+      "sha256": "65848dc0906a6d8cb29169c29472ebe20e66a6cd2dc94c544f7c0b57fb22ae3a",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f0__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f0__s201\\history_attempt1.csv",
+      "sha256": "766c62cb06266ec282c9351bbadd87605d2f5c3b6712c83fc9fcb2981c7fa143",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f0__s201/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s201\\b200_mini_1.npz",
+      "sha256": "d1b3cdb09d78d18cdcc106a99dba3a30d613dbaebbbe7f29474450b59b41def9",
+      "relative_path": "execution/ib__native__f0__s201/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s201\\pluto_1.npz",
+      "sha256": "eda6e6b83e999f72a578d593f2434d8e1fc0071886e30e5d59416e7b55d65959",
+      "relative_path": "execution/ib__native__f0__s201/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s201\\rtl_2.npz",
+      "sha256": "86f1f3eba126eb74e0dd44d7aa6452e48af936032ee4af443940fa3d6897d1a7",
+      "relative_path": "execution/ib__native__f0__s201/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s201\\rtl_5.npz",
+      "sha256": "56ec6620e9a822492e4536cc046494531b20e222623972922c260573e74a8644",
+      "relative_path": "execution/ib__native__f0__s201/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s201\\rtl_7.npz",
+      "sha256": "3df7960e3b6f3c9b8d629d7b8782c71193225dcf6d6073b660359e3201bea633",
+      "relative_path": "execution/ib__native__f0__s201/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ib__native__f0__s202\\best.pt",
+      "sha256": "6dd1855ab6788c669b8e602d1700dc323b11cd670d40fef386bd138899ffd83a",
+      "relative_path": "execution/ib__native__f0__s202/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f0__s202\\metrics.json",
+      "sha256": "aeaa6b9c38bfa48f34af54fdbf87b87e3ecaaea3d05d36a8489397f976f07227",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f0__s202/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f0__s202\\config.json",
+      "sha256": "77f6e1103690f2201991c5be3529d41570138a4ebb36992d6edf0bd3f03e81a0",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f0__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f0__s202\\history_attempt1.csv",
+      "sha256": "ee1355b565cb4b984e95fbe968b01196332bccece87ded4cbfc75c4ba9d69059",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f0__s202/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s202\\b200_mini_1.npz",
+      "sha256": "687ce6b153445f0835306aec6bbfb33bcf5875c223d3c656cc180d06b6d48354",
+      "relative_path": "execution/ib__native__f0__s202/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s202\\pluto_1.npz",
+      "sha256": "3c9e3329d20a66e28b187ccf2c39d63f78d261f9bfde46dd9cc90bbeb3b5b6da",
+      "relative_path": "execution/ib__native__f0__s202/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s202\\rtl_2.npz",
+      "sha256": "5faa7eb2873632b713017a365db2771f5ab411e8ea4bb148d37c629016bc5c61",
+      "relative_path": "execution/ib__native__f0__s202/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s202\\rtl_5.npz",
+      "sha256": "df56c97c0ec0289fa54dceaa60a0c5493e92952c233d282db587875d2d0bebd1",
+      "relative_path": "execution/ib__native__f0__s202/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s202\\rtl_7.npz",
+      "sha256": "00df347d083ecde796724e06556ac1c5a606ce4662596cdacc54a9499be2d795",
+      "relative_path": "execution/ib__native__f0__s202/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ib__native__f0__s203\\best.pt",
+      "sha256": "3f815a016a367c8835c5340cbbb0a27ecbc984047f1dfb199094f9352ae661fe",
+      "relative_path": "execution/ib__native__f0__s203/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f0__s203\\metrics.json",
+      "sha256": "3860e304f19793692b2c10dc410537a9004d16fc1204e6a094e7ec88446f67da",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f0__s203/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f0__s203\\config.json",
+      "sha256": "acc4f2df204f1d78eaae6f30ea68c2809314066302dc71807ac2d44e2add9d84",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f0__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f0__s203\\history_attempt1.csv",
+      "sha256": "671863619371cc52ae2a3cf676f56481e877504cb12190730c1a25ce5487c19a",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f0__s203/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s203\\b200_mini_1.npz",
+      "sha256": "d816ab81ec83d366133494dded80b8fc92a21175159fd72fd68cc96f23f43798",
+      "relative_path": "execution/ib__native__f0__s203/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s203\\pluto_1.npz",
+      "sha256": "8957e2d8d9bb807e3216ada9789dc0b923e1bb31309483a7be0249390bc24e01",
+      "relative_path": "execution/ib__native__f0__s203/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s203\\rtl_2.npz",
+      "sha256": "cd3f9c0c7c410073ea67d5c127f864db54009076cd3abd20827185e33c32d524",
+      "relative_path": "execution/ib__native__f0__s203/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s203\\rtl_5.npz",
+      "sha256": "7e952c5a285a0e13cb5082cb6460587512f28f2268e0c6d66bb53f494ee281af",
+      "relative_path": "execution/ib__native__f0__s203/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f0__s203\\rtl_7.npz",
+      "sha256": "a30cfb510ef4def57ef16231d4b0aabce74bdc664ae12385fd477a0a709f71f5",
+      "relative_path": "execution/ib__native__f0__s203/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ib__native__f1__s201\\best.pt",
+      "sha256": "46c1e29d9188ef9e7dc7bf80543e78e8317fbaed9ce868e6075c38f27c2f2458",
+      "relative_path": "execution/ib__native__f1__s201/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f1__s201\\metrics.json",
+      "sha256": "45cf28977aa5c4c2a46dbb4be696ab03565ecfb3bb01a139ae49768b369c7242",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f1__s201/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f1__s201\\config.json",
+      "sha256": "62d1f2abcaadf21da7ab939328437bc274e41b55b94cc2005788cdd38feb4a60",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f1__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f1__s201\\history_attempt1.csv",
+      "sha256": "2cf6b5f73690481fbe49ec4ac8be9217085b4e8edc67463dcb52b8fbd269fda3",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f1__s201/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s201\\b210_1.npz",
+      "sha256": "be5c906606a026169f4005432614661375c56ab38f12963c8324592a91cbce0b",
+      "relative_path": "execution/ib__native__f1__s201/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s201\\rtl_1.npz",
+      "sha256": "1863913b9142b0c40e309611d19e1ce318bdeb6c7de437f454b543b2e54144e0",
+      "relative_path": "execution/ib__native__f1__s201/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s201\\rtl_3.npz",
+      "sha256": "7f2247127ab638055a04b515cdba5799df22fea6fe24d0e8f60d7cce9644cebf",
+      "relative_path": "execution/ib__native__f1__s201/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s201\\rtl_6.npz",
+      "sha256": "d1ee66f6ba729b769148e0736078189e709838261bced4face10e85a3f0ca9b9",
+      "relative_path": "execution/ib__native__f1__s201/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s201\\rtl_9.npz",
+      "sha256": "67928a57dfc48b8b0f828148a22485491dd739e47784c29de1b2e6fc7b44e745",
+      "relative_path": "execution/ib__native__f1__s201/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ib__native__f1__s202\\best.pt",
+      "sha256": "624bfda12acd8a6f163ee4e72a05fd873ceaf7849ab77e7a0bf1e6ce3bea5598",
+      "relative_path": "execution/ib__native__f1__s202/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f1__s202\\metrics.json",
+      "sha256": "fff913885584a8d3c42c378b7930d45fa00e880f379fd4eb8c1b7d50fcda7cae",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f1__s202/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f1__s202\\config.json",
+      "sha256": "23a75cb3d27dd6524e66bd9810b9ac98929c91a278c3f52d69a6b5fb720d3ee2",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f1__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f1__s202\\history_attempt1.csv",
+      "sha256": "cb4c934654db4195c4d1401c980863d2aa4ad98cc3502100a48d9468df850417",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f1__s202/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s202\\b210_1.npz",
+      "sha256": "fe8df10dd03da70d2a3b39c730cec214e63969516f95fbcfef2ca2cbb7cfcf9d",
+      "relative_path": "execution/ib__native__f1__s202/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s202\\rtl_1.npz",
+      "sha256": "e56983da4298b4013fe41d83b96b130085ceb1a86a7dfb8d031dad43f51320be",
+      "relative_path": "execution/ib__native__f1__s202/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s202\\rtl_3.npz",
+      "sha256": "470087ec8b2f0c1b020b1ff594f6f8a20a69f7936fa3801666cd1a755cf7623f",
+      "relative_path": "execution/ib__native__f1__s202/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s202\\rtl_6.npz",
+      "sha256": "19f6759909bdb0069f319dfb085a26cf23b3161c85d786ebe99076d3d03c1650",
+      "relative_path": "execution/ib__native__f1__s202/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s202\\rtl_9.npz",
+      "sha256": "d5c4eedaa429fa63ab32c95a5594544d24ea729d32195e3ffef22ddacfe281fc",
+      "relative_path": "execution/ib__native__f1__s202/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ib__native__f1__s203\\best.pt",
+      "sha256": "f215614de1df98ad3d23f4c053f175e4c55dca8e89d5e15228c1fbd29da6b5ab",
+      "relative_path": "execution/ib__native__f1__s203/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f1__s203\\metrics.json",
+      "sha256": "9f2c65b12f09dd493505bbc0f66da21d5984fb3ce93a071eb6f240de43add15a",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f1__s203/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f1__s203\\config.json",
+      "sha256": "80c8a4ce6f85ea2631a10791f903e9a883768835133689d3173c309a20a9d0bd",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f1__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ib__native__f1__s203\\history_attempt1.csv",
+      "sha256": "aa03cfd43d05b6ded4b2628e65f0a4847c0e75a5ae7ad7a90423129a882b6979",
+      "relative_path": "24-lora-external-audit/phase2/runs/ib__native__f1__s203/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s203\\b210_1.npz",
+      "sha256": "389c065c7915496ccc79f89de2057f5ccfe81e1df7af637b7b628f277f42cf1a",
+      "relative_path": "execution/ib__native__f1__s203/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s203\\rtl_1.npz",
+      "sha256": "ebe8b3a501cc4f1db488c867fae72e487cbe1581001f895e842e790c8d179235",
+      "relative_path": "execution/ib__native__f1__s203/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s203\\rtl_3.npz",
+      "sha256": "1216c262810c698b26c8e318f7e3ac04e5784ca8b25c96f5b0b79e4503c78c32",
+      "relative_path": "execution/ib__native__f1__s203/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s203\\rtl_6.npz",
+      "sha256": "092d6ce1ac873f3fc6c6d6d5fbc4c14fa436fd58622072d7a79f737ffb902c49",
+      "relative_path": "execution/ib__native__f1__s203/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ib__native__f1__s203\\rtl_9.npz",
+      "sha256": "d34fceee311c0ea6a085ba060fc661ab441b98035d8765fd2f9a0aee51f45d18",
+      "relative_path": "execution/ib__native__f1__s203/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ask__native__f0__s201\\best.pt",
+      "sha256": "dfd2d128dc877f78cec0db506a54ac51ee041bc14640072fbd334435926f878c",
+      "relative_path": "execution/ask__native__f0__s201/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f0__s201\\metrics.json",
+      "sha256": "1c0fe5e11efb5fb21a7ad386810cfa0974a610370597a529ecf95274554dbdc2",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f0__s201/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f0__s201\\config.json",
+      "sha256": "5091a562d8b9867ff45fa2829617fe1afddb7e5a18cc78bc312179345715aa9c",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f0__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f0__s201\\history_attempt1.csv",
+      "sha256": "84e00549eb4a1ecc1dd350889c207017b566362fc2c9faf30d1e399e2fb8053c",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f0__s201/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s201\\b200_mini_1.npz",
+      "sha256": "62daae9c8b5bf9170104bf1552c48541018e86309c30a9a09df1fc10466c688a",
+      "relative_path": "execution/ask__native__f0__s201/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s201\\pluto_1.npz",
+      "sha256": "524a597620817d7f84b8a2994092f8361ee7218629bccdf1b0407239d763d424",
+      "relative_path": "execution/ask__native__f0__s201/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s201\\rtl_2.npz",
+      "sha256": "528ddce44c354811fc94dfee0f7eb8e8dee27adfda7aa6ef98fd4d0486869c00",
+      "relative_path": "execution/ask__native__f0__s201/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s201\\rtl_5.npz",
+      "sha256": "c29f1778e49c62590b7cc9cf715b4fdaf90f9bb7927c1dc7bf3c753e7cde7bf8",
+      "relative_path": "execution/ask__native__f0__s201/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s201\\rtl_7.npz",
+      "sha256": "5a0f2913ea8d8fd5ccfff961a8db3bd64217f1786f30593890485449fb51ec7f",
+      "relative_path": "execution/ask__native__f0__s201/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ask__native__f0__s202\\best.pt",
+      "sha256": "d38427be9ffc1b397ab764bbc37ffa47efe9ac6e97607925573847b2d6f9bbd4",
+      "relative_path": "execution/ask__native__f0__s202/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f0__s202\\metrics.json",
+      "sha256": "eb70d04f00b4cfe547862c3d1fe32f2fa54444bcc0af3eca2be115eadb7d6fd4",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f0__s202/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f0__s202\\config.json",
+      "sha256": "76420c5156824b17c276d00e27970700ebdd4b51eac67d8c0d32d0692a43a893",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f0__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f0__s202\\history_attempt1.csv",
+      "sha256": "6dea0758f511945f2f2d4c8b7335522b55511ecb3f3226c255e86ad7e8405090",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f0__s202/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s202\\b200_mini_1.npz",
+      "sha256": "4462d795a165eb425c64ed8d992713f49f4863fa65b2068279ce124be38f7ef7",
+      "relative_path": "execution/ask__native__f0__s202/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s202\\pluto_1.npz",
+      "sha256": "19bde3b781d6729779046279a763df16b475d76e2a4ca0cfd872884c8627d7b6",
+      "relative_path": "execution/ask__native__f0__s202/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s202\\rtl_2.npz",
+      "sha256": "3acfe33d85e8c050bdcc918c8ba7c0efb7912ac12adfeb791d3bc6912ad66970",
+      "relative_path": "execution/ask__native__f0__s202/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s202\\rtl_5.npz",
+      "sha256": "832c87da7570b938434c87b5f9277ad462004f2e98f160189065cba9d2ea4dfe",
+      "relative_path": "execution/ask__native__f0__s202/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s202\\rtl_7.npz",
+      "sha256": "8822eafab54cae5a3814567c42824495e18290ce6c7b4f8fa7391a2410e9e330",
+      "relative_path": "execution/ask__native__f0__s202/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ask__native__f0__s203\\best.pt",
+      "sha256": "d8ba9abaa03cd41a0e31b6b9eee0191e086faa3eb6b2ba3d7c684b5939ababac",
+      "relative_path": "execution/ask__native__f0__s203/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f0__s203\\metrics.json",
+      "sha256": "aba9f2bbb4186bdb1f3e865a569a12cd2d6c64b38cdf780665d47fd09cb53df7",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f0__s203/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f0__s203\\config.json",
+      "sha256": "4037c81d814b6c724a71d8f6c7f5f781737bd230b76786a3ed522bae86340dd8",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f0__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f0__s203\\history_attempt1.csv",
+      "sha256": "a215d8c7d6eb8e08e6263318de059ae2b251279943573599d4340bce3314dc53",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f0__s203/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s203\\b200_mini_1.npz",
+      "sha256": "3049f46680bcfbfaa925ae87025b4220468be06be69e43b9a99c63ffe113ca26",
+      "relative_path": "execution/ask__native__f0__s203/b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s203\\pluto_1.npz",
+      "sha256": "bb097d88f7b82e3f8ab3b89540d0a94c2b340c4ddacdc755f0ef2f128c56b29f",
+      "relative_path": "execution/ask__native__f0__s203/pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s203\\rtl_2.npz",
+      "sha256": "131c86d751cddf5bccdcb28fd988f858cdf09a92e3ffe9a967bd97bfe0f69515",
+      "relative_path": "execution/ask__native__f0__s203/rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s203\\rtl_5.npz",
+      "sha256": "3a0707e8744c760c8992dd3763c39cc1ea06ac168349ddf6089971ebf5e5fb65",
+      "relative_path": "execution/ask__native__f0__s203/rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f0__s203\\rtl_7.npz",
+      "sha256": "43ba68eac387e171deb851815d43464066ce03d71e72bf8d5478acba96bf7745",
+      "relative_path": "execution/ask__native__f0__s203/rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ask__native__f1__s201\\best.pt",
+      "sha256": "0108b8e4da7091badea46eb931ceaa49fd4644d80bd7dfa42d726c3b99f15631",
+      "relative_path": "execution/ask__native__f1__s201/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f1__s201\\metrics.json",
+      "sha256": "1045b9b12598d16d9dbdf300909ac0c3c125203a24005ee1faee9c75411aeda0",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f1__s201/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f1__s201\\config.json",
+      "sha256": "70c1f43c6f3af046f6858828f7dd33af730f523fb13fde5f50f16d712567e3e7",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f1__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f1__s201\\history_attempt1.csv",
+      "sha256": "e693e9e6c7304b6b078cb6877d4442c9236eaea936e894c9c250d96d67dd6665",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f1__s201/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s201\\b210_1.npz",
+      "sha256": "5f6856996a842398101961e610f5c1aa7e6c119e58c42919be34030d95064a41",
+      "relative_path": "execution/ask__native__f1__s201/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s201\\rtl_1.npz",
+      "sha256": "a51bf922846b94e69859865645a38191d073cc69e67adb01a8482307d67d1fd5",
+      "relative_path": "execution/ask__native__f1__s201/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s201\\rtl_3.npz",
+      "sha256": "108949c55c81f0f74ff1a2e68fa85afc58b9a95a13923d854663794f54674f52",
+      "relative_path": "execution/ask__native__f1__s201/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s201\\rtl_6.npz",
+      "sha256": "e3431a4c31aa16eba1c2397a2a23e8e1d6f7ab94f00cd712bef087d5106873c0",
+      "relative_path": "execution/ask__native__f1__s201/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s201\\rtl_9.npz",
+      "sha256": "125f167c7e8b8f59f2d481958c0767c60de389d3c3b364f00cbedf2a914ff1f1",
+      "relative_path": "execution/ask__native__f1__s201/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ask__native__f1__s202\\best.pt",
+      "sha256": "a3ed57955fcc2f7263d74ee3e2ae721fcb8ed4aff9b06f8e5287bbec440783fe",
+      "relative_path": "execution/ask__native__f1__s202/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f1__s202\\metrics.json",
+      "sha256": "b4ec53e16b117ad6979253e7daa2321883b14423131ba95432a90003720c2217",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f1__s202/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f1__s202\\config.json",
+      "sha256": "127a2ae9742922cd09d4561c318406c16d75410bdb49f519ade73952965b6443",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f1__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f1__s202\\history_attempt1.csv",
+      "sha256": "b986ac3cb38b713566af54cf12695e0c625434cef886b0b2a7ccd7e60ec8457f",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f1__s202/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s202\\b210_1.npz",
+      "sha256": "c7107948e2cc9c4155f42416e4ecf25629f443282257bdba92eebcd5add94190",
+      "relative_path": "execution/ask__native__f1__s202/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s202\\rtl_1.npz",
+      "sha256": "593cef5d4ecfedf6897306a268b0acd985d90c35d62a1650d1c7aa7168bd94a1",
+      "relative_path": "execution/ask__native__f1__s202/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s202\\rtl_3.npz",
+      "sha256": "0ae5599a6f37187b3479f4d8136fa950f23525383897bae1846fd312ff901159",
+      "relative_path": "execution/ask__native__f1__s202/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s202\\rtl_6.npz",
+      "sha256": "4dcee0bf6a4fdb9f4d4ba0650d05e8bc26852509756a1cc8ca4c482ff893c0f6",
+      "relative_path": "execution/ask__native__f1__s202/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s202\\rtl_9.npz",
+      "sha256": "46850fbea5384477d86462f7d78b189e4d47de9128616c1eb812673c9adeb350",
+      "relative_path": "execution/ask__native__f1__s202/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\runs\\ask__native__f1__s203\\best.pt",
+      "sha256": "6d6d9aa8e70b6103fb45049d3cb2fef69c4ac71892520a67c000b1cccf9bda62",
+      "relative_path": "execution/ask__native__f1__s203/best.pt"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f1__s203\\metrics.json",
+      "sha256": "25248cb7c7b24200bfaf2bd0ee1e9a3c05e292d3e4c5a1f5dcd56ed73d51ca24",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f1__s203/metrics.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f1__s203\\config.json",
+      "sha256": "375213b2009960f5d0dc35437b9dc861deb3435692a70b7b2e3d5a92bb0af401",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f1__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\24-lora-external-audit\\phase2\\runs\\ask__native__f1__s203\\history_attempt1.csv",
+      "sha256": "395c3b1b416d8e62cf5f8df602731b3951febcc25525d3495bbcc0947fff4d4f",
+      "relative_path": "24-lora-external-audit/phase2/runs/ask__native__f1__s203/history_attempt1.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s203\\b210_1.npz",
+      "sha256": "52ec7ce5b23e7f7fe7129d4f62525fd7718da32cc1b33d2ea1c43ce201d92488",
+      "relative_path": "execution/ask__native__f1__s203/b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s203\\rtl_1.npz",
+      "sha256": "df5621676c5b80a984adfec3bc592cf6924c99e2aefc83d5342c369222c8e611",
+      "relative_path": "execution/ask__native__f1__s203/rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s203\\rtl_3.npz",
+      "sha256": "de60954232be0559e3cbecf75f05ac7160ad60672b7ba72838ff47230c57e32e",
+      "relative_path": "execution/ask__native__f1__s203/rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s203\\rtl_6.npz",
+      "sha256": "8005400438018ef63b5296f2bb8533f85dfdfd56db54363245a9107154b56cc4",
+      "relative_path": "execution/ask__native__f1__s203/rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\s24-lora-external-audit\\24-lora-external-audit\\phase2\\budget_update\\predictions\\ask__native__f1__s203\\rtl_9.npz",
+      "sha256": "5b9185923f79f9dadbefd1b93e629f6cdf2ae86107d090ec1d534053c86e5871",
+      "relative_path": "execution/ask__native__f1__s203/rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f0_s201\\selected.pt",
+      "sha256": "d5500d81ed81277988ca1878778771ac1b428b3ee3960f1977995e0d796c92a8",
+      "relative_path": "execution/f0_s201/selected.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f0_s201\\DONE.json",
+      "sha256": "e57528c92e4ae3d58d6a4c27b05b1147d2bd660187c0249e0ac7046903486760",
+      "relative_path": "execution/f0_s201/DONE.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f0_s201\\HISTORY.json",
+      "sha256": "7455dfe978cc90c6d4edb676dbe0538b68a7584c6491425624aaa6fdf0fd89a3",
+      "relative_path": "execution/f0_s201/HISTORY.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s201_b200_mini_1.npz",
+      "sha256": "8657abf8f86c7913236d765c1ed604afa5f4a5015ae68467388c588f90344a0c",
+      "relative_path": "execution/predictions/f0_s201_b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s201_pluto_1.npz",
+      "sha256": "e203fcfaee422b3db0d12d3b8f890e76c5ad1580def08aef71a880f4dd109e31",
+      "relative_path": "execution/predictions/f0_s201_pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s201_rtl_2.npz",
+      "sha256": "21e8779157450e28b1d700009511f6c2bf8eb073548c78bf8eebf5fb64b7f13a",
+      "relative_path": "execution/predictions/f0_s201_rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s201_rtl_5.npz",
+      "sha256": "467b8dd8185873475ae82382023d7c16f8b3375fe4cee3a908d1371d79dea608",
+      "relative_path": "execution/predictions/f0_s201_rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s201_rtl_7.npz",
+      "sha256": "e53fea5431a3b1ddf74e9f92a8b1f757860aede469569fea9653db9ccb7c93d6",
+      "relative_path": "execution/predictions/f0_s201_rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f0_s202\\selected.pt",
+      "sha256": "05b57e65a81086295aa314dd23b6642457731842cc56bf8bfdc967a97bcef5ea",
+      "relative_path": "execution/f0_s202/selected.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f0_s202\\DONE.json",
+      "sha256": "d1a14bfece77b17540b599fb530ed87929b75e10e760610dbdbadb24acae85f9",
+      "relative_path": "execution/f0_s202/DONE.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f0_s202\\HISTORY.json",
+      "sha256": "26665b7f92cca4e495680aa261b468cbba722d75ca5090640093d1a09d936010",
+      "relative_path": "execution/f0_s202/HISTORY.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s202_b200_mini_1.npz",
+      "sha256": "2756e92a485d920ab17cead21bf94075f6f548dc1415f9515c1c7ec53fb2ba19",
+      "relative_path": "execution/predictions/f0_s202_b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s202_pluto_1.npz",
+      "sha256": "dae1ed56fa1456cc04faaad284e72c21220e6243d1d2a88d497cb19353559f94",
+      "relative_path": "execution/predictions/f0_s202_pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s202_rtl_2.npz",
+      "sha256": "4da4c1936a379671a3ab168276d24c1f46857e522fc9aba25d85ccc4227f55e8",
+      "relative_path": "execution/predictions/f0_s202_rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s202_rtl_5.npz",
+      "sha256": "46eefa9353c6e2b6aa13976172abf8bc3a805bcff2dc2cfaf9446265ca201be4",
+      "relative_path": "execution/predictions/f0_s202_rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s202_rtl_7.npz",
+      "sha256": "cc9c944c67e105c05c5d6245295a144b90d75df0b563823450111f7b38fac69b",
+      "relative_path": "execution/predictions/f0_s202_rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f0_s203\\selected.pt",
+      "sha256": "50e73f610469896ff0e0a1cdbbdae77b151be56e750948afc2671f032fa661da",
+      "relative_path": "execution/f0_s203/selected.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f0_s203\\DONE.json",
+      "sha256": "ddca32f909c6a5409a4a09ed9056412240cf19949722ee04073d5ff89e889d5d",
+      "relative_path": "execution/f0_s203/DONE.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f0_s203\\HISTORY.json",
+      "sha256": "f87ac23d5e3040c77a07664da2ee1697502662288e89e7fe6dad9257ecb646e7",
+      "relative_path": "execution/f0_s203/HISTORY.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s203_b200_mini_1.npz",
+      "sha256": "f4c6ead30722ce763f543ba23b4914b00c5ec5f3139ba1f829fb8b6d3bd2695d",
+      "relative_path": "execution/predictions/f0_s203_b200_mini_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s203_pluto_1.npz",
+      "sha256": "416522acb01c6f1e21b9095e24120b56066a92d8d2ef472f02e1ed9d7df24f77",
+      "relative_path": "execution/predictions/f0_s203_pluto_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s203_rtl_2.npz",
+      "sha256": "96412fc84a12769e17be80b92dac9da1ebaa0a9d7d1ab392f12e3cf61c03b1c1",
+      "relative_path": "execution/predictions/f0_s203_rtl_2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s203_rtl_5.npz",
+      "sha256": "cdd43c9eea627e568273c7ecfdd8dff5fb1cf82f8de4922ecab3232f1fe3a599",
+      "relative_path": "execution/predictions/f0_s203_rtl_5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f0_s203_rtl_7.npz",
+      "sha256": "fb3b97f0860ddb4bea58b14e6ef1c12b1861d103e1a91eefb5c03a979c9d0c61",
+      "relative_path": "execution/predictions/f0_s203_rtl_7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f1_s201\\selected.pt",
+      "sha256": "e316a8b6309efe3c52c6c8c97b9a456edcafde577822dcdf414d4d5f8af3890f",
+      "relative_path": "execution/f1_s201/selected.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f1_s201\\DONE.json",
+      "sha256": "5dc3454154f5becc7f5b803f1b1cd733e6e42312c7f016218bf840da11c1e738",
+      "relative_path": "execution/f1_s201/DONE.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f1_s201\\HISTORY.json",
+      "sha256": "c39de307e8319ca03e239a0bdc6e4a170cc9e35bf77d56b930a3beeb9e874dfc",
+      "relative_path": "execution/f1_s201/HISTORY.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s201_b210_1.npz",
+      "sha256": "eb18d31e7e8fbd392eecafa4f23d23fe82a93dff167ba9cbd7a5714fe99ff557",
+      "relative_path": "execution/predictions/f1_s201_b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s201_rtl_1.npz",
+      "sha256": "3347037091ef3f8e2888c562ec2bc892eb28b5e3b900d7bc21b15624c20d9c97",
+      "relative_path": "execution/predictions/f1_s201_rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s201_rtl_3.npz",
+      "sha256": "bb3f1ddf274e88585d3230b4bf43165bfe4c2ad61f6dad28469f45c54b011806",
+      "relative_path": "execution/predictions/f1_s201_rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s201_rtl_6.npz",
+      "sha256": "efeadcb75f8994def47dce02d562cc49aa7481025a6cf57f881f3bf275f9a435",
+      "relative_path": "execution/predictions/f1_s201_rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s201_rtl_9.npz",
+      "sha256": "87f9bacc01097a4c4ad88ea8bc80220b83f6f7970e2c6c9e1b15ecf2537e30f5",
+      "relative_path": "execution/predictions/f1_s201_rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f1_s202\\selected.pt",
+      "sha256": "0e2dae8bc58b46ab0b5de50a6ff77f08468c222997d87330c4cea13f19fd4af3",
+      "relative_path": "execution/f1_s202/selected.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f1_s202\\DONE.json",
+      "sha256": "41f9eaf44783b1ddfb4a1b1a207df12ccf7af5a10bbc3c35656a1110912ff65c",
+      "relative_path": "execution/f1_s202/DONE.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f1_s202\\HISTORY.json",
+      "sha256": "48c9234ed3d3c0d31ebb364388cf45406c960e62538ee57fde729258f5ede1c3",
+      "relative_path": "execution/f1_s202/HISTORY.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s202_b210_1.npz",
+      "sha256": "4822835185fcd49c5f1df9ce0eec15e427dcac7d93bf5c00396fe168b71b3342",
+      "relative_path": "execution/predictions/f1_s202_b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s202_rtl_1.npz",
+      "sha256": "197cbee5e33010981a317610af18b06a757e1d1fc3680c61042f70c1d63d0570",
+      "relative_path": "execution/predictions/f1_s202_rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s202_rtl_3.npz",
+      "sha256": "fd21610f016b86c3f03d88bda5f4e770636947411d60560137c1809410eed427",
+      "relative_path": "execution/predictions/f1_s202_rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s202_rtl_6.npz",
+      "sha256": "5f700e55fa601400449ac06631d2f55eeb32fa5943c4d8387156084eef291a67",
+      "relative_path": "execution/predictions/f1_s202_rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s202_rtl_9.npz",
+      "sha256": "3cb834ef832a94961fad9ad5ec4f7f8384ff34076a2971e31b88374f212bd605",
+      "relative_path": "execution/predictions/f1_s202_rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f1_s203\\selected.pt",
+      "sha256": "e056d4a07bf77d3a835954795d9ab058b950231494ea5b892b5e44fc332130e4",
+      "relative_path": "execution/f1_s203/selected.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f1_s203\\DONE.json",
+      "sha256": "90928b824da354ae96f18ffb9acab237056d03fd094d12c6fa52aa11339eccce",
+      "relative_path": "execution/f1_s203/DONE.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\f1_s203\\HISTORY.json",
+      "sha256": "2acb76b20505817489a1886e494b219a1887c769ee87442cf26b513dfe9e7757",
+      "relative_path": "execution/f1_s203/HISTORY.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s203_b210_1.npz",
+      "sha256": "61bc8d67608943f5a16b05ed0f5cecce34a628a1674f8a5d0dc47b2e93163e74",
+      "relative_path": "execution/predictions/f1_s203_b210_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s203_rtl_1.npz",
+      "sha256": "f35dad9bfdbb1b3721a01bf54044137e47ef507595cd30eeaf8a35a2686eb4fb",
+      "relative_path": "execution/predictions/f1_s203_rtl_1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s203_rtl_3.npz",
+      "sha256": "e726a15769b1b7059411eefc4046e9d3d5d7340d7ef3e11b2c727c479532341d",
+      "relative_path": "execution/predictions/f1_s203_rtl_3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s203_rtl_6.npz",
+      "sha256": "9efcefa27fe12808477e00709b712c7561cd2386dc5da6a5e85d8b02a52aedc9",
+      "relative_path": "execution/predictions/f1_s203_rtl_6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s42\\ma\\predictions\\f1_s203_rtl_9.npz",
+      "sha256": "2b4a1f47cb74b33069533139abffe14d767e8cf0aa2bdbed5b9475fc0bd87e8d",
+      "relative_path": "execution/predictions/f1_s203_rtl_9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s53_shen_tifs2022\\evidence\\S53_ACTIVE_CHECKPOINT_SEAL.json",
+      "sha256": "4438f3c5033dd67d5c875cba75e01a8ee4f5496c0e2dab29e0eb417173fda03f",
+      "relative_path": "research/s53_shen_tifs2022/evidence/S53_ACTIVE_CHECKPOINT_SEAL.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s53_shen_tifs2022\\results\\S53_EVALUATION_SEAL.json",
+      "sha256": "a57de2d3235db1c109738d0d1646bea136c9fdbd05cf2e531d1c49880fcfd38a",
+      "relative_path": "research/s53_shen_tifs2022/results/S53_EVALUATION_SEAL.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Ma-Spec-Siamese__5101\\model.pt",
+      "sha256": "19d052ab2924ade4548a2a0a18cfc8033777d1b8399b62fa8c5332f434769ad2",
+      "relative_path": "execution/Ma-Spec-Siamese__5101/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Ma-Spec-Siamese__5101\\history.csv",
+      "sha256": "8e7d7ee2b5ba04f628c80c99dc9053e36d55bdbabeb496e1ee7f65b668298c59",
+      "relative_path": "execution/Ma-Spec-Siamese__5101/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Ma-Spec-Siamese__5101\\config.json",
+      "sha256": "2c65c7bbfaddc7ae5a37c798a055473af6cfb3fca66d7d859b047772d91d0993",
+      "relative_path": "execution/Ma-Spec-Siamese__5101/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5101__D1.npz",
+      "sha256": "f292d8de845184b5298a05b0406a3f686e895fea12981c6bf03c4e47840feff8",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5101__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5101__D2.npz",
+      "sha256": "4d59298bb98267ea7cbb9ae216b49df8b66cb78322fbd60d44afb4230eec1e40",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5101__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5101__D3.npz",
+      "sha256": "47c15cfb13f6d81dbae6c45a859ee568d11d53f1fc642f6e021eb4c6ec0ac870",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5101__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5101__D4.npz",
+      "sha256": "d084906dfc9632eed29875ef3a0d6c48eecf8fa1d5aaedb202c7f5f920467d17",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5101__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5101__D5.npz",
+      "sha256": "e3ed235290831c05f7ffadcb4e14679802e0df8dd269e8fb9f0bfeadd34422d5",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5101__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5101__D6.npz",
+      "sha256": "936e3cd0eb5d5c0206a69dc47f1689f1195df08c66dc555d788f026ee5341bd6",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5101__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5101__D7.npz",
+      "sha256": "3f1f6b78ae08f98e37d9758d1a4143add3afbb811631bdebedf2e4814f92fb44",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5101__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5101__D8.npz",
+      "sha256": "55ebf1ff1dabfcb15b81ab2728ec626e777f65a1c8ab55e82d6dc68a11880433",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5101__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5101__D9.npz",
+      "sha256": "3077bbc7e4956ee59ebb0852642ee744718619e93863bc00a5dc2ea29976ce6a",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5101__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5101__D10.npz",
+      "sha256": "247dfd985b63d61b446765eaf5cfae42211b06503cb33c91d1d7c689aaacfa33",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5101__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Ma-Spec-Siamese__5102\\model.pt",
+      "sha256": "18aa93a10d19928d0e518210577cee1f66530179de3de42519ddd1e2743788ef",
+      "relative_path": "execution/Ma-Spec-Siamese__5102/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Ma-Spec-Siamese__5102\\history.csv",
+      "sha256": "241e0be378359a3b692676a3268f5e28ad580d36a45e24f7ae2557197a77f283",
+      "relative_path": "execution/Ma-Spec-Siamese__5102/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Ma-Spec-Siamese__5102\\config.json",
+      "sha256": "77458c54d910076a768e59c40d400cc279eae868ed441c50dc9611710d0174f0",
+      "relative_path": "execution/Ma-Spec-Siamese__5102/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5102__D1.npz",
+      "sha256": "93f95509c0629ef7d508f094a4304492911027871a7da3a1b4b50561e83d4c86",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5102__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5102__D2.npz",
+      "sha256": "93f95509c0629ef7d508f094a4304492911027871a7da3a1b4b50561e83d4c86",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5102__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5102__D3.npz",
+      "sha256": "93f95509c0629ef7d508f094a4304492911027871a7da3a1b4b50561e83d4c86",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5102__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5102__D4.npz",
+      "sha256": "93f95509c0629ef7d508f094a4304492911027871a7da3a1b4b50561e83d4c86",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5102__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5102__D5.npz",
+      "sha256": "93f95509c0629ef7d508f094a4304492911027871a7da3a1b4b50561e83d4c86",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5102__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5102__D6.npz",
+      "sha256": "93f95509c0629ef7d508f094a4304492911027871a7da3a1b4b50561e83d4c86",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5102__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5102__D7.npz",
+      "sha256": "93f95509c0629ef7d508f094a4304492911027871a7da3a1b4b50561e83d4c86",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5102__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5102__D8.npz",
+      "sha256": "93f95509c0629ef7d508f094a4304492911027871a7da3a1b4b50561e83d4c86",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5102__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5102__D9.npz",
+      "sha256": "93f95509c0629ef7d508f094a4304492911027871a7da3a1b4b50561e83d4c86",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5102__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5102__D10.npz",
+      "sha256": "93f95509c0629ef7d508f094a4304492911027871a7da3a1b4b50561e83d4c86",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5102__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Ma-Spec-Siamese__5103\\model.pt",
+      "sha256": "101801cda4e067710226eb1e3fce34d14eaff92152ad40508191a7c3bcca821a",
+      "relative_path": "execution/Ma-Spec-Siamese__5103/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Ma-Spec-Siamese__5103\\history.csv",
+      "sha256": "0d46d37454f5a1c8b94cd2e9af072a722bf1b69e10c82a1a1132b8a0e9eee8ad",
+      "relative_path": "execution/Ma-Spec-Siamese__5103/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Ma-Spec-Siamese__5103\\config.json",
+      "sha256": "c06b7f2e327daee5edff0e2fd1d102d4a55dcb357987265f8afe2e4ea9a41ae9",
+      "relative_path": "execution/Ma-Spec-Siamese__5103/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5103__D1.npz",
+      "sha256": "f863f9a77bd836d3732a896beeade8d1e0030744ded7f3e4c829124ca208966c",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5103__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5103__D2.npz",
+      "sha256": "1a340a2803876092d1a25a5329148975cfee9cf21b20e4020fcb44bf5db4952e",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5103__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5103__D3.npz",
+      "sha256": "f52c5c9ed493b12808a870b6f5a2b66c4cf4463d3c35a1b2cff88fa4e1db0324",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5103__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5103__D4.npz",
+      "sha256": "c41033bc35b8ca68228420e2967142d595f0e8140af8888cb5cf76cd250d7884",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5103__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5103__D5.npz",
+      "sha256": "4600e926832a7f4ed6acd88e78b2444b0ed9706d784fa3452fd0f4acc5390ac3",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5103__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5103__D6.npz",
+      "sha256": "80af83817612659e771f48dc9d0723253dc7d18f23a6390af8a5256eb8fb795c",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5103__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5103__D7.npz",
+      "sha256": "9be60134781537c478802468c2ac8655bbedd2288329400d40fed51c698da578",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5103__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5103__D8.npz",
+      "sha256": "c3cea8d2fdd43a8e43473b9a75ef998a0a8bb3216927527954760d126c14c7b1",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5103__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5103__D9.npz",
+      "sha256": "9897b0e4af29848923977b25925774a81573608a4d251dcaf482c8e0c74ef988",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5103__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Ma-Spec-Siamese__5103__D10.npz",
+      "sha256": "582c2b7daab58508a5e3bf61780232085459b3d2a161c410a8d7faf3d7e2f546",
+      "relative_path": "execution/predictions/Ma-Spec-Siamese__5103__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Shen-CIS-CE__5101\\model.pt",
+      "sha256": "631e094b44697f90b9434de65650e0e5220b67dde6203b8ac379b6a5d02b3100",
+      "relative_path": "execution/Shen-CIS-CE__5101/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Shen-CIS-CE__5101\\history.csv",
+      "sha256": "b11a24bb4fc224cdd990eb3590f8573458d0f1d689e6648cc1e2dcbda02da5a2",
+      "relative_path": "execution/Shen-CIS-CE__5101/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Shen-CIS-CE__5101\\config.json",
+      "sha256": "288b7c72f36893fa0ec9f70cc95ea8e4f47772b4c76775c7226ac279af3dd0a7",
+      "relative_path": "execution/Shen-CIS-CE__5101/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5101__D1.npz",
+      "sha256": "0b54fa45ad0fb69be65b64d2f3f27855626f1bae08ab9184b2e879c5e4cc0a5f",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5101__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5101__D2.npz",
+      "sha256": "68f7f8048e5265d477c93b77eb9d1430d762de71732ace28e1af1154772199dd",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5101__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5101__D3.npz",
+      "sha256": "1b006e9ce94a0d2873b16e5dc894aacabba052f556ab2e925fcfd90d731b6b56",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5101__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5101__D4.npz",
+      "sha256": "c5460ec7b17f274adef30f751b570b6ab19de300d64934dd85efcbeb314f4f2f",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5101__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5101__D5.npz",
+      "sha256": "40266d3698b5d7cb6c27847829123ec9779effed4c45c3523494ca24469d5ff2",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5101__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5101__D6.npz",
+      "sha256": "429955275cbe89d97f6ec8cc56a7118db174bc2bbe8a5b37191ef97c6bd7eaee",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5101__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5101__D7.npz",
+      "sha256": "bb2d8e53d03ce916bf64562612a0a0010294ca53fc380e55daa1089b01a1051c",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5101__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5101__D8.npz",
+      "sha256": "90aff565640de9b027c3065aa0ca403f3efbd2fa891d39008ef3b0234e9f0f60",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5101__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5101__D9.npz",
+      "sha256": "4bcd6e4964e168588a7730b2f866a448218d61466e2143645668dd26f4b6ed8b",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5101__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5101__D10.npz",
+      "sha256": "9983dff3b3b3d9b3f84515e6951367e7da8599b871f25c7040cd370a413d286b",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5101__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Shen-CIS-CE__5102\\model.pt",
+      "sha256": "b57249dccf9a5f048fe780e12011067750e3626e760d6aaa63f7de0a628a7deb",
+      "relative_path": "execution/Shen-CIS-CE__5102/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Shen-CIS-CE__5102\\history.csv",
+      "sha256": "7feec3cbf27408e80ea4853e567fbfb2d34ddfb2afd6de72008137e7e4413138",
+      "relative_path": "execution/Shen-CIS-CE__5102/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Shen-CIS-CE__5102\\config.json",
+      "sha256": "c8b57d07808feed02704106a587be14c961d5480dcb5d0adf00b21d1a059c1a4",
+      "relative_path": "execution/Shen-CIS-CE__5102/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5102__D1.npz",
+      "sha256": "b8a49ef054bf353e72df443bf8de9247c06c9825cfdc458ff248f8bac42895d6",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5102__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5102__D2.npz",
+      "sha256": "54f8ef857881c14ca58ba35bfd03c3895c67040e3c8c83adcb9300684613f5e0",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5102__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5102__D3.npz",
+      "sha256": "ca89e174e0fc68dfc26f2d254be2dee5e7c56395295a772028095b7ff4f251ff",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5102__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5102__D4.npz",
+      "sha256": "b62a770feb61446b7a6f5668ae922c69e2e432bf09054704b9efeb582b2faa3d",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5102__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5102__D5.npz",
+      "sha256": "21b96f3de798a56d59807a383f27cd5bc96552040a81c7e8f190896bec6e51bc",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5102__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5102__D6.npz",
+      "sha256": "18c29070879fc981f6624baf15fc359eece094a6040eec81cbfeab2085c85379",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5102__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5102__D7.npz",
+      "sha256": "757777db7c0d37faef152c2246e366acc0f812ac44dd6a112f5f8d0c24798207",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5102__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5102__D8.npz",
+      "sha256": "46beec97d740421419fa8dfe4ddf549b342587130e3285cd6fbde3a8e959483e",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5102__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5102__D9.npz",
+      "sha256": "3dd096c8733b7dddc351ebb756f3ccd8edee59c4491b7db5b46515894df5c406",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5102__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5102__D10.npz",
+      "sha256": "0ad13ac99fc5f30e905cd129cdddc5c421a182b843fc719efc19fe3e466fc9fd",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5102__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Shen-CIS-CE__5103\\model.pt",
+      "sha256": "3b4d36a7e464c4aec3bd06d0cb435e5b1aac214b059a2f2ed6284c60833b883c",
+      "relative_path": "execution/Shen-CIS-CE__5103/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Shen-CIS-CE__5103\\history.csv",
+      "sha256": "047a3a4f59ee974cf35e0f256a5c41fc28ecb7acf946e4e27818d52861e17104",
+      "relative_path": "execution/Shen-CIS-CE__5103/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\Shen-CIS-CE__5103\\config.json",
+      "sha256": "07cab91651e4bedaafc4fc440ff67af94ecedc87f4c3cb4a75fdd30a18b850e9",
+      "relative_path": "execution/Shen-CIS-CE__5103/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5103__D1.npz",
+      "sha256": "feeb8e13d7e05b87c6d5395ad5aca3b8ba831ed50279fe504bbb609ba0f8e0f5",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5103__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5103__D2.npz",
+      "sha256": "722c9149707d8afbdad609e57512cd78a418bd2e08e859ee2b7828baf9c8f236",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5103__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5103__D3.npz",
+      "sha256": "253f7b31d61a11e79c50151f074601d7d2e1ec4d89b82d29bd65e33753998cce",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5103__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5103__D4.npz",
+      "sha256": "022c0e3470207d0d1a958ed6987e75b8d69e2278db6a2c5d61b12ff213bcb7bc",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5103__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5103__D5.npz",
+      "sha256": "e0dedd7e65002f2816b603a089129e32eecaa1b2a242d8138bf2aff70ea604e0",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5103__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5103__D6.npz",
+      "sha256": "c070851fc55d3dcb5d35c0fa39bbb4aa7bd46eef311edd2cd35707e2a8594b41",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5103__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5103__D7.npz",
+      "sha256": "e26dae75d670b870c2a58f09c6e0480fc4510ac72ab1ac06433898a57eace9d2",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5103__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5103__D8.npz",
+      "sha256": "3bfd65aec2ee86347192a0f38099155765b90af9d81b026119f61bb42ae5fe63",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5103__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5103__D9.npz",
+      "sha256": "f87820f1bc4f307a77d626e4d75593ece80d9daeb238f9c4489fc0ff08393a9a",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5103__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\Shen-CIS-CE__5103__D10.npz",
+      "sha256": "b951525e85aa2e85ae0f3b995f66fdd548b2ff5dee8719a90740bc8e258f97c9",
+      "relative_path": "execution/predictions/Shen-CIS-CE__5103__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\FAN-stage1__5101\\model.pt",
+      "sha256": "770b4e24bd1154650ccc985b019b987bdb63ad493fc5fbdfe429fbc672137ac6",
+      "relative_path": "execution/FAN-stage1__5101/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\FAN-stage1__5101\\history.csv",
+      "sha256": "612a99583dff2bde4a14ffd1da321758e8b9bb911632fb2cb0fd23f918f10d17",
+      "relative_path": "execution/FAN-stage1__5101/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\FAN-stage1__5101\\config.json",
+      "sha256": "5ce65a7eee597730568556b16d86473a5cb6c3af3a85851674870e37a4f399f4",
+      "relative_path": "execution/FAN-stage1__5101/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5101__D1.npz",
+      "sha256": "4c861d66108f700f08e8d0f129d62824e4236ee910c5894b77e3cda92c828caf",
+      "relative_path": "execution/predictions/FAN-stage1__5101__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5101__D2.npz",
+      "sha256": "36d56ac211d8d3776e1225e828685075d552f225ca7772e6d111bcfa1d181c4c",
+      "relative_path": "execution/predictions/FAN-stage1__5101__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5101__D3.npz",
+      "sha256": "35b61c3c8f573f35a9689220884c2167f20dd66d8f9a1b72483e5fe7945fdb4a",
+      "relative_path": "execution/predictions/FAN-stage1__5101__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5101__D4.npz",
+      "sha256": "b6f2119f70a02fa01954166ce88d2bae4083d2f70042c6db07ebca7e3ecf785f",
+      "relative_path": "execution/predictions/FAN-stage1__5101__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5101__D5.npz",
+      "sha256": "d19830cc8760001b33b642d920aa6a3de8537b8acc3874d1bc834588f7511711",
+      "relative_path": "execution/predictions/FAN-stage1__5101__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5101__D6.npz",
+      "sha256": "58a9e2a75b7fa005c8909a3836849ad947cba742129f437211363b2c65eba5c8",
+      "relative_path": "execution/predictions/FAN-stage1__5101__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5101__D7.npz",
+      "sha256": "dcb351d75c52b9d44a77f187a1b471f0132bd642505f1447908eb04e2f4d43f7",
+      "relative_path": "execution/predictions/FAN-stage1__5101__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5101__D8.npz",
+      "sha256": "d56f49c7e8b4d1178bb337844b6c2eaaa508c75a70250724021eb05e4fbb2b07",
+      "relative_path": "execution/predictions/FAN-stage1__5101__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5101__D9.npz",
+      "sha256": "eb68730972c79cca131c24969ec5d7f4bd0c53f031df6077aa7981de5bacda7c",
+      "relative_path": "execution/predictions/FAN-stage1__5101__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5101__D10.npz",
+      "sha256": "48344887e611ed77546c739aed72d426fca76aa6fe8e807b3c082ed54d457bb8",
+      "relative_path": "execution/predictions/FAN-stage1__5101__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\FAN-stage1__5102\\model.pt",
+      "sha256": "2756739d46a66f1fdfaae93755a1a24ca2eb70b17c880ae7beb51bab63303f8a",
+      "relative_path": "execution/FAN-stage1__5102/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\FAN-stage1__5102\\history.csv",
+      "sha256": "5ca5b5408ea9d543b0f3e1c8e0dda830e147961c101241e33431b7d393280f78",
+      "relative_path": "execution/FAN-stage1__5102/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\FAN-stage1__5102\\config.json",
+      "sha256": "a254e4b485eb68afe0f877846e051313c6aa9477dc73acbdea80bb14389abbce",
+      "relative_path": "execution/FAN-stage1__5102/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5102__D1.npz",
+      "sha256": "536303af5dc8bfceee361eae460aaf5775f3ffb2ed935cdedb3e1f8d579129a9",
+      "relative_path": "execution/predictions/FAN-stage1__5102__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5102__D2.npz",
+      "sha256": "a39f02a07dfe29d15f46d2a4e6e05ee58b3efd36c9d7230b1e2b505b70132809",
+      "relative_path": "execution/predictions/FAN-stage1__5102__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5102__D3.npz",
+      "sha256": "4bfa36101718e0413dba59b0787a0a29f86c6c4e253d18d0128078ca174ef3b6",
+      "relative_path": "execution/predictions/FAN-stage1__5102__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5102__D4.npz",
+      "sha256": "0c2c691debb4cc845f3dedfd6433c56b679aab8cd1dc733e73c6c09dc2d50b2b",
+      "relative_path": "execution/predictions/FAN-stage1__5102__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5102__D5.npz",
+      "sha256": "aee0a9ac12dd0f14a1cca96e76ae729479fc3c1f15a1b8801cfefdf166c879cf",
+      "relative_path": "execution/predictions/FAN-stage1__5102__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5102__D6.npz",
+      "sha256": "593f08b6c073f283eff65691957c9f11307cfa92f13647cb5e6d4a482c86a4ba",
+      "relative_path": "execution/predictions/FAN-stage1__5102__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5102__D7.npz",
+      "sha256": "f2083580dedc41db4c69052f5515437549bbf6b4008e7125eb59b1a433a61e24",
+      "relative_path": "execution/predictions/FAN-stage1__5102__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5102__D8.npz",
+      "sha256": "780022a8b314a1642cca9f08b0155e546a4d7859858f01f77d88a07646598dd0",
+      "relative_path": "execution/predictions/FAN-stage1__5102__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5102__D9.npz",
+      "sha256": "1bbe412d8bf28a4a246198c1aba90f62ddc3cca69542c237cbf185ea216d7274",
+      "relative_path": "execution/predictions/FAN-stage1__5102__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5102__D10.npz",
+      "sha256": "ead49c163d9352feb214223466b886bf6253cdda4c887502bde3e8616fdf3830",
+      "relative_path": "execution/predictions/FAN-stage1__5102__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\FAN-stage1__5103\\model.pt",
+      "sha256": "dc0979f4b580863971e4f509552104acdf325e7688c80b218ee06726f073f82b",
+      "relative_path": "execution/FAN-stage1__5103/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\FAN-stage1__5103\\history.csv",
+      "sha256": "ce1bd4d9ce3b51e5b112f117d0dd3a6a642d15c245c5ee7abe04926da019c55f",
+      "relative_path": "execution/FAN-stage1__5103/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\FAN-stage1__5103\\config.json",
+      "sha256": "c43eeb2db8fd359ac769fe24245016dcb89596744c52bdb13aabc1b9d44098bd",
+      "relative_path": "execution/FAN-stage1__5103/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5103__D1.npz",
+      "sha256": "75809528456af9f92e7c7427865a2ce9c2c8cfda6ba2fc7fab60d5003741f7b1",
+      "relative_path": "execution/predictions/FAN-stage1__5103__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5103__D2.npz",
+      "sha256": "b8794afccca32b6627c1fdd57785bd663735efc2c71f97eea8602be8df2b9667",
+      "relative_path": "execution/predictions/FAN-stage1__5103__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5103__D3.npz",
+      "sha256": "bad72f6e3d99499c4507f0e9b71b4e001ffca48febfd2d0357833d82e71f7d71",
+      "relative_path": "execution/predictions/FAN-stage1__5103__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5103__D4.npz",
+      "sha256": "ea4e8e5e20066868831e722700df3251e928ea5411b80815925355764a8c8d72",
+      "relative_path": "execution/predictions/FAN-stage1__5103__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5103__D5.npz",
+      "sha256": "300a45f0a6b3e867b0f66fa03009fc1fefff0a4f0fca19af8f1a022657b6c367",
+      "relative_path": "execution/predictions/FAN-stage1__5103__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5103__D6.npz",
+      "sha256": "1eae1b0a67a51b51ff6e80b3b937b82a69813944c1f1680fee489503c14ce30b",
+      "relative_path": "execution/predictions/FAN-stage1__5103__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5103__D7.npz",
+      "sha256": "80d2fed84f5d99833b33e95b5ee1ae809377bc26ca3afd07bf6cf1bbef929809",
+      "relative_path": "execution/predictions/FAN-stage1__5103__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5103__D8.npz",
+      "sha256": "2f553e4a194f713ebcd584c3c01ff5759680650852a6f8c3f51a8472cd0f8ff9",
+      "relative_path": "execution/predictions/FAN-stage1__5103__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5103__D9.npz",
+      "sha256": "5270f89c99b2dd644895cecfff52eaf0a0adcf34a79c36b3b099e157227ddd46",
+      "relative_path": "execution/predictions/FAN-stage1__5103__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\FAN-stage1__5103__D10.npz",
+      "sha256": "713cb4f1f63234a20b949270b8f3493a4853895408f781f1f0bc435eed71306f",
+      "relative_path": "execution/predictions/FAN-stage1__5103__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\IB-RFF-stage2__5101\\model.pt",
+      "sha256": "bef58e6da8dd5445c17fb51b7fc81873d08cbdccd9faaa944dec128462bf0a1b",
+      "relative_path": "execution/IB-RFF-stage2__5101/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\IB-RFF-stage2__5101\\history.csv",
+      "sha256": "5942f355196f7a686ade838250b014189c06a8b3eebd8e97ce38971cb9330087",
+      "relative_path": "execution/IB-RFF-stage2__5101/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\IB-RFF-stage2__5101\\config.json",
+      "sha256": "a39e320bc2009cbd7b00cb81be56c257b70991303cec81f01c0694e7fce279ca",
+      "relative_path": "execution/IB-RFF-stage2__5101/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5101__D1.npz",
+      "sha256": "58353ee4595b5b39d1b87500d894dd0fd64892b7dce24dd6f36d9ad18070f100",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5101__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5101__D2.npz",
+      "sha256": "b4479deca08981db174026918b96f6d7d475b40b7797aba43da11cbedb41f32d",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5101__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5101__D3.npz",
+      "sha256": "0ab5cb69c11af87836e852b1b508c31584627f1ffceb3e2b4ab72ae855024208",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5101__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5101__D4.npz",
+      "sha256": "7066fb35f9524ae770bbf3bd61927264669d0ecab8c504c20e124713a79b1388",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5101__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5101__D5.npz",
+      "sha256": "937d3cfd9326119416633618f11b409d07526bffc67353d86b8aa872e377fb9e",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5101__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5101__D6.npz",
+      "sha256": "36ebb3544052d9677b01d0a45d7efe5977fc0e93b09f37da8e9305b628523f4c",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5101__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5101__D7.npz",
+      "sha256": "a38a4b191a25b24ec3bfcb378dd9cc9ac2b29992bb451d3ea707b79215714a35",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5101__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5101__D8.npz",
+      "sha256": "0ab2bf191c2f8b3de92328f9e39e0a8086800618e13b5ee79159b59a42560c5b",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5101__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5101__D9.npz",
+      "sha256": "01ee89fd17c5ed441a3d45a45b7a21eada281b3a068d5b265ec1088bbae24e1d",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5101__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5101__D10.npz",
+      "sha256": "02b4bc57c444ce680c5813b218b4b01d048745a15f1fc17fecc834f56ac05bc4",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5101__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\IB-RFF-stage2__5102\\model.pt",
+      "sha256": "ae133bd0f0f6ec07d01db8e3d15e791d07a3ad848cfc3d8e3b5483aeebdd3b5e",
+      "relative_path": "execution/IB-RFF-stage2__5102/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\IB-RFF-stage2__5102\\history.csv",
+      "sha256": "6a9683ca5482370944343b485d81ac5825f9c31fcc6c8b20baf6bed7e6222cbf",
+      "relative_path": "execution/IB-RFF-stage2__5102/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\IB-RFF-stage2__5102\\config.json",
+      "sha256": "1680f41dc2dfb9c9828b285fcf3a75cf1a67f48b7f18697bd631d1495ccd0826",
+      "relative_path": "execution/IB-RFF-stage2__5102/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5102__D1.npz",
+      "sha256": "a4351900cad9247bfc56c4d0efd02cf2c1cc56d5906c7a07424647eab8e3af4b",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5102__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5102__D2.npz",
+      "sha256": "6b512a1a9ddd41a8b2019c4bc12cc4a2d2727c52541415c17fdbeca13b7006a4",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5102__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5102__D3.npz",
+      "sha256": "dd2b83a85b8adfaed4445fbeb41d4424757c7409fef4106d9bfab2d61cd06bf6",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5102__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5102__D4.npz",
+      "sha256": "a945c7e940ce477139332e41d26c4caf396cc623dbf55736f1d8a120b02c7915",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5102__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5102__D5.npz",
+      "sha256": "912c33c4bfc6ed33c54f603ea166afb42c93670df03eef6521b7d72c3febd83c",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5102__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5102__D6.npz",
+      "sha256": "1e6f0cd1973a5b6a45eb8a768c1615b3e0a63dfa90ac73f27b2e3829dcf87bdb",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5102__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5102__D7.npz",
+      "sha256": "f112db42af0f60df42431eb12853d3c66023aa6dfc7fccaea28cbdbf77e8b759",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5102__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5102__D8.npz",
+      "sha256": "8eb9a50fa9fc73bb9e05a8dc18ef90edaa8f34c994b2f1ac0c577c6c26b76525",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5102__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5102__D9.npz",
+      "sha256": "2f9a9f355a50545546236645c2affd03688c7193359e5f260bb8de6e76ab3f61",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5102__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5102__D10.npz",
+      "sha256": "ce76d57e4c506894858560e04fa9737b68f7febc0c4117a297e00382b3d1fbcb",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5102__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\IB-RFF-stage2__5103\\model.pt",
+      "sha256": "173022a950cda95d5ae9e270a662df817ac0e49f7a34655fa6d82f47226f3c25",
+      "relative_path": "execution/IB-RFF-stage2__5103/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\IB-RFF-stage2__5103\\history.csv",
+      "sha256": "1f1805c802dbab8f62c8d08b991dd1b0d399ae8185148585ba818e4dfc280063",
+      "relative_path": "execution/IB-RFF-stage2__5103/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\IB-RFF-stage2__5103\\config.json",
+      "sha256": "43af2e8547ba21eb7973a3a354dbdaf3ee36513e3ebcf3c1fcbd0a5a74300782",
+      "relative_path": "execution/IB-RFF-stage2__5103/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5103__D1.npz",
+      "sha256": "49c0475c6a64246f80d6e9da0fe50480eec1721baa08c797d8d0defd6ebbf553",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5103__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5103__D2.npz",
+      "sha256": "b549365656535fe8722a24159068b47e622d67694ab8bcebfcff249369903c28",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5103__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5103__D3.npz",
+      "sha256": "2b3275e22a325feaaf5c55a7f119a96c8ad00c3a2a1d0c1f30153a6b0560e4f4",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5103__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5103__D4.npz",
+      "sha256": "878c8a2d6579b2099c0edea8a751b0732cc36bb49d2d8291ca79c6d7d6e6a3a0",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5103__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5103__D5.npz",
+      "sha256": "9d1fe7ab0e93fc8a5cd2feec56e64eb892e5eaa840954f44b52ea9cf977a5eff",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5103__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5103__D6.npz",
+      "sha256": "e9fd377dc62692cedd0d7f17fe673d44bcd966d7d32fa443ed8fda6685887e7e",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5103__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5103__D7.npz",
+      "sha256": "edb4d5fbc5e5a9ae7d313884e68510f966555600f2129ec674b2fd5b9330f7d0",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5103__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5103__D8.npz",
+      "sha256": "8a571fa37ccba6961254cb7b7c50ad1b83cb5e6358cb039d9bc516922cc7a9a2",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5103__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5103__D9.npz",
+      "sha256": "2f841f9254206451145704c15894cac96bfe79b245435ea7f3ce1148289dffa5",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5103__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\IB-RFF-stage2__5103__D10.npz",
+      "sha256": "1517ff4be8a4e2f31af9f578ffba1bbd88e3600ec566b1ec77969952cd3bbea6",
+      "relative_path": "execution/predictions/IB-RFF-stage2__5103__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\WaveMLP-adapted__5101\\model.pt",
+      "sha256": "115b26c110c09b5895f742a31189e13500cfa01b3aa23ea8a99b724003310e7e",
+      "relative_path": "execution/WaveMLP-adapted__5101/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\WaveMLP-adapted__5101\\history.csv",
+      "sha256": "3552d05174ea198e5d8d3cae5542cb1d75af1f48c1e5b2f796dcceda0ee38aa0",
+      "relative_path": "execution/WaveMLP-adapted__5101/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\WaveMLP-adapted__5101\\config.json",
+      "sha256": "e1cca708636ba2eb689c47d32ef4073efdef4ca5fbbba03eef3ffbe0f9998a57",
+      "relative_path": "execution/WaveMLP-adapted__5101/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5101__D1.npz",
+      "sha256": "1d95dc7f825035e860bff5ebe15433e69f1f827bd57348fd7ac3f930d640f14c",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5101__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5101__D2.npz",
+      "sha256": "661c5083dc6ad7a48437f5a306ab1ee302e45ffdb8d4a1245a7eb82caa092e1c",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5101__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5101__D3.npz",
+      "sha256": "41359495c6c3a6073b910e9abe5916bb78a3fd6870be4f3e7f01d5ff212fc326",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5101__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5101__D4.npz",
+      "sha256": "bfd3744cf31efa9d6aa17afadf333c915f0e0bb924250fb8d4e1ec875289d7c0",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5101__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5101__D5.npz",
+      "sha256": "36978d4dc4844d87111f25aeac72d1104745bfe52b29366377d96b4910b99364",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5101__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5101__D6.npz",
+      "sha256": "07da12efa2831126531ac7264b01538016b8dbfc6d4e09a6c270fc1720d91bd5",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5101__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5101__D7.npz",
+      "sha256": "939280f091285ec2345839371f78b06e31b563b2242b3b0b8f4670b885effc34",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5101__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5101__D8.npz",
+      "sha256": "aded24adb0a5cf8a3a0c5202d6a3039b6592e8a229a6ae81423cfd1536eaf13b",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5101__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5101__D9.npz",
+      "sha256": "5ad27cbad54efc9a7f914b7e1b437fe02c157f7f0396400a2d71c4471ca92056",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5101__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5101__D10.npz",
+      "sha256": "0a48cced08b5e44ffa2e3c108fe0e0aafd03a427d4e93ec072f2ef69770dab2e",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5101__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\WaveMLP-adapted__5102\\model.pt",
+      "sha256": "f021b4543f4ebf0699c0fd592dbdceba6ccff2f64335e8263325a8fb86c92780",
+      "relative_path": "execution/WaveMLP-adapted__5102/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\WaveMLP-adapted__5102\\history.csv",
+      "sha256": "436dfafb820630cd8c02ffc7e0c8bce5639f2722c3897d633f5d9859409a71d6",
+      "relative_path": "execution/WaveMLP-adapted__5102/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\WaveMLP-adapted__5102\\config.json",
+      "sha256": "01bbdf2f519f269bb665dbfcdd27b4dc6560661d251e8fb34214807e9a032626",
+      "relative_path": "execution/WaveMLP-adapted__5102/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5102__D1.npz",
+      "sha256": "9afe63c2bfc899062197d90b160b269a369582598c0ce4b552b50543d669b07f",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5102__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5102__D2.npz",
+      "sha256": "a46fa19b19db0d4fd95a017f0b95943c77c2fde0f15bde89458a9c7feeac06c0",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5102__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5102__D3.npz",
+      "sha256": "77fb9af69284bfca02ee7442d1c31322c7c87448c62590f4cdfdf6b33f6e88a2",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5102__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5102__D4.npz",
+      "sha256": "ed28f7fcad6add9b480c838818069f832985fa8660dd83b6ea5b8f744c33f481",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5102__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5102__D5.npz",
+      "sha256": "bd413b072a7222adb58a7dc3401a453a4ef97b267758d9a81323cb6358070824",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5102__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5102__D6.npz",
+      "sha256": "5b9305987624cda2c25416e9c222031db9fcb4dba6a39dd1b6e54e4a417c4bd7",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5102__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5102__D7.npz",
+      "sha256": "402aa5f382ed104c1f237043b481d9026a4af1bc85584b5d9e2f18688b3bb3bf",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5102__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5102__D8.npz",
+      "sha256": "67469998a56eb3a1a026f8bb09b60d53185ede1e60f7a544ef28814dd23a90d8",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5102__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5102__D9.npz",
+      "sha256": "d4990d8af6f3ac53ac15b4f0ead67cfa7fac9e40dbaa788dc33476452ab2f236",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5102__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5102__D10.npz",
+      "sha256": "3f04442eaaa5afaeee60d80a08d8ca13c48654638192275c5c3826e46e5585bd",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5102__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\WaveMLP-adapted__5103\\model.pt",
+      "sha256": "221514c75b655b87fc3eb3c8b250f454060eb2bf030892e561a0c2704198df14",
+      "relative_path": "execution/WaveMLP-adapted__5103/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\WaveMLP-adapted__5103\\history.csv",
+      "sha256": "432233e7404656b3425b5ec868e0f0f0e6a2973410998468a9930d5e1779b785",
+      "relative_path": "execution/WaveMLP-adapted__5103/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\runs\\WaveMLP-adapted__5103\\config.json",
+      "sha256": "b103189bda49bd27d3802478352abadd2e4a518989cd67ba71db1a785ee1f9fc",
+      "relative_path": "execution/WaveMLP-adapted__5103/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5103__D1.npz",
+      "sha256": "85199741203b1c052a6ad571f0e90cb027854562bb6a8cc57ef28fb81bf86ec3",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5103__D1.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5103__D2.npz",
+      "sha256": "6568712ffee71c1f2b97cc7d750c52ba08e613062cc34418d6949b570935f064",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5103__D2.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5103__D3.npz",
+      "sha256": "e0f22855ca81adb149975427e77b6b48577cbe6109c13ece8034417725b3a38d",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5103__D3.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5103__D4.npz",
+      "sha256": "3d3c8ebcc4c029fe3d4e8dda659d935c4b999becb126a034e555ff6982f77b8c",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5103__D4.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5103__D5.npz",
+      "sha256": "10c9152b53de40782039107ce655886f0e07ff9da5d0c8666399f359e3b8f775",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5103__D5.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5103__D6.npz",
+      "sha256": "6905942e171eaadeffc43a17dc0f1ac7650ebdaf21f94ce9ddcd1b73de5d22c1",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5103__D6.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5103__D7.npz",
+      "sha256": "49605bfff71427b3828f4e4ce67e2da5d2983b2395fac6464078bfdccb9099a5",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5103__D7.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5103__D8.npz",
+      "sha256": "2ab001f5f002478ef4d4f9c4093cbf3ba2547d35bc311b5f8503bc96bc9978b0",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5103__D8.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5103__D9.npz",
+      "sha256": "e11dc2de03699436f92f447da4d66669d2248d2fe67989d53ffabf6352ee2c9e",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5103__D9.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s53\\predictions\\WaveMLP-adapted__5103__D10.npz",
+      "sha256": "413b1191a70d90d103390db8057d6f0b5ca75c00c0335a8ebff391bd7a0b7eb8",
+      "relative_path": "execution/predictions/WaveMLP-adapted__5103__D10.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s59_cross_hardware\\evidence\\S59_ALL_FITS_SEAL.json",
+      "sha256": "298ed87787e07f02c33ad452f8d0079c067009b9e2073748c12c0f2c4c86370a",
+      "relative_path": "research/s59_cross_hardware/evidence/S59_ALL_FITS_SEAL.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s59_cross_hardware\\results\\S59_EVALUATION_SEAL.json",
+      "sha256": "c277053fb1933ee4bada870550d63d52af41e4256695ff978c0fa4cbe9b9b446",
+      "relative_path": "research/s59_cross_hardware/results/S59_EVALUATION_SEAL.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__Shen-CE-common-band__s201\\model.pt",
+      "sha256": "558ace9199629fe0205d5dcce925ec244f67ca5d2a10114227fa3f918e054d5a",
+      "relative_path": "execution/N210_to_RTL__Shen-CE-common-band__s201/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__Shen-CE-common-band__s201\\config.json",
+      "sha256": "f3b9a005b212ae476aa63dd794fa84cd9494cfe60b1ddc3a948305036362335e",
+      "relative_path": "execution/N210_to_RTL__Shen-CE-common-band__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__Shen-CE-common-band__s201\\history.csv",
+      "sha256": "893df26738ed974dd2fedf99b4ca03c253b4e865ff097cbdcb1142865be15613",
+      "relative_path": "execution/N210_to_RTL__Shen-CE-common-band__s201/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__Shen-CE-common-band__s201\\first_augmented_batch.json",
+      "sha256": "f14954b822050427d18dbd582741c177a3e142e7fd7ce21df497e0aa0b4d2458",
+      "relative_path": "execution/N210_to_RTL__Shen-CE-common-band__s201/first_augmented_batch.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s59_cross_hardware\\results\\N210_to_RTL__Shen-CE-common-band__s201.npz",
+      "sha256": "e77756a8da00b80bef4e201e2f0fdcb16b93ab865be1efa5ec20c5f1242c4aa5",
+      "relative_path": "research/s59_cross_hardware/results/N210_to_RTL__Shen-CE-common-band__s201.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__Shen-CE-common-band__s202\\model.pt",
+      "sha256": "8b24795bc7259addd1459744ec6ddd19884fd9b05ac60da8533d180d17805e0c",
+      "relative_path": "execution/N210_to_RTL__Shen-CE-common-band__s202/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__Shen-CE-common-band__s202\\config.json",
+      "sha256": "a96b339b86db4b44577feb6baacebf73bcc8fd2ff50a07cdc20a9cf123ffa83e",
+      "relative_path": "execution/N210_to_RTL__Shen-CE-common-band__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__Shen-CE-common-band__s202\\history.csv",
+      "sha256": "f10be5c6025e6d9ef94a8d2448609f7245168268abc425437aa37af2c35e9aa3",
+      "relative_path": "execution/N210_to_RTL__Shen-CE-common-band__s202/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__Shen-CE-common-band__s202\\first_augmented_batch.json",
+      "sha256": "ef9ffc25f7f8b00454349382840366730bcc2fa24c7bbc875af0b07420c4e802",
+      "relative_path": "execution/N210_to_RTL__Shen-CE-common-band__s202/first_augmented_batch.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s59_cross_hardware\\results\\N210_to_RTL__Shen-CE-common-band__s202.npz",
+      "sha256": "50ccb7fdba6bddc705b5426c71698a38329894c061e70ba98a7ec509a72b7eb9",
+      "relative_path": "research/s59_cross_hardware/results/N210_to_RTL__Shen-CE-common-band__s202.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__Shen-CE-common-band__s203\\model.pt",
+      "sha256": "c646356e563a2e9658c22eb959be17df4c9b33fe260522fa119035b843d2a7e7",
+      "relative_path": "execution/N210_to_RTL__Shen-CE-common-band__s203/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__Shen-CE-common-band__s203\\config.json",
+      "sha256": "e1c2d228ef3225176055699588f106d65192585a1d299d008791322deca7716c",
+      "relative_path": "execution/N210_to_RTL__Shen-CE-common-band__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__Shen-CE-common-band__s203\\history.csv",
+      "sha256": "b0211bdbdecef7948d26512b3d430de363e300aead874667606d9658ccdadc6c",
+      "relative_path": "execution/N210_to_RTL__Shen-CE-common-band__s203/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__Shen-CE-common-band__s203\\first_augmented_batch.json",
+      "sha256": "c6298c00c25a122cb195b622221ac59cb93068a6efbb18fa9dda998533c94f54",
+      "relative_path": "execution/N210_to_RTL__Shen-CE-common-band__s203/first_augmented_batch.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s59_cross_hardware\\results\\N210_to_RTL__Shen-CE-common-band__s203.npz",
+      "sha256": "db1f16c5ab0b79323f856744f35855eb96852c381e06b5abae1d5edb98188b91",
+      "relative_path": "research/s59_cross_hardware/results/N210_to_RTL__Shen-CE-common-band__s203.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__Shen-CE-common-band__s201\\model.pt",
+      "sha256": "657bbbaac0648a518c419e6bdac806aa7407d6a1bf832e100798b0b9505eeebb",
+      "relative_path": "execution/RTL_to_N210__Shen-CE-common-band__s201/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__Shen-CE-common-band__s201\\config.json",
+      "sha256": "09356dcec890438fd201c07517dfbf8747dc967b867c39bfdf9d3aa0bce43a08",
+      "relative_path": "execution/RTL_to_N210__Shen-CE-common-band__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__Shen-CE-common-band__s201\\history.csv",
+      "sha256": "a6ad61531ac4de8bf11178f66a390a11b876e4a8d3360e18fdda2196a7cac265",
+      "relative_path": "execution/RTL_to_N210__Shen-CE-common-band__s201/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__Shen-CE-common-band__s201\\first_augmented_batch.json",
+      "sha256": "c7476ad03d064c8c5e6a279773f9909565dc21f2533cbeba22945fa5f20df1ed",
+      "relative_path": "execution/RTL_to_N210__Shen-CE-common-band__s201/first_augmented_batch.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s59_cross_hardware\\results\\RTL_to_N210__Shen-CE-common-band__s201.npz",
+      "sha256": "12fdeec35390efcc2022a627b6f20e7909776aab62dc25d5ec691a17e32722b0",
+      "relative_path": "research/s59_cross_hardware/results/RTL_to_N210__Shen-CE-common-band__s201.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__Shen-CE-common-band__s202\\model.pt",
+      "sha256": "3b5516f6a3a45857a180575438ee9e61e5cfbcdb7eee2fd18e88ca9892b21b37",
+      "relative_path": "execution/RTL_to_N210__Shen-CE-common-band__s202/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__Shen-CE-common-band__s202\\config.json",
+      "sha256": "46a74b029a2a1461a8184afdf1813ffc76d2813718f666cc83b3c6e76aabc6e7",
+      "relative_path": "execution/RTL_to_N210__Shen-CE-common-band__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__Shen-CE-common-band__s202\\history.csv",
+      "sha256": "102abeb63005e6c6eb1d0b508c257ad7d9942c90ab67ea2485100dec1689658c",
+      "relative_path": "execution/RTL_to_N210__Shen-CE-common-band__s202/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__Shen-CE-common-band__s202\\first_augmented_batch.json",
+      "sha256": "06cbc677893d7f9bc083483912373c2515a1508423fa191d8dae020936ca43a6",
+      "relative_path": "execution/RTL_to_N210__Shen-CE-common-band__s202/first_augmented_batch.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s59_cross_hardware\\results\\RTL_to_N210__Shen-CE-common-band__s202.npz",
+      "sha256": "e3bff0431342f1c85ee64b9036d708925ed1c54db203c7282b8895964e24699f",
+      "relative_path": "research/s59_cross_hardware/results/RTL_to_N210__Shen-CE-common-band__s202.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__Shen-CE-common-band__s203\\model.pt",
+      "sha256": "05c53bc1de22fbe2f23e6a3dad2cb7ff048176f82268897a69b085c522477a6a",
+      "relative_path": "execution/RTL_to_N210__Shen-CE-common-band__s203/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__Shen-CE-common-band__s203\\config.json",
+      "sha256": "12ed0686a2604c55c7af227f094dbb4631cfe0d45d7e416b3fed5b8ca9e87c9e",
+      "relative_path": "execution/RTL_to_N210__Shen-CE-common-band__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__Shen-CE-common-band__s203\\history.csv",
+      "sha256": "09787fcbdb093821d29638274b67142d5606d2fecdd47ed8b328f3e61b7de435",
+      "relative_path": "execution/RTL_to_N210__Shen-CE-common-band__s203/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__Shen-CE-common-band__s203\\first_augmented_batch.json",
+      "sha256": "3cfe06c3c7bf1310da4d9aa1971b2282db377d9bbcc6576b19cdc20a2fb72a28",
+      "relative_path": "execution/RTL_to_N210__Shen-CE-common-band__s203/first_augmented_batch.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s59_cross_hardware\\results\\RTL_to_N210__Shen-CE-common-band__s203.npz",
+      "sha256": "3a3feef0cf1479e1febbf593650ae88aee5eb6116f31454e1df87367d2cbc35f",
+      "relative_path": "research/s59_cross_hardware/results/RTL_to_N210__Shen-CE-common-band__s203.npz"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\evidence\\S60A_ALL_FITS_SEAL.json",
+      "sha256": "d212a4d0c0ddf41a3e1642a79ef403daae45da203170b651fe89ea7e839a565b",
+      "relative_path": "research/s60_external/evidence/S60A_ALL_FITS_SEAL.json"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\EVALUATION_SEAL.json",
+      "sha256": "fddd0a607977829892cb0bc1e8df52784931ad9a1db32b260826d0e4cf7f9f69",
+      "relative_path": "research/s60_external/results/EVALUATION_SEAL.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__Ma-SingleRX__s201\\model.pt",
+      "sha256": "7941998d7624fdc484f4ce50f615fcd55ec63f4490dc6e0c68f93c0b688019b5",
+      "relative_path": "execution/N210_to_RTL__Ma-SingleRX__s201/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__Ma-SingleRX__s201\\config.json",
+      "sha256": "087c5ef3a70511ae4267eb0b10169919095e00d1b2f00e4f7f0837a2c5b2fc17",
+      "relative_path": "execution/N210_to_RTL__Ma-SingleRX__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__Ma-SingleRX__s201\\history.csv",
+      "sha256": "6d77b408be48fd8684fbd01449c5e7b0bc8364d45c1d686acbd65ea207118678",
+      "relative_path": "execution/N210_to_RTL__Ma-SingleRX__s201/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\N210_to_RTL__Ma-SingleRX__s201.npz",
+      "sha256": "66ac1d71d5b600233e6bccd5b0db2879aaf3ce08905a48f63fccdbdb46cc6715",
+      "relative_path": "research/s60_external/results/N210_to_RTL__Ma-SingleRX__s201.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__FAN__s201\\model.pt",
+      "sha256": "1e21ec750d560aa37107e3e691b7921ca60bce4d700ff2345c46f4fd99a2b972",
+      "relative_path": "execution/N210_to_RTL__FAN__s201/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__FAN__s201\\config.json",
+      "sha256": "e8680cf571a08df7a15b67635b3f90761bf7fa3b7ad68833283866922f78ceef",
+      "relative_path": "execution/N210_to_RTL__FAN__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__FAN__s201\\history.csv",
+      "sha256": "a448b1dd687a22cc3d1696d5dd7b3b2f01468ff4bdd5c33cb348e17b538927b7",
+      "relative_path": "execution/N210_to_RTL__FAN__s201/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\N210_to_RTL__FAN__s201.npz",
+      "sha256": "14e88b87cba30a0f5bdcc1250dc84cb5fba7294f9ba39ee5325d4a1f0c6ad5e2",
+      "relative_path": "research/s60_external/results/N210_to_RTL__FAN__s201.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__IB-RFF__s201\\model.pt",
+      "sha256": "5607754bf3821625f989eabca397083e5cc5b09b98a5aa01c9250e0065089801",
+      "relative_path": "execution/N210_to_RTL__IB-RFF__s201/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__IB-RFF__s201\\config.json",
+      "sha256": "503d6050ec9cfd7a98b42f3580d9a686ecbeaad5b650005370454ee8cf51aac3",
+      "relative_path": "execution/N210_to_RTL__IB-RFF__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__IB-RFF__s201\\history.csv",
+      "sha256": "fdd79c31fd59fe19d347249245b7959089a980d386a5e7445ff57c80cf445945",
+      "relative_path": "execution/N210_to_RTL__IB-RFF__s201/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\N210_to_RTL__IB-RFF__s201.npz",
+      "sha256": "0eb2b677c449fcc504f60a001069db22168833addb0bbcaa3becb18a0eab0771",
+      "relative_path": "research/s60_external/results/N210_to_RTL__IB-RFF__s201.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__Ma-SingleRX__s202\\model.pt",
+      "sha256": "c53cbfdbc2cffb91c4738edd554cc4182b32c34d278ea1dededa2a9b46e2f546",
+      "relative_path": "execution/N210_to_RTL__Ma-SingleRX__s202/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__Ma-SingleRX__s202\\config.json",
+      "sha256": "eba5314dd745c231a7ace58683badab2e415baf90c5b1404654a3697bb6a51b7",
+      "relative_path": "execution/N210_to_RTL__Ma-SingleRX__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__Ma-SingleRX__s202\\history.csv",
+      "sha256": "b66e7c74fd43def931060986ca67247beac0fd28b05793cc90253d6c34c5a827",
+      "relative_path": "execution/N210_to_RTL__Ma-SingleRX__s202/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\N210_to_RTL__Ma-SingleRX__s202.npz",
+      "sha256": "e700096a1ccd820cd55581b6ef46d886c408d4d1c0a32ffce0f5d2fa56e5a705",
+      "relative_path": "research/s60_external/results/N210_to_RTL__Ma-SingleRX__s202.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__FAN__s202\\model.pt",
+      "sha256": "59a87a39fd1c902f8b1602a6a2c2f40bc19d953b32629dcc2d9060903af7beaf",
+      "relative_path": "execution/N210_to_RTL__FAN__s202/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__FAN__s202\\config.json",
+      "sha256": "b08d45884e06e82461c4b561d1a2e0115687e15e940cbf832cfb719d1a429483",
+      "relative_path": "execution/N210_to_RTL__FAN__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__FAN__s202\\history.csv",
+      "sha256": "7a6f19297772ff8bd7be5c6475f03cc3a91251f949b317c558aa2b94cb918f7c",
+      "relative_path": "execution/N210_to_RTL__FAN__s202/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\N210_to_RTL__FAN__s202.npz",
+      "sha256": "173d1fc1204429e432c6562a7a867ee76a99af3323dfcb8f3f808a28a5f43154",
+      "relative_path": "research/s60_external/results/N210_to_RTL__FAN__s202.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__IB-RFF__s202\\model.pt",
+      "sha256": "fedda5dc81f1139373b514a5dbcf719bca346c0153edcc1d4472ca29fe97692e",
+      "relative_path": "execution/N210_to_RTL__IB-RFF__s202/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__IB-RFF__s202\\config.json",
+      "sha256": "8cfa19a72345aa43877235fa69c4b42afc329689caa5666fc69152bee003d9dd",
+      "relative_path": "execution/N210_to_RTL__IB-RFF__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__IB-RFF__s202\\history.csv",
+      "sha256": "209213ebb229fb6f2c143a5e4132893fbf1d1619f0688042bc2d8b3d7415dfb6",
+      "relative_path": "execution/N210_to_RTL__IB-RFF__s202/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\N210_to_RTL__IB-RFF__s202.npz",
+      "sha256": "f31cfeee45233bfb303d561470dbff11b7a7f07b5f6d1217533f71ab08a47585",
+      "relative_path": "research/s60_external/results/N210_to_RTL__IB-RFF__s202.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__Ma-SingleRX__s203\\model.pt",
+      "sha256": "180c1f1da4d54874dd64c8b3bb5247a6b9c65459cbfb7bc9ec8bbd481efb1d78",
+      "relative_path": "execution/N210_to_RTL__Ma-SingleRX__s203/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__Ma-SingleRX__s203\\config.json",
+      "sha256": "cf4e6edf83ab14267d9eaf75b9b16777c2c6592c7e43437361b9927dadda5fd7",
+      "relative_path": "execution/N210_to_RTL__Ma-SingleRX__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__Ma-SingleRX__s203\\history.csv",
+      "sha256": "18316cd58fb1e87b68e13402bf252bbdd55288768e717f17c0c78c39ae0b21b2",
+      "relative_path": "execution/N210_to_RTL__Ma-SingleRX__s203/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\N210_to_RTL__Ma-SingleRX__s203.npz",
+      "sha256": "0e999209b37e02d80b0b8352222d2a6a5049d663262f328c26da3e5a1fba059e",
+      "relative_path": "research/s60_external/results/N210_to_RTL__Ma-SingleRX__s203.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__FAN__s203\\model.pt",
+      "sha256": "a3d008ec2dd6f0718d9e06aea59fd6aed61d33520d41fc922118072b6085fc5b",
+      "relative_path": "execution/N210_to_RTL__FAN__s203/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__FAN__s203\\config.json",
+      "sha256": "f4ab2b7c8cab9c6afc6987998205233a935f76b3ed7e73ce96a6ed3a859b53af",
+      "relative_path": "execution/N210_to_RTL__FAN__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__FAN__s203\\history.csv",
+      "sha256": "3b8d46b869cd72d092a3185566e356acd8d67d7b57bae49385c98efc2cecf67e",
+      "relative_path": "execution/N210_to_RTL__FAN__s203/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\N210_to_RTL__FAN__s203.npz",
+      "sha256": "15227464cfa156bc65af0be4b88f15e1898adeb27f164e3515df4b963ffc2990",
+      "relative_path": "research/s60_external/results/N210_to_RTL__FAN__s203.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__IB-RFF__s203\\model.pt",
+      "sha256": "b249ef9b55c44311c8263051c9fd98e7de3bc8db0c8906ed2afa5ec31260f0ad",
+      "relative_path": "execution/N210_to_RTL__IB-RFF__s203/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__IB-RFF__s203\\config.json",
+      "sha256": "47d3cc8a0096b009dfc98ea3032c4542f3ea5b57bfa1cee144f3de3d532e3622",
+      "relative_path": "execution/N210_to_RTL__IB-RFF__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\N210_to_RTL__IB-RFF__s203\\history.csv",
+      "sha256": "680da1291d6b2f35f06e7c2194f0c69f1a77c81a772d82522a6840f4339d1496",
+      "relative_path": "execution/N210_to_RTL__IB-RFF__s203/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\N210_to_RTL__IB-RFF__s203.npz",
+      "sha256": "150a69244a32a307f0fde628ec70bd843502cc57473f363ef9262ce9c907c7bb",
+      "relative_path": "research/s60_external/results/N210_to_RTL__IB-RFF__s203.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__Ma-SingleRX__s201\\model.pt",
+      "sha256": "c238e95662ce3b51ef1c769c4293ad4699846ceda67cd2dbcf6d63815d218dd7",
+      "relative_path": "execution/RTL_to_N210__Ma-SingleRX__s201/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__Ma-SingleRX__s201\\config.json",
+      "sha256": "f096df492fc76d35031fd4746f65be52be25a59657fb5d7a3f386d9b289c3df5",
+      "relative_path": "execution/RTL_to_N210__Ma-SingleRX__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__Ma-SingleRX__s201\\history.csv",
+      "sha256": "42468247b89b359a18ba670a9f35b224e9f2f49287298327e4c4d9ea6039be60",
+      "relative_path": "execution/RTL_to_N210__Ma-SingleRX__s201/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\RTL_to_N210__Ma-SingleRX__s201.npz",
+      "sha256": "e3d256530b968acaaf922580fdcfb44d81ca1fbc3617e0f7d7db0c39181cbff2",
+      "relative_path": "research/s60_external/results/RTL_to_N210__Ma-SingleRX__s201.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__FAN__s201\\model.pt",
+      "sha256": "4dda6ee8d2d38a839a348412ed8687a3248f7bb5159410556faeb7315c7421cc",
+      "relative_path": "execution/RTL_to_N210__FAN__s201/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__FAN__s201\\config.json",
+      "sha256": "2b8c01c4fe7286792b3d5ec1950ea485fdc5fc7c669363cadd7f59e27a293eac",
+      "relative_path": "execution/RTL_to_N210__FAN__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__FAN__s201\\history.csv",
+      "sha256": "2c7bbbc0a25650fdbe457ced26437cd8d1a57186c76cfdb07a93f9e6eec16fad",
+      "relative_path": "execution/RTL_to_N210__FAN__s201/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\RTL_to_N210__FAN__s201.npz",
+      "sha256": "3df7273ff5357d0caf9737784018f9cc7836e0e1a164c40104d71eed2bc046e8",
+      "relative_path": "research/s60_external/results/RTL_to_N210__FAN__s201.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__IB-RFF__s201\\model.pt",
+      "sha256": "9c3a0c7bcf3a1007c8a05210b3e975e918af19703bdf2cc326123a16b2b098a1",
+      "relative_path": "execution/RTL_to_N210__IB-RFF__s201/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__IB-RFF__s201\\config.json",
+      "sha256": "41daec6d356c222584c9910322e924f8c4014bd8af792cd0c3d9d0fda4b188e4",
+      "relative_path": "execution/RTL_to_N210__IB-RFF__s201/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__IB-RFF__s201\\history.csv",
+      "sha256": "446745075f2b0d1b000902355434b21e60d055ebb5fe1b3e75b6a1f44ca77c36",
+      "relative_path": "execution/RTL_to_N210__IB-RFF__s201/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\RTL_to_N210__IB-RFF__s201.npz",
+      "sha256": "74da3beb5d644871ba143901918b8b6cc87412675134528d5ef8566a64895525",
+      "relative_path": "research/s60_external/results/RTL_to_N210__IB-RFF__s201.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__Ma-SingleRX__s202\\model.pt",
+      "sha256": "b97dcd6bf598c5218d6a1ccdcc07e1570af0ef84fe717b7a58955357d08fba80",
+      "relative_path": "execution/RTL_to_N210__Ma-SingleRX__s202/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__Ma-SingleRX__s202\\config.json",
+      "sha256": "35c6a0847126c109ee54e23500456631b37107efbed5f749430fb0d4e1bd2145",
+      "relative_path": "execution/RTL_to_N210__Ma-SingleRX__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__Ma-SingleRX__s202\\history.csv",
+      "sha256": "2203514d48a7906b3462db15e6567e785679cef87a856bc8afa7b4a83829879e",
+      "relative_path": "execution/RTL_to_N210__Ma-SingleRX__s202/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\RTL_to_N210__Ma-SingleRX__s202.npz",
+      "sha256": "755413ec05874bc7099c6a45d7a8b7e6a840182b3b9cfb9698de317b568268aa",
+      "relative_path": "research/s60_external/results/RTL_to_N210__Ma-SingleRX__s202.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__FAN__s202\\model.pt",
+      "sha256": "e805b1004cc7b7d249b32cd926f341e30bb70100345b80e5fff530984816039f",
+      "relative_path": "execution/RTL_to_N210__FAN__s202/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__FAN__s202\\config.json",
+      "sha256": "7b41c9191cfbc28ba81530a615a293e667e3dc6b24b1c299c1546976637d4543",
+      "relative_path": "execution/RTL_to_N210__FAN__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__FAN__s202\\history.csv",
+      "sha256": "55590b1e39f2830fa7ec1f8cdf5a1c85b41ed89f9cdc7b71ebc354f77ad2bbe0",
+      "relative_path": "execution/RTL_to_N210__FAN__s202/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\RTL_to_N210__FAN__s202.npz",
+      "sha256": "5be9e9863b7740056b6e79bc4b7f23b3a943df712cbc312712fd62fd48800930",
+      "relative_path": "research/s60_external/results/RTL_to_N210__FAN__s202.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__IB-RFF__s202\\model.pt",
+      "sha256": "3b4243e6ea4745a004e4f772ed3bc1a0d5d576f18794e35d509e7f8bce5fb0e5",
+      "relative_path": "execution/RTL_to_N210__IB-RFF__s202/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__IB-RFF__s202\\config.json",
+      "sha256": "07ea5481da47ccdee06a85023504d2a84be9f24e4bef05f6bd23851dbb348451",
+      "relative_path": "execution/RTL_to_N210__IB-RFF__s202/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__IB-RFF__s202\\history.csv",
+      "sha256": "662bd528ecc16ad8d4c467761ebacd093d89e251f401b5bd550a5adad6d6b825",
+      "relative_path": "execution/RTL_to_N210__IB-RFF__s202/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\RTL_to_N210__IB-RFF__s202.npz",
+      "sha256": "28b364b68de0b6f17fe536c0d9e171247283ade5d244b63e5e43228d337379c3",
+      "relative_path": "research/s60_external/results/RTL_to_N210__IB-RFF__s202.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__Ma-SingleRX__s203\\model.pt",
+      "sha256": "24e71341d452f0a282a660b6674151832f764191caf7911efa373420f5efe40c",
+      "relative_path": "execution/RTL_to_N210__Ma-SingleRX__s203/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__Ma-SingleRX__s203\\config.json",
+      "sha256": "bd245ab731b9cfb33265f3ca46b7e1dadcc56378100d308c65c0ad4ff62ca703",
+      "relative_path": "execution/RTL_to_N210__Ma-SingleRX__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__Ma-SingleRX__s203\\history.csv",
+      "sha256": "77ae8aac1a3b6b863549836c320e58dafe83a84661d2cfa3a52d19f2cfcaf0d2",
+      "relative_path": "execution/RTL_to_N210__Ma-SingleRX__s203/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\RTL_to_N210__Ma-SingleRX__s203.npz",
+      "sha256": "b8b5f7a50d3313228111b220cafd3af17a0f1aef174551459d37baf37c1a93bd",
+      "relative_path": "research/s60_external/results/RTL_to_N210__Ma-SingleRX__s203.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__FAN__s203\\model.pt",
+      "sha256": "e07d7799a33745e83afe36c0cd8f696b0d5110250974db11f03d3bc029ac111b",
+      "relative_path": "execution/RTL_to_N210__FAN__s203/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__FAN__s203\\config.json",
+      "sha256": "141fa5eb3e18ddb62199d9382f404de5eb3f746099de641bba32af42e80e56b1",
+      "relative_path": "execution/RTL_to_N210__FAN__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__FAN__s203\\history.csv",
+      "sha256": "960a96e3e7f2ef203f9ab330633fa3941f792285c9df018219682448d9c8b3bc",
+      "relative_path": "execution/RTL_to_N210__FAN__s203/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\RTL_to_N210__FAN__s203.npz",
+      "sha256": "08df43e6294a8fa5cd6d34d554a64b41a2188a558be6e67c6140950d956fdcf4",
+      "relative_path": "research/s60_external/results/RTL_to_N210__FAN__s203.npz"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__IB-RFF__s203\\model.pt",
+      "sha256": "1fd201540b555fd3894ac490a06cb24f40fd183b89b98a9008a20ea71f990aa0",
+      "relative_path": "execution/RTL_to_N210__IB-RFF__s203/model.pt"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__IB-RFF__s203\\config.json",
+      "sha256": "d2a532556b250b0db43f1650213a2d73898490a74fff20c604a48b5495525a5d",
+      "relative_path": "execution/RTL_to_N210__IB-RFF__s203/config.json"
+    },
+    {
+      "path": "D:\\crossatten\\.execution-s60a\\runs\\RTL_to_N210__IB-RFF__s203\\history.csv",
+      "sha256": "fd8fe3e85e29de77f03648bac1322c8d8c0e2c6762addc4cda845aa7bf43c70a",
+      "relative_path": "execution/RTL_to_N210__IB-RFF__s203/history.csv"
+    },
+    {
+      "path": "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s60_external\\results\\RTL_to_N210__IB-RFF__s203.npz",
+      "sha256": "08ff5cc6713e1cf21861a6bbbdad514ede207975bb904105baaba6b9f24fdf1a",
+      "relative_path": "research/s60_external/results/RTL_to_N210__IB-RFF__s203.npz"
+    }
+  ],
+  "target_IQ_loaded": false,
+  "new_training_updates": 0,
+  "target_accuracy_used_for_source_qualification": false,
+  "published_accuracy_required": false,
+  "limitations": "TIFS22 original score files do not contain packet IDs; their original seals and ordered ledger labels are verified, and missing IDs are not invented. Native optimizer/input adaptations are disclosed."
+}

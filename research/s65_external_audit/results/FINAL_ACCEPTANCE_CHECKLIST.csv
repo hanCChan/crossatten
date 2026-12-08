@@ -1,0 +1,13 @@
+item,status,note,evidence,snapshot
+data_integrity,PASS,Frozen manifests and original source/target provenance verified for reviewed cohorts; pending new fits remain in the coverage ledger,evidence/HISTORICAL_LORA_REUSE_REVIEW_v3.json; evidence/HISTORICAL_WIFI_REUSE_REVIEW_v3.json,IN_PROGRESS_NOT_FINAL_ACCEPTANCE
+data_isolation,PASS,New source train/validation IDs checked disjoint; every new target cohort requires a complete source seal,data.py; cai_data.py; evidence/seals,IN_PROGRESS_NOT_FINAL_ACCEPTANCE
+baseline_implementation,PASS_WITH_DISCLOSED_ADAPTATION,Core cross-framework/loss/operator checks and necessary unified-protocol adaptations documented; no published-accuracy gate,evidence/ENGINEERING.json; evidence/CAI_IMPLEMENTATION_CHECK.json; IMPLEMENTATION_DIFF.md,IN_PROGRESS_NOT_FINAL_ACCEPTANCE
+source_training,PENDING,Qualifying methods require reviewed source training; finite-budget failed candidates remain disclosed and never use a best seed to replace a full cohort,results/SOURCE_TRAINING_QUALIFICATION.csv,IN_PROGRESS_NOT_FINAL_ACCEPTANCE
+fair_comparison,PASS,Historical targets/ordered label ledgers and available packet rows verified; native equalized Cai stays separate from fixed w0,IMPLEMENTATION_DIFF.md; results/FINAL_EXTERNAL_RESULTS.csv,IN_PROGRESS_NOT_FINAL_ACCEPTANCE
+weight_completeness,PASS_WITH_ARCHIVE_LIMITATION,Available weights archived; trusted historical configs/logs/predictions retained with missing weights disclosed. Missing weights alone do not require refits.,results/HISTORICAL_WIFI_ACCEPTANCE_v3.csv,IN_PROGRESS_NOT_FINAL_ACCEPTANCE
+metrics,PASS,"Fixed-class metrics recomputed from preserved WiSig scores, sealed LoRa logits and new predictions; all failed seeds retained",results/HISTORICAL_LORA_RECOMPUTED_METRICS.csv; results/HISTORICAL_WIFI_RECOMPUTED_METRICS.csv; results/predictions,IN_PROGRESS_NOT_FINAL_ACCEPTANCE
+model_metadata,PENDING,Actual forward counts for new native models; all historical model metadata not yet fully audited,results/MODEL_COST_ACCOUNTING.csv,IN_PROGRESS_NOT_FINAL_ACCEPTANCE
+inference_cost,PENDING,Wait for training workers to exit before identical-device inference measurement,benchmark.py,IN_PROGRESS_NOT_FINAL_ACCEPTANCE
+independent_families,FAIL,Five independent qualified paper families required in every entry,results/FAMILY_COVERAGE.csv,IN_PROGRESS_NOT_FINAL_ACCEPTANCE
+protected_confirmation,PASS,Reuse and hash-verify the already completed confirmation; no protected IQ reread,evidence/FROZEN_REUSE_VERIFICATION.json,IN_PROGRESS_NOT_FINAL_ACCEPTANCE
+reproducibility_archive,PENDING,Task code/results pushed; complete local execution archive and upload follow worker completion,finish_run.py; evidence/GITHUB_PUSH_STATUS.json,IN_PROGRESS_NOT_FINAL_ACCEPTANCE

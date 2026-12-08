@@ -1,0 +1,26 @@
+{
+  "time": "2026-12-08T17:21:59+08:00",
+  "status": "CANCELLED_UNCONDITIONAL_WEIGHT_RESTORATION_BY_USER_POLICY",
+  "authority_policy_sha256": "9381af02619f3f0c5d2360263da4903f7e6bbb8bf30bad267635b918fe91e6af",
+  "previous_state": {
+    "time": "2026-12-08T17:19:16+08:00",
+    "phase": "OFFICIAL_WIFI_SOURCE_TRAINING",
+    "pid": 38088,
+    "job_id": "ASKNet-PaperNative_ManySig_f1_s2025",
+    "epoch": 30,
+    "maximum_epochs": 200,
+    "source_accuracy_pct": 96.72839506172839
+  },
+  "completed_fit_ids": [
+    "ASKNet-PaperNative_ManySig_f0_s2023",
+    "ASKNet-PaperNative_ManySig_f0_s2024",
+    "ASKNet-PaperNative_ManySig_f0_s2025",
+    "ASKNet-PaperNative_ManySig_f1_s2023",
+    "ASKNet-PaperNative_ManySig_f1_s2024"
+  ],
+  "partial_fit_id": "ASKNet-PaperNative_ManySig_f1_s2025",
+  "all_existing_artifacts_preserved": true,
+  "resume_by_default": false,
+  "no_target_evaluation_of_partial_cohort": true,
+  "reason": "User explicitly prioritizes trustworthy unified-protocol historical prediction/config/log reuse; missing weights alone do not justify full refits."
+}

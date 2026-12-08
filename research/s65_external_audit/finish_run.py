@@ -33,6 +33,35 @@ def command(script,*arguments):
     return subprocess.run([sys.executable,'-u',str(HERE/script),*arguments],cwd=ROOT,check=True)
 
 
+def archive_parts(paths, output, manifest, limit_bytes=1500*1024*1024):
+    """Independently extractable ZIPs below the release per-asset size limit."""
+    groups, current, size = [], [], 0
+    for name,path in sorted(paths.items()):
+        length=path.stat().st_size
+        if length>limit_bytes:
+            raise ValueError('Single artifact exceeds the archive part budget: '+name)
+        if current and size+length>limit_bytes:
+            groups.append(current)
+            current,size=[],0
+        current.append((name,path))
+        size+=length
+    if current:groups.append(current)
+    records=[]
+    for index,group in enumerate(groups,1):
+        temporary=output/f's65plus_snapshot_part{index:03d}.zip'
+        with zipfile.ZipFile(temporary,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1,allowZip64=True) as target:
+            target.write(manifest,'FILES.json')
+            for name,path in group:target.write(path,name)
+        checksum=digest(temporary)
+        path=output/f's65plus_execution_{checksum[:12]}_part{index:03d}.zip'
+        if path.exists():
+            if digest(path)!=checksum:raise ValueError('Archive identity collision')
+            temporary.unlink()
+        else:temporary.replace(path)
+        records.append(dict(part=index,path=str(path),sha256=checksum,bytes=path.stat().st_size,files=len(group)))
+    return records
+
+
 def archive():
     paths={}
     for path in HERE.rglob('*'):
@@ -46,14 +75,40 @@ def archive():
                 path=stage/name
                 if path.is_file():
                     paths['execution/runs/'+path.relative_to(RUNS).as_posix()]=path
+        for path in folder.glob('stage_*.pt'):
+            paths['execution/runs/'+path.relative_to(RUNS).as_posix()]=path
     for path in EXEC.glob('*.log'):
         paths['execution/logs/'+path.name]=path
     for path in (EXEC/'v1_startup_failures').glob('*.json'):
         paths['execution/startup_failures/'+path.name]=path
-    for name in ('failures','ma_failures','cai_failures'):
+    for historical_review in (EVIDENCE/'HISTORICAL_WIFI_REUSE_REVIEW_v3.json',EVIDENCE/'HISTORICAL_LORA_REUSE_REVIEW_v3.json'):
+        for entry in read(historical_review)['archive_files'] if historical_review.exists() else []:
+            path=Path(entry['path'])
+            if digest(path)!=entry['sha256']:
+                raise ValueError('Reviewed historical artifact changed before archival')
+            paths['historical_records/'+entry['relative_path']]=path
+    for folder in (EXEC/'source_probes').glob('*'):
+        for name in ('model.pt','config.json','history.csv','source_predictions.npz','COMPLETE.json'):
+            path=folder/name
+            if path.is_file():
+                paths['execution/source_probes/'+folder.name+'/'+name]=path
+    upstream_manifest=EVIDENCE/'UPSTREAM_FILES.json'
+    if upstream_manifest.exists():
+        for entry in read(upstream_manifest)['files']:
+            path=Path(entry['path'])
+            if digest(path)!=entry['sha256']:
+                raise ValueError('Recorded upstream source changed before archival')
+            paths['upstream_code/'+entry['paper_id']+'/'+entry['relative_path']]=path
+        from registry import PAPERS
+        for paper,_,_,_,_,root in PAPERS:
+            if root:
+                for name in ('LICENSE','LICENSE.md','LICENSE.txt','COPYING'):
+                    if (root/name).is_file():
+                        paths['upstream_code/'+paper+'/'+name]=root/name
+    for name in ('failures','ma_failures','cai_failures','wifi_failures','lora_supplement_failures'):
         for path in (EXEC/name).glob('*.json'):
             paths['execution/'+name+'/'+path.name]=path
-    for name in ('ACCESS.jsonl','STATUS.json','MA_STATUS.json','CAI_STATUS.json'):
+    for name in ('ACCESS.jsonl','STATUS.json','MA_STATUS.json','CAI_STATUS.json','FCN_PROBE_STATUS.json','WIFI_STATUS.json','LORA_SUPPLEMENT_STATUS.json'):
         if (EXEC/name).is_file():
             paths['execution/'+name]=EXEC/name
     inventory=[dict(archive_path=name,bytes=path.stat().st_size,sha256=digest(path)) for name,path in sorted(paths.items())]
@@ -61,21 +116,11 @@ def archive():
     output.mkdir(exist_ok=True)
     manifest=output/'FILES.json'
     write(manifest,dict(time=now(),files=inventory,raw_IQ_included=False,optimizer_recovery_states_included=False,qualified_completion=read(RESULTS/'EXTERNAL_COMPLETION_CHECK.json')['status']))
-    temporary=output/'s65plus_execution_snapshot.zip'
-    with zipfile.ZipFile(temporary,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1,allowZip64=True) as target:
-        target.write(manifest,'FILES.json')
-        for name,path in sorted(paths.items()):
-            target.write(path,name)
-    checksum=digest(temporary)
-    path=output/f's65plus_execution_{checksum[:12]}.zip'
-    if path.exists():
-        if digest(path)!=checksum:
-            raise ValueError('Archive identity collision')
-        temporary.unlink()
-    else:
-        temporary.replace(path)
-    write(EVIDENCE/'EXECUTION_ARCHIVE.json',dict(status='LOCAL_BYTE_EXACT_ARCHIVE_CREATED',time=now(),path=str(path),sha256=checksum,bytes=path.stat().st_size,files=len(paths),raw_IQ_included=False,scientific_acceptance=read(RESULTS/'EXTERNAL_COMPLETION_CHECK.json')['status']))
-    return path
+    parts=archive_parts(paths,output,manifest)
+    write(EVIDENCE/'EXECUTION_ARCHIVE.json',dict(status='LOCAL_BYTE_EXACT_ARCHIVE_CREATED',time=now(),parts=parts,
+          bytes=sum(part['bytes'] for part in parts),files=len(paths),raw_IQ_included=False,
+          independently_extractable_parts=True,scientific_acceptance=read(RESULTS/'EXTERNAL_COMPLETION_CHECK.json')['status']))
+    return [Path(part['path']) for part in parts]
 
 
 def push():
@@ -112,12 +157,21 @@ def main():
             main_finished=main_state.get('phase')=='REGISTERED_QUEUE_FINISHED_ACCEPTANCE_SEPARATE' or bool(main_pid and not running(main_pid))
             ma_finished=ma_state.get('phase')=='MA_SOURCE_QUEUE_FINISHED' or bool(ma_pid and not running(ma_pid))
             cai_finished=not cai_registered or (bool(cai_state) and not running(cai_pid))
-            if main_finished and ma_finished and cai_finished and not running(main_pid) and not running(ma_pid):
+            probe_registered=(EVIDENCE/'FCN_SOURCE_PROBE_REGISTRATION.json').exists()
+            probe_state=read(EXEC/'FCN_PROBE_STATUS.json') if (EXEC/'FCN_PROBE_STATUS.json').exists() else {}
+            probe_finished=not probe_registered or (bool(probe_state) and not running(probe_state.get('pid')))
+            wifi_registered=(EVIDENCE/'WIFI_REPAIR_REGISTRATION.json').exists()
+            wifi_state=read(EXEC/'WIFI_STATUS.json') if (EXEC/'WIFI_STATUS.json').exists() else {}
+            wifi_finished=not wifi_registered or (bool(wifi_state) and not running(wifi_state.get('pid')))
+            supplement_registered=(EVIDENCE/'LORA_SUPPLEMENT_REGISTRATION.json').exists()
+            supplement_state=read(EXEC/'LORA_SUPPLEMENT_STATUS.json') if (EXEC/'LORA_SUPPLEMENT_STATUS.json').exists() else {}
+            supplement_finished=not supplement_registered or (bool(supplement_state) and not running(supplement_state.get('pid')))
+            if main_finished and ma_finished and cai_finished and probe_finished and wifi_finished and supplement_finished and not running(main_pid) and not running(ma_pid):
                 break
-            write(EXEC/'REPORTING_STATUS.json',dict(time=now(),phase='WAITING_FOR_REGISTERED_LOCAL_WORKERS',main_phase=main_state.get('phase'),ma_phase=ma_state.get('phase'),cai_phase=cai_state.get('phase'),automatic_scientific_completion_claim=False))
+            write(EXEC/'REPORTING_STATUS.json',dict(time=now(),phase='WAITING_FOR_REGISTERED_LOCAL_WORKERS',main_phase=main_state.get('phase'),ma_phase=ma_state.get('phase'),cai_phase=cai_state.get('phase'),source_probe_phase=probe_state.get('phase'),wifi_phase=wifi_state.get('phase'),lora_supplement_phase=supplement_state.get('phase'),automatic_scientific_completion_claim=False))
             time.sleep(30)
     failures=[]
-    for script in ('ma_evaluate.py','verify_frozen.py','profile_models.py','benchmark.py','export.py'):
+    for script in ('ma_evaluate.py','verify_frozen.py','review_cai_native.py','audit_historical_wifi.py','review_historical_wifi.py','review_historical_lora.py','profile_models.py','benchmark.py','export.py'):
         try:
             command(script)
         except Exception as error:
