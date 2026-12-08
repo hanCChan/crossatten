@@ -1,6 +1,6 @@
 {
   "status": "INCOMPLETE_EXTERNAL_QUALIFICATION",
-  "time": "2026-12-08T18:04:22+08:00",
+  "time": "2026-12-08T21:38:17+08:00",
   "acceptance_policy_version": 3,
   "acceptance_policy_sha256": "9381af02619f3f0c5d2360263da4903f7e6bbb8bf30bad267635b918fe91e6af",
   "gates": "G1 applicability; G2 implementation; G3 training; G4 fairness; G5 reproducibility",
@@ -8,10 +8,10 @@
   "minimum_independent_families_per_entry": 5,
   "qualified_family_counts": {
     "TMC": 3,
-    "TIFS22": 2,
+    "TIFS22": 3,
     "Federated": 3,
-    "ManyRx": 4,
-    "ManySig": 4
+    "ManyRx": 5,
+    "ManySig": 5
   },
   "historical_family_upper_bounds": {
     "TMC": 3,
@@ -36,7 +36,7 @@
   "additional_Ma_source_repair_fits": 3,
   "Ma_source_repair_fits_complete": 3,
   "additional_Cai_fits_registered": 25,
-  "Cai_fits_complete": 7,
+  "Cai_fits_complete": 25,
   "Cai_native_equalized_excluded_from_main_table": true,
   "Cai_adapted_w0_fits_registered": 24,
   "Cai_native_equalized_reconstruction_accuracy_pct": 81.19444444444446,

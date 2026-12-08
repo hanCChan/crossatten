@@ -53,6 +53,29 @@ class AcceptanceTests(unittest.TestCase):
             result['target_accuracy_pct']=10.
             self.assertEqual(source_review(result,folder)[0],'PASS')
 
+    def test_supplemental_evaluation_uses_its_registered_plan(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import resume_lora_supplement as recovery
+        from audit_common import digest, write
+        training, evaluation = recovery.install_adapters()
+        self.assertEqual(training.REGISTRATION, recovery.runner.PLAN)
+        self.assertEqual(evaluation.REGISTRATION, recovery.runner.PLAN)
+        job = dict(id='binding_check', cohort='binding_check')
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            write(folder/job['id']/'result.json', dict(
+                job=job, registration_sha256=digest(recovery.runner.PLAN),
+                sealed_sha256={}, G3_diagnostic_pass=True))
+            with patch.object(evaluation, 'RUNS', folder), patch.object(evaluation, 'EVIDENCE', folder), patch.object(evaluation, 'verify_registration', return_value={'jobs': [job]}):
+                jobs, fits, seal = evaluation.verify_cohort(job['cohort'])
+                self.assertEqual(jobs, [job])
+                self.assertTrue(seal.is_file())
+                with patch.object(evaluation, 'REGISTRATION', recovery.REGISTRATION):
+                    with self.assertRaisesRegex(ValueError, 'Incomplete/mismatched cohort'):
+                        evaluation.verify_cohort(job['cohort'])
+
 
 if __name__ == '__main__':
     unittest.main()

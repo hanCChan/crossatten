@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Cai-Domain-Invariant-w0_ManySig_f2_s2023",
+    "dataset": "ManySig",
+    "fold": 2,
+    "seed": 2023,
+    "method": "Cai-Domain-Invariant-w0",
+    "cohort": "Cai-Domain-Invariant-w0_ManySig",
+    "per_receiver_batch": 32,
+    "lambda": 0.05,
+    "beta": 0.01
+  },
+  "stage": "teacher",
+  "epochs_completed": 100,
+  "selected_epoch": 99,
+  "actual_updates": 23700,
+  "parameters": 2294150,
+  "training": {
+    "accuracy_pct": 100.0,
+    "macro_f1_pct": 100.0,
+    "dominant_fraction": 0.17063492063492064,
+    "minimum_class_recall": 1.0,
+    "confusion_json": "[[1268,0,0,0,0,0],[0,1272,0,0,0,0],[0,0,1290,0,0,0],[0,0,0,1212,0,0],[0,0,0,0,1273,0],[0,0,0,0,0,1245]]"
+  },
+  "validation": {
+    "accuracy_pct": 96.88271604938271,
+    "macro_f1_pct": 96.88716330389157,
+    "dominant_fraction": 0.18425925925925926,
+    "minimum_class_recall": 0.9548872180451128,
+    "confusion_json": "[[508,6,0,10,7,1],[9,507,2,5,5,0],[4,0,495,3,6,2],[9,3,1,571,3,1],[6,3,1,6,510,1],[0,2,2,2,1,548]]"
+  },
+  "registration_sha256": "01470590f683c731e602fa191be45692275e8e98c7784fc08c84dc7f946a2da2",
+  "source_learning_diagnostic": true,
+  "source_only": true,
+  "sealed_sha256": {
+    "model.pt": "7e13814fbd66cba8df3458abf6e64ad3fcb77fd3f8149684eb56347b6ff36953",
+    "history.csv": "6c6a4591cc3cac98ba8eafd3f3ffbc29d0acf6ab5eeed6372e9b124a11ac82e3",
+    "config.json": "0c36385ea2cd60c98c32d806123dbd4b457a156835132bc0e20be52786e5e40e",
+    "source_predictions.npz": "66111e80dbcb34d4ae074b3555a3c639e99f8d6b60586aa182d58b0ece17a7dd"
+  }
+}

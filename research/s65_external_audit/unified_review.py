@@ -53,13 +53,16 @@ def apply(rows,sources):
     for row in sources:
         if lora.empty or row['dataset'] not in ('TMC','TIFS22','Federated') or Path(row['evidence']).name=='result.json':
             continue
+        if row['method']=='Ma-Spec-Siamese' and '.execution-s53' in row['evidence']:
+            row['method']='Ma-Spec-Siamese-S53'
         group=lora[(lora.dataset==row['dataset'])&(lora.method==aliases.get(row['method'],row['method']))&(lora.fold.astype(str)==str(row['fold']))&(lora.seed==int(row['seed']))]
         if len(group)==1:
             item=group.iloc[0]
             row.update(G3=item.G3,epochs_completed=int(item.epochs_completed),selected_epoch=int(item.selected_epoch),reason='Original finite source curve, stopping budget and artifact seals reviewed; target accuracy does not determine source qualification')
     if not lora.empty:
-        for item in lora[lora.method=='Shen-CE-common-band'].to_dict('records'):
-            sources.append(dict(dataset=item['dataset'],method=item['method'],paper_id=identity(item['method'])['paper_id'],method_family_id=identity(item['method'])['method_family_id'],fold=item['fold'],seed=item['seed'],source_accuracy_pct=item['source_accuracy_pct'],source_macro_f1_pct='',dominant_fraction='',minimum_class_recall='',epochs_completed=item['epochs_completed'],selected_epoch=item['selected_epoch'],G3=item['G3'],reason='Fixed A2 budget and declining finite source CE; independently sealed S59 fit',evidence=item['evidence'],legacy_G3_diagnostic='NOT_PREVIOUSLY_LISTED'))
+        extra=lora[(lora.method=='Shen-CE-common-band')|((lora.dataset=='TIFS22')&(lora.method=='Ma-Spec-Siamese'))]
+        for item in extra.to_dict('records'):
+            sources.append(dict(dataset=item['dataset'],method=item['method'],paper_id=identity(item['method'])['paper_id'],method_family_id=identity(item['method'])['method_family_id'],fold=item['fold'],seed=item['seed'],source_accuracy_pct=item['source_accuracy_pct'],source_macro_f1_pct='',dominant_fraction='',minimum_class_recall='',epochs_completed=item['epochs_completed'],selected_epoch=item['selected_epoch'],G3=item['G3'],reason='Complete independently sealed historical recipe and finite declining source objective; S61 Ma160epoch budget disclosed separately from S53 and S65 repairs',evidence=item['evidence'],legacy_G3_diagnostic='NOT_PREVIOUSLY_LISTED'))
     source=pd.DataFrame(sources)
     for row in rows:
         for gate in ('G0','G1','G2','G3','G4'):

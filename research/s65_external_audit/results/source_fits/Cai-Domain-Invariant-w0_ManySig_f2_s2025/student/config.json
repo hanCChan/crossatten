@@ -1,0 +1,20 @@
+{
+  "job": {
+    "id": "Cai-Domain-Invariant-w0_ManySig_f2_s2025",
+    "dataset": "ManySig",
+    "fold": 2,
+    "seed": 2025,
+    "method": "Cai-Domain-Invariant-w0",
+    "cohort": "Cai-Domain-Invariant-w0_ManySig",
+    "per_receiver_batch": 32,
+    "lambda": 0.05,
+    "beta": 0.01
+  },
+  "stage": "student",
+  "epochs": 100,
+  "registration_sha256": "01470590f683c731e602fa191be45692275e8e98c7784fc08c84dc7f946a2da2",
+  "source_manifest_sha256": "6ad665418ff14318743b9d3b2e0c58a51c1433d07c1db4c34b8f6828ed691f53",
+  "parameters": 4784006,
+  "selection": "earliest strict maximum source-validation accuracy",
+  "teacher_model_sha256": "b83ec48985badff08b8166f835af702573fc686c1492b05d303f2da429f9ea67"
+}

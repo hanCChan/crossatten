@@ -128,13 +128,43 @@ def main():
             bind(folder/name, checksum)
         source_row = source_table[(source_table.method==job['arm'])&(source_table.seed==job['seed_label'])].iloc[0]
         source = curve(folder, result, float(source_row.validation_clean_accuracy_pct), result['epochs_completed'], result['selected_epoch'], 'training_loss')
-        add('TIFS22', names[job['arm']], 0, job['seed_label'], folder, source,
+        display = 'Ma-Spec-Siamese-S53' if job['arm']=='Ma-Spec-Siamese' else names[job['arm']]
+        add('TIFS22', display, 0, job['seed_label'], folder, source,
             note='Fixed S53 source360/40 packets per class; original method representation retained, historical TF32 evaluation disclosed.')
         for item in evaluation['predictions']:
             if (item['method'], item['seed']) == (job['arm'], job['seed_label']):
                 ledger = pd.read_csv(item['packet_ledger'])
-                scores(Path(item['path']), item['sha256'], 'TIFS22', names[job['arm']], 0,
+                scores(Path(item['path']), item['sha256'], 'TIFS22', display, 0,
                        job['seed_label'], 'Channel', item['scenario'], ledger.label.to_numpy())
+
+    # The historical76.838% Ma row is the separate S61 full repair, not S53.
+    s61 = ROOT/'research/s61_convergence'
+    seal_path = s61/'evidence/EXTERNAL_ALL_FITS_SEAL.json'
+    evaluation_path = s61/'results/EXTERNAL/EVALUATION_SEAL.json'
+    bind(seal_path)
+    bind(evaluation_path)
+    evaluation = read(evaluation_path)
+    if evaluation['all_fit_seal_sha256'] != digest(seal_path):
+        raise ValueError('S61 repair evaluation/source binding differs')
+    for name in ('EXTERNAL_SOURCE_GRID.json','EXTERNAL_SOURCE_DECISION.json','EXTERNAL_REGISTRATION.json'):
+        bind(s61/'evidence'/name)
+    for result in read(seal_path)['fits']:
+        job = result['job']
+        folder = Path('D:/crossatten/.execution-s61/runs')/job['id']
+        for name, checksum in result['sealed_sha256'].items():
+            bind(folder/name, checksum)
+        source = curve(folder, result, result['source_accuracy_pct'], result['epochs_completed'], result['selected_epoch'], 'training_objective')
+        add('TIFS22', job['method'], 0, job['seed_label'], folder, source,
+            note='S61 separate complete source-selected recipe, lr0.0001,160epochs, clean source-CE selection; finite budget and residual source optimization uncertainty disclosed. Not the older S53 cohort and not S65 native-validation repair.')
+        for name, checksum in evaluation['files_sha256'].items():
+            if name.startswith(job['id']+'_') and name.endswith('.npz'):
+                scene = name[len(job['id'])+1:-4]
+                ledger = pd.read_csv(s53/'evidence'/('S53_'+scene+'_PACKETS.csv'))
+                scores(s61/'results/EXTERNAL'/name, checksum, 'TIFS22', job['method'], 0,
+                       job['seed_label'], 'Channel', scene, ledger.label.to_numpy())
+    for folder in Path('D:/crossatten/.execution-s61/runs').glob('Xsource_*'):
+        for name in ('model.pt','config.json','history.csv','result.json'):
+            if (folder/name).is_file():bind(folder/name)
 
     # Federated: source class learning and target generalization are separate.
     target_ledger = pd.read_csv(ROOT/'research/s59_cross_hardware/evidence/S59_TARGET_PACKETS.csv')

@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Cai-Domain-Invariant-w0_ManyRx_f2_s2025",
+    "dataset": "ManyRx",
+    "fold": 2,
+    "seed": 2025,
+    "method": "Cai-Domain-Invariant-w0",
+    "cohort": "Cai-Domain-Invariant-w0_ManyRx",
+    "per_receiver_batch": 32,
+    "lambda": 0.05,
+    "beta": 0.01
+  },
+  "stage": "student",
+  "epochs_completed": 100,
+  "selected_epoch": 10,
+  "actual_updates": 4600,
+  "parameters": 4784522,
+  "training": {
+    "accuracy_pct": 98.43573024765053,
+    "macro_f1_pct": 98.43873897907028,
+    "dominant_fraction": 0.10946827073193131,
+    "minimum_class_recall": 0.9724741945573976,
+    "confusion_json": "[[3109,40,15,10,1,2,2,0,17,1],[8,3349,16,9,1,2,2,2,13,0],[1,39,2980,1,0,0,3,0,10,0],[8,34,5,3132,0,0,2,1,9,1],[1,11,6,1,3299,4,0,0,3,0],[0,3,6,0,2,3357,4,0,3,1],[0,26,13,2,0,1,3313,1,10,1],[4,44,9,1,1,1,5,3150,22,0],[4,26,9,2,2,6,2,0,3149,0],[1,4,3,1,1,1,5,0,3,3318]]"
+  },
+  "validation": {
+    "accuracy_pct": 93.30762088422256,
+    "macro_f1_pct": 93.25265027439626,
+    "dominant_fraction": 0.1061352760517106,
+    "minimum_class_recall": 0.8847556528081693,
+    "confusion_json": "[[1213,32,24,13,2,8,15,8,39,17],[11,1308,21,9,4,4,8,6,22,5],[21,31,1154,6,2,8,26,3,10,5],[15,23,19,1291,2,3,18,5,27,5],[3,7,8,2,1421,15,4,0,10,5],[3,9,17,4,10,1348,5,4,9,15],[7,18,31,9,2,16,1329,3,16,2],[17,24,19,10,1,4,9,1260,13,6],[14,17,5,5,7,2,11,1,1332,6],[3,6,13,1,9,10,3,2,8,1408]]"
+  },
+  "registration_sha256": "01470590f683c731e602fa191be45692275e8e98c7784fc08c84dc7f946a2da2",
+  "source_learning_diagnostic": true,
+  "source_only": true,
+  "sealed_sha256": {
+    "model.pt": "e651b7dc4c7c8be132ef9729cabc33af8db960f19715914c62816cc6dba9bf80",
+    "history.csv": "469c5be6ea7d4da2fba5f3161fe542c27ce596c2ceb2de494fae329e7e1b2d6e",
+    "config.json": "14914fd25949523e4ed06ad5c8efe5590b3f258c3c99ffaa368b57c1445caeee",
+    "source_predictions.npz": "40eb1a26e6f337637121039bdd990f55bb44c3f1b009185e0e12ab95f88c1903"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Cai-Domain-Invariant-w0_ManySig_f0_s2024",
+    "dataset": "ManySig",
+    "fold": 0,
+    "seed": 2024,
+    "method": "Cai-Domain-Invariant-w0",
+    "cohort": "Cai-Domain-Invariant-w0_ManySig",
+    "per_receiver_batch": 32,
+    "lambda": 0.05,
+    "beta": 0.01
+  },
+  "registration_sha256": "01470590f683c731e602fa191be45692275e8e98c7784fc08c84dc7f946a2da2",
+  "epochs_completed": 100,
+  "selected_epoch": 7,
+  "actual_updates": 26500,
+  "parameters": 4784006,
+  "training": {
+    "accuracy_pct": 99.89417989417989,
+    "macro_f1_pct": 99.89454794776083,
+    "dominant_fraction": 0.17142857142857143,
+    "minimum_class_recall": 0.9968871595330739,
+    "confusion_json": "[[1281,0,0,0,4,0],[0,1237,1,0,0,0],[0,0,1294,0,0,0],[1,0,0,1270,0,0],[0,0,0,0,1256,1],[0,0,1,0,0,1214]]"
+  },
+  "validation": {
+    "accuracy_pct": 97.62345679012346,
+    "macro_f1_pct": 97.61406553728676,
+    "dominant_fraction": 0.18333333333333332,
+    "minimum_class_recall": 0.9546313799621928,
+    "confusion_json": "[[501,3,2,4,3,2],[5,544,1,6,4,2],[3,0,495,0,4,4],[5,13,0,505,3,3],[0,1,1,2,537,2],[2,0,0,1,1,581]]"
+  },
+  "teacher_source_validation": {
+    "accuracy_pct": 96.75925925925925,
+    "macro_f1_pct": 96.75081535970227,
+    "dominant_fraction": 0.1824074074074074,
+    "minimum_class_recall": 0.9489603024574669,
+    "confusion_json": "[[503,4,1,3,0,4],[10,535,0,12,2,3],[3,1,490,0,6,6],[9,11,0,502,4,3],[3,0,2,8,530,0],[2,1,3,0,4,575]]"
+  },
+  "G3_diagnostic_pass": true,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_FIXED100",
+  "no_target_access": true,
+  "stage_result_sha256": {
+    "teacher": "efb9b6cce5280a524650c866980dbb2ed825b9711500cd3884db0d9fd2dab0ba",
+    "student": "fcf23378ad5a4cb1babb5b55a4deb5f3342f3a768d38cf3bb74a142f3500daa4"
+  },
+  "sealed_sha256": {
+    "model.pt": "b32751f206f36b2c5329b639cb9f7cb46b970322ba5e5230f1b263b78a1d8b53",
+    "history.csv": "ba2b2e6f656471077ecb15d27e3526df2b47cd26315649c928d8290d3074b5e9",
+    "config.json": "0b3925f8b5ad957bec804055afbcf1c825931682d04fec1c22931a8974117bbc",
+    "source_predictions.npz": "a5f087f83a9241ecc9da1fcc6569f3e3b4c6a6bef1d5b40686f13aab9739c90d"
+  }
+}

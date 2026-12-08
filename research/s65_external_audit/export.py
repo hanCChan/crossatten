@@ -205,19 +205,25 @@ def export():
     for row in coverage:
         lines.append(f"| {row['dataset']} | {row['legacy_family_upper_bound']} | {row['G1_to_G5_qualified_families']} | 5 | {row['status']} |")
     if 'Cai_native_equalized_reconstruction_accuracy_pct' in check:
-        lines += ['',f"Cai原生均衡6:6重建：{check['Cai_native_equalized_reconstruction_accuracy_pct']:.3f}%，相对发表92.5%为{check['Cai_native_difference_from_published_pp']:.3f}pp。此差异仅作辅助诊断，不作为G2实现正确性或统一协议资格的阻塞条件。512/256维MSE蒸馏与CORAL核验继续有效。固定w0适配已完成{check['Cai_fits_complete']-1}/24个fit，继续执行；原生均衡结果单列Published/Native Reference。"]
+        unified_cai_done = sum((RUNS/job['id']/'result.json').exists() for job in cai_jobs if job['dataset'] in ENTRIES)
+        cai_state = '已完成并纳入统一协议验收' if unified_cai_done == 24 else '继续执行'
+        lines += ['',f"Cai原生均衡6:6重建：{check['Cai_native_equalized_reconstruction_accuracy_pct']:.3f}%，相对发表92.5%为{check['Cai_native_difference_from_published_pp']:.3f}pp。此差异仅作辅助诊断，不作为G2实现正确性或统一协议资格的阻塞条件。512/256维MSE蒸馏与CORAL核验继续有效。固定w0适配已完成{unified_cai_done}/24个fit，{cai_state}；原生均衡结果单列Published/Native Reference。"]
     if historical_audit.exists():
         lines += ['',f"历史WiSig审计覆盖{check['historical_WiSig_fit_artifacts_checked']}个fit配置：均有有限数值的训练曲线和CR/CRD预测，已从归档分数重算统一类别Macro-F1与混淆矩阵。在记录路径和本机对应目录中，有{check['historical_WiSig_local_checkpoint_not_found']}个fit未找到训练权重，不能将历史分数或作者预训练权重冒充这些已训练模型的完整封存材料。"]
     if probe.exists():
         lines += ['', 'FCN源域短诊断共6次（3种子×学习率0.001/0.0001，各5轮），六次源验证均为10%。降低学习率尚未解除失败，不能据此宣称已修复，也未按此配置盲目重跑完整cohort。短诊断不计入合格fit。']
     if wifi.exists():
         lines += ['',f"仅因历史权重缺失而启动的48次WiSig恢复队列已按最新用户要求停止；已完成{check['official_WiSig_weight_restoration_fits_complete']}次及未完成检查点保留，不拼接替换历史完整cohort。历史WaveMLP ManySig J5/K32是明确披露的适配，不能仅因论文采用J4/K16就判定方法无效或强制重训。"]
+    ma_history = [row for row in rows if row['dataset']=='TIFS22' and row['method']=='Ma-Spec-Siamese']
+    ma_current = [row for row in rows if row['dataset']=='TIFS22' and row['method']=='Ma-Siamese-NativeValidation']
+    if ma_history and ma_current:
+        lines += ['',f"Ma来源已分开核验：S61完整160轮修复队列的十场景均值为{ma_history[0]['accuracy_pct']:.3f}%，本轮原生验证选模队列为{ma_current[0]['accuracy_pct']:.3f}%。旧S53独立记录保留为Ma-Spec-Siamese-S53。三组结果不拼接种子，也不按目标分数择优替换。"]
     lines += ['', 'FAN/IB-RFF、Shen CE/DANN、Ma 各变体各按一个论文家族计数。最终五条目来自四个原始数据集；项目第五个原始数据集 OSU 的历史材料保留，本轮不新增 HStem 实验。', '',
         '## 已有实现核验', '',
         'Shen TIFS22 已独立实现 STFT256、hop128、round 裁剪、102×62 CIS、512 维 ResNet/L2、Triplet0.1、RMSprop 和 KNN15。前端直接对照作者 SciPy；网络及优化器直接对照 TensorFlow。详见 `evidence/ENGINEERING.json`。', '',
         '历史 S65“原生修复”仍使用128点前端且缩短训练，保留失败记录，不作为合格 TIFS22 原方法。新队列保持1000轮上限及20轮早停；不使用目标域选模。', '',
         '## 待完成审计', '',
-        'Ma 的三个源验证种子为75.75%、10.00%、99.75%，完整cohort未通过；十场景评价保留全部三个种子，有限修复停止。96个WiSig与75个LoRa历史源fit已完成复核；Cai固定24次w0和新登记33次LoRa缺口实验继续。作者精确物理RX/抽包映射未发布，原生均衡重建只作辅助；不追逐发表分数，不重开保护RX。ASA不作为本轮凑数方法。', '',
+        f"本轮Ma原生验证队列的三个源验证种子为75.75%、10.00%、99.75%，该完整cohort未通过；十场景评价保留全部三个种子，有限修复停止。历史WiSig已复核96个fit；历史LoRa已复核{read(EVIDENCE/'HISTORICAL_LORA_REUSE_REVIEW_v3.json')['fits'] if (EVIDENCE/'HISTORICAL_LORA_REUSE_REVIEW_v3.json').exists() else 0}个源fit。LoRa补充队列已完成{check.get('missing_family_LoRa_fits_complete',0)}/{check.get('missing_family_LoRa_fits_registered',0)}个fit。作者精确物理RX/抽包映射未发布，原生均衡重建只作辅助；不追逐发表分数，不重开保护RX。ASA不作为本轮凑数方法。", '',
         '## 证据文件', '',
         '- `BASELINE_PAPER_REGISTRY.csv`：论文、DOI、仓库和固定提交。',
         '- `NATIVE_REPRODUCTION.csv`：原协议验证，未提取的发表值留空。',

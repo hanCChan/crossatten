@@ -1,0 +1,54 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Cai-Domain-Invariant-w0_ManyRx_f3_s2024",
+    "dataset": "ManyRx",
+    "fold": 3,
+    "seed": 2024,
+    "method": "Cai-Domain-Invariant-w0",
+    "cohort": "Cai-Domain-Invariant-w0_ManyRx",
+    "per_receiver_batch": 32,
+    "lambda": 0.05,
+    "beta": 0.01
+  },
+  "registration_sha256": "01470590f683c731e602fa191be45692275e8e98c7784fc08c84dc7f946a2da2",
+  "epochs_completed": 100,
+  "selected_epoch": 12,
+  "actual_updates": 107800,
+  "parameters": 4784522,
+  "training": {
+    "accuracy_pct": 98.60169491525423,
+    "macro_f1_pct": 98.62745915480058,
+    "dominant_fraction": 0.1125,
+    "minimum_class_recall": 0.976688583383144,
+    "confusion_json": "[[3221,60,1,8,2,0,0,2,0,0],[0,3344,1,4,1,0,1,1,0,0],[6,70,3268,1,0,0,1,0,0,0],[3,44,0,3138,0,0,0,4,0,0],[1,13,0,1,3332,0,0,1,0,1],[1,16,1,0,4,3410,1,1,0,0],[4,43,4,0,1,0,3091,0,1,0],[3,61,3,2,2,3,1,3248,0,0],[2,55,3,1,0,0,3,2,3176,1],[0,11,0,0,2,2,1,0,0,3350]]"
+  },
+  "validation": {
+    "accuracy_pct": 94.0042372881356,
+    "macro_f1_pct": 94.05710989129898,
+    "dominant_fraction": 0.11906779661016949,
+    "minimum_class_recall": 0.9105914718019257,
+    "confusion_json": "[[1289,60,14,15,3,2,9,8,5,1],[9,1389,13,7,3,3,10,6,5,3],[18,52,1324,10,5,6,20,7,7,5],[18,32,21,1318,1,3,12,2,3,1],[3,11,2,4,1410,8,2,1,5,5],[7,15,7,3,7,1309,5,4,2,7],[9,33,19,16,7,6,1250,2,9,5],[15,51,11,12,6,7,6,1362,2,5],[17,35,7,9,7,7,9,3,1260,3],[2,8,1,2,10,6,1,1,3,1400]]"
+  },
+  "teacher_source_validation": {
+    "accuracy_pct": 92.95197740112995,
+    "macro_f1_pct": 92.9758461074855,
+    "dominant_fraction": 0.10360169491525424,
+    "minimum_class_recall": 0.8878954607977991,
+    "confusion_json": "[[1264,26,28,33,1,13,6,19,12,4],[26,1324,15,26,11,7,7,9,16,7],[33,27,1291,47,4,8,17,15,5,7],[20,17,29,1299,1,4,21,16,3,1],[6,8,7,3,1398,9,3,4,4,9],[7,7,8,5,16,1301,3,5,8,6],[20,10,17,13,6,11,1261,9,4,5],[44,18,15,23,2,7,3,1352,8,5],[37,14,5,6,2,6,5,7,1271,4],[10,4,3,1,5,6,0,2,2,1401]]"
+  },
+  "G3_diagnostic_pass": true,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_FIXED100",
+  "no_target_access": true,
+  "stage_result_sha256": {
+    "teacher": "38d9f4576fd1c41c3ad228c633394bd80cdb0f317064f810c3d634e299654930",
+    "student": "2932de54e0852629550b2ab762016e67ce33a25dc0ff9d5745f3610cc42f9095"
+  },
+  "sealed_sha256": {
+    "model.pt": "69c5e507e137b4c91557e9d7a22ece55c2f9aa106d89f456e799c821f4744c64",
+    "history.csv": "857618968b2d3e93b34b14288c15bd37371e9052a268bbb93d8631db2f6af11f",
+    "config.json": "5abe8c7faa89c54a11e40aea98f64bf0ed7ad5eed539b4b3713aaf7032a1db93",
+    "source_predictions.npz": "e8dce18ddd02ad8f186a0d7b81d4f8c49455363710ce1daa985925ecd3a78eef"
+  }
+}

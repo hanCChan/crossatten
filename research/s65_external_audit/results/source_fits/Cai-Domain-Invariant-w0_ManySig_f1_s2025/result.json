@@ -1,0 +1,54 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Cai-Domain-Invariant-w0_ManySig_f1_s2025",
+    "dataset": "ManySig",
+    "fold": 1,
+    "seed": 2025,
+    "method": "Cai-Domain-Invariant-w0",
+    "cohort": "Cai-Domain-Invariant-w0_ManySig",
+    "per_receiver_batch": 32,
+    "lambda": 0.05,
+    "beta": 0.01
+  },
+  "registration_sha256": "01470590f683c731e602fa191be45692275e8e98c7784fc08c84dc7f946a2da2",
+  "epochs_completed": 100,
+  "selected_epoch": 8,
+  "actual_updates": 26400,
+  "parameters": 4784006,
+  "training": {
+    "accuracy_pct": 99.97354497354497,
+    "macro_f1_pct": 99.97351459755554,
+    "dominant_fraction": 0.16997354497354497,
+    "minimum_class_recall": 0.9991974317817014,
+    "confusion_json": "[[1285,0,0,0,1,0],[0,1245,0,0,0,1],[0,0,1258,0,0,0],[0,0,0,1267,0,0],[0,0,0,0,1249,0],[0,0,0,0,0,1254]]"
+  },
+  "validation": {
+    "accuracy_pct": 97.99382716049382,
+    "macro_f1_pct": 97.98657540763452,
+    "dominant_fraction": 0.1712962962962963,
+    "minimum_class_recall": 0.9620938628158845,
+    "confusion_json": "[[496,4,5,4,4,1],[6,533,1,7,5,2],[2,0,539,0,0,1],[0,5,0,525,1,2],[1,2,0,1,544,3],[1,2,3,1,1,538]]"
+  },
+  "teacher_source_validation": {
+    "accuracy_pct": 97.5,
+    "macro_f1_pct": 97.502844656748,
+    "dominant_fraction": 0.175,
+    "minimum_class_recall": 0.9649805447470817,
+    "confusion_json": "[[496,7,2,1,7,1],[2,537,0,6,7,2],[2,2,532,1,4,1],[2,7,1,519,2,2],[2,2,1,2,543,1],[2,1,6,1,4,532]]"
+  },
+  "G3_diagnostic_pass": true,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_FIXED100",
+  "no_target_access": true,
+  "stage_result_sha256": {
+    "teacher": "ea56790d6d764018857fbb5182644be7cb7c5c6a67e627733185fec9bd66799a",
+    "student": "bac539b914cbf04d4d4d02f0cda88c562e2dd7b62a20a24dd770f820cdd06f60"
+  },
+  "sealed_sha256": {
+    "model.pt": "1b3682946eeefecaf71294e06583e72ce1ed4ffc3d86a0569e2acea8a55dca5f",
+    "history.csv": "95bfa9a219093c81459f7b87d0b9a64ca2e854d46cb8564683ddb720a5e56f79",
+    "config.json": "79cf598d3308461c16ba6598f2910da8e87c03d6d98bcbe7e04d2e57c785eb5a",
+    "source_predictions.npz": "8fd1f53565a204bd3f877bc8ffd25cf23685222cf83a662bbb0765fb7c095daf"
+  }
+}

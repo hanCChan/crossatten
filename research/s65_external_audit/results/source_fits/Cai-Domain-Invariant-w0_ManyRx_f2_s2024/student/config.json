@@ -1,0 +1,20 @@
+{
+  "job": {
+    "id": "Cai-Domain-Invariant-w0_ManyRx_f2_s2024",
+    "dataset": "ManyRx",
+    "fold": 2,
+    "seed": 2024,
+    "method": "Cai-Domain-Invariant-w0",
+    "cohort": "Cai-Domain-Invariant-w0_ManyRx",
+    "per_receiver_batch": 32,
+    "lambda": 0.05,
+    "beta": 0.01
+  },
+  "stage": "student",
+  "epochs": 100,
+  "registration_sha256": "01470590f683c731e602fa191be45692275e8e98c7784fc08c84dc7f946a2da2",
+  "source_manifest_sha256": "356a5c30f2d9521c18db4c81753f6f9cedde5041b6431a3915ff0b3bb0fb5308",
+  "parameters": 4784522,
+  "selection": "earliest strict maximum source-validation accuracy",
+  "teacher_model_sha256": "acb3726f37d9e2ee844b4503d04ebdb4940776269f873bdde3b18188532960d8"
+}

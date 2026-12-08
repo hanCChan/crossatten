@@ -1,0 +1,54 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Cai-Domain-Invariant-w0_ManySig_f1_s2024",
+    "dataset": "ManySig",
+    "fold": 1,
+    "seed": 2024,
+    "method": "Cai-Domain-Invariant-w0",
+    "cohort": "Cai-Domain-Invariant-w0_ManySig",
+    "per_receiver_batch": 32,
+    "lambda": 0.05,
+    "beta": 0.01
+  },
+  "registration_sha256": "01470590f683c731e602fa191be45692275e8e98c7784fc08c84dc7f946a2da2",
+  "epochs_completed": 100,
+  "selected_epoch": 9,
+  "actual_updates": 26500,
+  "parameters": 4784006,
+  "training": {
+    "accuracy_pct": 99.9867724867725,
+    "macro_f1_pct": 99.98681399729655,
+    "dominant_fraction": 0.17116402116402116,
+    "minimum_class_recall": 0.999213217938631,
+    "confusion_json": "[[1285,0,0,0,0,0],[0,1238,0,0,0,0],[0,0,1294,0,0,0],[0,0,0,1270,1,0],[0,0,0,0,1257,0],[0,0,0,0,0,1215]]"
+  },
+  "validation": {
+    "accuracy_pct": 97.87037037037038,
+    "macro_f1_pct": 97.85797281394723,
+    "dominant_fraction": 0.18209876543209877,
+    "minimum_class_recall": 0.9661921708185054,
+    "confusion_json": "[[498,1,5,3,4,4],[9,543,2,4,1,3],[0,1,498,0,5,2],[2,5,2,518,2,0],[2,4,0,2,534,1],[2,1,1,0,1,580]]"
+  },
+  "teacher_source_validation": {
+    "accuracy_pct": 96.94444444444444,
+    "macro_f1_pct": 96.93429492639231,
+    "dominant_fraction": 0.17962962962962964,
+    "minimum_class_recall": 0.9501779359430605,
+    "confusion_json": "[[490,5,5,6,5,4],[5,534,4,11,7,1],[2,1,494,1,4,4],[0,5,3,517,4,0],[1,4,0,1,535,2],[1,0,6,1,6,571]]"
+  },
+  "G3_diagnostic_pass": true,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_FIXED100",
+  "no_target_access": true,
+  "stage_result_sha256": {
+    "teacher": "5729d5230016b4a3f1194bc32ccfdc65570eef3504470529855d01e55d6e7683",
+    "student": "d9d8114592db1ac0ecca7e546009a14a1808487534dd8385f079689020cda28b"
+  },
+  "sealed_sha256": {
+    "model.pt": "44f3605e8731a711e34e75a0a585b4bf4dde9fdbc5d350da7ed105335e4af75f",
+    "history.csv": "ef2fca39aa9bd8241aff00a646341a8fa5caf4f636bb7847ac0d0f9fbd1588d8",
+    "config.json": "feff186334bcba2bbc12c8c4d7fcbd5a9b0a70e815107afe6d25500330d7babf",
+    "source_predictions.npz": "ecbf4ae6af45614440bf19a8d5310472469acb6e9c01130cb347bc53c975a89a"
+  }
+}
