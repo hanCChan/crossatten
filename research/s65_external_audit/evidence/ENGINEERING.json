@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "time": "2026-12-08T11:52:26+08:00",
+  "upstream_scipy_CIS_error": 2.129311678089607e-07,
+  "CIS_shape": [
+    3,
+    1,
+    102,
+    62
+  ],
+  "tifs23_CIS_error": 2.247638022367937e-07,
+  "tensorflow_version": "2.15.1",
+  "models": {
+    "triplet": {
+      "max_absolute_error": 5.960464477539063e-08,
+      "parameters": 12458496
+    },
+    "length": {
+      "max_absolute_error": 2.9802322387695312e-08,
+      "parameters": 675594
+    },
+    "wifi": {
+      "max_absolute_error": 1.4901161193847656e-08,
+      "parameters": 40102
+    }
+  },
+  "optimizer_max_errors": {
+    "rmsprop": 2.2677237865309507e-10,
+    "adam": 3.3876346172689864e-11
+  },
+  "triplet_gradient_finite": true,
+  "sampler_class_semantics_verified": true,
+  "scientific_data_loaded": false,
+  "code_sha256": {
+    "common.py": "ae03a63508133c0e7871ee7f8eee83e42d3a34ab787eca93c06138dc0191d8f6",
+    "engineering.py": "be62c867bdea6e97249e758eb7cbe558ee779b5d683e875b23caca62657c7590",
+    "native_models.py": "cba467d5d1ffffdaba1d5231e2772f9712cc5c37004753643229499620b18a05",
+    "registry.py": "71743aa26f4a404c7028e2c41c318dcc3c17e845374f6f5bc143b07bba7f5f26",
+    "shen_tifs22_native.py": "4e3f6c556e77c1fa86cab1e9b87182eb0f9cfe3a2e1b1a64da711f6f177531b5",
+    "tensorflow_reference.py": "95bb71a0aa8c46a8db7fa510ea2daac7e24f5bec7e20c2a62dac8041efb69d0d"
+  }
+}
