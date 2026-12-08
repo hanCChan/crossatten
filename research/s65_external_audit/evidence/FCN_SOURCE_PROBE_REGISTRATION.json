@@ -1,0 +1,79 @@
+{
+  "time": "2026-12-08T16:41:23+08:00",
+  "status": "FROZEN_BEFORE_SOURCE_PROBE",
+  "reason": "All three original TIFS22 FCN seeds remain at10% source validation; sealed features/CE gradients are near zero. Compare only learning rate with identical starts, batches, AWGN, architecture and source roles.",
+  "jobs": [
+    {
+      "id": "FCN_source_probe_lr0.001_s5101",
+      "dataset": "TIFS22",
+      "fold": 0,
+      "seed": 5101,
+      "method": "Shen-Length-Versatile-CNN",
+      "lr": 0.001,
+      "epochs": 5,
+      "batch": 32
+    },
+    {
+      "id": "FCN_source_probe_lr0.001_s5102",
+      "dataset": "TIFS22",
+      "fold": 0,
+      "seed": 5102,
+      "method": "Shen-Length-Versatile-CNN",
+      "lr": 0.001,
+      "epochs": 5,
+      "batch": 32
+    },
+    {
+      "id": "FCN_source_probe_lr0.001_s5103",
+      "dataset": "TIFS22",
+      "fold": 0,
+      "seed": 5103,
+      "method": "Shen-Length-Versatile-CNN",
+      "lr": 0.001,
+      "epochs": 5,
+      "batch": 32
+    },
+    {
+      "id": "FCN_source_probe_lr0.0001_s5101",
+      "dataset": "TIFS22",
+      "fold": 0,
+      "seed": 5101,
+      "method": "Shen-Length-Versatile-CNN",
+      "lr": 0.0001,
+      "epochs": 5,
+      "batch": 32
+    },
+    {
+      "id": "FCN_source_probe_lr0.0001_s5102",
+      "dataset": "TIFS22",
+      "fold": 0,
+      "seed": 5102,
+      "method": "Shen-Length-Versatile-CNN",
+      "lr": 0.0001,
+      "epochs": 5,
+      "batch": 32
+    },
+    {
+      "id": "FCN_source_probe_lr0.0001_s5103",
+      "dataset": "TIFS22",
+      "fold": 0,
+      "seed": 5103,
+      "method": "Shen-Length-Versatile-CNN",
+      "lr": 0.0001,
+      "epochs": 5,
+      "batch": 32
+    }
+  ],
+  "counts_toward_family_qualification": false,
+  "target_access_allowed": false,
+  "diagnostic_epochs_not_sufficient_convergence": true,
+  "required_next_step": "Complete separately registered full cohorts if a source-only repair is justified; preserve all original failures",
+  "code_sha256": {
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\fcn_lr_probe.py": "d1242a2e268461838636f8a8427d36def47167614f54844e405d744d4b631e80",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\train.py": "dfda5d256d238375d754a3484499553f1fd84a93f998abdf686c669ce5ca172f",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\data.py": "908b9b8d0dc9ef566c02fb67d055fc60ec89498fdb5f1cf48e0a57ce9f8a5a51",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\native_models.py": "cba467d5d1ffffdaba1d5231e2772f9712cc5c37004753643229499620b18a05",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\shen_tifs22_native.py": "4316f23f4adb4b5594d87b235dd3e83919c4d9f7d42097ccee7aaeb43b788f63",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\audit_common.py": "6fe5444240ac78c2fe1ee8a7bb58396b1895d888f82576bbd2d148cf3fad50b5"
+  }
+}

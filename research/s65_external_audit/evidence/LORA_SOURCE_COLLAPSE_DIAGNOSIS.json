@@ -1,0 +1,2589 @@
+{
+  "time": "2026-12-08T16:40:04+08:00",
+  "status": "SOURCE_ONLY_FEATURE_AND_GRADIENT_MEASUREMENTS",
+  "fits": [
+    {
+      "job_id": "Ma-Siamese-NativeValidation_TIFS22_s5101",
+      "source_fit_result_sha256": "2795afd7cf44dac295a0cc5802c89b001fbce78311cc7bd9466c34afacfc5f1d",
+      "sealed_source_validation_accuracy_pct": 75.75,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.14576177299022675,
+      "loss": 0.333528995513916,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            64,
+            26,
+            64
+          ],
+          "zero_fraction": 0.9989533424377441,
+          "between_packet_RMS_std": 0.19492140412330627,
+          "RMS": 0.2962132394313812
+        },
+        "dense": {
+          "shape": [
+            30,
+            512
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 0.8298036456108093,
+          "RMS": 1.7175228595733643
+        },
+        "project": {
+          "shape": [
+            30,
+            256
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 0.7406761050224304,
+          "RMS": 1.3263256549835205
+        },
+        "head": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 4.219343662261963,
+          "RMS": 4.455844402313232
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 5.734908103942871,
+          "nonzero_fraction": 0.3711734712123871,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 0.12028463184833527,
+          "nonzero_fraction": 0.375,
+          "finite": true
+        },
+        "blocks.0.c1.weight": {
+          "L2": 1.8409916162490845,
+          "nonzero_fraction": 0.282769113779068,
+          "finite": true
+        },
+        "blocks.0.c1.bias": {
+          "L2": 0.20222696661949158,
+          "nonzero_fraction": 0.8125,
+          "finite": true
+        },
+        "blocks.0.c2.weight": {
+          "L2": 1.0637823343276978,
+          "nonzero_fraction": 0.6061198115348816,
+          "finite": true
+        },
+        "blocks.0.c2.bias": {
+          "L2": 0.1767725944519043,
+          "nonzero_fraction": 0.84375,
+          "finite": true
+        },
+        "blocks.1.c1.weight": {
+          "L2": 1.0429308414459229,
+          "nonzero_fraction": 0.6448567509651184,
+          "finite": true
+        },
+        "blocks.1.c1.bias": {
+          "L2": 0.11159998923540115,
+          "nonzero_fraction": 0.875,
+          "finite": true
+        },
+        "blocks.1.c2.weight": {
+          "L2": 0.7938657402992249,
+          "nonzero_fraction": 0.73046875,
+          "finite": true
+        },
+        "blocks.1.c2.bias": {
+          "L2": 0.09244848042726517,
+          "nonzero_fraction": 0.90625,
+          "finite": true
+        },
+        "blocks.2.c1.weight": {
+          "L2": 0.6093116402626038,
+          "nonzero_fraction": 0.7881401777267456,
+          "finite": true
+        },
+        "blocks.2.c1.bias": {
+          "L2": 0.062175456434488297,
+          "nonzero_fraction": 0.9375,
+          "finite": true
+        },
+        "blocks.2.c2.weight": {
+          "L2": 0.7190349102020264,
+          "nonzero_fraction": 0.34228515625,
+          "finite": true
+        },
+        "blocks.2.c2.bias": {
+          "L2": 0.06478608399629593,
+          "nonzero_fraction": 0.484375,
+          "finite": true
+        },
+        "blocks.2.sc.weight": {
+          "L2": 0.17725449800491333,
+          "nonzero_fraction": 0.376953125,
+          "finite": true
+        },
+        "blocks.2.sc.bias": {
+          "L2": 0.06478608399629593,
+          "nonzero_fraction": 0.484375,
+          "finite": true
+        },
+        "blocks.3.c1.weight": {
+          "L2": 0.5509849786758423,
+          "nonzero_fraction": 0.4071994423866272,
+          "finite": true
+        },
+        "blocks.3.c1.bias": {
+          "L2": 0.032271940261125565,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.3.c2.weight": {
+          "L2": 0.9594507813453674,
+          "nonzero_fraction": 0.0574001744389534,
+          "finite": true
+        },
+        "blocks.3.c2.bias": {
+          "L2": 0.02074180357158184,
+          "nonzero_fraction": 0.09375,
+          "finite": true
+        },
+        "dense.weight": {
+          "L2": 3.7877402305603027,
+          "nonzero_fraction": 0.0007915497408248484,
+          "finite": true
+        },
+        "dense.bias": {
+          "L2": 0.11791320145130157,
+          "nonzero_fraction": 0.22265625,
+          "finite": true
+        },
+        "project.weight": {
+          "L2": 1.597442865371704,
+          "nonzero_fraction": 0.22265625,
+          "finite": true
+        },
+        "project.bias": {
+          "L2": 0.14381907880306244,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "head.weight": {
+          "L2": 2.0273025035858154,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "head.bias": {
+          "L2": 0.09913112223148346,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Ma-Siamese-NativeValidation_TIFS22_s5102",
+      "source_fit_result_sha256": "48274ecb45eafc7f972f50078b658b4437b4733412d97c676a7bedd8ec2b58ce",
+      "sealed_source_validation_accuracy_pct": 10.0,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.14576177299022675,
+      "loss": 2.302574634552002,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            64,
+            26,
+            64
+          ],
+          "zero_fraction": 0.9999255537986755,
+          "between_packet_RMS_std": 0.00034668055013753474,
+          "RMS": 0.0020161380525678396
+        },
+        "dense": {
+          "shape": [
+            30,
+            512
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 0.0004927832633256912,
+          "RMS": 0.009741783142089844
+        },
+        "project": {
+          "shape": [
+            30,
+            256
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 0.0005756362807005644,
+          "RMS": 0.004751432687044144
+        },
+        "head": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 0.0006902159657329321,
+          "RMS": 0.003100861795246601
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 0.0035284736659377813,
+          "nonzero_fraction": 0.5905612111091614,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 9.334242349723354e-05,
+          "nonzero_fraction": 0.65625,
+          "finite": true
+        },
+        "blocks.0.c1.weight": {
+          "L2": 0.0005673692794516683,
+          "nonzero_fraction": 0.4350043535232544,
+          "finite": true
+        },
+        "blocks.0.c1.bias": {
+          "L2": 7.619067037012428e-05,
+          "nonzero_fraction": 0.875,
+          "finite": true
+        },
+        "blocks.0.c2.weight": {
+          "L2": 0.0004926046822220087,
+          "nonzero_fraction": 0.6585286259651184,
+          "finite": true
+        },
+        "blocks.0.c2.bias": {
+          "L2": 9.757997759152204e-05,
+          "nonzero_fraction": 0.90625,
+          "finite": true
+        },
+        "blocks.1.c1.weight": {
+          "L2": 0.0007087169797159731,
+          "nonzero_fraction": 0.6677517294883728,
+          "finite": true
+        },
+        "blocks.1.c1.bias": {
+          "L2": 9.041604062076658e-05,
+          "nonzero_fraction": 0.875,
+          "finite": true
+        },
+        "blocks.1.c2.weight": {
+          "L2": 0.00047021303907968104,
+          "nonzero_fraction": 0.6664496660232544,
+          "finite": true
+        },
+        "blocks.1.c2.bias": {
+          "L2": 9.088334627449512e-05,
+          "nonzero_fraction": 0.9375,
+          "finite": true
+        },
+        "blocks.2.c1.weight": {
+          "L2": 0.0005991363432258368,
+          "nonzero_fraction": 0.5710178017616272,
+          "finite": true
+        },
+        "blocks.2.c1.bias": {
+          "L2": 9.455456893192604e-05,
+          "nonzero_fraction": 0.78125,
+          "finite": true
+        },
+        "blocks.2.c2.weight": {
+          "L2": 0.0005776460748165846,
+          "nonzero_fraction": 0.419677734375,
+          "finite": true
+        },
+        "blocks.2.c2.bias": {
+          "L2": 0.00012689341383520514,
+          "nonzero_fraction": 0.828125,
+          "finite": true
+        },
+        "blocks.2.sc.weight": {
+          "L2": 0.0002819611690938473,
+          "nonzero_fraction": 0.638671875,
+          "finite": true
+        },
+        "blocks.2.sc.bias": {
+          "L2": 0.00012689341383520514,
+          "nonzero_fraction": 0.828125,
+          "finite": true
+        },
+        "blocks.3.c1.weight": {
+          "L2": 0.0006490384112112224,
+          "nonzero_fraction": 0.471245676279068,
+          "finite": true
+        },
+        "blocks.3.c1.bias": {
+          "L2": 0.0001466514659114182,
+          "nonzero_fraction": 0.859375,
+          "finite": true
+        },
+        "blocks.3.c2.weight": {
+          "L2": 0.0013922727666795254,
+          "nonzero_fraction": 0.0340711809694767,
+          "finite": true
+        },
+        "blocks.3.c2.bias": {
+          "L2": 0.00025772739900276065,
+          "nonzero_fraction": 0.109375,
+          "finite": true
+        },
+        "dense.weight": {
+          "L2": 0.0036077701952308416,
+          "nonzero_fraction": 5.751389835495502e-05,
+          "finite": true
+        },
+        "dense.bias": {
+          "L2": 0.009119898080825806,
+          "nonzero_fraction": 0.19140625,
+          "finite": true
+        },
+        "project.weight": {
+          "L2": 0.0020587763283401728,
+          "nonzero_fraction": 0.19140625,
+          "finite": true
+        },
+        "project.bias": {
+          "L2": 0.0011573217343539,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "head.weight": {
+          "L2": 0.0016566942213103175,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "head.bias": {
+          "L2": 0.0008156536496244371,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Ma-Siamese-NativeValidation_TIFS22_s5103",
+      "source_fit_result_sha256": "2d96cc3abe11120b5e599f765746fcab05a9c132c8b5b6537b1228883b87818f",
+      "sealed_source_validation_accuracy_pct": 99.75,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.14576177299022675,
+      "loss": 0.12310116738080978,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            64,
+            26,
+            64
+          ],
+          "zero_fraction": 0.957156777381897,
+          "between_packet_RMS_std": 0.05182740464806557,
+          "RMS": 0.1378730684518814
+        },
+        "dense": {
+          "shape": [
+            30,
+            512
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 0.6006755232810974,
+          "RMS": 1.5257558822631836
+        },
+        "project": {
+          "shape": [
+            30,
+            256
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 0.601872444152832,
+          "RMS": 0.9870972037315369
+        },
+        "head": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 5.719592571258545,
+          "RMS": 6.084090709686279
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 40.600887298583984,
+          "nonzero_fraction": 0.5956632494926453,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 2.7012836933135986,
+          "nonzero_fraction": 0.6875,
+          "finite": true
+        },
+        "blocks.0.c1.weight": {
+          "L2": 6.445062637329102,
+          "nonzero_fraction": 0.5143229365348816,
+          "finite": true
+        },
+        "blocks.0.c1.bias": {
+          "L2": 1.74443519115448,
+          "nonzero_fraction": 0.96875,
+          "finite": true
+        },
+        "blocks.0.c2.weight": {
+          "L2": 2.6214303970336914,
+          "nonzero_fraction": 0.890625,
+          "finite": true
+        },
+        "blocks.0.c2.bias": {
+          "L2": 1.4832230806350708,
+          "nonzero_fraction": 0.96875,
+          "finite": true
+        },
+        "blocks.1.c1.weight": {
+          "L2": 2.7692043781280518,
+          "nonzero_fraction": 0.935655415058136,
+          "finite": true
+        },
+        "blocks.1.c1.bias": {
+          "L2": 0.6935675144195557,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.1.c2.weight": {
+          "L2": 1.4124027490615845,
+          "nonzero_fraction": 0.9641926884651184,
+          "finite": true
+        },
+        "blocks.1.c2.bias": {
+          "L2": 0.7513459920883179,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.2.c1.weight": {
+          "L2": 1.5749192237854004,
+          "nonzero_fraction": 0.9268120527267456,
+          "finite": true
+        },
+        "blocks.2.c1.bias": {
+          "L2": 0.51625657081604,
+          "nonzero_fraction": 0.96875,
+          "finite": true
+        },
+        "blocks.2.c2.weight": {
+          "L2": 0.7140772342681885,
+          "nonzero_fraction": 0.8381618857383728,
+          "finite": true
+        },
+        "blocks.2.c2.bias": {
+          "L2": 0.29502952098846436,
+          "nonzero_fraction": 0.890625,
+          "finite": true
+        },
+        "blocks.2.sc.weight": {
+          "L2": 0.3348229229450226,
+          "nonzero_fraction": 0.8623046875,
+          "finite": true
+        },
+        "blocks.2.sc.bias": {
+          "L2": 0.29502952098846436,
+          "nonzero_fraction": 0.890625,
+          "finite": true
+        },
+        "blocks.3.c1.weight": {
+          "L2": 0.39405834674835205,
+          "nonzero_fraction": 0.8844401240348816,
+          "finite": true
+        },
+        "blocks.3.c1.bias": {
+          "L2": 0.11773937940597534,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.3.c2.weight": {
+          "L2": 0.349062979221344,
+          "nonzero_fraction": 0.6337890625,
+          "finite": true
+        },
+        "blocks.3.c2.bias": {
+          "L2": 0.05754160135984421,
+          "nonzero_fraction": 0.6875,
+          "finite": true
+        },
+        "dense.weight": {
+          "L2": 0.684248149394989,
+          "nonzero_fraction": 0.006526947487145662,
+          "finite": true
+        },
+        "dense.bias": {
+          "L2": 0.04591512307524681,
+          "nonzero_fraction": 0.044921875,
+          "finite": true
+        },
+        "project.weight": {
+          "L2": 0.49503570795059204,
+          "nonzero_fraction": 0.044921875,
+          "finite": true
+        },
+        "project.bias": {
+          "L2": 0.045701753348112106,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "head.weight": {
+          "L2": 0.3588732182979584,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "head.bias": {
+          "L2": 0.026305072009563446,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_Fed_N210_to_RTL_f0_s201",
+      "source_fit_result_sha256": "a98a0b5aa679d2613296e8f042224749943442784270c4f854ed1c15953f4f73",
+      "sealed_source_validation_accuracy_pct": 10.0,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.0568690225481987,
+      "loss": 2.3025786876678467,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.9902627468109131,
+          "between_packet_RMS_std": 8.590829384047538e-05,
+          "RMS": 0.0008435074705630541
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 1.2262406016816385e-05,
+          "RMS": 0.0015419467817991972
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 0.0002649197413120419,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 4.703517333837226e-05,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 6.255631160456687e-05,
+          "nonzero_fraction": 0.6555446982383728,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 1.917696681630332e-05,
+          "nonzero_fraction": 0.734375,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 0.0001318262511631474,
+          "nonzero_fraction": 0.4576280415058136,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 4.710265784524381e-05,
+          "nonzero_fraction": 0.953125,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 5.661199611495249e-05,
+          "nonzero_fraction": 0.6515842080116272,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 3.652839586720802e-05,
+          "nonzero_fraction": 0.921875,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 9.283081453759223e-05,
+          "nonzero_fraction": 0.4603949785232544,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 5.919873365201056e-05,
+          "nonzero_fraction": 0.796875,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 0.00010289093916071579,
+          "nonzero_fraction": 0.266045480966568,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 7.057659240672365e-05,
+          "nonzero_fraction": 0.625,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 0.0001374332350678742,
+          "nonzero_fraction": 0.0657145157456398,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 0.0001225931046064943,
+          "nonzero_fraction": 0.3046875,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 7.898551848484203e-05,
+          "nonzero_fraction": 0.1058349609375,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 0.0001225931046064943,
+          "nonzero_fraction": 0.3046875,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 2.2169688236317597e-06,
+          "nonzero_fraction": 0.01618109829723835,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 3.241152080590837e-05,
+          "nonzero_fraction": 0.296875,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 2.764704959190567e-06,
+          "nonzero_fraction": 0.014302571304142475,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 0.00013666055747307837,
+          "nonzero_fraction": 0.21875,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 2.5249597456422634e-05,
+          "nonzero_fraction": 0.21875,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.00046977010788396,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_Fed_N210_to_RTL_f0_s202",
+      "source_fit_result_sha256": "ea28a6555f7a23993a652dc3b4bd7534c154dc1b9bfe063b1a5a59ecda674cdc",
+      "sealed_source_validation_accuracy_pct": 10.0,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.0568690225481987,
+      "loss": 2.3025739192962646,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.9983776807785034,
+          "between_packet_RMS_std": 9.487863280810416e-05,
+          "RMS": 0.0006038054125383496
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 2.159263749490492e-05,
+          "RMS": 0.0011512869969010353
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 0.00028666446451097727,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 7.36912916181609e-05,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 5.64804722671397e-05,
+          "nonzero_fraction": 0.594482421875,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 2.0770305127371103e-05,
+          "nonzero_fraction": 0.6875,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 0.0001774127158569172,
+          "nonzero_fraction": 0.3141547441482544,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 7.555782212875783e-05,
+          "nonzero_fraction": 0.890625,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 3.523215127643198e-05,
+          "nonzero_fraction": 0.5735134482383728,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 3.894176916219294e-05,
+          "nonzero_fraction": 0.953125,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 4.55478293588385e-05,
+          "nonzero_fraction": 0.5127224326133728,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 7.88313991506584e-05,
+          "nonzero_fraction": 0.796875,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 7.996489875949919e-05,
+          "nonzero_fraction": 0.3743896484375,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 0.00013659427349921316,
+          "nonzero_fraction": 0.8125,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 0.00013796637358609587,
+          "nonzero_fraction": 0.0939602330327034,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 0.00034493126440793276,
+          "nonzero_fraction": 0.3125,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 8.761396748013794e-05,
+          "nonzero_fraction": 0.10546875,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 0.00034493126440793276,
+          "nonzero_fraction": 0.3125,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 4.481278210732853e-06,
+          "nonzero_fraction": 0.01810709573328495,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 9.967253572540358e-05,
+          "nonzero_fraction": 0.234375,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 1.0525412108108867e-05,
+          "nonzero_fraction": 0.012288411147892475,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 0.00034338264958932996,
+          "nonzero_fraction": 0.2421875,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 4.358263686299324e-05,
+          "nonzero_fraction": 0.2421875,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.00035053398460149765,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_Fed_N210_to_RTL_f0_s203",
+      "source_fit_result_sha256": "28a467b7d3f86d4d639870c713f5100f3b411f90bbab3087987e3a3f1e549202",
+      "sealed_source_validation_accuracy_pct": 10.0,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.0568690225481987,
+      "loss": 2.302572727203369,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.9953616261482239,
+          "between_packet_RMS_std": 9.990695252781734e-05,
+          "RMS": 0.0008110159542411566
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 1.8603153876028955e-05,
+          "RMS": 0.0010486324317753315
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 0.00036052122595719993,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 6.977919110795483e-05,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 0.00011847442510770634,
+          "nonzero_fraction": 0.6693522334098816,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 3.546785228536464e-05,
+          "nonzero_fraction": 0.75,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 0.0003101244510617107,
+          "nonzero_fraction": 0.2332085520029068,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 6.767341255908832e-05,
+          "nonzero_fraction": 0.75,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 1.8422182620270178e-05,
+          "nonzero_fraction": 0.3055013120174408,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 6.156464951345697e-05,
+          "nonzero_fraction": 0.96875,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 2.330651113879867e-05,
+          "nonzero_fraction": 0.3582628071308136,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 0.00011342912330292165,
+          "nonzero_fraction": 0.671875,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 2.8621569072129205e-05,
+          "nonzero_fraction": 0.2230902761220932,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 0.00012588758545462042,
+          "nonzero_fraction": 0.828125,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 3.4883829357568175e-05,
+          "nonzero_fraction": 0.2108018696308136,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 0.00024111042148433626,
+          "nonzero_fraction": 0.609375,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 4.861460183747113e-05,
+          "nonzero_fraction": 0.15576171875,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 0.00024111042148433626,
+          "nonzero_fraction": 0.609375,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 3.921536062989617e-06,
+          "nonzero_fraction": 0.0529649518430233,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 3.23039639624767e-05,
+          "nonzero_fraction": 0.296875,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 7.125292995624477e-06,
+          "nonzero_fraction": 0.0367092564702034,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 0.0002431962639093399,
+          "nonzero_fraction": 0.4453125,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 3.084636773564853e-05,
+          "nonzero_fraction": 0.4453125,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.0003248435095883906,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_Fed_RTL_to_N210_f0_s201",
+      "source_fit_result_sha256": "563e7f62d1c9b13846ff7f417ea3d8abffdbd5f5de4c7fa02b0a39e9b679d020",
+      "sealed_source_validation_accuracy_pct": 10.0,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.15462538599967957,
+      "loss": 2.302433967590332,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.940748929977417,
+          "between_packet_RMS_std": 0.0007822398911230266,
+          "RMS": 0.0024103124160319567
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 0.00018495535186957568,
+          "RMS": 0.0030729458667337894
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 0.001333975000306964,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 0.0009396838140673935,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 0.0005050608888268471,
+          "nonzero_fraction": 0.6860893964767456,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 0.0004645257431548089,
+          "nonzero_fraction": 0.765625,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 0.0015807927120476961,
+          "nonzero_fraction": 0.3561197817325592,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 0.0009734119521453977,
+          "nonzero_fraction": 0.875,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 0.00021985077182762325,
+          "nonzero_fraction": 0.6605360507965088,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 0.0013349615037441254,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 0.0003923874464817345,
+          "nonzero_fraction": 0.6634657382965088,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 0.0011139556299895048,
+          "nonzero_fraction": 0.859375,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 0.0004252433718647808,
+          "nonzero_fraction": 0.5327284336090088,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 0.0014405186520889401,
+          "nonzero_fraction": 0.953125,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 0.0004698338743764907,
+          "nonzero_fraction": 0.3533596396446228,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 0.0016420315951108932,
+          "nonzero_fraction": 0.7265625,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 0.00031161398510448635,
+          "nonzero_fraction": 0.4002685546875,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 0.0016420315951108932,
+          "nonzero_fraction": 0.7265625,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 0.00032240679138340056,
+          "nonzero_fraction": 0.1551310271024704,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 0.001627701916731894,
+          "nonzero_fraction": 0.515625,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 0.0003306709404569119,
+          "nonzero_fraction": 0.1427341103553772,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 0.0033631145488470793,
+          "nonzero_fraction": 0.6484375,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 0.00043941367766819894,
+          "nonzero_fraction": 0.6484375,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.0008368048002012074,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_Fed_RTL_to_N210_f0_s202",
+      "source_fit_result_sha256": "84bc2b6319db3b94114f947c55fdabe03fb9e37fdff6715a245f016064d89299",
+      "sealed_source_validation_accuracy_pct": 10.0,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.15462538599967957,
+      "loss": 2.3025615215301514,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.9958931803703308,
+          "between_packet_RMS_std": 0.00025427527725696564,
+          "RMS": 0.0013232780620455742
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 4.607270602718927e-05,
+          "RMS": 0.0019584971014410257
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 0.0005113835213705897,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 0.00010748949716798961,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 0.00012134137068642303,
+          "nonzero_fraction": 0.6633571982383728,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 4.412275302456692e-05,
+          "nonzero_fraction": 0.765625,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 0.00036401336546987295,
+          "nonzero_fraction": 0.3644748330116272,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 0.0001099256842280738,
+          "nonzero_fraction": 0.9375,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 6.788232713006437e-05,
+          "nonzero_fraction": 0.7084418535232544,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 0.00011429644655436277,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 8.373724267585203e-05,
+          "nonzero_fraction": 0.6914333701133728,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 0.00016677564417477697,
+          "nonzero_fraction": 0.921875,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 0.00013952578592579812,
+          "nonzero_fraction": 0.582994282245636,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 0.00029681986779905856,
+          "nonzero_fraction": 0.9609375,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 0.00017067629960365593,
+          "nonzero_fraction": 0.2364637553691864,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 0.0005136501858942211,
+          "nonzero_fraction": 0.609375,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 0.00012091515236534178,
+          "nonzero_fraction": 0.251953125,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 0.0005136501858942211,
+          "nonzero_fraction": 0.609375,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 1.2220982171129435e-05,
+          "nonzero_fraction": 0.0587361641228199,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 0.0001312444801442325,
+          "nonzero_fraction": 0.3125,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 2.8312875656411052e-05,
+          "nonzero_fraction": 0.0393812395632267,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 0.000523274764418602,
+          "nonzero_fraction": 0.4375,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 7.88027755334042e-05,
+          "nonzero_fraction": 0.4375,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.0006061646854504943,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_Fed_RTL_to_N210_f0_s203",
+      "source_fit_result_sha256": "5261ca6b015bdfb893f3c474e706b32e942cea9a9d601838c14ee625b31f929e",
+      "sealed_source_validation_accuracy_pct": 97.5,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.15462538599967957,
+      "loss": 0.10521478950977325,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.85056471824646,
+          "between_packet_RMS_std": 13.87844181060791,
+          "RMS": 20.489627838134766
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 19.43906593322754,
+          "RMS": 22.106781005859375
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 1.2162654399871826,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 0.701401948928833,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 0.694925844669342,
+          "nonzero_fraction": 0.6340060830116272,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 0.25957006216049194,
+          "nonzero_fraction": 0.71875,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 0.9538742899894714,
+          "nonzero_fraction": 0.5213758945465088,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 0.3794122338294983,
+          "nonzero_fraction": 0.9375,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 0.5844528675079346,
+          "nonzero_fraction": 0.8648817539215088,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 0.34756341576576233,
+          "nonzero_fraction": 0.984375,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 0.46339964866638184,
+          "nonzero_fraction": 0.8742133378982544,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 0.1569814234972,
+          "nonzero_fraction": 0.921875,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 0.4354843199253082,
+          "nonzero_fraction": 0.7938910722732544,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 0.07150695472955704,
+          "nonzero_fraction": 0.9453125,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 0.20046775043010712,
+          "nonzero_fraction": 0.6479220986366272,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 0.014970528893172741,
+          "nonzero_fraction": 0.7734375,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 0.02524450607597828,
+          "nonzero_fraction": 0.662353515625,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 0.014970528893172741,
+          "nonzero_fraction": 0.7734375,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 0.2136448621749878,
+          "nonzero_fraction": 0.5256754755973816,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 0.004947165958583355,
+          "nonzero_fraction": 0.8046875,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 0.6750654578208923,
+          "nonzero_fraction": 0.4963853657245636,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 0.010789517313241959,
+          "nonzero_fraction": 0.7890625,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 1.6678670644760132,
+          "nonzero_fraction": 0.7890625,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.03307603299617767,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_TIFS22_f0_s5101",
+      "source_fit_result_sha256": "7ac376ef9cfd9778b77eb48f089576150eeee4f6590c97bb768a4f6220b99f6e",
+      "sealed_source_validation_accuracy_pct": 10.0,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.052025873214006424,
+      "loss": 2.302586317062378,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.9865859150886536,
+          "between_packet_RMS_std": 0.00010848591773537919,
+          "RMS": 0.0010983936954289675
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 7.178680334618548e-06,
+          "RMS": 0.002224911469966173
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 0.0003411160141695291,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 6.568876415258273e-05,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 8.686068031238392e-05,
+          "nonzero_fraction": 0.6315646767616272,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 2.4318196665262803e-05,
+          "nonzero_fraction": 0.703125,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 0.0001945946569321677,
+          "nonzero_fraction": 0.3990885317325592,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 6.177982868393883e-05,
+          "nonzero_fraction": 0.96875,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 3.579266194719821e-05,
+          "nonzero_fraction": 0.7006564736366272,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 3.376233871676959e-05,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 3.899338116752915e-05,
+          "nonzero_fraction": 0.6101345419883728,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 6.522837065858766e-05,
+          "nonzero_fraction": 0.90625,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 3.3712411095621064e-05,
+          "nonzero_fraction": 0.4523654580116272,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 0.00010023999493569136,
+          "nonzero_fraction": 0.890625,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 3.3072999940486625e-05,
+          "nonzero_fraction": 0.274773508310318,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 0.00021244192612357438,
+          "nonzero_fraction": 0.7578125,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 3.4887980291387066e-05,
+          "nonzero_fraction": 0.3426513671875,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 0.00021244192612357438,
+          "nonzero_fraction": 0.7578125,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 3.6720048228744417e-06,
+          "nonzero_fraction": 0.0800645649433136,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 5.2170889830449596e-05,
+          "nonzero_fraction": 0.359375,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 3.017043354702764e-06,
+          "nonzero_fraction": 0.0584174282848835,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 0.00024060753639787436,
+          "nonzero_fraction": 0.671875,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 1.1523001376190223e-05,
+          "nonzero_fraction": 0.671875,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.0006943708285689354,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_TIFS22_f0_s5102",
+      "source_fit_result_sha256": "cbd0df4437f9a583149ad96ebdea6fa818ecdb60786486a2fe7a2a65a2c101c0",
+      "sealed_source_validation_accuracy_pct": 10.0,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.052025873214006424,
+      "loss": 2.302586555480957,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.9996742606163025,
+          "between_packet_RMS_std": 1.4839732102700509e-05,
+          "RMS": 0.00011364898091414943
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 7.99046404154069e-07,
+          "RMS": 0.0014805328100919724
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 3.506301800371148e-05,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 9.16335284273373e-06,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 7.16167050995864e-06,
+          "nonzero_fraction": 0.4988064169883728,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 3.0137166504573543e-06,
+          "nonzero_fraction": 0.5625,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 1.8706603441387415e-05,
+          "nonzero_fraction": 0.2129720002412796,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 8.980946404335555e-06,
+          "nonzero_fraction": 0.84375,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 2.099987113979296e-06,
+          "nonzero_fraction": 0.3354763388633728,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 5.9782478274428286e-06,
+          "nonzero_fraction": 0.90625,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 2.5166709747281857e-06,
+          "nonzero_fraction": 0.3212619423866272,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 1.1514862308104057e-05,
+          "nonzero_fraction": 0.734375,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 3.1802380817680387e-06,
+          "nonzero_fraction": 0.122205950319767,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 1.2120010069338605e-05,
+          "nonzero_fraction": 0.6171875,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 3.7932377381366678e-06,
+          "nonzero_fraction": 0.0487738735973835,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 3.612446380429901e-05,
+          "nonzero_fraction": 0.375,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 4.957717919751303e-06,
+          "nonzero_fraction": 0.0718994140625,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 3.612446380429901e-05,
+          "nonzero_fraction": 0.375,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 1.0920397386371405e-07,
+          "nonzero_fraction": 0.003146701492369175,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 2.834512542904122e-06,
+          "nonzero_fraction": 0.0390625,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 6.320580325791525e-08,
+          "nonzero_fraction": 0.0015055338153615594,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 3.6180623283144087e-05,
+          "nonzero_fraction": 0.234375,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 1.0820280067491694e-06,
+          "nonzero_fraction": 0.234375,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.00041933899046853185,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_TIFS22_f0_s5103",
+      "source_fit_result_sha256": "25dd1deea7e45155a16ac8068a771c28f5b187730e05b5b67dc7b1e93d69d81e",
+      "sealed_source_validation_accuracy_pct": 10.0,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.052025873214006424,
+      "loss": 2.3025858402252197,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.9994907379150391,
+          "between_packet_RMS_std": 2.3962753402884118e-05,
+          "RMS": 0.00015519723820034415
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 1.306756416852295e-06,
+          "RMS": 0.0013152464525774121
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 4.3004114559153095e-05,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 1.2971690011909232e-05,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 9.001443686429411e-06,
+          "nonzero_fraction": 0.4812282919883728,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 6.440511242544744e-06,
+          "nonzero_fraction": 0.546875,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 1.767186950019095e-05,
+          "nonzero_fraction": 0.185818150639534,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 1.2397866157698445e-05,
+          "nonzero_fraction": 0.65625,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 1.2105761015845928e-06,
+          "nonzero_fraction": 0.252739816904068,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 7.339125659200363e-06,
+          "nonzero_fraction": 0.890625,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 1.9074120700679487e-06,
+          "nonzero_fraction": 0.188991978764534,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 1.3272812793729827e-05,
+          "nonzero_fraction": 0.53125,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 2.3160609998740256e-06,
+          "nonzero_fraction": 0.0526801235973835,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 1.4258413102652412e-05,
+          "nonzero_fraction": 0.4921875,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 1.8138398445444182e-06,
+          "nonzero_fraction": 0.0449896939098835,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 3.508655572659336e-05,
+          "nonzero_fraction": 0.34375,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 3.6717497096105944e-06,
+          "nonzero_fraction": 0.0501708984375,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 3.508655572659336e-05,
+          "nonzero_fraction": 0.34375,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 4.6443378209914954e-07,
+          "nonzero_fraction": 0.008836534805595875,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 9.25363383430522e-06,
+          "nonzero_fraction": 0.09375,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 1.731855121533954e-07,
+          "nonzero_fraction": 0.004787868820130825,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 3.496357749099843e-05,
+          "nonzero_fraction": 0.2109375,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 2.0131196833972353e-06,
+          "nonzero_fraction": 0.2109375,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.00040849062497727573,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_TMC_f0_s201",
+      "source_fit_result_sha256": "b63eda366972824556f570fb38c78d6bd7071e2cc9c2d9ff8d1a6956b897ac51",
+      "sealed_source_validation_accuracy_pct": 10.0,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.10167070478200912,
+      "loss": 2.26950740814209,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.923170804977417,
+          "between_packet_RMS_std": 0.07826245576143265,
+          "RMS": 0.11851033568382263
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 0.0412481352686882,
+          "RMS": 0.06331867724657059
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 0.2937242388725281,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 0.1398892104625702,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 0.1291898787021637,
+          "nonzero_fraction": 0.7122124433517456,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 0.08354063332080841,
+          "nonzero_fraction": 0.796875,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 0.20638589560985565,
+          "nonzero_fraction": 0.3506130576133728,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 0.10819870233535767,
+          "nonzero_fraction": 0.859375,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 0.05535746365785599,
+          "nonzero_fraction": 0.5719130039215088,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 0.0590255931019783,
+          "nonzero_fraction": 0.984375,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 0.04397276043891907,
+          "nonzero_fraction": 0.6684027910232544,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 0.04297630861401558,
+          "nonzero_fraction": 0.875,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 0.0426015667617321,
+          "nonzero_fraction": 0.5144856572151184,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 0.02857343479990959,
+          "nonzero_fraction": 0.8984375,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 0.028573576360940933,
+          "nonzero_fraction": 0.418755441904068,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 0.014681752771139145,
+          "nonzero_fraction": 0.8203125,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 0.008523528464138508,
+          "nonzero_fraction": 0.4285888671875,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 0.014681752771139145,
+          "nonzero_fraction": 0.8203125,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 0.02047255076467991,
+          "nonzero_fraction": 0.292046457529068,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 0.00955283734947443,
+          "nonzero_fraction": 0.7890625,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 0.021126041188836098,
+          "nonzero_fraction": 0.3411594033241272,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 0.008417723700404167,
+          "nonzero_fraction": 0.859375,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 0.04111523553729057,
+          "nonzero_fraction": 0.859375,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.015412029810249805,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_TMC_f0_s202",
+      "source_fit_result_sha256": "dcb25ce48f69ff892aa4a302efc410f4139651597043ce543a3d0ba01c1588d0",
+      "sealed_source_validation_accuracy_pct": 96.6,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.10167070478200912,
+      "loss": 0.10690508782863617,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.8615638613700867,
+          "between_packet_RMS_std": 7.184721946716309,
+          "RMS": 10.851698875427246
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 16.3734188079834,
+          "RMS": 18.302804946899414
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 7.487611293792725,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 0.8668707013130188,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 2.9554660320281982,
+          "nonzero_fraction": 0.2157389372587204,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 0.2474590390920639,
+          "nonzero_fraction": 0.328125,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 3.2187564373016357,
+          "nonzero_fraction": 0.1944444477558136,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 0.533484935760498,
+          "nonzero_fraction": 0.90625,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 1.612579584121704,
+          "nonzero_fraction": 0.708360493183136,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 0.3591345548629761,
+          "nonzero_fraction": 0.9375,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 0.7699263095855713,
+          "nonzero_fraction": 0.7449272871017456,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 0.18007680773735046,
+          "nonzero_fraction": 0.953125,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 0.47975799441337585,
+          "nonzero_fraction": 0.6604682207107544,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 0.08162250369787216,
+          "nonzero_fraction": 0.9375,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 0.17522558569908142,
+          "nonzero_fraction": 0.7864583134651184,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 0.027522867545485497,
+          "nonzero_fraction": 0.9765625,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 0.03475968912243843,
+          "nonzero_fraction": 0.8759765625,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 0.027522867545485497,
+          "nonzero_fraction": 0.9765625,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 0.1837242841720581,
+          "nonzero_fraction": 0.56842041015625,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 0.008154721930623055,
+          "nonzero_fraction": 0.65625,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 0.2743583023548126,
+          "nonzero_fraction": 0.5454779863357544,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 0.01030910573899746,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 1.8148225545883179,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.04029935225844383,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_TMC_f0_s203",
+      "source_fit_result_sha256": "d663f697bf18082239186aea766fe7dbe27d495fb4412dadf8058dd1c091afd0",
+      "sealed_source_validation_accuracy_pct": 90.10000000000001,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.10167070478200912,
+      "loss": 0.20199894905090332,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.8641065955162048,
+          "between_packet_RMS_std": 8.191174507141113,
+          "RMS": 13.594478607177734
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 21.584524154663086,
+          "RMS": 24.628231048583984
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 10.22323226928711,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 2.253858804702759,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 4.225964069366455,
+          "nonzero_fraction": 0.1675618439912796,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 0.5604069828987122,
+          "nonzero_fraction": 0.203125,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 6.14990758895874,
+          "nonzero_fraction": 0.0623372383415699,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 0.827190101146698,
+          "nonzero_fraction": 0.578125,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 2.7020671367645264,
+          "nonzero_fraction": 0.2960069477558136,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 0.6622949838638306,
+          "nonzero_fraction": 0.9375,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 1.3739782571792603,
+          "nonzero_fraction": 0.4936794638633728,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 0.3022526204586029,
+          "nonzero_fraction": 0.671875,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 1.0366618633270264,
+          "nonzero_fraction": 0.4219699501991272,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 0.14290082454681396,
+          "nonzero_fraction": 0.8125,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 0.5794110894203186,
+          "nonzero_fraction": 0.4122721254825592,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 0.07263023406267166,
+          "nonzero_fraction": 0.734375,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 0.13205231726169586,
+          "nonzero_fraction": 0.3568115234375,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 0.07263023406267166,
+          "nonzero_fraction": 0.734375,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 0.30820852518081665,
+          "nonzero_fraction": 0.5530802607536316,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 0.040284663438797,
+          "nonzero_fraction": 0.9921875,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 0.35300976037979126,
+          "nonzero_fraction": 0.682786762714386,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 0.017334165051579475,
+          "nonzero_fraction": 0.8515625,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 3.00557279586792,
+          "nonzero_fraction": 0.8515625,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.04791717603802681,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_TMC_f1_s201",
+      "source_fit_result_sha256": "88656440d6b2d05c4f36440c7b9af826831d4a509d8e61835a7a1ad8d5337170",
+      "sealed_source_validation_accuracy_pct": 82.39999999999999,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.0814061164855957,
+      "loss": 0.30876630544662476,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.7791504263877869,
+          "between_packet_RMS_std": 14.223786354064941,
+          "RMS": 22.847980499267578
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 27.458499908447266,
+          "RMS": 29.908851623535156
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 15.91241455078125,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 2.0971055030822754,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 6.551456928253174,
+          "nonzero_fraction": 0.4730631411075592,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 0.5453840494155884,
+          "nonzero_fraction": 0.5,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 6.716723442077637,
+          "nonzero_fraction": 0.1676160991191864,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 0.313963919878006,
+          "nonzero_fraction": 0.4375,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 2.8855128288269043,
+          "nonzero_fraction": 0.3073459267616272,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 0.5801385641098022,
+          "nonzero_fraction": 0.921875,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 0.9320523738861084,
+          "nonzero_fraction": 0.6152614951133728,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 0.20280572772026062,
+          "nonzero_fraction": 0.703125,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 0.9082053303718567,
+          "nonzero_fraction": 0.6045464277267456,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 0.14595013856887817,
+          "nonzero_fraction": 0.9140625,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 0.6294342279434204,
+          "nonzero_fraction": 0.6328192949295044,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 0.05269067734479904,
+          "nonzero_fraction": 0.734375,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 0.0818319022655487,
+          "nonzero_fraction": 0.49951171875,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 0.05269067734479904,
+          "nonzero_fraction": 0.734375,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 0.7281662821769714,
+          "nonzero_fraction": 0.4265001118183136,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 0.018555251881480217,
+          "nonzero_fraction": 0.703125,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 1.5012210607528687,
+          "nonzero_fraction": 0.4470893144607544,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 0.018146783113479614,
+          "nonzero_fraction": 0.7734375,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 4.036048412322998,
+          "nonzero_fraction": 0.7734375,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.04450392723083496,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    },
+    {
+      "job_id": "Shen-Length-Versatile-CNN_TMC_f1_s202",
+      "source_fit_result_sha256": "008f89b435b8c1f93a649d9805232000bc3b01c32ab13e6c23abb10a2c2fed06",
+      "sealed_source_validation_accuracy_pct": 10.0,
+      "source_only_sample_size": 30,
+      "balanced_class_sample": true,
+      "input_packet_RMS_std": 0.0814061164855957,
+      "loss": 2.3025641441345215,
+      "activations": {
+        "blocks": {
+          "shape": [
+            30,
+            128,
+            32,
+            31
+          ],
+          "zero_fraction": 0.9741560220718384,
+          "between_packet_RMS_std": 0.00029375316808000207,
+          "RMS": 0.002447315491735935
+        },
+        "classifier": {
+          "shape": [
+            30,
+            10
+          ],
+          "zero_fraction": 0.0,
+          "between_packet_RMS_std": 5.843007966177538e-05,
+          "RMS": 0.004195545334368944
+        }
+      },
+      "gradients": {
+        "stem.weight": {
+          "L2": 0.001736595411784947,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "stem.bias": {
+          "L2": 0.00033907024771906435,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        },
+        "blocks.0.conv1.weight": {
+          "L2": 0.0002650669775903225,
+          "nonzero_fraction": 0.4933810830116272,
+          "finite": true
+        },
+        "blocks.0.conv1.bias": {
+          "L2": 9.77703311946243e-05,
+          "nonzero_fraction": 0.609375,
+          "finite": true
+        },
+        "blocks.0.conv2.weight": {
+          "L2": 0.0008605452603660524,
+          "nonzero_fraction": 0.2797037661075592,
+          "finite": true
+        },
+        "blocks.0.conv2.bias": {
+          "L2": 0.0003168632974848151,
+          "nonzero_fraction": 0.921875,
+          "finite": true
+        },
+        "blocks.1.conv1.weight": {
+          "L2": 0.00014405079127755016,
+          "nonzero_fraction": 0.6490885615348816,
+          "finite": true
+        },
+        "blocks.1.conv1.bias": {
+          "L2": 0.00030027219327166677,
+          "nonzero_fraction": 0.96875,
+          "finite": true
+        },
+        "blocks.1.conv2.weight": {
+          "L2": 0.0001708994386717677,
+          "nonzero_fraction": 0.5788031816482544,
+          "finite": true
+        },
+        "blocks.1.conv2.bias": {
+          "L2": 0.00042385689448565245,
+          "nonzero_fraction": 0.90625,
+          "finite": true
+        },
+        "blocks.2.conv1.weight": {
+          "L2": 0.00021713653404731303,
+          "nonzero_fraction": 0.4061550498008728,
+          "finite": true
+        },
+        "blocks.2.conv1.bias": {
+          "L2": 0.00038104786654002964,
+          "nonzero_fraction": 0.8359375,
+          "finite": true
+        },
+        "blocks.2.conv2.weight": {
+          "L2": 0.00021926916087977588,
+          "nonzero_fraction": 0.2689005434513092,
+          "finite": true
+        },
+        "blocks.2.conv2.bias": {
+          "L2": 0.0008204335463233292,
+          "nonzero_fraction": 0.6640625,
+          "finite": true
+        },
+        "blocks.2.shortcut.weight": {
+          "L2": 0.0001751606323523447,
+          "nonzero_fraction": 0.2991943359375,
+          "finite": true
+        },
+        "blocks.2.shortcut.bias": {
+          "L2": 0.0008204335463233292,
+          "nonzero_fraction": 0.6640625,
+          "finite": true
+        },
+        "blocks.3.conv1.weight": {
+          "L2": 2.3140521079767495e-05,
+          "nonzero_fraction": 0.0410020612180233,
+          "finite": true
+        },
+        "blocks.3.conv1.bias": {
+          "L2": 0.000125281119835563,
+          "nonzero_fraction": 0.2421875,
+          "finite": true
+        },
+        "blocks.3.conv2.weight": {
+          "L2": 1.4371907127497252e-05,
+          "nonzero_fraction": 0.02996147982776165,
+          "finite": true
+        },
+        "blocks.3.conv2.bias": {
+          "L2": 0.0007857949240133166,
+          "nonzero_fraction": 0.53125,
+          "finite": true
+        },
+        "classifier.weight": {
+          "L2": 0.00011562206054804847,
+          "nonzero_fraction": 0.53125,
+          "finite": true
+        },
+        "classifier.bias": {
+          "L2": 0.001327742007561028,
+          "nonzero_fraction": 1.0,
+          "finite": true
+        }
+      },
+      "no_optimizer_constructed": true,
+      "no_weight_updates": true
+    }
+  ],
+  "code_sha256": "58ce5c99e9a949591a029cdfac09f8807a08a92e284f21602a022cd3f53598c2",
+  "target_IQ_loaded": false,
+  "target_statistics_used": false,
+  "causal_interpretation": "Zero packet-dependent features and zero encoder CE gradients establish an absorbing classifier failure; this alone does not establish the initiating cause or an optimal repair learning rate."
+}
