@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "time": "2026-12-08T16:21:52+08:00",
+  "paper_path": "D:\\crossatten\\.reference-s20\\Receiver-Agnostic_Radio_Frequency_Fingerprinting_via_Domain-Invariant_Feature_Learning.pdf",
+  "paper_sha256": "489034c0a436ac52ecbc6d41c55439374687566233b1f1eb340bf94ee7a8dc14",
+  "paper_pages_read": [
+    2396,
+    2397,
+    2398,
+    2399,
+    2400
+  ],
+  "dimension_derivation": "p2398 equal F1/F2; Eq3 MSE(F_teacher,F1); official teacher feature256 => F1=256,F2=256,total512",
+  "official_teacher_max_error": 0.0,
+  "corrected_official_student_max_error": 0.0,
+  "phase_unit_circle_error": 2.628274953814932e-06,
+  "vectorized_CORAL_value_error": 1.1920928955078125e-07,
+  "vectorized_CORAL_gradient_error": 1.6298145055770874e-09,
+  "CORAL_numpy_covariance_verified": true,
+  "all_active_student_gradients_finite": true,
+  "both_feature_halves_receive_gradient": true,
+  "unused_upstream_conv4_retained_and_reported": true,
+  "paper_Eq5_used_without_upstream_global_loss_scaling": true,
+  "scientific_IQ_loaded": false,
+  "code_sha256": {
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\cai_models.py": "0538194fca8f239946d8891a5f5f2fd4c16cab859d8d19dd037830c57b7f32ed",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\check_cai.py": "5e975b3c02a07da7824f7b5d8643c291fab03fbe504c2cb3f6139f06cbf5ae2b",
+    "D:\\crossatten\\.execution-s65\\references\\cai_official\\Network1.py": "076bbf145f705659936e4149482dfd843ad3fae2d2d5728c8f3ba5614524366b",
+    "D:\\crossatten\\.execution-s65\\references\\cai_official\\teacherNet.py": "e7b6513996146c627fba9826e84b5d78684d125e3cab1e1b6f80b5038ce85f61",
+    "D:\\crossatten\\.execution-s65\\references\\cai_official\\complex.py": "ae38b7a0723524ddd3558f91467bb613d8a19844b226af5dc08aee8df9dddfda"
+  }
+}
