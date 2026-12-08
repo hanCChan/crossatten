@@ -114,6 +114,9 @@ def main():
     write(EVIDENCE/'FINALIZATION_ERRORS.json',dict(time=now(),errors=failures))
     path=archive()
     push()
+    from upload_archive import upload
+    upload(path)
+    push()
     write(EXEC/'REPORTING_STATUS.json',dict(time=now(),phase='EXECUTION_EVIDENCE_ARCHIVED_ACCEPTANCE_SEPARATE',archive=str(path),errors=failures,scientific_acceptance=read(RESULTS/'EXTERNAL_COMPLETION_CHECK.json')['status']))
 
 
