@@ -57,6 +57,8 @@
 
 2026-12-08晚间续跑入口使用`resume_lora_supplement.py`：它保留已登记科学代码与训练配置，只将补充队列评价器的登记文件指向`LORA_SUPPLEMENT_REGISTRATION.json`，避免误用42-fit主队列的哈希。修正有正反例测试，证据见`LORA_EVALUATION_BINDING_REPAIR.json`。第一个TMC Triplet任务从完整第62轮检查点恢复，原中断日志和随机状态均保留。
 
+按用户要求，另用独立的`keep_awake_until_done.py --pid <训练实际PID> --pid <收尾实际PID>`守护两项进程。它设置Windows SystemRequired、ExecutionRequired请求并每15秒刷新线程唤醒状态；插电及电池供电均生效，屏幕可正常熄灭，不修改电源方案。两项进程全部退出后自动释放，状态见执行目录`SLEEP_GUARD_STATUS.json`。实际PID通过进程句柄跟踪，避免PID被复用后错误延续。守护可以用`--probe`核验API；若重启训练或收尾进程，应为新PID重新启动守护。
+
 `STATUS.json`、`MA_STATUS.json`、`CAI_STATUS.json`、`WIFI_STATUS.json`及`REPORTING_STATUS.json`位于执行目录。主训练日志为`stdout_v2.log`/`stderr_v2.log`，Ma日志为`ma_stdout.log`/`ma_stderr.log`，Cai日志为`cai_stdout.log`/`cai_stderr.log`，原生WiSig恢复日志为`wifi_repair_stdout.log`/`wifi_repair_stderr.log`。
 
 训练worker退出后，报告worker完成固定目标评价、冻结核验、推理计时、结果导出及包含权重/预测/失败记录的ZIP64归档。归档不包含原始IQ和中间优化器恢复状态。随后只提交本任务目录并推送`exp/s65-final-experiment-acceptance`，通过现有非交互GitHub授权上传实验归档；分支改变、存在无关暂存文件或上传失败时，保留本地归档并明确记为Pending，绝不强制推送或索要/保存token。

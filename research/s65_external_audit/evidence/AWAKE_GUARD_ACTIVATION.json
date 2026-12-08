@@ -1,0 +1,28 @@
+{
+  "time": "2026-12-08T22:01:58+08:00",
+  "status": "PASS",
+  "request": "Keep registered training and finalization running without automatic idle sleep",
+  "guard_script_sha256": "cbdab575448be79c9d1ae8d4816f9fef6df7d39690b826b301470466153e5731",
+  "initial_verified_state": {
+    "time": "2026-12-08T22:01:52+08:00",
+    "guard_pid": 33724,
+    "power_plan_changed": false,
+    "display_sleep_unchanged": true,
+    "applies_on_AC_and_battery": true,
+    "status": "ACTIVE",
+    "tracked_pids": [
+      29128,
+      1540
+    ],
+    "active_pids": [
+      29128,
+      1540
+    ],
+    "system_required": true,
+    "execution_required": true,
+    "thread_system_required": true,
+    "refresh_seconds": 15,
+    "release": "Automatically after all tracked processes exit"
+  },
+  "live_status_path": "D:\\crossatten\\.execution-s65plus\\SLEEP_GUARD_STATUS.json"
+}
