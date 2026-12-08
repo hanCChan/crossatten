@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "method": "Shen-TIFS22-Triplet-CIS",
+    "dataset": "TIFS22",
+    "fold": 0,
+    "seed": 5101,
+    "batch": 32,
+    "epochs": 1000,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.2,
+    "id": "Shen-TIFS22-Triplet-CIS_TIFS22_f0_s5101",
+    "cohort": "Shen-TIFS22-Triplet-CIS_TIFS22"
+  },
+  "registration_sha256": "ade945130a36fcdd331e90cadb8bc06ba33e2c392df448da4de949807010a126",
+  "epochs_completed": 61,
+  "selected_epoch": 41,
+  "selected_source_objective": 0.04309570572028557,
+  "actual_updates": 6832,
+  "parameters": 12458496,
+  "training": {
+    "accuracy_pct": 83.80555555555556,
+    "macro_f1_pct": 83.74652589213201,
+    "dominant_fraction": 0.11583333333333333,
+    "minimum_class_recall": 0.6194444444444445,
+    "confusion_json": "[[355,0,0,0,0,0,0,0,0,5],[0,274,30,2,12,42,0,0,0,0],[0,88,223,6,4,39,0,0,0,0],[0,5,3,279,71,0,2,0,0,0],[0,11,0,31,317,0,1,0,0,0],[0,39,26,3,0,292,0,0,0,0],[0,0,0,0,1,0,301,0,58,0],[0,0,0,0,0,0,0,360,0,0],[0,0,0,1,4,0,96,0,259,0],[2,0,0,0,0,1,0,0,0,357]]"
+  },
+  "validation": {
+    "accuracy_pct": 80.0,
+    "macro_f1_pct": 80.11520405556792,
+    "dominant_fraction": 0.12,
+    "minimum_class_recall": 0.6,
+    "confusion_json": "[[39,0,0,0,0,0,0,0,0,1],[0,27,8,0,0,5,0,0,0,0],[0,11,26,0,0,3,0,0,0,0],[0,0,0,32,8,0,0,0,0,0],[0,2,0,2,36,0,0,0,0,0],[0,8,2,0,0,30,0,0,0,0],[0,0,0,0,1,0,26,0,13,0],[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,0,0,16,0,24,0],[0,0,0,0,0,0,0,0,0,40]]"
+  },
+  "G3_diagnostic_pass": false,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 1232.3006760000135,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "115d6374a8bd547856faa0d9d9519b6ac4fd22b8bff1538d135ba182cfe1c2b3",
+    "history.csv": "8d950e21220656a7c03927fd2014dd0602fd8ab7932d75130bb8ba061b9d7aa9",
+    "config.json": "43500eb1161e923fcfeb651b5b8a5e70cdcfb7f4bf5b3a62df4950e7fce0248b",
+    "source_predictions.npz": "76a30f9bf4ebc1a4e4b756a9956ecf8441f59390aafa043c4ae62e34430f85d7"
+  }
+}

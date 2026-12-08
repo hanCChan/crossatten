@@ -3,6 +3,7 @@ from audit_common import *
 from registry import identity
 import pandas as pd
 import numpy as np
+import shutil
 
 ENTRIES = ('TMC','TIFS22','Federated','ManyRx','ManySig')
 
@@ -36,8 +37,21 @@ def source_rows():
     for path in sorted(RUNS.glob('*/result.json')):
         result = read(path)
         job, stats = result['job'], result['validation']
+        for name,expected in result['sealed_sha256'].items():
+            if digest(path.parent/name)!=expected:
+                raise ValueError('Source fit artifact no longer matches its seal')
+        snapshot=RESULTS/'source_fits'/job['id']
+        snapshot.mkdir(parents=True,exist_ok=True)
+        for name in ('config.json','result.json','history.csv','source_predictions.npz'):
+            destination=snapshot/name
+            if destination.exists():
+                if digest(destination)!=digest(path.parent/name):
+                    raise ValueError('Preserve source fit snapshot')
+            else:
+                shutil.copyfile(path.parent/name,destination)
         history = pd.read_csv(path.parent/'history.csv')
-        finite = np.isfinite(history[['train_objective','source_validation_objective','learning_rate']].to_numpy()).all()
+        columns = ['train_objective','native_validation_objective','lr'] if job['method']=='Ma-Siamese-NativeValidation' else ['train_objective','source_validation_objective','learning_rate']
+        finite = np.isfinite(history[columns].to_numpy()).all()
         g3 = result['G3_diagnostic_pass'] and finite and result['stop_reason']=='NATIVE_PATIENCE'
         rows.append(dict(dataset='Federated' if job['dataset'].startswith('Fed_') else job['dataset'], method=job['method'], paper_id=identity(job['method'])['paper_id'], method_family_id=identity(job['method'])['method_family_id'], fold=job['dataset'] if job['dataset'].startswith('Fed_') else job['fold'], seed=job['seed'], source_accuracy_pct=stats['accuracy_pct'], source_macro_f1_pct=stats['macro_f1_pct'], dominant_fraction=stats['dominant_fraction'], minimum_class_recall=stats['minimum_class_recall'], epochs_completed=result['epochs_completed'], selected_epoch=result['selected_epoch'], G3='PASS' if g3 else 'PENDING' if result['G3_diagnostic_pass'] else 'FAIL', reason='Native patience reached and registered source classifier diagnostics passed' if g3 else 'Needs source convergence review; no target score used for this decision', evidence=str(path)))
     return rows
@@ -87,6 +101,10 @@ def export():
     jobs = read(REGISTRATION)['jobs']
     completed = sum((RUNS/job['id']/'result.json').exists() for job in jobs)
     check = dict(status='COMPLETE' if all(count>=5 for count in strict.values()) else 'INCOMPLETE_EXTERNAL_QUALIFICATION', time=now(), minimum_independent_families_per_entry=5, qualified_family_counts=strict, historical_family_upper_bounds=legacy, registered_fits=len(jobs), completed_fits=completed, paper_registry='BASELINE_PAPER_REGISTRY.csv', G0_never_sufficient=True, old15percent_gate_never_sufficient=True, FAN_and_IBRFF_one_family=True, CE_and_DANN_one_family=True, original_project_datasets=5, final_main_table_original_datasets=4, final_main_table_evaluation_entries=5, OSU_new_HStem_fits=0, no_protected_RX_rerun=True, native_checkpoints_not_mixed_with_closed_set_source_results=True)
+    ma=EVIDENCE/'MA_REPAIR_REGISTRATION.json'
+    if ma.exists():
+        ma_jobs=read(ma)['jobs']
+        check.update(additional_Ma_source_repair_fits=3,Ma_source_repair_fits_complete=sum((RUNS/job['id']/'result.json').exists() for job in ma_jobs))
     write(RESULTS/'EXTERNAL_COMPLETION_CHECK.json', check)
     lines=['# S65+ 外部基线原生复现审计与补全','',f'状态：**{check["status"]}**。本地固定队列已完成 {completed}/{len(jobs)} 个 fit。','',
         'HStem、A2、FR、既有数据划分及历史结果冻结。旧资格仅表示未完全塌缩，不能证明强基线复现合格。历史指标原样披露；只有适用且 G1–G4 证据齐全的独立论文家族计数。', '',

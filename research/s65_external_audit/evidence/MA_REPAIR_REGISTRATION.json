@@ -1,0 +1,57 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_REPAIR",
+  "time": "2026-12-08T12:28:15+08:00",
+  "jobs": [
+    {
+      "id": "Ma-Siamese-NativeValidation_TIFS22_s5101",
+      "dataset": "TIFS22",
+      "fold": 0,
+      "seed": 5101,
+      "method": "Ma-Siamese-NativeValidation",
+      "batch": 32,
+      "maximum_epochs": 1000,
+      "patience": 30,
+      "lr": 0.0003
+    },
+    {
+      "id": "Ma-Siamese-NativeValidation_TIFS22_s5102",
+      "dataset": "TIFS22",
+      "fold": 0,
+      "seed": 5102,
+      "method": "Ma-Siamese-NativeValidation",
+      "batch": 32,
+      "maximum_epochs": 1000,
+      "patience": 30,
+      "lr": 0.0003
+    },
+    {
+      "id": "Ma-Siamese-NativeValidation_TIFS22_s5103",
+      "dataset": "TIFS22",
+      "fold": 0,
+      "seed": 5103,
+      "method": "Ma-Siamese-NativeValidation",
+      "batch": 32,
+      "maximum_epochs": 1000,
+      "patience": 30,
+      "lr": 0.0003
+    }
+  ],
+  "authority_sha256": "8c5b0d8ee1d5e2910c20ba273414307f01c053c51264f655d1c9fb33e2ccb19b",
+  "source_freeze_sha256": "63b828cee217d16790842dd39d2606de7f1081d693ee4c914ae86e438b4be586",
+  "implementation_check_sha256": "74a575637b9281564688f7e8a352831872b12339e9d3a8f4515ffc3ccfcde9b1",
+  "version": "paper VII-A from scratch, no external pretraining",
+  "selection": "earliest strict minimum fixed augmented source-validation CE+NT-Xent",
+  "scheduler": "Adam0.0003, factor0.5 after10stale native objective epochs; early stop30;1000epoch safety limit",
+  "validation_pairs": "fixed source validation packets, independently channel augmented twice; disjoint from source training IDs",
+  "positive_pairs": "single RX channel-only paper VII-A experiment; two independent augmentations of the same source packet",
+  "target_policy": "all3 source fits sealed before any target IQ; no target tuning",
+  "G1": "partial paper-derived validation, not official-code numerical parity",
+  "G2": "pending; new metrics cannot be counted as fully qualified until supporting evidence completed",
+  "code_sha256": {
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\ma_repair.py": "debedf31046edf7368a15e8988525cf389f740f1134e4852630c292682d1f130",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s42_lora_baselines\\siamese.py": "4c455cdc5c777e1f4e4b7aa87a2af14ef7605dd2f5066bb75185d408ed28ca37",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\data.py": "908b9b8d0dc9ef566c02fb67d055fc60ec89498fdb5f1cf48e0a57ce9f8a5a51",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\audit_common.py": "6fe5444240ac78c2fe1ee8a7bb58396b1895d888f82576bbd2d148cf3fad50b5"
+  },
+  "frozen_HStem_config_sha256": "67fb587a5eae2a9dfc7d6f1b7656db69f414fbdbc2b2a0b1f336c8752f361277"
+}

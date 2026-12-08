@@ -1,0 +1,35 @@
+{
+  "status": "PASS_PAPER_DERIVED_OPERATORS",
+  "time": "2026-12-08T12:28:15+08:00",
+  "paper_URL": "https://arxiv.org/html/2512.12070v1",
+  "paper_sections": [
+    "IV-B",
+    "IV-C",
+    "IV-D",
+    "VI-C",
+    "VII-A",
+    "Table II"
+  ],
+  "spectrogram_shape": [
+    3,
+    1,
+    52,
+    127
+  ],
+  "spectrogram_scipy_error": 1.1444091796875e-05,
+  "CE_NTXent_numpy_error": 6.34756389672475e-07,
+  "parameters": 13935882,
+  "published_parameter_millions": 13.94,
+  "shared_single_network": true,
+  "finite_gradients": true,
+  "author_source_code_available": false,
+  "channel_implementation": "5 fractional-delay taps; exponential PDP with specified RMS5..300ns; eight-tone Jakes endpoint interpolation over8.192ms; AWGN10..40dB",
+  "channel_limitation": "finite-tap and endpoint interpolation approximate continuous TDL/Jakes; no numerical equivalence to unavailable author simulator claimed",
+  "G1_status": "PARTIAL",
+  "G2_status": "PENDING",
+  "scientific_IQ_loaded": false,
+  "files_sha256": {
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s42_lora_baselines\\siamese.py": "4c455cdc5c777e1f4e4b7aa87a2af14ef7605dd2f5066bb75185d408ed28ca37",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\ma_repair.py": "debedf31046edf7368a15e8988525cf389f740f1134e4852630c292682d1f130"
+  }
+}
