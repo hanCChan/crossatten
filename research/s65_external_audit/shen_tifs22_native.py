@@ -3,7 +3,7 @@
 Reference: gxhen/LoRa_RFFI, Openset_RFFI_TIFS, pinned in REFERENCES.json.
 The benchmark adaptation changes source devices/split, never the triplet mechanism.
 """
-from common import *
+from audit_common import *
 import math
 import numpy as np
 import torch

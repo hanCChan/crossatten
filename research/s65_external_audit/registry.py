@@ -1,5 +1,5 @@
 """Paper-family identity is explicit; method display names never determine counts."""
-from common import *
+from audit_common import *
 import subprocess
 
 PAPERS = [

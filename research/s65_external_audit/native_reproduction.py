@@ -3,7 +3,7 @@
 This is a separately registered native validation. Its pretrained weights and
 target scores never initialize or tune our closed-set source training.
 """
-from common import *
+from audit_common import *
 import subprocess
 import shutil
 import struct

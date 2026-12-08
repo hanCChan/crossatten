@@ -1,5 +1,5 @@
 """Predeclare complete cohorts before any new scientific optimizer update."""
-from common import *
+from audit_common import *
 from registry import create
 import subprocess
 
@@ -32,11 +32,11 @@ def main():
     engineering = read(EVIDENCE/'ENGINEERING.json')
     if engineering['status'] != 'PASS':
         raise PermissionError('Native operator checks must pass first')
-    for name in ('common.py', 'native_models.py', 'shen_tifs22_native.py'):
+    for name in ('audit_common.py', 'native_models.py', 'shen_tifs22_native.py'):
         if engineering['code_sha256'][name] != digest(HERE/name):
             raise PermissionError('Model changed after numerical checks')
     create()
-    paths = [HERE/name for name in ('common.py', 'native_models.py', 'shen_tifs22_native.py', 'data.py', 'train.py', 'register.py')]
+    paths = [HERE/name for name in ('audit_common.py', 'native_models.py', 'shen_tifs22_native.py', 'data.py', 'train.py', 'register.py')]
     dependencies = read(ROOT/'research/s61_convergence/evidence/CONVERGENCE_REGISTRATION_v2.json')['code_sha256']
     fingerprint = {path.relative_to(ROOT).as_posix():digest(path) for path in paths}
     fingerprint.update({Path(path).relative_to(ROOT).as_posix():expected for path,expected in dependencies.items() if Path(path).name in ('cohort_data.py','alignment.py','core_models.py')})

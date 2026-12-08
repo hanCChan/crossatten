@@ -14,7 +14,7 @@ EVIDENCE = HERE / 'evidence'
 RESULTS = HERE / 'results'
 RUNS = EXEC / 'runs'
 REFERENCES = HERE / 'references'
-REGISTRATION = EVIDENCE / 'REGISTRATION.json'
+REGISTRATION = EVIDENCE / 'REGISTRATION_v2.json'
 FINAL_CONFIG = ROOT / 'research/s61_convergence/evidence/FINAL_MODEL_CONFIG.json'
 AUTHORITY = Path('C:/Users/HanChengcheng/.codex/attachments/21579583-f282-4812-a3a4-cc1819a29917/已粘贴的文本.txt')
 os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
@@ -91,6 +91,11 @@ def cpu_state(model):
 
 
 def legacy_data():
-    sys.path.insert(0, str(ROOT / 'research/s61_convergence'))
-    import cohort_data
-    return cohort_data
+    original_paths = sys.path[:]
+    try:
+        sys.path.insert(0, str(ROOT / 'research/s61_convergence'))
+        import cohort_data
+        return cohort_data
+    finally:
+        # Historical imports extend sys.path. Keep new reporting/runner imports isolated.
+        sys.path[:] = original_paths

@@ -1,0 +1,15 @@
+{
+  "status": "CORRECTED_BEFORE_FIRST_SCIENTIFIC_UPDATE",
+  "old_registration": "REGISTRATION.json",
+  "new_registration": "REGISTRATION_v2.json",
+  "old_scientific_optimizer_updates": 0,
+  "old_history_files": 0,
+  "cause": "Generic module names common.py and queue.py collided with legacy imports and the Python standard library. Legacy data imports also changed sys.path and selected the historical export module.",
+  "correction": "Rename own bookkeeping module to audit_common.py, runner to run_queue.py, restore sys.path after legacy data import; verify real source loading and reporting import before relaunch.",
+  "old_failures_preserved": "D:/crossatten/.execution-s65plus/v1_startup_failures",
+  "old_stdout_preserved": "D:/crossatten/.execution-s65plus/stdout_v1.log",
+  "old_stderr_preserved": "D:/crossatten/.execution-s65plus/stderr_v1.log",
+  "native_model_architecture_or_objective_changed": false,
+  "G1_numerical_checks_repeated": true,
+  "historical_experiment_files_modified": false
+}
