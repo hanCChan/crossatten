@@ -1,0 +1,72 @@
+{
+  "status": "PASS_OFFICIAL_CORES_AND_PAPER_OPERATOR_CHECKS",
+  "time": "2026-12-08T17:06:42+08:00",
+  "ASKNet_paper_path": "D:/crossatten/ASKNet.pdf",
+  "ASKNet_paper_sha256": "508fe5b8513e6c18784d1792869c2d77b875d4ba9a12351e9bb787f8f253eb16",
+  "WaveMLP_paper_path": "D:/crossatten/WaveMLP.pdf",
+  "WaveMLP_paper_sha256": "6573ac2ff294169d0490a40fbb6885c27062a8b89d2e6a425d4a5bc5924a7e7d",
+  "paper_pages_read": {
+    "ASKNet": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "WaveMLP": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "ASK_NumPy_spectral_refinement_max_error": 9.271335716324707e-08,
+  "ASK_unitarity_error": 1.9984014443252818e-15,
+  "ASK_LSG_and_SKO_gradients_verified": true,
+  "ASK_paper_code_difference": "Paper Eq6-7 describe a soft Gumbel mask; official training uses hard=True straight-through. Preserve official implementation, disclose this forward-pass difference. WiSig tau=1 fixed; do not apply LoRa annealing to WiSig.",
+  "ASK_LoRa_published_candidates": [
+    256,
+    512,
+    768,
+    1024,
+    1280,
+    1536,
+    1792,
+    2048
+  ],
+  "ASK_LoRa_default_difference": "Published Fig5 uses8candidates256..2048, unlike released default6candidates128..4096; historical default-based LoRa fits are not an exact published-configuration reproduction.",
+  "Wave_equation7_complex_convolution_errors": {
+    "complex_analysis": 3.0531133177191805e-16,
+    "complex_transpose": 2.482534153247273e-16
+  },
+  "Wave_native_J_K": {
+    "ManySig": [
+      4,
+      16
+    ],
+    "ManyRx": [
+      5,
+      32
+    ]
+  },
+  "Wave_actual_parameters": {
+    "ManyRx": 85258,
+    "ManySig": 83974
+  },
+  "Wave_paper_parameter_count_note": "ManyRx actual85258 with10 classes; paper8.45e4 matches84742 with6classes. Use actual forward metadata; do not copy the paper scalar.",
+  "Wave_historical_ManySig_difference": "S61 historical selected alternate isJ5/K32, while supplied paper and released author checkpoint specifyJ4/K16. Preserve old results as a distinct variant.",
+  "Wave_missing_F_import": "Inject functional symbol only for upstream length-padding branch; no source-file edits, no effect on native even256 length.",
+  "all_core_gradients_finite": true,
+  "scientific_target_IQ_loaded": false,
+  "code_sha256": {
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\wifi_models.py": "7a90254a03a13aca844d66c5a658464e5887a90dbb1cc2936fd50e8ba738293a",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s65_external_audit\\check_wifi_models.py": "89466651008d677ea5a00c5efb182bd4015883910d4d5f30aa869ab1e1290f52",
+    "D:\\crossatten\\.execution-s65plus\\upstream\\ASKNet-RFF\\WiSig\\backbones\\PatchNet.py": "094e4b8d306bfa5e8be20b7fb3d5c9448b6aa94e8d73ed73eda11f31c0a4e3c2",
+    "D:\\crossatten\\.execution-s65plus\\upstream\\ASKNet-RFF\\WiSig\\main.py": "a654207aef54269caffcef89fd5a2ebb29238b7539a7114322601a438b28acce",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\external\\WaveMLP-RFF\\backbones\\MyModel.py": "bd3f6e6039970b50eed1d8f96a18cfb401fb783f57d36b3d8ce1d672e34b1d72",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\external\\WaveMLP-RFF\\backbones\\WaveletOperator.py": "d70cc7675d103bd4a5f4e24f81f98146ab136693c0bd2eeedb93f14a0fbbe5bc",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\external\\WaveMLP-RFF\\backbones\\ComplexOperator.py": "18901aef74c319ab9efb1721ccb7e83c4c026d5432ebb8b63de0c50e9e4faef3",
+    "D:\\crossatten\\worktrees\\tifs-hstem-submission\\external\\WaveMLP-RFF\\main.py": "ed32a50e13877af62da2b9b031a99fc59e9837a0921848dd294bc4cc4eec4b9a"
+  }
+}
