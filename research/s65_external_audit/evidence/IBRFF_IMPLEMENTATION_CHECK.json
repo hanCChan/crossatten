@@ -1,0 +1,122 @@
+{
+  "status": "PASS_AUTHOR_WEIGHTS_AND_OPERATORS",
+  "time": "2026-12-08T12:34:49+08:00",
+  "representative_stage2_author_checkpoints": 2,
+  "backbone_outputs_identical": true,
+  "HSIC_value_error": 0.0,
+  "HSIC_gradient_error": 2.9103830456733704e-11,
+  "LoRa_forward_logits_shape": [
+    2,
+    10
+  ],
+  "LoRa_forward_hidden_shape": [
+    2,
+    31,
+    128
+  ],
+  "LoRa_native_training_recipe_available_in_pinned_main": false,
+  "LoRa_training_quality_requires_separate_audit": true,
+  "native_training_repeated": false,
+  "target_IQ_access": false,
+  "qualification_limitation": "author weights+source inference+operator evidence; full original-protocol score comparison and all historical convergence audits remain separate",
+  "checkpoint_records": [
+    {
+      "dataset": "ManyRx",
+      "method": "IB-RFF",
+      "checkpoint": "FAN_DSCNN_16_128_2.0_0.01_1_ManyRx_[1, 2]_test_round=0_seed=2023.pth",
+      "source_packets": 1000,
+      "source_accuracy_pct": 81.10000000000001,
+      "backbone_max_absolute_error": 0.0,
+      "source_RX": "8-7",
+      "checkpoint_sha256": "8e1966d8f54c77fe78d49e465927c3e1746cea307c7e91acb210f5cfbcc80482",
+      "qualification": "author stage-two weights and backbone numerical validation; not a new original-protocol training run"
+    },
+    {
+      "dataset": "ManySig",
+      "method": "IB-RFF",
+      "checkpoint": "FAN_DSCNN_32_128_2.0_0.04_1_ManySig_[1, 2]_test_round=0_seed=2023.pth",
+      "source_packets": 600,
+      "source_accuracy_pct": 98.33333333333333,
+      "backbone_max_absolute_error": 0.0,
+      "source_RX": "2-19",
+      "checkpoint_sha256": "c3433e7ef81cb750ad47989ae95728500bfd34dd500f5d156c1c6e6b2394b845",
+      "qualification": "author stage-two weights and backbone numerical validation; not a new original-protocol training run"
+    }
+  ],
+  "checkpoint_runtime_compatibility": [
+    {
+      "checkpoint": "FAN_DSCNN_16_128_2.0_0.01_1_ManyRx_[1, 2]_test_round=0_seed=2023.pth",
+      "attribute": "GELU.approximate",
+      "value": "none",
+      "reason": "PyTorch1.11 exact GELU compatibility, weights unchanged"
+    },
+    {
+      "checkpoint": "FAN_DSCNN_16_128_2.0_0.01_1_ManyRx_[1, 2]_test_round=0_seed=2023.pth",
+      "attribute": "GELU.approximate",
+      "value": "none",
+      "reason": "PyTorch1.11 exact GELU compatibility, weights unchanged"
+    },
+    {
+      "checkpoint": "FAN_DSCNN_16_128_2.0_0.01_1_ManyRx_[1, 2]_test_round=0_seed=2023.pth",
+      "attribute": "GELU.approximate",
+      "value": "none",
+      "reason": "PyTorch1.11 exact GELU compatibility, weights unchanged"
+    },
+    {
+      "checkpoint": "FAN_DSCNN_16_128_2.0_0.01_1_ManyRx_[1, 2]_test_round=0_seed=2023.pth",
+      "attribute": "GELU.approximate",
+      "value": "none",
+      "reason": "PyTorch1.11 exact GELU compatibility, weights unchanged"
+    },
+    {
+      "checkpoint": "FAN_DSCNN_32_128_2.0_0.04_1_ManySig_[1, 2]_test_round=0_seed=2023.pth",
+      "attribute": "GELU.approximate",
+      "value": "none",
+      "reason": "PyTorch1.11 exact GELU compatibility, weights unchanged"
+    },
+    {
+      "checkpoint": "FAN_DSCNN_32_128_2.0_0.04_1_ManySig_[1, 2]_test_round=0_seed=2023.pth",
+      "attribute": "GELU.approximate",
+      "value": "none",
+      "reason": "PyTorch1.11 exact GELU compatibility, weights unchanged"
+    },
+    {
+      "checkpoint": "FAN_DSCNN_32_128_2.0_0.04_1_ManySig_[1, 2]_test_round=0_seed=2023.pth",
+      "attribute": "GELU.approximate",
+      "value": "none",
+      "reason": "PyTorch1.11 exact GELU compatibility, weights unchanged"
+    },
+    {
+      "checkpoint": "FAN_DSCNN_32_128_2.0_0.04_1_ManySig_[1, 2]_test_round=0_seed=2023.pth",
+      "attribute": "GELU.approximate",
+      "value": "none",
+      "reason": "PyTorch1.11 exact GELU compatibility, weights unchanged"
+    }
+  ],
+  "official_log_files_sha256": {
+    "logs\\stage1\\ManyRx_pre0_a0.0_round0.log": "2ce1574b0efaa346a627fef7fa5145563554e73cd7bf0b644d58767378d07717",
+    "logs\\stage1\\ManyRx_pre0_a0.0_round1.log": "4b9e4a9b11d69d280d2aaf58568992e0cccf6847930a7c11c754ef9472cdd712",
+    "logs\\stage1\\ManyRx_pre0_a0.0_round2.log": "9c0e6befa8a1f4db6daa81a9e59e24beb0216d4cc3047e606e2c62ee60841b93",
+    "logs\\stage1\\ManyRx_pre0_a0.0_round3.log": "cdaf6558a2477eb1faca4868069b6255e1a04a0d854c2504d6e9556f437d54f4",
+    "logs\\stage1\\ManySig_pre0_a0.0_round0.log": "1bbefcd02149ee2f52a59bd918358a09893ffbff06d61a86713f989f1c4c381f",
+    "logs\\stage1\\ManySig_pre0_a0.0_round1.log": "5ba9db1ae970fd046b8fee6fcba6c1f74dbe1f72a65de9f428aa19441b8de858",
+    "logs\\stage1\\ManySig_pre0_a0.0_round2.log": "e5eb134ca330a70d2481ad08292f66117c351741f0227108ec1a16e1a14a0bf0",
+    "logs\\stage1\\ManySig_pre0_a0.0_round3.log": "e19f34a33ab1eb10603c49c7e130362614538b99f23adedc4abba1e7e1e5b82d",
+    "logs\\stage2\\ManyRx_CRD_pre1_a0.004_round3.log": "bcf5c2487c3debaf9d1326928b8fd222e2a2c989401784de4d60c19198a18c88",
+    "logs\\stage2\\ManyRx_CRD_pre1_a0.008_round1.log": "b56715066e38e3a12571bd9b961df9006e51f58a285b086116953c96e768547a",
+    "logs\\stage2\\ManyRx_CRD_pre1_a0.01_round0.log": "9f34475a2d15fbb199c9af6a5389637ed448b7b624d4892c55bbafbf14587bc0",
+    "logs\\stage2\\ManyRx_CRD_pre1_a0.08_round2.log": "b21544f23c0e8817641508f672ae300f08e79c40237c7340e240f46ca47250c5",
+    "logs\\stage2\\ManyRx_CR_pre1_a0.004_round2.log": "bf8af7ce435a9a9031480138451de79da6246d12b44b6d85a4957d48132dd19b",
+    "logs\\stage2\\ManyRx_CR_pre1_a0.008_round1.log": "72b8076737f7f0789ba285b5ba26f109d1013408a3e78609094adaef5ef58275",
+    "logs\\stage2\\ManyRx_CR_pre1_a0.01_round3.log": "883bd027f75911cc1f20957979028cf2dbcd24aeed285ba24140e7f8f2860500",
+    "logs\\stage2\\ManyRx_CR_pre1_a0.08_round0.log": "90691a3554653d2bbb635a5636ffdbd9c218a3e667d4acf544af6057da4e2ee6",
+    "logs\\stage2\\ManySig_CRD_pre1_a0.001_round1.log": "ca5396a04a8b6f5f517c407beefcb30f639cf6d50d6253e71b06db3424949d5a",
+    "logs\\stage2\\ManySig_CRD_pre1_a0.04_round0.log": "5c0bc901edcf1c5b208500c894e3081267f0546a032575223f57e2431c18a955",
+    "logs\\stage2\\ManySig_CRD_pre1_a0.08_round2.log": "db0dd50538eb9c71025e070eb792f64451db8eaf6a8417ca0eb9302fc5824314",
+    "logs\\stage2\\ManySig_CRD_pre1_a0.1_round3.log": "01bd7087822fe0b61d44458ee4ffcf43c465a51e8c487ac43d49167653d7c750",
+    "logs\\stage2\\ManySig_CR_pre1_a0.004_round1.log": "5043f4a310300dd6fe1afc0671bf730b4584be5815a70242369c6b993311910f",
+    "logs\\stage2\\ManySig_CR_pre1_a0.08_round2.log": "306a8518348ef0c0797b64f7c562071fa8bb2b955fc0235fae7e33e7a80b0494",
+    "logs\\stage2\\ManySig_CR_pre1_a0.1_round0.log": "4e0804f79af5a496f47861bf8c4821996fc09e5c354815d24c4c614ea525b5ed",
+    "logs\\stage2\\ManySig_CR_pre1_a0.1_round3.log": "4c69fca3b9c7143de1dfe87a13a4575261ee13eab120c506ea44702fe503afaa"
+  }
+}

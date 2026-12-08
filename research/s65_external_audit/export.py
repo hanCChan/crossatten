@@ -60,9 +60,13 @@ def source_rows():
 def new_rows(source):
     rows = []
     registration = read(REGISTRATION)
+    all_jobs=registration['jobs'].copy()
+    ma_registration=EVIDENCE/'MA_REPAIR_REGISTRATION.json'
+    if ma_registration.exists():
+        all_jobs.extend(dict(job,cohort='Ma-Siamese-NativeValidation_TIFS22') for job in read(ma_registration)['jobs'])
     source = pd.DataFrame(source)
-    for cohort in dict.fromkeys(job['cohort'] for job in registration['jobs']):
-        jobs = [job for job in registration['jobs'] if job['cohort']==cohort]
+    for cohort in dict.fromkeys(job['cohort'] for job in all_jobs):
+        jobs = [job for job in all_jobs if job['cohort']==cohort]
         method = jobs[0]['method']
         dataset = 'Federated' if jobs[0]['dataset'].startswith('Fed_') else jobs[0]['dataset']
         folder = RESULTS/'predictions'/cohort
@@ -82,7 +86,7 @@ def new_rows(source):
         for task, group in frame.groupby('task'):
             seeds = group.groupby('seed').accuracy_pct.mean()
             rx = group.groupby(['direction','fold','rx'], dropna=False).accuracy_pct.mean()
-            rows.append(dict(dataset=dataset, task=task, method=method, **identity(method), accuracy_pct=float(group.accuracy_pct.mean()), macro_f1_pct=float(group.macro_f1_pct.mean()), seed_SD_pp=float(seeds.std(ddof=1)), worst_RX_accuracy_pct=float(rx.min()), historical_prediction_reuse=False, old_noncollapse_gate=False, applicable=True, G0='PASS', G1='PASS', G2=g2, G3='PASS' if g3 else 'FAIL' if (source_group.G3=='FAIL').any() else 'PENDING', G4='PASS', evidence=str(marker), qualification_note='All source seeds/directions sealed before historical target access; explicit native protocol differences disclosed. G2 pending is not waived.'))
+            rows.append(dict(dataset=dataset, task=task, method=method, **identity(method), accuracy_pct=float(group.accuracy_pct.mean()), macro_f1_pct=float(group.macro_f1_pct.mean()), seed_SD_pp=float(seeds.std(ddof=1)), worst_RX_accuracy_pct=float(rx.min()), historical_prediction_reuse=False, old_noncollapse_gate=False, applicable=True, G0='PASS', G1='PARTIAL' if method=='Ma-Siamese-NativeValidation' else 'PASS', G2=g2, G3='PASS' if g3 else 'FAIL' if (source_group.G3=='FAIL').any() else 'PENDING', G4='PASS', evidence=str(marker), qualification_note='All source seeds/directions sealed before historical target access; explicit native protocol differences disclosed. G2 pending is not waived.'))
     return rows
 
 

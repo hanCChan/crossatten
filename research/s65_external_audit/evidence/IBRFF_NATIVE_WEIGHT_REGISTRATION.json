@@ -1,0 +1,34 @@
+{
+  "status": "FROZEN_NATIVE_IBRFF_WEIGHT_VALIDATION",
+  "checkpoints": {
+    "ManyRx": {
+      "path": "D:\\crossatten\\.execution-s65plus\\upstream\\IB-RFF\\weights\\FAN_DSCNN_16_128_2.0_0.01_1_ManyRx_[1, 2]_test_round=0_seed=2023.pth",
+      "sha256": "8e1966d8f54c77fe78d49e465927c3e1746cea307c7e91acb210f5cfbcc80482"
+    },
+    "ManySig": {
+      "path": "D:\\crossatten\\.execution-s65plus\\upstream\\IB-RFF\\weights\\FAN_DSCNN_32_128_2.0_0.04_1_ManySig_[1, 2]_test_round=0_seed=2023.pth",
+      "sha256": "c3433e7ef81cb750ad47989ae95728500bfd34dd500f5d156c1c6e6b2394b845"
+    }
+  },
+  "source_cells": {
+    "ManyRx": {
+      "dataset": "ManyRx",
+      "rx": "8-7",
+      "day": 1,
+      "path": "D:\\crossatten\\.execution-s55\\data\\ManyRx\\rx_8-7_day1.npz",
+      "sha256": "52ed510f705d91b0915ebcbee5394062e5acf81a5396a1f7c624601d5cc9167a",
+      "packets": 1000
+    },
+    "ManySig": {
+      "dataset": "ManySig",
+      "rx": "2-19",
+      "day": 1,
+      "path": "D:\\crossatten\\.execution-s55\\data\\ManySig\\rx_2-19_day1.npz",
+      "sha256": "985b0a75ed1a36718c21a26f585322b9da79e522b7fd3e18626e295a3413f7f8",
+      "packets": 600
+    }
+  },
+  "policy": "official run_all.sh stage-two fold0 checkpoints; first permitted source RX day1, all100/class frozen non-equalized signals; no target score selection",
+  "source_only": true,
+  "scientific_training": false
+}

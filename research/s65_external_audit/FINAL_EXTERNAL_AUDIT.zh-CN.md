@@ -1,6 +1,6 @@
 # S65+ 外部基线原生复现审计与补全
 
-状态：**INCOMPLETE_EXTERNAL_QUALIFICATION**。本地固定队列已完成 1/42 个 fit。
+状态：**INCOMPLETE_EXTERNAL_QUALIFICATION**。本地固定队列已完成 2/42 个 fit。
 
 HStem、A2、FR、既有数据划分及历史结果冻结。旧资格仅表示未完全塌缩，不能证明强基线复现合格。历史指标原样披露；只有适用且 G1–G4 证据齐全的独立论文家族计数。
 
