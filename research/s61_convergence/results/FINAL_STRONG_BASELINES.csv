@@ -1,0 +1,44 @@
+dataset,task,method,accuracy_pct,macro_f1_pct,SD_pp,SD_scope,worst_unit_accuracy_pct,source_cohort_eligible,provenance
+Federated,CR,FR,78.41111111111111,77.73176830193371,1.8519009252757073,3 fixed seeds after fold/scenario averaging,77.67777777777778,True,frozen final model; aligned source splits
+Federated,CR,HStem,88.6111111111111,88.45538092726484,1.1441072858265846,3 fixed seeds after fold/scenario averaging,88.44444444444444,True,frozen final model; aligned source splits
+ManyRx,CR,FR,92.97129256566946,91.1956299302741,0.22505136737006592,3 fixed seeds after fold/scenario averaging,76.39999999999999,True,frozen final model; aligned source splits
+ManyRx,CR,HStem,92.91065203530475,91.13005309145512,0.1824217594234186,3 fixed seeds after fold/scenario averaging,76.51666666666667,True,frozen final model; aligned source splits
+ManyRx,CRD,FR,89.19947811924742,87.02683591562425,1.3926948668195291,3 fixed seeds after fold/scenario averaging,67.49559082892416,True,frozen final model; aligned source splits
+ManyRx,CRD,HStem,89.45293170602888,87.16010087358445,0.7495867266480272,3 fixed seeds after fold/scenario averaging,71.19929453262786,True,frozen final model; aligned source splits
+ManySig,CR,FR,95.59027777777777,95.40948592084045,0.8433712570158505,3 fixed seeds after fold/scenario averaging,91.6388888888889,True,frozen final model; aligned source splits
+ManySig,CR,HStem,95.7800925925926,95.62809532142997,1.4067657376176752,3 fixed seeds after fold/scenario averaging,91.69444444444441,True,frozen final model; aligned source splits
+ManySig,CRD,FR,95.0162037037037,94.77315184833934,0.58040490691161,3 fixed seeds after fold/scenario averaging,88.8888888888889,True,frozen final model; aligned source splits
+ManySig,CRD,HStem,94.34722222222223,94.00859176575975,1.7214239861589826,3 fixed seeds after fold/scenario averaging,84.19444444444444,True,frozen final model; aligned source splits
+TIFS22,Channel,FR,87.54666666666667,87.08893092833522,7.257927275285507,3 fixed seeds after fold/scenario averaging,84.48333333333333,True,frozen final model; aligned source splits
+TIFS22,Channel,HStem,92.10333333333334,92.00733369579287,8.55530585854962,3 fixed seeds after fold/scenario averaging,88.93333333333334,True,frozen final model; aligned source splits
+TMC,CR,FR,97.88833333333334,97.85844788668388,0.28072821969537226,3 fixed seeds after fold/scenario averaging,92.01666666666667,True,frozen final model; aligned source splits
+TMC,CR,HStem,98.62833333333334,98.62382047020903,0.09004628439493034,3 fixed seeds after fold/scenario averaging,96.05,True,frozen final model; aligned source splits
+TMC,CR,ASKNet,65.092,62.995,31.936,historical 6 fits: 2folds x3seeds,58.9,False,"historical P-H5x160 native; archived predictions reused, native recipe retained"
+TMC,CR,FAN,72.555,71.309,2.683,historical 6 fits: 2folds x3seeds,62.25,True,"historical P-H5x160 native; archived predictions reused, native recipe retained"
+TMC,CR,IB-RFF,73.533,72.427,2.873,historical 6 fits: 2folds x3seeds,63.45,True,"historical P-H5x160 native; archived predictions reused, native recipe retained"
+TMC,CR,Shen-CE,93.535,93.347,1.011,historical 6 fits: 2folds x3seeds,85.817,True,"historical P-H5x160 native; archived predictions reused, native recipe retained"
+TMC,CR,Shen-DANN,94.208,94.047,1.028,historical 6 fits: 2folds x3seeds,88.417,True,"historical P-H5x160 native; archived predictions reused, native recipe retained"
+TMC,CR,Ma,95.89,95.69,1.152,historical 6 fits: 2folds x3seeds,91.517,True,"historical P-H5x160 native; archived predictions reused, native recipe retained"
+ManyRx,CR,ASKNet,91.18651588412204,89.22539105253108,0.1196911330306962,3 fixed historical seeds,72.28333333333335,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManyRx,CRD,ASKNet,88.76969831373611,86.5034506995381,0.1869577278351457,3 fixed historical seeds,65.20282186948855,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManyRx,CR,FAN,90.18854509727804,88.11411363352057,0.3380154124298204,3 fixed historical seeds,70.89999999999999,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManyRx,CRD,FAN,87.55787590448506,85.26373644258798,0.798464168950506,3 fixed historical seeds,65.4320987654321,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManyRx,CR,IB-RFF,90.21625439979172,88.12231319334458,0.2758817564138522,3 fixed historical seeds,69.89999999999999,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManyRx,CRD,IB-RFF,88.07024107126782,85.85945575620784,0.8819405676987195,3 fixed historical seeds,67.17813051146385,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManyRx,CR,WaveMLP,90.8328966608542,88.8490923274635,0.2337614391561836,3 fixed historical seeds,70.18333333333334,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManyRx,CRD,WaveMLP,88.05617000632296,85.6157004812136,0.3537495461960085,3 fixed historical seeds,68.95943562610229,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManySig,CR,ASKNet,94.42824074074076,94.27134075114844,0.4930718567988609,3 fixed historical seeds,91.3611111111111,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManySig,CRD,ASKNet,93.4837962962963,93.15021946624182,0.1122625523424181,3 fixed historical seeds,82.91666666666667,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManySig,CR,FAN,89.22453703703705,88.61138744631587,2.2443487557526733,3 fixed historical seeds,73.25,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManySig,CRD,FAN,88.27083333333333,87.75578699410579,2.557413651197892,3 fixed historical seeds,70.5,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManySig,CR,IB-RFF,91.1712962962963,90.76451683355693,2.906615728791126,3 fixed historical seeds,79.02777777777777,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManySig,CRD,IB-RFF,91.0925925925926,90.81867622156452,1.6852599062595996,3 fixed historical seeds,76.77777777777777,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManySig,CR,WaveMLP,92.72685185185183,92.4749773232422,0.3334297700005661,3 fixed historical seeds,83.66666666666667,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+ManySig,CRD,WaveMLP,91.03703703703702,90.40860135497456,1.1459455612828455,3 fixed historical seeds,78.75,True,historical native predictions; final core adopts exact2023–2025 source indices; A100 environment disclosed
+TIFS22,Channel,FAN,56.133333333333326,53.49644896894432,2.862980672888541,3 fixed seeds after scenario averaging,,True,successful S53 native cohort reused; historical target TF32 mode disclosed
+TIFS22,Channel,IB-RFF,59.4,57.053954894088726,2.852910794259085,3 fixed seeds after scenario averaging,,True,successful S53 native cohort reused; historical target TF32 mode disclosed
+Federated,CR,Shen-CE-common-band,86.27222222222223,85.58798188570643,0.672956440173039,3 fixed seeds after direction averaging,,True,sealed S59/S60 single-source adaptation; two directions equally weighted
+Federated,CR,Ma-SingleRX,36.54444444444445,29.92608348070404,4.482693056304106,3 fixed seeds after direction averaging,,True,sealed S59/S60 single-source adaptation; two directions equally weighted
+Federated,CR,FAN,23.855555555555554,16.78628717247684,2.730605006899331,3 fixed seeds after direction averaging,,True,sealed S59/S60 single-source adaptation; two directions equally weighted
+Federated,CR,IB-RFF,23.88888888888889,17.059348251895404,1.7768052895680608,3 fixed seeds after direction averaging,,True,sealed S59/S60 single-source adaptation; two directions equally weighted
+TIFS22,Channel,Ma-Spec-Siamese,76.83833333333334,75.14315201277329,18.18521125347004,3 fixed seeds after fold/scenario averaging,,True,separate source-repaired full cohort; all old failed seeds retained

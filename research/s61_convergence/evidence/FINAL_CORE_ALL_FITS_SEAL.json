@@ -1,0 +1,2939 @@
+{
+  "status": "ALL_COMPLETE",
+  "registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+  "fits": [
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TMC_f0_s201_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 201,
+        "seed": 2808879044,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f0_s201\\model.pt",
+        "reuse_checkpoint_sha256": "2ab4087040598f52dd7a4f11887b0675af32fd2123f9d19defb8bd14bece2ec2"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f0_s201\\model.pt",
+      "sealed_sha256": {
+        "config.json": "2d80bb5b5602a1715b283352f095286b8da25c52a7b9e0be78af12735b3a5c04",
+        "history.csv": "ad7a0f777876983de33081cee87e428cb0d5f5082c648cca0be7431fe72e9867",
+        "model.pt": "2ab4087040598f52dd7a4f11887b0675af32fd2123f9d19defb8bd14bece2ec2"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TMC_f0_s201_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 201,
+        "seed": 2808879044,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s60bc\\runs\\C_FR_A2_f0_s201\\model.pt",
+        "reuse_checkpoint_sha256": "67a3145523196337cb36c15a050703f575e40ae3c9cf0b0d110cabde6da9013b"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s60bc\\runs\\C_FR_A2_f0_s201\\model.pt",
+      "sealed_sha256": {
+        "config.json": "7cd76bb673130dbfd2bfcce6bf10d346393903cec7003e8361c27419e78a5eaf",
+        "history.csv": "f650bb22a2395bae68bc42ea1d83b7e4e12728e51820d60cd209dbeaf019f7cd",
+        "model.pt": "67a3145523196337cb36c15a050703f575e40ae3c9cf0b0d110cabde6da9013b"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TMC_f0_s202_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 202,
+        "seed": 2602222937,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f0_s202\\model.pt",
+        "reuse_checkpoint_sha256": "16d2e4fe9450e25aaca2486cbe5db82050e4e67bc7682b21a6dfd628ddc92838"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f0_s202\\model.pt",
+      "sealed_sha256": {
+        "config.json": "8e109a7284873477290e3792115a8fdbc46ab1b236ef1637e46f501e64b54c05",
+        "history.csv": "c53066573c1f2fcf334d9feb0053eed771e5ca29fbe913ab444983c4d56e9618",
+        "model.pt": "16d2e4fe9450e25aaca2486cbe5db82050e4e67bc7682b21a6dfd628ddc92838"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TMC_f0_s202_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 202,
+        "seed": 2602222937,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s60bc\\runs\\C_FR_A2_f0_s202\\model.pt",
+        "reuse_checkpoint_sha256": "8e40bae2fbe25ab142c07732c52f1fb67c666869afff3cb6dd9f602c87ed4ade"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s60bc\\runs\\C_FR_A2_f0_s202\\model.pt",
+      "sealed_sha256": {
+        "config.json": "a19f56d646d9193ef9e4ca549aa680efd565bb45cd75033194609b0f78754a7c",
+        "history.csv": "3eeab6349f3d404c0fa4281f48d61c69588d1fb8c192907062543525ba30ccbd",
+        "model.pt": "8e40bae2fbe25ab142c07732c52f1fb67c666869afff3cb6dd9f602c87ed4ade"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TMC_f0_s203_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 203,
+        "seed": 1569434962,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f0_s203\\model.pt",
+        "reuse_checkpoint_sha256": "be336f54bd5222d48887c67249b796a059575ed15341b1024f7c1ac1d3f00377"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f0_s203\\model.pt",
+      "sealed_sha256": {
+        "config.json": "796185abd65831a93fca63cef69e8ee5e4a1b604a35145aa92e4abf427e6f277",
+        "history.csv": "ebcf329a1da19b06e1eb0e2be6dcc108c2d3b3066ebfb9135d8069bcb2e96517",
+        "model.pt": "be336f54bd5222d48887c67249b796a059575ed15341b1024f7c1ac1d3f00377"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TMC_f0_s203_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 203,
+        "seed": 1569434962,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s60bc\\runs\\C_FR_A2_f0_s203\\model.pt",
+        "reuse_checkpoint_sha256": "8c1059d48858433d767655aaa5c0ac8a8c67b6eb1df19139cc8f7d0a14306ac6"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s60bc\\runs\\C_FR_A2_f0_s203\\model.pt",
+      "sealed_sha256": {
+        "config.json": "d0bf48e605e92cda87bedf7b5510345dfc90c7076e8404e99d13e2de12214b1a",
+        "history.csv": "cfff81abb04c332bed14f270e2efb0571362b730d018bc0b093231a88d31600d",
+        "model.pt": "8c1059d48858433d767655aaa5c0ac8a8c67b6eb1df19139cc8f7d0a14306ac6"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TMC_f1_s201_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 201,
+        "seed": 3016222868,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f1_s201\\model.pt",
+        "reuse_checkpoint_sha256": "291893681068d4a614859e43933797b57ef806759afeb9952465d6fcaf1ad049"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f1_s201\\model.pt",
+      "sealed_sha256": {
+        "config.json": "5ac6ab00db81fa473398e646057766c4fcfecc4883c75cb148f0ee6c97ce2b77",
+        "history.csv": "2bda34ffb30495125cf1063e394a466d83397c5a308cd752ada50e0167d193ca",
+        "model.pt": "291893681068d4a614859e43933797b57ef806759afeb9952465d6fcaf1ad049"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TMC_f1_s201_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 201,
+        "seed": 3016222868,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s60bc\\runs\\C_FR_A2_f1_s201\\model.pt",
+        "reuse_checkpoint_sha256": "9bb94976d49f7dcc1937fe5e9d050fcba9112226ab68a434c6701da912919350"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s60bc\\runs\\C_FR_A2_f1_s201\\model.pt",
+      "sealed_sha256": {
+        "config.json": "cd49eb7e06b6033914718bfc4b3b88931e87650f4d9965bf3de4fc412c9e9db6",
+        "history.csv": "400278a205d712b149042ab1d6c702314f3076a97ba57d81b8decfc536c28c07",
+        "model.pt": "9bb94976d49f7dcc1937fe5e9d050fcba9112226ab68a434c6701da912919350"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TMC_f1_s202_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 202,
+        "seed": 3680940992,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f1_s202\\model.pt",
+        "reuse_checkpoint_sha256": "df298161e38fe32c4dc181d00ce73b08f5208d08c4a24c05b625dcefbc3294fd"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f1_s202\\model.pt",
+      "sealed_sha256": {
+        "config.json": "c2bac8a6ecf664cecb11efe75fe5fa9a629ce0b1ce8b3e9707b17ea7b4e4f518",
+        "history.csv": "1a10e72502dd2018f76c8388f0e11d05fa73d354120686a25a47d76d1237f2fd",
+        "model.pt": "df298161e38fe32c4dc181d00ce73b08f5208d08c4a24c05b625dcefbc3294fd"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TMC_f1_s202_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 202,
+        "seed": 3680940992,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s60bc\\runs\\C_FR_A2_f1_s202\\model.pt",
+        "reuse_checkpoint_sha256": "3f757f7c47a6bc193dff10736dd99ad43db2a228fa6455374fbd10859332beb0"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s60bc\\runs\\C_FR_A2_f1_s202\\model.pt",
+      "sealed_sha256": {
+        "config.json": "2d3fa0b047a379216809239f7c4cbdfc772b29695125f1b88e4f8a6c93a47e5f",
+        "history.csv": "fa03508d297ab416e494563727f3c29b127ebb1e9c05d0a794060cbcf10b682d",
+        "model.pt": "3f757f7c47a6bc193dff10736dd99ad43db2a228fa6455374fbd10859332beb0"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TMC_f1_s203_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 203,
+        "seed": 1501995291,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f1_s203\\model.pt",
+        "reuse_checkpoint_sha256": "8a7cd1b46a71d6ee33a59f899ad8a698b611f81920821d85fab43306e6660dd9"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s58\\runs\\A2_HStem_f1_s203\\model.pt",
+      "sealed_sha256": {
+        "config.json": "39b1ab2f460d32564eb9d6a2052ed498f37d3ebbff71174aa772f83b1fcd1ab4",
+        "history.csv": "213128e632461f0f2737e4d59654bcb19d4614a8baae78cdb0b22afeb41b92ef",
+        "model.pt": "8a7cd1b46a71d6ee33a59f899ad8a698b611f81920821d85fab43306e6660dd9"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TMC_f1_s203_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 203,
+        "seed": 1501995291,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s60bc\\runs\\C_FR_A2_f1_s203\\model.pt",
+        "reuse_checkpoint_sha256": "351ac26fcd310ecea7c9414ffac800d9285170627463361dd41ec4b44d279b3c"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s60bc\\runs\\C_FR_A2_f1_s203\\model.pt",
+      "sealed_sha256": {
+        "config.json": "105c5e9d110c9efe11134d6763cbeda9bd41b506ab84ca60f69f5e14aa83fbad",
+        "history.csv": "e7acfae1683a4910b097f512384d3b261754c2de9e077e09f61e2075889cb06a",
+        "model.pt": "351ac26fcd310ecea7c9414ffac800d9285170627463361dd41ec4b44d279b3c"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TIFS22_f0_s5101_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TIFS22",
+        "fold": 0,
+        "seed_label": 5101,
+        "seed": 5101,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s53\\runs\\HStem-MHA__5101\\model.pt",
+        "reuse_checkpoint_sha256": "e76737c3f2aa93f0385adc32fb1c441177506618258348bae148adac15179f41"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s53\\runs\\HStem-MHA__5101\\model.pt",
+      "sealed_sha256": {
+        "config.json": "be767f639046c08c1d5f52a0689eadddcd25fd2e1609459e6843e4fe80ec1a86",
+        "history.csv": "fa865cf8ceb7c6f64180f178090d58d14528a1f19a28f20716933208db5d38cc",
+        "model.pt": "e76737c3f2aa93f0385adc32fb1c441177506618258348bae148adac15179f41"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TIFS22_f0_s5101_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TIFS22",
+        "fold": 0,
+        "seed_label": 5101,
+        "seed": 5101,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s53\\runs\\CM-LP-FR-MHA__5101\\model.pt",
+        "reuse_checkpoint_sha256": "ef7bf19cc4c17dd0d37a1e08a93411dbadedfccdd7756ff9d888d930ccbe4770"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s53\\runs\\CM-LP-FR-MHA__5101\\model.pt",
+      "sealed_sha256": {
+        "config.json": "367791f70aee59fd35705813bb2c03d203dccf2f55b39dac30033be49ae4c04b",
+        "history.csv": "dc01f74a7a6c4010cba8f7f9ee6d11e3cd712467c11104895b99ee4b9dd07916",
+        "model.pt": "ef7bf19cc4c17dd0d37a1e08a93411dbadedfccdd7756ff9d888d930ccbe4770"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TIFS22_f0_s5102_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TIFS22",
+        "fold": 0,
+        "seed_label": 5102,
+        "seed": 5102,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s53\\runs\\HStem-MHA__5102\\model.pt",
+        "reuse_checkpoint_sha256": "252b611f704cbff90aeafe75236d9191d979ea2e3c9c21d6c77a5536ec606269"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s53\\runs\\HStem-MHA__5102\\model.pt",
+      "sealed_sha256": {
+        "config.json": "bcab0dc3232221d8ba99ab1d4b6c17f84928b3fd9210413b86fa4d21cebaa9e3",
+        "history.csv": "61cdb4a033f7d2751a70be273a9ddeaee5624defab7054b074a9797a53c0e7cf",
+        "model.pt": "252b611f704cbff90aeafe75236d9191d979ea2e3c9c21d6c77a5536ec606269"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TIFS22_f0_s5102_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TIFS22",
+        "fold": 0,
+        "seed_label": 5102,
+        "seed": 5102,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s53\\runs\\CM-LP-FR-MHA__5102\\model.pt",
+        "reuse_checkpoint_sha256": "3914ba504f7def4b2bd9a1de6237f169dd9c37befe335d2ee7746624d336a587"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s53\\runs\\CM-LP-FR-MHA__5102\\model.pt",
+      "sealed_sha256": {
+        "config.json": "f58ba0e0a3449364fdb07431d7846f699ad0943c64572fb40d0ae123aa032203",
+        "history.csv": "76411670c82c9b7ddd5f54837a6267590307365a13c37d3d41aa5c8902a9eb7a",
+        "model.pt": "3914ba504f7def4b2bd9a1de6237f169dd9c37befe335d2ee7746624d336a587"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TIFS22_f0_s5103_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TIFS22",
+        "fold": 0,
+        "seed_label": 5103,
+        "seed": 5103,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s53\\runs\\HStem-MHA__5103\\model.pt",
+        "reuse_checkpoint_sha256": "4d585d2140a1cce16ca5f2aa5b3742f74de295c82730014f3c2a750a0e5ee8b5"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s53\\runs\\HStem-MHA__5103\\model.pt",
+      "sealed_sha256": {
+        "config.json": "4a5ed164bd30c0eca2d2017d267ee7f3e76ac446fe36c8aff916ad9210b53b2d",
+        "history.csv": "b76f5123c2c09dbaf617ce92a3c0dee347ba5f6b2c43dd361989a0c24eaf7bde",
+        "model.pt": "4d585d2140a1cce16ca5f2aa5b3742f74de295c82730014f3c2a750a0e5ee8b5"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_TIFS22_f0_s5103_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "TIFS22",
+        "fold": 0,
+        "seed_label": 5103,
+        "seed": 5103,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s53\\runs\\CM-LP-FR-MHA__5103\\model.pt",
+        "reuse_checkpoint_sha256": "cfdeca7be52767dcfcf007faf196316451fb286b7148b2c76310262ec2a857cd"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s53\\runs\\CM-LP-FR-MHA__5103\\model.pt",
+      "sealed_sha256": {
+        "config.json": "56216d333c70076b41685ba2f26a72c51f48b457e692f8b2509917e539a1a23d",
+        "history.csv": "fa7fb3bfb2291ef00aca94442d12b231d62746f3eb66ca2fc2a30173009f3d81",
+        "model.pt": "cfdeca7be52767dcfcf007faf196316451fb286b7148b2c76310262ec2a857cd"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_Fed_N210_to_RTL_f0_s201_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "Fed_N210_to_RTL",
+        "fold": 0,
+        "seed_label": 201,
+        "seed": 3660440502,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__HStem-MHA__s201\\model.pt",
+        "reuse_checkpoint_sha256": "5dc286cfe0afd8974c808c4c1a85eb2ed24c7c2a4fd98c5091474d3d24d7af83"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__HStem-MHA__s201\\model.pt",
+      "sealed_sha256": {
+        "config.json": "6b2fbd29597b47c3301917c5e22ef196ed0fec64cca73c0ddf8f2c751d7c90f5",
+        "history.csv": "b9f226440c252a034e9780309f060fe6bf5597dc8d42023ad1ad4eb75e9db0fe",
+        "model.pt": "5dc286cfe0afd8974c808c4c1a85eb2ed24c7c2a4fd98c5091474d3d24d7af83"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_Fed_N210_to_RTL_f0_s201_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "Fed_N210_to_RTL",
+        "fold": 0,
+        "seed_label": 201,
+        "seed": 3660440502,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__CM-LP-FR-MHA__s201\\model.pt",
+        "reuse_checkpoint_sha256": "036f64989bad520e0c4968b54ee87362bc923c554a84c668dae9bb11b640dd35"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__CM-LP-FR-MHA__s201\\model.pt",
+      "sealed_sha256": {
+        "config.json": "eb41927e8eb1e07925982018fea1d8844fe3292b17898d7cfa638fa9a5c5f39d",
+        "history.csv": "6427824dd10e26154de6280de22146933dbe2dbd1ab9b0bdbf30796d7ae74208",
+        "model.pt": "036f64989bad520e0c4968b54ee87362bc923c554a84c668dae9bb11b640dd35"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_Fed_N210_to_RTL_f0_s202_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "Fed_N210_to_RTL",
+        "fold": 0,
+        "seed_label": 202,
+        "seed": 1113285309,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__HStem-MHA__s202\\model.pt",
+        "reuse_checkpoint_sha256": "61728023dc7257f5645474614298dbc72b67db0338fca2e48c06e6c1620fa222"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__HStem-MHA__s202\\model.pt",
+      "sealed_sha256": {
+        "config.json": "64a60c609cd2adaded410c905d295e9d1418b9ab41d8f0dfaf822c9598751e30",
+        "history.csv": "ac734111d50bdf7dc2ea69272cf02016fe29b287d5c1bef3f7647021f1e7042d",
+        "model.pt": "61728023dc7257f5645474614298dbc72b67db0338fca2e48c06e6c1620fa222"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_Fed_N210_to_RTL_f0_s202_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "Fed_N210_to_RTL",
+        "fold": 0,
+        "seed_label": 202,
+        "seed": 1113285309,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__CM-LP-FR-MHA__s202\\model.pt",
+        "reuse_checkpoint_sha256": "654ce3fb744247571f67ac93ac424db7fab516e22d68280a66f2b868840f3366"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__CM-LP-FR-MHA__s202\\model.pt",
+      "sealed_sha256": {
+        "config.json": "0c137f6a112b7d88bd889b71e6e1afd8b80ec25eaa5efd153bd161abcc60fa82",
+        "history.csv": "e6ab210de6f6f6644146de2f9ca0e7c29adf71cdb174ef15fd93ad602d297b01",
+        "model.pt": "654ce3fb744247571f67ac93ac424db7fab516e22d68280a66f2b868840f3366"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_Fed_N210_to_RTL_f0_s203_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "Fed_N210_to_RTL",
+        "fold": 0,
+        "seed_label": 203,
+        "seed": 2634445955,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__HStem-MHA__s203\\model.pt",
+        "reuse_checkpoint_sha256": "6dcd43cb3ef3d6d144196e114e6030ef9feb0063207167cec122fe2440f42c9e"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__HStem-MHA__s203\\model.pt",
+      "sealed_sha256": {
+        "config.json": "df33c9dbefa5cc9f6bcb5a78e3b6ef5d4b3790c3d8ca3eea1770e784713f65d9",
+        "history.csv": "e08910b0bf79acda4677da3c1540d7fd7079f3c45f5204de4e64d5f8004c6e29",
+        "model.pt": "6dcd43cb3ef3d6d144196e114e6030ef9feb0063207167cec122fe2440f42c9e"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_Fed_N210_to_RTL_f0_s203_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "Fed_N210_to_RTL",
+        "fold": 0,
+        "seed_label": 203,
+        "seed": 2634445955,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__CM-LP-FR-MHA__s203\\model.pt",
+        "reuse_checkpoint_sha256": "fcbcbf6c603335193252aff88fbd06ec8cd5913884fd529786ed25e823a6a40a"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s59b\\runs\\N210_to_RTL__CM-LP-FR-MHA__s203\\model.pt",
+      "sealed_sha256": {
+        "config.json": "02c99f803c2fd64732baa22c40133cd57fd491f28e9c0ea3803238c4756ede8a",
+        "history.csv": "aad7cdaa6a6814d24cb8c9a0e3b0429e437f217648784bf20f6c20a2f03c2e82",
+        "model.pt": "fcbcbf6c603335193252aff88fbd06ec8cd5913884fd529786ed25e823a6a40a"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_Fed_RTL_to_N210_f0_s201_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "Fed_RTL_to_N210",
+        "fold": 0,
+        "seed_label": 201,
+        "seed": 3312844436,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__HStem-MHA__s201\\model.pt",
+        "reuse_checkpoint_sha256": "d44b49d23112f7f9a72d726b9ff35b018d392c74c2c4eb0b034b831befaac9fa"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__HStem-MHA__s201\\model.pt",
+      "sealed_sha256": {
+        "config.json": "c046e99cd737d9e5df47c31c04e67af0ab641b6c78ff0a315ae5453053e1c7b7",
+        "history.csv": "082ba0098ff7aacf758977fe76237ac8a7e8df4a781fa11b74063aa1c84f132e",
+        "model.pt": "d44b49d23112f7f9a72d726b9ff35b018d392c74c2c4eb0b034b831befaac9fa"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_Fed_RTL_to_N210_f0_s201_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "Fed_RTL_to_N210",
+        "fold": 0,
+        "seed_label": 201,
+        "seed": 3312844436,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__CM-LP-FR-MHA__s201\\model.pt",
+        "reuse_checkpoint_sha256": "18681fc6baea909fafed1f4895d1b2c684d1e32c05fe6c345cfd1a54b3a8c628"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__CM-LP-FR-MHA__s201\\model.pt",
+      "sealed_sha256": {
+        "config.json": "fa57d84f67d55b65dfb83d400b15a831cec2ee2f6f357b7ff933c37a10bc50ff",
+        "history.csv": "75bc4c671902c28ba7ced41334e1fc209bf3949977cffa7a751ffe97b69f4862",
+        "model.pt": "18681fc6baea909fafed1f4895d1b2c684d1e32c05fe6c345cfd1a54b3a8c628"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_Fed_RTL_to_N210_f0_s202_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "Fed_RTL_to_N210",
+        "fold": 0,
+        "seed_label": 202,
+        "seed": 4040574668,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__HStem-MHA__s202\\model.pt",
+        "reuse_checkpoint_sha256": "1177f4e70b861a3c43f1f6e721434e1faef6259548d11667bd7246c90598e40a"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__HStem-MHA__s202\\model.pt",
+      "sealed_sha256": {
+        "config.json": "c297fb95388d96a26d0f393cd861c834a720f8eb3acd59951890903b4efa10d7",
+        "history.csv": "397da800078336c0cedec238ffa38ec83beeb74e21f9b0abc14ab3e64abd2abf",
+        "model.pt": "1177f4e70b861a3c43f1f6e721434e1faef6259548d11667bd7246c90598e40a"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_Fed_RTL_to_N210_f0_s202_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "Fed_RTL_to_N210",
+        "fold": 0,
+        "seed_label": 202,
+        "seed": 4040574668,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__CM-LP-FR-MHA__s202\\model.pt",
+        "reuse_checkpoint_sha256": "18647941df011151318af98bff8281817ee2589a190c8921504257fe5f236aff"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__CM-LP-FR-MHA__s202\\model.pt",
+      "sealed_sha256": {
+        "config.json": "9484967db621f0e94e56a5af1fe4d9f965e293c6d56ba040628c27201084c778",
+        "history.csv": "ecd9f27df4b73cc3dc18263a40af8f9ea993c7dd3612dec5f2b706ee46eb11d3",
+        "model.pt": "18647941df011151318af98bff8281817ee2589a190c8921504257fe5f236aff"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_Fed_RTL_to_N210_f0_s203_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "Fed_RTL_to_N210",
+        "fold": 0,
+        "seed_label": 203,
+        "seed": 3473472416,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__HStem-MHA__s203\\model.pt",
+        "reuse_checkpoint_sha256": "40ef1b611648ed414ff77ac43afd52763bff00fd5efb91d6201a61c1fee30a79"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__HStem-MHA__s203\\model.pt",
+      "sealed_sha256": {
+        "config.json": "058c6ababd8b8781d1bafb8e8f01784beecee03940e08839c06b0ac1fece1996",
+        "history.csv": "656366407e4cba2ecf18690affb7f8aa66963f4591990664fefa29ac3f56e77f",
+        "model.pt": "40ef1b611648ed414ff77ac43afd52763bff00fd5efb91d6201a61c1fee30a79"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_Fed_RTL_to_N210_f0_s203_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "Fed_RTL_to_N210",
+        "fold": 0,
+        "seed_label": 203,
+        "seed": 3473472416,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__CM-LP-FR-MHA__s203\\model.pt",
+        "reuse_checkpoint_sha256": "8d27a6a0939ac2262111f6c78b9fdd1b5228d090d34e2cbad77aa67144196f80"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s59b\\runs\\RTL_to_N210__CM-LP-FR-MHA__s203\\model.pt",
+      "sealed_sha256": {
+        "config.json": "85d953f2ec573c40b432657bd91a04c502586b7df855f211e5b38b1d9f7072b6",
+        "history.csv": "079d66eda7ec78cb0644b7b560757bfe172432dd5658c7c4bd72a7a9d4932ce2",
+        "model.pt": "8d27a6a0939ac2262111f6c78b9fdd1b5228d090d34e2cbad77aa67144196f80"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f0_s2023_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 0,
+        "seed_label": 2023,
+        "seed": 530541746,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s61\\runs\\WAVEFORM_SOURCE_ManyRx_f0_s2023_H_8486e5982e_A2\\model.pt",
+        "reuse_checkpoint_sha256": "1cbbc08b6829e60006f95b2e2dde96af5b38b32e9ed1bf7fc60dbd8acb805489"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s61\\runs\\WAVEFORM_SOURCE_ManyRx_f0_s2023_H_8486e5982e_A2\\model.pt",
+      "sealed_sha256": {
+        "config.json": "6b64c22b1714cc23c5bf686f27793ab377babebadd898429ac3065a310ab2fed",
+        "history.csv": "72645dd22fb9867a64fdd23e5f1e696bd3ca218c7d481c339ac55650b4b9f70c",
+        "model.pt": "1cbbc08b6829e60006f95b2e2dde96af5b38b32e9ed1bf7fc60dbd8acb805489"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f0_s2023_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 0,
+        "seed_label": 2023,
+        "seed": 530541746,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 34,
+      "source_RX_equal_CE": 0.13737455010414124,
+      "source_accuracy_pct": 95.6028938293457,
+      "updates": 101800,
+      "original_packet_exposures": 6505400,
+      "network_input_views": 13010800,
+      "sealed_sha256": {
+        "config.json": "678b9e4b2cc1d772ca2263b749ff06973a8453698eef22fb53860ae49c37a163",
+        "history.csv": "a96e21a773c2adb519e03592b9a3de40a57b77ac6bdf3d36cd5f0c636e913d31",
+        "model.pt": "86baf118397a9ea145d9bbd690b79b68bcf80be516bad5b349ee68d2a9f3b536"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f0_s2024_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 0,
+        "seed_label": 2024,
+        "seed": 1492975232,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 24,
+      "source_RX_equal_CE": 0.14349089562892914,
+      "source_accuracy_pct": 95.45226097106934,
+      "updates": 101800,
+      "original_packet_exposures": 6505400,
+      "network_input_views": 13010800,
+      "sealed_sha256": {
+        "config.json": "e15929b43ef0aa1a4292907acd8ec87c677ef4b275083aea46359ff6eebe99db",
+        "history.csv": "d993f9b9b97e6873f226f01aa8646e15eec63c017ecdd96606c80fe723d4d32a",
+        "model.pt": "02bc68e27d59a0629e4ede32859a8b85c766f43d60d04ea0ee05dcb865144612"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f0_s2024_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 0,
+        "seed_label": 2024,
+        "seed": 1492975232,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 38,
+      "source_RX_equal_CE": 0.14720699191093445,
+      "source_accuracy_pct": 95.6028938293457,
+      "updates": 101800,
+      "original_packet_exposures": 6505400,
+      "network_input_views": 13010800,
+      "sealed_sha256": {
+        "config.json": "c401634c7bd3e0a505efa5686ec6ea2c1cd5aa77c07e73c4cf7514c8b4667988",
+        "history.csv": "6bad87e65cd0a63995b53a2d8db11e5cacf3df92357cc8c638ab1f8d06d04cec",
+        "model.pt": "7cab4cdf832f0b4c06b74bae1d57a3d3e71335d54c40011dbe8b9d3286e421fd"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f0_s2025_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 0,
+        "seed_label": 2025,
+        "seed": 676987028,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 31,
+      "source_RX_equal_CE": 0.13070374727249146,
+      "source_accuracy_pct": 95.86830139160156,
+      "updates": 101800,
+      "original_packet_exposures": 6505400,
+      "network_input_views": 13010800,
+      "sealed_sha256": {
+        "config.json": "5c7837ea94c8d5eb0c7548bff083bf0d725dee54b4241127cb30bb8d74581883",
+        "history.csv": "21d4d86908773087fc11c1141f2fb1e150f90dac40f4691377ff84b766bb9c6d",
+        "model.pt": "b18d39743007317cd0df1837451a42f6774ec829baa3b9efd1570b7ce8affe29"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f0_s2025_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 0,
+        "seed_label": 2025,
+        "seed": 676987028,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 18,
+      "source_RX_equal_CE": 0.1260819435119629,
+      "source_accuracy_pct": 95.61724066734314,
+      "updates": 101800,
+      "original_packet_exposures": 6505400,
+      "network_input_views": 13010800,
+      "sealed_sha256": {
+        "config.json": "1de2a3ed070db8012b8f8d974cc85916c4a6d55759b4f360d2c7fab33d98a51f",
+        "history.csv": "dad3582e9d7892584fe444d1ea09e5c3e97527291edee2cae7a96596fe0182b3",
+        "model.pt": "68aa302f7868f9a9240db777f3be099716938f6ce3a929f24956bdf9a1f9c950"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f1_s2023_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 1,
+        "seed_label": 2023,
+        "seed": 14619149,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 40,
+      "source_RX_equal_CE": 0.04785134643316269,
+      "source_accuracy_pct": 98.77340197563171,
+      "updates": 101800,
+      "original_packet_exposures": 6505400,
+      "network_input_views": 13010800,
+      "sealed_sha256": {
+        "config.json": "1aa1fa6109456229c9646904809a757d057c0dc9370f28fdcfe4e575b455bc93",
+        "history.csv": "7529b97869f0b7705473ec5d8157a55597627879a098d6a1abc38a0b6c145a0c",
+        "model.pt": "c07501a9ef4dc3c8a4569840037cee686bd3f28f512fd4bc1c40cb7a91e22456"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f1_s2023_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 1,
+        "seed_label": 2023,
+        "seed": 14619149,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 32,
+      "source_RX_equal_CE": 0.05139670521020889,
+      "source_accuracy_pct": 98.53668808937073,
+      "updates": 101800,
+      "original_packet_exposures": 6505400,
+      "network_input_views": 13010800,
+      "sealed_sha256": {
+        "config.json": "cbebec2dd3d7aed268378056511e3ef19b363b4acb1de59c21c0fd181e63c85e",
+        "history.csv": "c6b81af2ec15ad7835a804a6b19cdbeafb918efa9be6afbf538b02c86f66e248",
+        "model.pt": "d1f96eb598cb5853d9bf045594e8aaa7893bae6ed439af9e850b28e7dea82d97"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f1_s2024_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 1,
+        "seed_label": 2024,
+        "seed": 567415522,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 21,
+      "source_RX_equal_CE": 0.054133765399456024,
+      "source_accuracy_pct": 98.5653817653656,
+      "updates": 101800,
+      "original_packet_exposures": 6505400,
+      "network_input_views": 13010800,
+      "sealed_sha256": {
+        "config.json": "2c0d009d8f86088384360c6fb0d1e7692e840a9d20b49ba72b955a82844b6cec",
+        "history.csv": "13ef471a97519f009214085d68ba90ea46b1c39d3d725c309f9fe7a552a83e56",
+        "model.pt": "7898632c2f53b590e2924d6a4b01cf3d13eb914f223b7356378ee4f53b67f7d5"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f1_s2024_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 1,
+        "seed_label": 2024,
+        "seed": 567415522,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 101,
+      "source_RX_equal_CE": 0.057207923382520676,
+      "source_accuracy_pct": 98.77340197563171,
+      "updates": 101800,
+      "original_packet_exposures": 6505400,
+      "network_input_views": 13010800,
+      "sealed_sha256": {
+        "config.json": "ce95104adbc038092fc6cf4578e1380860ff4ff9aaadbf285538b0833156c7c3",
+        "history.csv": "ae8c6b2b014d2eba8fbc85f4a3b98360c3c811af0aff125d8d4d5e92228e9bc0",
+        "model.pt": "6fd259a4b6d1b0a330fd68b59785a6a49a8c305dbff06798c6d22a5fe9e23f63"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f1_s2025_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 1,
+        "seed_label": 2025,
+        "seed": 719187237,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 56,
+      "source_RX_equal_CE": 0.04403495788574219,
+      "source_accuracy_pct": 99.0388035774231,
+      "updates": 101800,
+      "original_packet_exposures": 6505400,
+      "network_input_views": 13010800,
+      "sealed_sha256": {
+        "config.json": "9c0f489df4c187365fffdb9450ec8bec3c1309837345edd6bc06517e8f5b12ba",
+        "history.csv": "9d01d0dddb2eea0fe88eaed809a966f3e66df755fec0b3e328035e40503d8013",
+        "model.pt": "c6e0f8a074c12fe9d54fe758aca7722dc5e8216481d02501629a89ab768d758d"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f1_s2025_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 1,
+        "seed_label": 2025,
+        "seed": 719187237,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 108,
+      "source_RX_equal_CE": 0.04235830530524254,
+      "source_accuracy_pct": 98.97424578666687,
+      "updates": 101800,
+      "original_packet_exposures": 6505400,
+      "network_input_views": 13010800,
+      "sealed_sha256": {
+        "config.json": "c9702aad5b954ecb7ed44f5eab9c4280294b45d6de1ac5088315f4867e7729a5",
+        "history.csv": "cc65f90e6a008b883b1076f85ff7a00cff8efe875c2f2f184a98a2fe0023aaba",
+        "model.pt": "e5c864edc1892e2e21924c53c408dd0bd45966bb3cc0d666c7d13d6e8fced520"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f2_s2023_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 2,
+        "seed_label": 2023,
+        "seed": 1495321214,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 36,
+      "source_RX_equal_CE": 0.11999176442623138,
+      "source_accuracy_pct": 96.3002622127533,
+      "updates": 102200,
+      "original_packet_exposures": 6533400,
+      "network_input_views": 13066800,
+      "sealed_sha256": {
+        "config.json": "db6847ba72fe891fc7bea0938915ef9a765375b139204a4c0bc947d9c30e8ce0",
+        "history.csv": "6725e94cbfa2fc809f2abc0070d62ed3c496802ff3d01b80c0ed4d1da89a0fd6",
+        "model.pt": "1dce91956e67ad7bb11512e8c3be2b9aca84be26c6be1f4161cc17c784d52707"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f2_s2023_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 2,
+        "seed_label": 2023,
+        "seed": 1495321214,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 40,
+      "source_RX_equal_CE": 0.12145218253135681,
+      "source_accuracy_pct": 96.19312882423401,
+      "updates": 102200,
+      "original_packet_exposures": 6533400,
+      "network_input_views": 13066800,
+      "sealed_sha256": {
+        "config.json": "6327b5e5196eabe325db0e17c17c37dcefcf010a4b839bb117d553e4ef6860c2",
+        "history.csv": "51299c3d4b4e13f8b7de2e9ab8e89a257ceae18efbc435caca2b795c36f72c88",
+        "model.pt": "07647311e2b1fd57fbb3ba6990fb3e9daaf042d3fe4c32ded766eaf947ef19fd"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f2_s2024_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 2,
+        "seed_label": 2024,
+        "seed": 930674881,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 22,
+      "source_RX_equal_CE": 0.12120264768600464,
+      "source_accuracy_pct": 96.01457118988037,
+      "updates": 102200,
+      "original_packet_exposures": 6533400,
+      "network_input_views": 13066800,
+      "sealed_sha256": {
+        "config.json": "3a4d3734d87e3e8a3e2d0d61f5f074e46c0f3f5d48fedf7e4df53e3a941d120d",
+        "history.csv": "0cee355ca5389bb31595f2333b71477a848d7aff5e4270409cfb1b6003494339",
+        "model.pt": "4e8a423ffe1719c791814534e081f0066d207b0a4c638ab41b300b752b6dd7a5"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f2_s2024_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 2,
+        "seed_label": 2024,
+        "seed": 930674881,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 44,
+      "source_RX_equal_CE": 0.1181698590517044,
+      "source_accuracy_pct": 96.26455307006836,
+      "updates": 102200,
+      "original_packet_exposures": 6533400,
+      "network_input_views": 13066800,
+      "sealed_sha256": {
+        "config.json": "3e4ef5fb8f7f2836193b3ece762df4525f9ae8e7382c09967404d49a1ab85ebd",
+        "history.csv": "ad100199fa4fd4cae50ea11ba902c8329beaa324ffcb2da6e715d9b4d035942e",
+        "model.pt": "e341b73efe2da2eb198f9118cb90bd36a5c0f99bb54586ce6beec121a522cbd7"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f2_s2025_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 2,
+        "seed_label": 2025,
+        "seed": 1311173221,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 36,
+      "source_RX_equal_CE": 0.12227308750152588,
+      "source_accuracy_pct": 96.16456031799316,
+      "updates": 102200,
+      "original_packet_exposures": 6533400,
+      "network_input_views": 13066800,
+      "sealed_sha256": {
+        "config.json": "6e6aabafb37a2c93d88f1c8c5fbe3752304af926d26ec51321240c706034937b",
+        "history.csv": "9e976b9f383992487f5c25ba77d4b1ef316c72cc09f2b871c8979791acf85a5c",
+        "model.pt": "344ce21422588d30bd245fe07eff619f2cbb2b8030b4ef409d462733d5a3ed8f"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f2_s2025_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 2,
+        "seed_label": 2025,
+        "seed": 1311173221,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 22,
+      "source_RX_equal_CE": 0.12183006852865219,
+      "source_accuracy_pct": 95.80744504928589,
+      "updates": 102200,
+      "original_packet_exposures": 6533400,
+      "network_input_views": 13066800,
+      "sealed_sha256": {
+        "config.json": "ee11eb1cbcb09ddf7aff166d152748eb92795af1f50b6934fa417265cefeb12a",
+        "history.csv": "28b6d4d87c86d8bc704d93885b3405c91df235e3cbfb6f4507a2d7385024e31d",
+        "model.pt": "89a39901771f987da53a3c8d38b751ec96627dd2d125a7fcb1d94b61517db64f"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f3_s2023_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 3,
+        "seed_label": 2023,
+        "seed": 124146990,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 21,
+      "source_RX_equal_CE": 0.11077415943145752,
+      "source_accuracy_pct": 96.14406824111938,
+      "updates": 103400,
+      "original_packet_exposures": 6608000,
+      "network_input_views": 13216000,
+      "sealed_sha256": {
+        "config.json": "2770262db67dc5ab1a3362449b3799af14f4528ebaee57ed7bc62ae012a20023",
+        "history.csv": "2888763d958a79de4117a603f8aa53d9c18d27ef6b9ceebe46349b718663d6e8",
+        "model.pt": "ba468c556ba8fff83bbf991dc0fe4e40e23ee7ed1efbe442357fd740d3225005"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f3_s2023_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 3,
+        "seed_label": 2023,
+        "seed": 124146990,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 38,
+      "source_RX_equal_CE": 0.11340487003326416,
+      "source_accuracy_pct": 96.22175097465515,
+      "updates": 103400,
+      "original_packet_exposures": 6608000,
+      "network_input_views": 13216000,
+      "sealed_sha256": {
+        "config.json": "b6262b137c2e7c97171ffcd3de1e9260b0147f61ff17a78e9e97d67e1d5855a2",
+        "history.csv": "6e63bcfaa77818f578ff80ed44d66b2475840838cc3aae5d7e719221cf73d994",
+        "model.pt": "a5f5831d0fe2693af6a87215df8d1f8048beb969e8e4491f555efeaa31d978b6"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f3_s2024_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 3,
+        "seed_label": 2024,
+        "seed": 3362068783,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 18,
+      "source_RX_equal_CE": 0.11664867401123047,
+      "source_accuracy_pct": 96.17937803268433,
+      "updates": 103400,
+      "original_packet_exposures": 6608000,
+      "network_input_views": 13216000,
+      "sealed_sha256": {
+        "config.json": "be7adc8bfb77fa105ed1cf85e273bb0454521035a5e91fc57670cc768749e0a4",
+        "history.csv": "d88396a1612d084a9bab89b9efe661dba96dec98fbd304f86aee82fb615078c7",
+        "model.pt": "fbbf9c1dbbe2e95a30f95d6e00ba91f5f40abce8d1b26639f5af5fd9b319e829"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f3_s2024_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 3,
+        "seed_label": 2024,
+        "seed": 3362068783,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 25,
+      "source_RX_equal_CE": 0.12124095857143402,
+      "source_accuracy_pct": 95.88983058929443,
+      "updates": 103400,
+      "original_packet_exposures": 6608000,
+      "network_input_views": 13216000,
+      "sealed_sha256": {
+        "config.json": "edb22b2dcf263fa6a1774911125fa18924433b9d9a607b5a8ed3e0c5cbe89ccf",
+        "history.csv": "b6bfd6219e5e6bab2d85ba99ba3e5f2ebadccc9a3a37e5fc3f67801e77e4d70e",
+        "model.pt": "5ba03de8b1214a268da8df6dcbede7e145e03b811fdf0a2bc4b7720921fb2b55"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f3_s2025_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 3,
+        "seed_label": 2025,
+        "seed": 1141316374,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 27,
+      "source_RX_equal_CE": 0.11041098088026047,
+      "source_accuracy_pct": 96.27825021743774,
+      "updates": 103400,
+      "original_packet_exposures": 6608000,
+      "network_input_views": 13216000,
+      "sealed_sha256": {
+        "config.json": "86f20cfb38781d6ba667387a7e7aff33036a88b8aa9a33b630fa5d4155c6402d",
+        "history.csv": "a37c93825a94ff59a9bda9e4ebcfdf64afe2dfc25fefa71970e48e376f5b979b",
+        "model.pt": "c42d3271b223e0058d0909606a0d99b8aaf69004bb961ad0f7df971f73e47db8"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManyRx_f3_s2025_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManyRx",
+        "fold": 3,
+        "seed_label": 2025,
+        "seed": 1141316374,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 22,
+      "source_RX_equal_CE": 0.11250003427267075,
+      "source_accuracy_pct": 96.05932235717773,
+      "updates": 103400,
+      "original_packet_exposures": 6608000,
+      "network_input_views": 13216000,
+      "sealed_sha256": {
+        "config.json": "20e2bf415f37d4dd8da2676082b1d9dccad226ef9861a0f310d6da0e1058bd18",
+        "history.csv": "0b62c716f2928d2ab92615c2688b6db88bed502d85ee47e9784569a90ded1dad",
+        "model.pt": "22a42f6346af31301293dd0d4576fcfeb44ef988958e6ca1705808ad537ce817"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f0_s2023_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 0,
+        "seed_label": 2023,
+        "seed": 1494676776,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "reuse_checkpoint": "D:\\crossatten\\.execution-s61\\runs\\WAVEFORM_SOURCE_ManySig_f0_s2023_H_8486e5982e_A2\\model.pt",
+        "reuse_checkpoint_sha256": "8b38f9133d4c7a2f5ab99085bca00155e8af1dbfd5abe8be874af1dae6fbb896"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "inherited_complete_budget": true,
+      "new_optimizer_updates": 0,
+      "reused_origin": "D:\\crossatten\\.execution-s61\\runs\\WAVEFORM_SOURCE_ManySig_f0_s2023_H_8486e5982e_A2\\model.pt",
+      "sealed_sha256": {
+        "config.json": "eaced713890fb93c6d79042c5930b48da7766a50c18aaa3ade10ce73b0c65938",
+        "history.csv": "0c6c6e463847a29c7a26ba5ae095ddb9229bb285ad522b27161cfd1b67d0620b",
+        "model.pt": "8b38f9133d4c7a2f5ab99085bca00155e8af1dbfd5abe8be874af1dae6fbb896"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f0_s2023_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 0,
+        "seed_label": 2023,
+        "seed": 1494676776,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 30,
+      "source_RX_equal_CE": 0.03580360859632492,
+      "source_accuracy_pct": 98.95062446594238,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "cc3eae24349b9580f98af204bbd6f28af4a8e4bf168ec94f0a9fea6e85aba694",
+        "history.csv": "56e14900e5cfc3d9e5ce05175fa33929a5154e4245249860c7ed3533be44ab9b",
+        "model.pt": "f9029692289dbcdd3914f999f2e9d3b217f7a0ab46add2063da7b4219048b2de"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f0_s2024_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 0,
+        "seed_label": 2024,
+        "seed": 375281450,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 32,
+      "source_RX_equal_CE": 0.04476869851350784,
+      "source_accuracy_pct": 98.76543879508972,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "23e0bde01cc22631f4d4811327847ee1f00a046ba564453fdfb59ceb9b6be939",
+        "history.csv": "700041c4ee728031b52953925a2422f516f42885b8ab463bf32f4d73d7dd741b",
+        "model.pt": "63efca24a52a6b82075cea53518525caa72fec9894fe697da121a7ef77cd2b87"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f0_s2024_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 0,
+        "seed_label": 2024,
+        "seed": 375281450,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 58,
+      "source_RX_equal_CE": 0.0400857999920845,
+      "source_accuracy_pct": 99.19753670692444,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "f9fbb9083976f793c3078bd5f426447a1f7ff86eb8a977f05f00fea2a112b55a",
+        "history.csv": "8f03fdea07c990e0aca1b13abed661ddb087ce637cb6385da3eaefbf7ba3278c",
+        "model.pt": "a98314d4acab668de88ebd5262663546bcbbbab90522d1621c3d7d84516da189"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f0_s2025_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 0,
+        "seed_label": 2025,
+        "seed": 2439429429,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 132,
+      "source_RX_equal_CE": 0.019199220463633537,
+      "source_accuracy_pct": 99.59877133369446,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "7c741f9c86738a0f6cf9595155287d8e634e4de23606279206cb4ad23dc1b8d8",
+        "history.csv": "436523a22cd9ba42a610b5e775484b7e2da084bbcd1f364fb4c649fa5a1553e4",
+        "model.pt": "87204eb462c7deefc006e46a17b50a84034db18f5c81fc880a62765ced6beb45"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f0_s2025_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 0,
+        "seed_label": 2025,
+        "seed": 2439429429,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 48,
+      "source_RX_equal_CE": 0.024944119155406952,
+      "source_accuracy_pct": 99.32098984718323,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "2612d9deb70c907337e516ee9b25742cb5f41ac7423b8633e4529c2c4be2a2c4",
+        "history.csv": "6c004d74f1222858f5b926b5f18c18b335f3d277fa18d6916f9ef9baf3fdee05",
+        "model.pt": "4fe09aff2102933d47c0ea30edc3eee29b8aa850547e9efff31dbdef29a2b50a"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f1_s2023_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 1,
+        "seed_label": 2023,
+        "seed": 2380407092,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 44,
+      "source_RX_equal_CE": 0.041141558438539505,
+      "source_accuracy_pct": 98.91975522041321,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "f45abccee0bcece0327f84a1cf4ff5a8cc21af4ec04e9699f751cff9a2c584a4",
+        "history.csv": "b482acce2167ee3ca3be4a6e0f5f86c0547df9b27558682c4ce4d908af2ae800",
+        "model.pt": "41cd187780d7edb225cb9c99ec73051cde3b8cf23907abde880d75d4bc45ef63"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f1_s2023_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 1,
+        "seed_label": 2023,
+        "seed": 2380407092,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 79,
+      "source_RX_equal_CE": 0.03609000891447067,
+      "source_accuracy_pct": 99.07407760620117,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "5ae94a78c99cf86ffec0bc89f993caddfc32396032d2c8badb276bce15e95239",
+        "history.csv": "10081fe6e0fda52c435dceb4f8a61dbed7eb2a999b0c951e1a7e374d9abc248c",
+        "model.pt": "2edaa1f464a9f0895e5fe63358103c43708f339c9f00b0e7e447ba6b9b4f5eb4"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f1_s2024_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 1,
+        "seed_label": 2024,
+        "seed": 2692238769,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 69,
+      "source_RX_equal_CE": 0.04860362038016319,
+      "source_accuracy_pct": 98.98148775100708,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "9a6396ccf10cdbf618d2698131cf3c25aa26da8a0ba13899fb48c233293e559b",
+        "history.csv": "8f35e2542e7ede93d7e572e705c38ade11a8683ce0dbb8bfa8541290be4e8e4c",
+        "model.pt": "fcd3afea7403ceec14d90154e6c17ca4748c069f72d26a2b5972591604134d7d"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f1_s2024_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 1,
+        "seed_label": 2024,
+        "seed": 2692238769,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 52,
+      "source_RX_equal_CE": 0.056893520057201385,
+      "source_accuracy_pct": 98.73456954956055,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "d5c3293ffe956acd2beead160f6d9301e972550f6011bc7c5253480c7d09fb7c",
+        "history.csv": "a09a2b6d0c60218114b669d51e680b8fddadc71ab815b6bdc26d37f11504f98f",
+        "model.pt": "ab4c82e91b595318421ff4ced87934942d18aa6c0fb4d939781faecb1efbed74"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f1_s2025_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 1,
+        "seed_label": 2025,
+        "seed": 1107201370,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 83,
+      "source_RX_equal_CE": 0.01830201782286167,
+      "source_accuracy_pct": 99.50617551803589,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "3c7a9fa6316483e7c39850173dad64da07088f871565e740be5f5f3f0cd71332",
+        "history.csv": "d90ac0bff55096ac91c8d3b24220ac4ab4a4a05993a443e2a58ca820151c1ea7",
+        "model.pt": "b94853a8e6dcc9b232f8be59c266529c8325dc3f2a64f3a9d6c900756b4410c5"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f1_s2025_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 1,
+        "seed_label": 2025,
+        "seed": 1107201370,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 65,
+      "source_RX_equal_CE": 0.024419650435447693,
+      "source_accuracy_pct": 99.4444489479065,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "351064e59d98c522c4dd56f1b8acc4140d7b7b9716c1483308722584cb5303d0",
+        "history.csv": "cee1491f91eb86442432d70d36fb21a27603e0665f2c2d29cee9803e916d7132",
+        "model.pt": "412b4ee8f5182b85cb4e5a779b48c999459c0f4b6cd4516b6ad2571674860eeb"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f2_s2023_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 2,
+        "seed_label": 2023,
+        "seed": 2118051513,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 55,
+      "source_RX_equal_CE": 0.03507964685559273,
+      "source_accuracy_pct": 99.07407760620117,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "5aef612cc5f101eb72dfeba1f1acca412ef1c691d423251b5aaef3512e50302b",
+        "history.csv": "bd6974eedc320a4ba60812cc7510b90928c7568622a2e6c49d8e753b074d097e",
+        "model.pt": "54c686aab94376f0b99bd182b3f230a23b4a5d7396d49bb07e106d3d93d17c9f"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f2_s2023_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 2,
+        "seed_label": 2023,
+        "seed": 2118051513,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 70,
+      "source_RX_equal_CE": 0.04345174506306648,
+      "source_accuracy_pct": 98.79630208015442,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "1c4d5d2b443b3ba8b15b84905dbf089eedcb1a62f268b69f7b57f24c4a5a6563",
+        "history.csv": "03179badfd965ca33a88c746c92eed5f839a0f97ed797251e00c346ee8c3bd5d",
+        "model.pt": "a6519c29479050771f6804794188d781e5848a64686408ac7ece43bb157274f9"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f2_s2024_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 2,
+        "seed_label": 2024,
+        "seed": 4227365161,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 72,
+      "source_RX_equal_CE": 0.042494382709264755,
+      "source_accuracy_pct": 98.98148775100708,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "bc7de04a2d53c873d3d14141445234f62d04f47c584e13e37a7da2894b19fe6e",
+        "history.csv": "af72602796955ca6f7c9cba5335a616bf4ab0396111dd7d06b8d7183adab8276",
+        "model.pt": "a92b32c4e4f32ca8567c386fa4a7ed9367e870d04000131e3fe8ffe47f0537b0"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f2_s2024_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 2,
+        "seed_label": 2024,
+        "seed": 4227365161,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 17,
+      "source_RX_equal_CE": 0.04118543863296509,
+      "source_accuracy_pct": 98.79630208015442,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "78a6808aed4285b848a8a396975ae99301c9fd75a173327865c046506cdd9a52",
+        "history.csv": "e88e708bedf29cab6c0c2df8d74c1e9d5dcd007f3f04dfb400fe8be7b674a8c0",
+        "model.pt": "497f98b7c536e7bc029dc83609707bb6df5dbb6099ddb72cbf65aa990dffec35"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f2_s2025_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 2,
+        "seed_label": 2025,
+        "seed": 3535526337,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 56,
+      "source_RX_equal_CE": 0.023571858182549477,
+      "source_accuracy_pct": 99.22839999198914,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "ff86c5c4f73b3ce4ea4b0acd7c8ebd6b3f0e727cd6ef47f8470096383a9590a5",
+        "history.csv": "469b736db01d8fd981df344c2023a1e2a3bd64795b1c9909da2b02cb5193607a",
+        "model.pt": "8708a3cab7b28f14ee7ee47b668b157f69ef1c6f0c6277b9f0280e7a1806ce87"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f2_s2025_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 2,
+        "seed_label": 2025,
+        "seed": 3535526337,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 70,
+      "source_RX_equal_CE": 0.020648211240768433,
+      "source_accuracy_pct": 99.50617551803589,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "ac917da26aa741514bd7d8af8a45ff2cf808cc3448268243b99c92050cfe3c94",
+        "history.csv": "16ae0255c67af1f4335f0f0b5f8c68731f9a809826b806d914bfb342b4e22cbe",
+        "model.pt": "a26051eafa6fbd8fa9523131177c807adf7324c2fa750e0ab2368dc040c03c76"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f3_s2023_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 3,
+        "seed_label": 2023,
+        "seed": 4075032417,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 46,
+      "source_RX_equal_CE": 0.018916988745331764,
+      "source_accuracy_pct": 99.50617551803589,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "642e06219373bb06c77a7ebeb0654dd81216452ade4a6ee7d69f45831574e5c0",
+        "history.csv": "5893b75b35bcf1083e563fa90f7b738b9d7c07ad47462221fa1c10cae32d6612",
+        "model.pt": "9b7094efbad7ff66230de5b32518e25cbda976ca956ccfc318101df47a4dae30"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f3_s2023_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 3,
+        "seed_label": 2023,
+        "seed": 4075032417,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 19,
+      "source_RX_equal_CE": 0.019845277070999146,
+      "source_accuracy_pct": 99.3518590927124,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "6cac6f654d9bdf861f043a0f37572388fefcd39d1722f60801372ebf1a482c1a",
+        "history.csv": "0b85520be6e7e3f9b71f87a62a28370dc134e001e2a1781063e159ddbaf528ed",
+        "model.pt": "cafba567f434312a80460953033472c22d504557c94c6d8aa754394f9561f8a8"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f3_s2024_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 3,
+        "seed_label": 2024,
+        "seed": 3818914764,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 81,
+      "source_RX_equal_CE": 0.011361196637153625,
+      "source_accuracy_pct": 99.62963461875916,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "e67c8005daeaafcbdbb8425d9af6d609b1b45769b9e9759c2e35a7c682394865",
+        "history.csv": "452eefc27261ea21aa650301b0bce3a778b48b7f1b0b274e084bbbeac93a1972",
+        "model.pt": "564a666e59629d3a0a4278d41565c88ffbdaf3e4f87b9f8bccbe4e55e0408172"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f3_s2024_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 3,
+        "seed_label": 2024,
+        "seed": 3818914764,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 27,
+      "source_RX_equal_CE": 0.013680844567716122,
+      "source_accuracy_pct": 99.72222447395325,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "6ff536f106b7ad93e6333580d67e7e3402ef0641f6cb89a34ca6726752147301",
+        "history.csv": "24ef189eb0d82a7c942ca1127ad396be515b321e64305557de110c0cf91d32cd",
+        "model.pt": "19e9d637a3a6460a43408c74bf397697eac0eaf1f461139fddddcd503840dfd3"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f3_s2025_H_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 3,
+        "seed_label": 2025,
+        "seed": 3433858296,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": false,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 29,
+      "source_RX_equal_CE": 0.0210722628980875,
+      "source_accuracy_pct": 99.53703880310059,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "f6f742ea10df1049653f82d8d9e588f1d30e138975be0bd08da835829f930c53",
+        "history.csv": "e0ff3869d60c27b7c7ee0228adc4a4e7a570912c3978cfe35697b725f422319a",
+        "model.pt": "a7385e45069c67d2d2d0ba7ea26a8111ddfb8cfa5d0025c76aa4b9d78b94b502"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "FINAL_CORE_ManySig_f3_s2025_FR_8486e5982e_A2",
+        "phase": "FINAL_CORE",
+        "dataset": "ManySig",
+        "fold": 3,
+        "seed_label": 2025,
+        "seed": 3433858296,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "A2"
+        },
+        "control": true,
+        "mode": "A2",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "8448a0c19820549d48700b222794e7301d4f9ad4b68aee2ee2acad1f30bc8829",
+      "selected_epoch": 62,
+      "source_RX_equal_CE": 0.01506518293172121,
+      "source_accuracy_pct": 99.53703880310059,
+      "updates": 23800,
+      "original_packet_exposures": 1512000,
+      "network_input_views": 3024000,
+      "sealed_sha256": {
+        "config.json": "737b460d4f3782b98f5ffb9d0d89346ed382283188240553b1c4e46fd085af2a",
+        "history.csv": "0e13419e2d56adc986d9b6b1fd5fa2dea8ee8d69e0f998b8c7c7ead7e1e153bf",
+        "model.pt": "c779648788a677033ac04041342acfb5e56e2713e0a0f54584149ee08beca7f3"
+      }
+    }
+  ],
+  "time": "2026-12-08T04:56:17+08:00"
+}

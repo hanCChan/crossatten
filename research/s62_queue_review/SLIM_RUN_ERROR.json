@@ -1,0 +1,5 @@
+{
+  "time": "2026-12-08T04:58:10+08:00",
+  "exception": "AssertionError",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s62_queue_review\\slim_runner.py\", line 63, in main\n    export.efficiency();complete=export.final_tables();publish('Report final five-entry primary comparisons before optional sensitivities')\n                                 ^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\crossatten\\worktrees\\tifs-hstem-submission\\research\\s61_convergence\\export.py\", line 29, in final_tables\n    assert abs(100*f1-r.macro_f1_pct)<1e-8\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

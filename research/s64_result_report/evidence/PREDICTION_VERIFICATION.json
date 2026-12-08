@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "time": "2026-12-08T10:16:38+08:00",
+  "prediction_files": 180,
+  "RX_metric_rows": 660,
+  "packet_decisions": 1199058,
+  "all_accuracy_confusions_and_legacy_sklearn_F1_recomputed": true,
+  "original_predictions_and_metrics_changed": false,
+  "macro_F1_convention": "Original sklearn default union of labels present in y_true or y_pred; absent-from-both classes excluded",
+  "failure_cause": "The exporter instead averaged every dataset class, including a class absent from both truth and predictions in one ManyRx CRD RX slice",
+  "affected_rows": [
+    {
+      "id": "FINAL_CORE_ManyRx_f2_s2023_FR_8486e5982e_A2",
+      "dataset": "ManyRx",
+      "task": "CRD",
+      "rx": 18,
+      "packets": 1800,
+      "active_classes": 9,
+      "dataset_classes": 10,
+      "accuracy_pct": 98.88888888888889,
+      "legacy_macro_f1_pct": 98.88791992978938,
+      "all_dataset_classes_macro_f1_pct": 88.99912793681042
+    }
+  ],
+  "all_class_F1_also_exported_for_transparency": true
+}

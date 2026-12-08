@@ -1,0 +1,32 @@
+{
+  "time": "2026-12-08T10:16:38+08:00",
+  "training_complete": true,
+  "final_core_cells": 78,
+  "final_core_new_fits": 46,
+  "final_core_reused_cells": 32,
+  "standard_core_ablations_complete": 24,
+  "S60_registered_units_complete": 54,
+  "qualified_historical_WiSig_results_reused": 96,
+  "completion": {
+    "status": "INCOMPLETE_BASELINE_QUALIFICATION",
+    "applicable_source_qualified_external_methods": {
+      "TMC": 5,
+      "TIFS22": 3,
+      "Federated": 4,
+      "ManyRx": 4,
+      "ManySig": 4
+    },
+    "target_per_entry": 5,
+    "minimum_per_entry": 4,
+    "all_real_results_preserved": true,
+    "protected_RX_confirmation_complete": false,
+    "independent_data_families": 4,
+    "evaluation_entries": 5,
+    "WiSig_subsets_overlap": true
+  },
+  "protected_confirmation_executed": false,
+  "reason_protected_not_executed": "TIFS22 has only3 qualified external methods; frozen gate requires at least4 on every evaluation entry",
+  "no_unregistered_sensitivity_experiments": true,
+  "training_end": "2026-12-08T04:56:17+08:00",
+  "report_error_at": "2026-12-08T04:58:10+08:00"
+}
