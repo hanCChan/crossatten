@@ -65,7 +65,7 @@ def archive_parts(paths, output, manifest, limit_bytes=1500*1024*1024):
 def archive():
     paths={}
     for path in HERE.rglob('*'):
-        if path.is_file() and '__pycache__' not in path.parts and path.suffix not in ('.pyc','.tmp'):
+        if path.is_file() and path.name!='EXECUTION_ARCHIVE.json' and '__pycache__' not in path.parts and path.suffix not in ('.pyc','.tmp'):
             paths[path.relative_to(ROOT).as_posix()]=path
     for folder in RUNS.iterdir():
         if not folder.is_dir():
