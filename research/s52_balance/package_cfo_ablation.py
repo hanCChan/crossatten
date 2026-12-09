@@ -29,7 +29,7 @@ def main():
         assert member not in files and not member.endswith("resume.pt")
         files[member] = path
 
-    for name in ("osu_cfo_ablation.py", "report_cfo_ablation.py", "package_cfo_ablation.py", "publish_cfo_archive.py"):
+    for name in ("osu_cfo_ablation.py", "report_cfo_ablation.py", "package_cfo_ablation.py", "publish_cfo_archive.py", "finalize_cfo_ablation.py"):
         add(HERE / name, "source/" + name)
     for path in sorted(PUB.glob("OSU_CFO_ABLATION*")):
         if path.is_file() and "ARCHIVE" not in path.name and "GITHUB" not in path.name:
