@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "measured_at": "2026-12-09T13:49:39+08:00",
+  "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "batch_sizes": [
+    1,
+    128
+  ],
+  "warmup": 8,
+  "repetitions": 40,
+  "synthetic_IQ_only": true,
+  "target_IQ_loaded": false,
+  "target_predictions_read": false,
+  "TF32": false,
+  "MAC_scope": "actual Conv1D/2D/3D, ConvTranspose1D, Linear layers only; FFT/STFT, attention matrix products outside modules, normalization, activation, pooling, kNN excluded",
+  "preprocessing_scope": "Counts/method latency include deterministic tensor frontends (CIS/STFT) but MAC hooks omit FFT/STFT and non-Conv/Linear arithmetic; Triplet timing includes source KNN prediction.",
+  "timing": "device-resident synthetic IQ to predictions; p50/p95 across 40 synchronized calls"
+}
