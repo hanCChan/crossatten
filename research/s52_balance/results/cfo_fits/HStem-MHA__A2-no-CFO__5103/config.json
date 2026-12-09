@@ -1,0 +1,36 @@
+{
+  "job": {
+    "id": "HStem-MHA__A2-no-CFO__5103",
+    "arm": "HStem-MHA",
+    "seed_label": 5103,
+    "seed": 1249152875,
+    "train_packets": 4000,
+    "validation_packets": 400,
+    "batch_unique_packets": 64,
+    "epoch_limit": 200,
+    "updates_per_epoch": 63,
+    "update_limit": 12600,
+    "parameters": 133690,
+    "tokenizer_conv_macs": 42467328,
+    "shared_initial_sha256": "53674d34165db60c19d15a2b88b19416fcd72ea1761edee829b94bdb743d1454",
+    "augmentation": "A2-no-CFO",
+    "only_change_from_A2": "additional synthetic CFO bound changed from +/-150 Hz to exactly 0 Hz"
+  },
+  "provenance": {
+    "registration_sha256": "3fefb73de8b7ec7f7ce306969c7d0bf76555dbb059d2530513f05b5ef3da8ae4",
+    "s51_a2_checkpoint_seal_sha256": "c0f195157e4fd892ca0f7953cccf356de86769a2dc2ca8397848415938eacf98",
+    "source_array_sha256": {
+      "train": "6e9df8c24ed02674399f3adb2529eabaa9deac6711db0f486e1ab1fa8fe65064",
+      "validation": "8edc4b3651ca74890b8abeb38465ab51dbaa892f02d839d4a234a7fbe962068c"
+    },
+    "source_only": true,
+    "target_accessed": false
+  },
+  "augmentation_implementation_sha256": "992331d52b176156b0f6019f63bb922a3867570ca1de89c729be8ae92055b108",
+  "torch": "2.5.0+cu124",
+  "cuda": "12.4",
+  "cudnn": 90100,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "fp32": true,
+  "tf32": false
+}

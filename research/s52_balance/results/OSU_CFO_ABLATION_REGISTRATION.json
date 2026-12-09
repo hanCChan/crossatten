@@ -1,0 +1,166 @@
+{
+  "status": "FROZEN_AUTHORIZED",
+  "registered_at": "2026-12-09T14:36:59+08:00",
+  "authority": "User instruction in this session: execute the two predeclared OSU A2-no-CFO ablations, three fixed seeds each.",
+  "objective": "Mechanism diagnostic only; compare OSU A2 with and without synthetic CFO augmentation; do not replace the frozen cross-dataset main table.",
+  "dataset": "OSU LoRa, one B210 receiver, Device1-10, indoor/outdoor/office target locations",
+  "protocol": {
+    "train_packets": 4000,
+    "source_validation_packets": 400,
+    "target_packets_per_location": 400,
+    "classes": 10,
+    "seeds": [
+      5101,
+      5102,
+      5103
+    ],
+    "source_roles": [
+      "train",
+      "validation"
+    ],
+    "source_freeze_sha256": "21b0694147926fab720646b9adec90d1a87d45e7db11bb788953f1eb0cea9da2",
+    "source_npz_sha256": {
+      "train": "6e9df8c24ed02674399f3adb2529eabaa9deac6711db0f486e1ab1fa8fe65064",
+      "validation": "8edc4b3651ca74890b8abeb38465ab51dbaa892f02d839d4a234a7fbe962068c"
+    },
+    "target_selection": "never used in fits; evaluate once after all six fit hashes pass"
+  },
+  "fixed_recipe": {
+    "architecture": "four-stage HStem / compute-matched FR tokenizer; 32 tokens; two PlainMHA blocks; BN/GELU; 10 classes",
+    "optimizer": "AdamW lr=0.001, weight_decay=0.0005",
+    "schedule": "S50 AdamW five-epoch warmup plus cosine schedule",
+    "epochs": 200,
+    "batch_unique_packets": 64,
+    "updates_per_epoch": 63,
+    "updates_per_fit": 12600,
+    "views_per_packet": 2,
+    "checkpoint": "minimum clean source-validation CE; earliest tie",
+    "augmentation": "S51 A2: keep random phase, 50% original Ma channel branch with its native noise, and 0-50 dB AWGN branch; only added synthetic CFO is fixed to 0 Hz. The CFO RNG draw is consumed so the phase and subsequent streams remain paired."
+  },
+  "parent_provenance": {
+    "selected_recipe_sha256": "d573dfe129727cc7bcb97498833bbc6c1febd1c1ccc61e4a10cf55f58d62c75e",
+    "runner_sha256": "1b3d541dbfe9a1fa52be77713f9f30a9aa95c0940b3e09ceb55907d9a0cb11d8",
+    "source_npz_sha256": {
+      "train": "6e9df8c24ed02674399f3adb2529eabaa9deac6711db0f486e1ab1fa8fe65064",
+      "validation": "8edc4b3651ca74890b8abeb38465ab51dbaa892f02d839d4a234a7fbe962068c"
+    }
+  },
+  "jobs": [
+    {
+      "id": "HStem-MHA__A2-no-CFO__5101",
+      "arm": "HStem-MHA",
+      "seed_label": 5101,
+      "seed": 501543992,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 133690,
+      "tokenizer_conv_macs": 42467328,
+      "shared_initial_sha256": "4e59abbc2f183a55116ac414b74c373950e8ef07dd18b2c543adc2c448043db8",
+      "augmentation": "A2-no-CFO",
+      "only_change_from_A2": "additional synthetic CFO bound changed from +/-150 Hz to exactly 0 Hz"
+    },
+    {
+      "id": "HStem-MHA__A2-no-CFO__5102",
+      "arm": "HStem-MHA",
+      "seed_label": 5102,
+      "seed": 1844318811,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 133690,
+      "tokenizer_conv_macs": 42467328,
+      "shared_initial_sha256": "add3ac2b06be4f6a1c90401b96acb763d0b1482a4c2d2f9aa0184b6257a00958",
+      "augmentation": "A2-no-CFO",
+      "only_change_from_A2": "additional synthetic CFO bound changed from +/-150 Hz to exactly 0 Hz"
+    },
+    {
+      "id": "HStem-MHA__A2-no-CFO__5103",
+      "arm": "HStem-MHA",
+      "seed_label": 5103,
+      "seed": 1249152875,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 133690,
+      "tokenizer_conv_macs": 42467328,
+      "shared_initial_sha256": "53674d34165db60c19d15a2b88b19416fcd72ea1761edee829b94bdb743d1454",
+      "augmentation": "A2-no-CFO",
+      "only_change_from_A2": "additional synthetic CFO bound changed from +/-150 Hz to exactly 0 Hz"
+    },
+    {
+      "id": "CM-LP-FR-MHA__A2-no-CFO__5101",
+      "arm": "CM-LP-FR-MHA",
+      "seed_label": 5101,
+      "seed": 501543992,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 134190,
+      "tokenizer_conv_macs": 42467328,
+      "shared_initial_sha256": "4e59abbc2f183a55116ac414b74c373950e8ef07dd18b2c543adc2c448043db8",
+      "augmentation": "A2-no-CFO",
+      "only_change_from_A2": "additional synthetic CFO bound changed from +/-150 Hz to exactly 0 Hz"
+    },
+    {
+      "id": "CM-LP-FR-MHA__A2-no-CFO__5102",
+      "arm": "CM-LP-FR-MHA",
+      "seed_label": 5102,
+      "seed": 1844318811,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 134190,
+      "tokenizer_conv_macs": 42467328,
+      "shared_initial_sha256": "add3ac2b06be4f6a1c90401b96acb763d0b1482a4c2d2f9aa0184b6257a00958",
+      "augmentation": "A2-no-CFO",
+      "only_change_from_A2": "additional synthetic CFO bound changed from +/-150 Hz to exactly 0 Hz"
+    },
+    {
+      "id": "CM-LP-FR-MHA__A2-no-CFO__5103",
+      "arm": "CM-LP-FR-MHA",
+      "seed_label": 5103,
+      "seed": 1249152875,
+      "train_packets": 4000,
+      "validation_packets": 400,
+      "batch_unique_packets": 64,
+      "epoch_limit": 200,
+      "updates_per_epoch": 63,
+      "update_limit": 12600,
+      "parameters": 134190,
+      "tokenizer_conv_macs": 42467328,
+      "shared_initial_sha256": "53674d34165db60c19d15a2b88b19416fcd72ea1761edee829b94bdb743d1454",
+      "augmentation": "A2-no-CFO",
+      "only_change_from_A2": "additional synthetic CFO bound changed from +/-150 Hz to exactly 0 Hz"
+    }
+  ],
+  "fit_count": 6,
+  "new_optimizer_updates": 75600,
+  "target_selection": "none",
+  "main_table_policy": "All six results are supplemental; do not alter frozen model selection, final checkpoint, or main-table scores.",
+  "code_sha256": {
+    "runner": "992331d52b176156b0f6019f63bb922a3867570ca1de89c729be8ae92055b108",
+    "s51_train_final.py": "1b3d541dbfe9a1fa52be77713f9f30a9aa95c0940b3e09ceb55907d9a0cb11d8",
+    "s51_physical.py": "59a34746ad33f2676973665356b73359194b3de4ced8fb5f4a7aea622454bee0",
+    "s51_cohort.py": "c6aff8775cd21893facdcfd2a595d14a551cad78c07b0154a3d044f63f24ca8c",
+    "s50_run_experiment.py": "3dd4415331ec9e0abe13cebd7f18e788de150dc47ab316511ac71ea9e521d3a7",
+    "s50_packet_freeze": "21b0694147926fab720646b9adec90d1a87d45e7db11bb788953f1eb0cea9da2",
+    "s51_a2_source_recipe": "d573dfe129727cc7bcb97498833bbc6c1febd1c1ccc61e4a10cf55f58d62c75e",
+    "s51_c_fit_seal": "c0f195157e4fd892ca0f7953cccf356de86769a2dc2ca8397848415938eacf98"
+  }
+}

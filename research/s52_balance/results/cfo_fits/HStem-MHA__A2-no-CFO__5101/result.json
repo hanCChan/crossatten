@@ -1,0 +1,40 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "HStem-MHA__A2-no-CFO__5101",
+    "arm": "HStem-MHA",
+    "seed_label": 5101,
+    "seed": 501543992,
+    "train_packets": 4000,
+    "validation_packets": 400,
+    "batch_unique_packets": 64,
+    "epoch_limit": 200,
+    "updates_per_epoch": 63,
+    "update_limit": 12600,
+    "parameters": 133690,
+    "tokenizer_conv_macs": 42467328,
+    "shared_initial_sha256": "4e59abbc2f183a55116ac414b74c373950e8ef07dd18b2c543adc2c448043db8",
+    "augmentation": "A2-no-CFO",
+    "only_change_from_A2": "additional synthetic CFO bound changed from +/-150 Hz to exactly 0 Hz"
+  },
+  "provenance": {
+    "registration_sha256": "3fefb73de8b7ec7f7ce306969c7d0bf76555dbb059d2530513f05b5ef3da8ae4",
+    "s51_a2_checkpoint_seal_sha256": "c0f195157e4fd892ca0f7953cccf356de86769a2dc2ca8397848415938eacf98",
+    "source_array_sha256": {
+      "train": "6e9df8c24ed02674399f3adb2529eabaa9deac6711db0f486e1ab1fa8fe65064",
+      "validation": "8edc4b3651ca74890b8abeb38465ab51dbaa892f02d839d4a234a7fbe962068c"
+    },
+    "source_only": true,
+    "target_accessed": false
+  },
+  "selected_epoch": 18,
+  "validation_ce": 0.10068096965551376,
+  "epochs_completed": 200,
+  "updates": 12600,
+  "training_views": 1600000,
+  "sealed_sha256": {
+    "model.pt": "3050fe3a2eea29a113827fac8509c15da1dc8c0d601aae13417b63476b579a7e",
+    "history.csv": "1e3dff7d9e3ac529c509cafc9de2e44be59c52c0c446e0268bed4c39642773e7",
+    "config.json": "79fbc5cc40575ca2bbdabba53f7011a2c91be07047f3e1d69de6c1b70ba55835"
+  }
+}
