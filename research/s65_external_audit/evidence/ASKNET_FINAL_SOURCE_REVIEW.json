@@ -1,0 +1,99 @@
+{
+  "status": "REVIEWED_G3_PRESERVED",
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "official_ResCISNet_sha256": "bd51fbb7c12656308ae352a2a9b82eca7890d05356f24eb4abd31f17a945d946",
+  "official_run_CIS_sha256": "8c9e13a87921b9db6129aafb94f80c75cb5c62fe1e1b1c01140b25a65fc366e0",
+  "paper_preflight_status": "PASS_PAPER_LORA_CONFIGURATION_PREFLIGHT",
+  "paper_candidates": [
+    256,
+    512,
+    768,
+    1024,
+    1280,
+    1536,
+    1792,
+    2048
+  ],
+  "max_frequency_modes": 4095,
+  "parameters": 23826322,
+  "optimizer": "Adam, lr=1e-3, weight_decay=0",
+  "loss": "cross-entropy",
+  "scheduler": "ReduceLROnPlateau factor=0.1 patience=10 min_lr=1e-6",
+  "early_stopping": "source-validation CE; patience=20; max epochs=200; checkpoint is earliest minimum CE",
+  "selected_tau": "tau=1.0 from paper Table I and official model forward default, explicitly frozen in registration",
+  "official_runner_difference": "Released run_CIS.py CLI defaults to linear tau annealing 5.0 to 0.1; unified cohort runner calls the pinned official ResCISNet with its tau=1 default per pre-registered paper setting. This discrepancy is disclosed.",
+  "operator": "Eight paper candidate bands 256..2048; full 4095-mode QR Koopman operator retained; ExactKoopman only changes matrix association and caches eval QR by parameter version.",
+  "operator_check": {
+    "value_error": 4.965068306494546e-16,
+    "gradient_error": 4.0272795049939114e-14
+  },
+  "paper_and_release_difference": "Paper equations describe a soft Gumbel mask; pinned released code uses hard=True straight-through Gumbel. The official released implementation is retained and this difference is disclosed.",
+  "gradient_preflight": {
+    "status": "PASS_PAPER_LORA_CONFIGURATION_PREFLIGHT",
+    "all_finite": true,
+    "LSG_SKO_nonzero": true
+  },
+  "pending_seed_count": 5,
+  "pending_seeds": [
+    {
+      "dataset": "Federated",
+      "fold": "Fed_RTL_to_N210",
+      "seed": "202",
+      "source_accuracy_pct": "58.25",
+      "source_macro_f1_pct": "56.42794071538897",
+      "minimum_class_recall": "0.0",
+      "selected_epoch": "30",
+      "epochs_completed": "50",
+      "G3": "PENDING"
+    },
+    {
+      "dataset": "TIFS22",
+      "fold": "0",
+      "seed": "5101",
+      "source_accuracy_pct": "42.25",
+      "source_macro_f1_pct": "29.4931588654141",
+      "minimum_class_recall": "0.0",
+      "selected_epoch": "51",
+      "epochs_completed": "71",
+      "G3": "PENDING"
+    },
+    {
+      "dataset": "TIFS22",
+      "fold": "0",
+      "seed": "5102",
+      "source_accuracy_pct": "38.25",
+      "source_macro_f1_pct": "22.230733568202705",
+      "minimum_class_recall": "0.0",
+      "selected_epoch": "40",
+      "epochs_completed": "60",
+      "G3": "PENDING"
+    },
+    {
+      "dataset": "TMC",
+      "fold": "0",
+      "seed": "201",
+      "source_accuracy_pct": "27.800000000000004",
+      "source_macro_f1_pct": "17.115932374458257",
+      "minimum_class_recall": "0.0",
+      "selected_epoch": "3",
+      "epochs_completed": "23",
+      "G3": "PENDING"
+    },
+    {
+      "dataset": "TMC",
+      "fold": "1",
+      "seed": "202",
+      "source_accuracy_pct": "64.3",
+      "source_macro_f1_pct": "57.53970605135896",
+      "minimum_class_recall": "0.0",
+      "selected_epoch": "34",
+      "epochs_completed": "54",
+      "G3": "PENDING"
+    }
+  ],
+  "requested_three_reviewed": 3,
+  "all_five_pending_curves_reviewed": true,
+  "G3_changed": false,
+  "no_retraining": true,
+  "scientific_target_IQ_loaded": false
+}
