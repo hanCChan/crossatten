@@ -1,0 +1,20 @@
+{
+  "job": {
+    "id": "Shen-TIFS22-Triplet-CIS_Fed_N210_to_RTL_f0_s203",
+    "method": "Shen-TIFS22-Triplet-CIS",
+    "dataset": "Fed_N210_to_RTL",
+    "fold": 0,
+    "seed": 203,
+    "cohort": "Shen-TIFS22-Triplet-CIS_Federated",
+    "batch": 32,
+    "epochs": 1000,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.2
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "source_manifest_sha256": "11f927d406d0af491e210b5e25373136aeec6ead23921a5bb36f3715c19ab0ae",
+  "parameters": 12458496,
+  "precision": "FP32, TF32 disabled"
+}

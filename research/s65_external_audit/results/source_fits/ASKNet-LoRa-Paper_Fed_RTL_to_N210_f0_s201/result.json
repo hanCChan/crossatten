@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "ASKNet-LoRa-Paper_Fed_RTL_to_N210_f0_s201",
+    "method": "ASKNet-LoRa-Paper",
+    "dataset": "Fed_RTL_to_N210",
+    "fold": 0,
+    "seed": 201,
+    "cohort": "ASKNet-LoRa-Paper_Federated",
+    "batch": 128,
+    "epochs": 200,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.1
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "epochs_completed": 136,
+  "selected_epoch": 116,
+  "selected_source_objective": 0.12145554155111313,
+  "parameters": 23826322,
+  "training": {
+    "accuracy_pct": 98.625,
+    "macro_f1_pct": 98.61960784313725,
+    "dominant_fraction": 0.1125,
+    "minimum_class_recall": 0.86875,
+    "confusion_json": "[[160,0,0,0,0,0,0,0,0,0],[0,160,0,0,0,0,0,0,0,0],[0,0,160,0,0,0,0,0,0,0],[0,0,0,160,0,0,0,0,0,0],[0,0,0,0,160,0,0,0,0,0],[0,0,0,0,0,160,0,0,0,0],[0,0,0,0,0,0,160,0,0,0],[0,0,0,0,0,0,0,160,0,0],[0,0,0,0,0,0,0,0,139,21],[0,0,0,0,0,0,0,0,1,159]]"
+  },
+  "validation": {
+    "accuracy_pct": 97.5,
+    "macro_f1_pct": 97.4937343358396,
+    "dominant_fraction": 0.11,
+    "minimum_class_recall": 0.825,
+    "confusion_json": "[[40,0,0,0,0,0,0,0,0,0],[0,40,0,0,0,0,0,0,0,0],[0,0,40,0,0,0,0,0,0,0],[0,0,0,40,0,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,0,40,0,0,0,0],[0,0,0,0,0,0,40,0,0,0],[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,0,0,0,0,33,7],[0,0,0,0,0,0,0,0,3,37]]"
+  },
+  "stop_reason": "NATIVE_PATIENCE",
+  "G3_diagnostic_pass": true,
+  "stages": [
+    "classifier"
+  ],
+  "no_target_access": true,
+  "current_process_wall_seconds": 962.246147599999,
+  "sealed_sha256": {
+    "model.pt": "b3abd604c6a54d560f856714e45bb2ded59107575798279c86821ee3367883b4",
+    "history.csv": "fb6502351c2e14d830a38df8b5d73573afa4cad384c27b53887a394d4f1582a4",
+    "config.json": "8a0d73c2319d84226f8972fe591c52539f6ffb9e7232dced3170139d95eed448",
+    "source_predictions.npz": "115a8e6b1ff094d3939074adc0c6a2a1f3405fb5936e66b7a194a068749d1b37",
+    "stage_classifier.pt": "417b50c3aff012f85ee9575bede5c61d2c5d7b66932a1adffec3967ac5f13c0a"
+  }
+}

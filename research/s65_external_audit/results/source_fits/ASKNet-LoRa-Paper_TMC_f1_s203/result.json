@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "ASKNet-LoRa-Paper_TMC_f1_s203",
+    "method": "ASKNet-LoRa-Paper",
+    "dataset": "TMC",
+    "fold": 1,
+    "seed": 203,
+    "cohort": "ASKNet-LoRa-Paper_TMC",
+    "batch": 128,
+    "epochs": 200,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.1
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "epochs_completed": 170,
+  "selected_epoch": 150,
+  "selected_source_objective": 0.12921215794421734,
+  "parameters": 23826322,
+  "training": {
+    "accuracy_pct": 99.8125,
+    "macro_f1_pct": 99.81249481917318,
+    "dominant_fraction": 0.101125,
+    "minimum_class_recall": 0.98625,
+    "confusion_json": "[[800,0,0,0,0,0,0,0,0,0],[0,798,0,0,2,0,0,0,0,0],[0,0,789,11,0,0,0,0,0,0],[0,0,2,798,0,0,0,0,0,0],[0,0,0,0,800,0,0,0,0,0],[0,0,0,0,0,800,0,0,0,0],[0,0,0,0,0,0,800,0,0,0],[0,0,0,0,0,0,0,800,0,0],[0,0,0,0,0,0,0,0,800,0],[0,0,0,0,0,0,0,0,0,800]]"
+  },
+  "validation": {
+    "accuracy_pct": 96.45,
+    "macro_f1_pct": 96.45442760200113,
+    "dominant_fraction": 0.103,
+    "minimum_class_recall": 0.925,
+    "confusion_json": "[[194,5,1,0,0,0,0,0,0,0],[2,194,0,0,4,0,0,0,0,0],[0,0,187,12,0,0,0,0,1,0],[0,0,14,185,1,0,0,0,0,0],[1,7,0,2,190,0,0,0,0,0],[0,0,0,0,0,197,0,0,1,2],[0,0,0,0,0,0,199,1,0,0],[0,0,0,0,0,0,1,192,7,0],[0,0,0,1,0,0,0,8,191,0],[0,0,0,0,0,0,0,0,0,200]]"
+  },
+  "stop_reason": "NATIVE_PATIENCE",
+  "G3_diagnostic_pass": true,
+  "stages": [
+    "classifier"
+  ],
+  "no_target_access": true,
+  "current_process_wall_seconds": 5169.780062799997,
+  "sealed_sha256": {
+    "model.pt": "036f301342e545109a4884c0432e7642cc2c622462eadb1dc5c7a90440c667dc",
+    "history.csv": "1447b7ef4f7fc59761f6ac728413c6d5f6e88496949599d040532b0ada0451d3",
+    "config.json": "b6ec51627ba212e6d2a5f3cd0187c135196b42086a5154370851fa25e08383a8",
+    "source_predictions.npz": "9408e324a7968a30ed16addcece055be6dac27650283d1acb6950a433feb70f1",
+    "stage_classifier.pt": "6959b1025e01ba3809fd99527e35c174fa9420b9dd6a972faeb0249aeab29697"
+  }
+}

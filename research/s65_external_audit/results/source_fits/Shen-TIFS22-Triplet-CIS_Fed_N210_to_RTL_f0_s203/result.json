@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Shen-TIFS22-Triplet-CIS_Fed_N210_to_RTL_f0_s203",
+    "method": "Shen-TIFS22-Triplet-CIS",
+    "dataset": "Fed_N210_to_RTL",
+    "fold": 0,
+    "seed": 203,
+    "cohort": "Shen-TIFS22-Triplet-CIS_Federated",
+    "batch": 32,
+    "epochs": 1000,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.2
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "epochs_completed": 38,
+  "selected_epoch": 18,
+  "selected_source_objective": 0.04229696296776334,
+  "actual_updates": 1900,
+  "parameters": 12458496,
+  "training": {
+    "accuracy_pct": 80.0,
+    "macro_f1_pct": 79.8170521221943,
+    "dominant_fraction": 0.124375,
+    "minimum_class_recall": 0.56875,
+    "confusion_json": "[[150,3,5,0,1,0,0,1,0,0],[3,154,0,1,0,0,0,0,0,2],[5,1,116,2,36,0,0,0,0,0],[0,2,3,155,0,0,0,0,0,0],[1,0,23,0,136,0,0,0,0,0],[0,0,0,0,0,115,0,1,20,24],[1,0,0,0,0,0,91,45,23,0],[2,0,0,0,0,6,31,101,14,6],[0,0,0,0,0,13,4,3,138,2],[0,0,0,0,0,31,0,1,4,124]]"
+  },
+  "validation": {
+    "accuracy_pct": 75.5,
+    "macro_f1_pct": 75.20937220483628,
+    "dominant_fraction": 0.115,
+    "minimum_class_recall": 0.45,
+    "confusion_json": "[[39,0,1,0,0,0,0,0,0,0],[2,37,0,1,0,0,0,0,0,0],[1,0,29,1,9,0,0,0,0,0],[0,1,0,39,0,0,0,0,0,0],[0,0,9,0,31,0,0,0,0,0],[0,0,0,0,0,24,0,0,6,10],[0,0,0,0,0,0,18,19,3,0],[0,0,0,0,0,0,10,26,2,2],[0,0,0,0,0,1,2,1,35,1],[0,0,0,0,0,16,0,0,0,24]]"
+  },
+  "G3_diagnostic_pass": false,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 99.28880359999948,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "8d03f7a6f6babd38482f0c1820652b4edcbd496b7a7cc7a4eadd95a7db52048a",
+    "history.csv": "2eb3fb138b57574be3fa901a66417089b655c10a04c130006cf6afb7db416782",
+    "config.json": "03ad11270409348369cd0cb42589105fba53cd1c580f7ab4fcb7d5a1b01729ea",
+    "source_predictions.npz": "d13aee813183dce13ad13b1dee567d308c18d969d582fe37561dbd523e98538a"
+  }
+}

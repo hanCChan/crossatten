@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "ASKNet-LoRa-Paper_TMC_f1_s202",
+    "method": "ASKNet-LoRa-Paper",
+    "dataset": "TMC",
+    "fold": 1,
+    "seed": 202,
+    "cohort": "ASKNet-LoRa-Paper_TMC",
+    "batch": 128,
+    "epochs": 200,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.1
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "epochs_completed": 54,
+  "selected_epoch": 34,
+  "selected_source_objective": 0.7300358757972717,
+  "parameters": 23826322,
+  "training": {
+    "accuracy_pct": 67.8875,
+    "macro_f1_pct": 62.328250366352876,
+    "dominant_fraction": 0.202,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[760,34,0,0,6,0,0,0,0,0],[259,297,0,8,236,0,0,0,0,0],[0,0,0,798,2,0,0,0,0,0],[0,1,0,793,6,0,0,0,0,0],[23,97,0,17,663,0,0,0,0,0],[0,0,0,0,0,691,0,0,0,109],[0,0,0,0,0,3,599,36,42,120],[0,0,0,0,0,0,5,757,38,0],[0,0,0,0,0,0,44,626,128,2],[0,0,0,0,0,15,42,0,0,743]]"
+  },
+  "validation": {
+    "accuracy_pct": 64.3,
+    "macro_f1_pct": 57.53970605135896,
+    "dominant_fraction": 0.203,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[191,8,0,0,1,0,0,0,0,0],[37,76,0,4,83,0,0,0,0,0],[0,1,0,198,1,0,0,0,0,0],[0,0,0,199,1,0,0,0,0,0],[3,18,0,5,174,0,0,0,0,0],[0,0,0,0,0,160,7,0,0,33],[0,0,0,0,0,23,146,0,4,27],[0,0,0,0,0,0,12,179,9,0],[0,0,0,0,0,0,0,198,2,0],[0,0,0,0,0,41,0,0,0,159]]"
+  },
+  "stop_reason": "NATIVE_PATIENCE",
+  "G3_diagnostic_pass": true,
+  "stages": [
+    "classifier"
+  ],
+  "no_target_access": true,
+  "current_process_wall_seconds": 1645.1477411000014,
+  "sealed_sha256": {
+    "model.pt": "d19bb3e3970ba084411bacc79dcc386896ddb400be11dc4a6335f2d87cc0711b",
+    "history.csv": "b47b8d8517f226b7d42aaae9a6808361da8767908c8eac84c8998ed6816ada60",
+    "config.json": "23af8ed5bf8f09f323fd6fcac88dd94e4d2376281b2c6a2bd4aef356f765eb5e",
+    "source_predictions.npz": "91e1c2df79c3d75468ffa6226bf12bd7174f52f1650ebb85262f93e272f1e0ac",
+    "stage_classifier.pt": "2a91fd13f518aa62a85c17440df4ca8002fab8ee1863ea4e15f1e36d3e0c4e69"
+  }
+}

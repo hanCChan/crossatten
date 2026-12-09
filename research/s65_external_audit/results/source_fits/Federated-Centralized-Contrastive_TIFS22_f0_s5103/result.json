@@ -1,0 +1,52 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Federated-Centralized-Contrastive_TIFS22_f0_s5103",
+    "method": "Federated-Centralized-Contrastive",
+    "dataset": "TIFS22",
+    "fold": 0,
+    "seed": 5103,
+    "cohort": "Federated-Centralized-Contrastive_TIFS22",
+    "batch": 128,
+    "epochs": 1000,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.1
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "epochs_completed": 309,
+  "selected_epoch": 102,
+  "selected_source_objective": 1.2911370372772217,
+  "parameters": 793354,
+  "training": {
+    "accuracy_pct": 87.1111111111111,
+    "macro_f1_pct": 86.74648932536192,
+    "dominant_fraction": 0.12444444444444444,
+    "minimum_class_recall": 0.4888888888888889,
+    "confusion_json": "[[360,0,0,0,0,0,0,0,0,0],[0,326,5,0,13,15,0,0,0,1],[0,82,176,1,15,86,0,0,0,0],[0,2,0,289,66,1,2,0,0,0],[0,5,0,48,304,1,2,0,0,0],[0,33,4,1,1,321,0,0,0,0],[0,0,0,2,11,0,343,0,4,0],[0,0,0,0,0,0,0,360,0,0],[0,0,0,1,2,0,59,0,298,0],[0,0,0,0,0,1,0,0,0,359]]"
+  },
+  "validation": {
+    "accuracy_pct": 78.75,
+    "macro_f1_pct": 78.77509328281647,
+    "dominant_fraction": 0.135,
+    "minimum_class_recall": 0.45,
+    "confusion_json": "[[40,0,0,0,0,0,0,0,0,0],[0,30,1,0,2,6,0,0,0,1],[0,10,22,0,0,8,0,0,0,0],[0,0,0,18,20,0,2,0,0,0],[0,1,1,10,27,0,1,0,0,0],[0,5,2,1,1,31,0,0,0,0],[0,0,0,2,2,0,35,0,1,0],[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,2,0,5,0,33,0],[0,1,0,0,0,0,0,0,0,39]]"
+  },
+  "stop_reason": "NATIVE_PATIENCE",
+  "G3_diagnostic_pass": true,
+  "stages": [
+    "contrastive",
+    "fine_tune"
+  ],
+  "no_target_access": true,
+  "current_process_wall_seconds": 122.11022330000014,
+  "sealed_sha256": {
+    "model.pt": "34b4c8dc6adb044adcf6e7e063b294541e8927b3a6cc088b1ea096d8c78954ac",
+    "history.csv": "790745db030c0941904f09b926af5274a4f400226fb2c1bb8fd248230dc8077f",
+    "config.json": "eb62fcbd23aa40a4f794072feeb770ec741628b9ca0b3b2f0314fdd0d74169f6",
+    "source_predictions.npz": "1f18c6896bb077d13ea27b8d50e6da1b76c588cf69eefc6d3115dc2f53f1d5b5",
+    "stage_contrastive.pt": "3bea0c8fac301ff4411179b3bcdae0f5cf50e2a8c3631317fca2a0535f57438d",
+    "stage_fine_tune.pt": "1ef12ad5bee012daabd285d08fda30bde229fffd33aa2678511d2b11152af096"
+  }
+}

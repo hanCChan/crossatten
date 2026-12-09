@@ -1,0 +1,20 @@
+{
+  "job": {
+    "id": "ASKNet-LoRa-Paper_TMC_f1_s201",
+    "method": "ASKNet-LoRa-Paper",
+    "dataset": "TMC",
+    "fold": 1,
+    "seed": 201,
+    "cohort": "ASKNet-LoRa-Paper_TMC",
+    "batch": 128,
+    "epochs": 200,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.1
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "source_manifest_sha256": "10a60a055c6b80a72b2d38af9118ede6142aa8f51a57e020e3b87c2a4a9c4432",
+  "parameters": 23826322,
+  "source_only": true
+}

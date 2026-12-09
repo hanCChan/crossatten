@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Shen-TIFS22-Triplet-CIS_Fed_RTL_to_N210_f0_s201",
+    "method": "Shen-TIFS22-Triplet-CIS",
+    "dataset": "Fed_RTL_to_N210",
+    "fold": 0,
+    "seed": 201,
+    "cohort": "Shen-TIFS22-Triplet-CIS_Federated",
+    "batch": 32,
+    "epochs": 1000,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.2
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "epochs_completed": 29,
+  "selected_epoch": 9,
+  "selected_source_objective": 0.011407684107931951,
+  "actual_updates": 1450,
+  "parameters": 12458496,
+  "training": {
+    "accuracy_pct": 97.125,
+    "macro_f1_pct": 97.10943886306842,
+    "dominant_fraction": 0.115,
+    "minimum_class_recall": 0.7875,
+    "confusion_json": "[[158,2,0,0,0,0,0,0,0,0],[0,160,0,0,0,0,0,0,0,0],[0,0,160,0,0,0,0,0,0,0],[0,0,0,160,0,0,0,0,0,0],[0,0,0,0,160,0,0,0,0,0],[0,0,0,0,0,160,0,0,0,0],[0,0,0,0,0,0,160,0,0,0],[0,0,0,0,0,0,0,160,0,0],[0,0,0,0,0,0,0,0,126,34],[0,0,0,0,0,0,0,0,10,150]]"
+  },
+  "validation": {
+    "accuracy_pct": 95.75,
+    "macro_f1_pct": 95.63472957791687,
+    "dominant_fraction": 0.1325,
+    "minimum_class_recall": 0.625,
+    "confusion_json": "[[40,0,0,0,0,0,0,0,0,0],[0,40,0,0,0,0,0,0,0,0],[0,0,40,0,0,0,0,0,0,0],[0,0,0,40,0,0,0,0,0,0],[0,0,0,0,40,0,0,0,0,0],[0,0,0,0,0,40,0,0,0,0],[0,0,0,0,0,0,40,0,0,0],[0,0,0,0,0,0,0,40,0,0],[0,0,0,0,0,0,0,0,25,15],[0,0,0,0,0,0,0,0,2,38]]"
+  },
+  "G3_diagnostic_pass": true,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 74.65856509999867,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "f9d997424b13e0a9968c51012220118efe1f7d277acc88cfae2be15f8b355e2d",
+    "history.csv": "a83592ac081a352c4599b4e4f30c97fd60977f341270bb98e253b967ed6b5f2a",
+    "config.json": "e86781ca574a931a8fcfbba9e20065b6c91d5a959a2ad94d44732c2679308ff1",
+    "source_predictions.npz": "a5d10e4043077ca628b77625bbe29e0ebb48c7b1f3efd3ea85b291b18e22d23b"
+  }
+}

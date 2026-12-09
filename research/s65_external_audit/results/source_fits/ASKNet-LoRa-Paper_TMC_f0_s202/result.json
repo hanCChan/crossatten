@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "ASKNet-LoRa-Paper_TMC_f0_s202",
+    "method": "ASKNet-LoRa-Paper",
+    "dataset": "TMC",
+    "fold": 0,
+    "seed": 202,
+    "cohort": "ASKNet-LoRa-Paper_TMC",
+    "batch": 128,
+    "epochs": 200,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.1
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "epochs_completed": 116,
+  "selected_epoch": 96,
+  "selected_source_objective": 0.1454284832328558,
+  "parameters": 23826322,
+  "training": {
+    "accuracy_pct": 99.725,
+    "macro_f1_pct": 99.72492577234249,
+    "dominant_fraction": 0.101,
+    "minimum_class_recall": 0.9875,
+    "confusion_json": "[[796,4,0,0,0,0,0,0,0,0],[2,798,0,0,0,0,0,0,0,0],[0,0,797,3,0,0,0,0,0,0],[0,0,1,799,0,0,0,0,0,0],[0,0,0,1,799,0,0,0,0,0],[0,0,0,0,0,800,0,0,0,0],[2,0,0,0,0,0,790,8,0,0],[0,0,0,0,0,0,0,800,0,0],[0,0,0,0,0,0,0,0,800,0],[0,0,0,0,0,1,0,0,0,799]]"
+  },
+  "validation": {
+    "accuracy_pct": 94.85,
+    "macro_f1_pct": 94.85921894222896,
+    "dominant_fraction": 0.104,
+    "minimum_class_recall": 0.905,
+    "confusion_json": "[[194,6,0,0,0,0,0,0,0,0],[1,191,0,0,8,0,0,0,0,0],[0,0,188,12,0,0,0,0,0,0],[0,0,14,186,0,0,0,0,0,0],[0,11,3,0,186,0,0,0,0,0],[0,0,0,0,0,194,0,0,0,6],[0,0,0,0,0,2,192,5,0,1],[0,0,0,0,0,0,4,181,15,0],[0,0,0,0,0,0,0,13,187,0],[0,0,0,0,0,0,1,0,1,198]]"
+  },
+  "stop_reason": "NATIVE_PATIENCE",
+  "G3_diagnostic_pass": true,
+  "stages": [
+    "classifier"
+  ],
+  "no_target_access": true,
+  "current_process_wall_seconds": 3531.609700000001,
+  "sealed_sha256": {
+    "model.pt": "906db607a5149c1df096f66b3e1b1147d6bac1ad283c1a595e2554750f7f0c52",
+    "history.csv": "ba690b769890d8c1cc74815a1f8ef75b0c5f60affabe32bdc96498b005ac3be9",
+    "config.json": "b890c1e1641558addb58b6fab9591bfda52e19179e526665627302c7bee9f4ed",
+    "source_predictions.npz": "a4feb8fbf7932912d1112ce8f81320fa2866290b947ca4e071f08456d8db061e",
+    "stage_classifier.pt": "19bdb3659f5c7002ecdb8d06bf4896fd57d497dc845a214d0b43e66ef7a1fd07"
+  }
+}

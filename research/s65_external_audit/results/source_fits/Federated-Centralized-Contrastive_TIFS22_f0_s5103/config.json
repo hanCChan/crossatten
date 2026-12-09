@@ -1,0 +1,20 @@
+{
+  "job": {
+    "id": "Federated-Centralized-Contrastive_TIFS22_f0_s5103",
+    "method": "Federated-Centralized-Contrastive",
+    "dataset": "TIFS22",
+    "fold": 0,
+    "seed": 5103,
+    "cohort": "Federated-Centralized-Contrastive_TIFS22",
+    "batch": 128,
+    "epochs": 1000,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.1
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "source_manifest_sha256": "5e6781f82f4194a0d202b659482828a9590352dcfdd478bfc4de1bbfa9924cfa",
+  "parameters": 793354,
+  "source_only": true
+}

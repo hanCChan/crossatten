@@ -1,0 +1,20 @@
+{
+  "job": {
+    "id": "ASKNet-LoRa-Paper_Fed_RTL_to_N210_f0_s202",
+    "method": "ASKNet-LoRa-Paper",
+    "dataset": "Fed_RTL_to_N210",
+    "fold": 0,
+    "seed": 202,
+    "cohort": "ASKNet-LoRa-Paper_Federated",
+    "batch": 128,
+    "epochs": 200,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.1
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "source_manifest_sha256": "c669d0e29a4bb859de4a640ff1f3579b5e2e8712fea175abd58ba16f1cc1d39c",
+  "parameters": 23826322,
+  "source_only": true
+}

@@ -1,15 +1,15 @@
 {
   "status": "INCOMPLETE_EXTERNAL_QUALIFICATION",
-  "time": "2026-12-08T21:42:08+08:00",
+  "time": "2026-12-09T08:35:19+08:00",
   "acceptance_policy_version": 3,
   "acceptance_policy_sha256": "9381af02619f3f0c5d2360263da4903f7e6bbb8bf30bad267635b918fe91e6af",
   "gates": "G1 applicability; G2 implementation; G3 training; G4 fairness; G5 reproducibility",
   "published_accuracy_required": false,
   "minimum_independent_families_per_entry": 5,
   "qualified_family_counts": {
-    "TMC": 3,
-    "TIFS22": 3,
-    "Federated": 3,
+    "TMC": 4,
+    "TIFS22": 5,
+    "Federated": 4,
     "ManyRx": 5,
     "ManySig": 5
   },
@@ -51,5 +51,5 @@
   "FCN_diagnostic_probes_complete": 6,
   "FCN_diagnostic_probes_counted_as_qualified_fits": 0,
   "missing_family_LoRa_fits_registered": 33,
-  "missing_family_LoRa_fits_complete": 1
+  "missing_family_LoRa_fits_complete": 33
 }

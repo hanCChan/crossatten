@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "ASKNet-LoRa-Paper_TIFS22_f0_s5101",
+    "method": "ASKNet-LoRa-Paper",
+    "dataset": "TIFS22",
+    "fold": 0,
+    "seed": 5101,
+    "cohort": "ASKNet-LoRa-Paper_TIFS22",
+    "batch": 128,
+    "epochs": 200,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.1
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "epochs_completed": 71,
+  "selected_epoch": 51,
+  "selected_source_objective": 1.3215532398223877,
+  "parameters": 23826322,
+  "training": {
+    "accuracy_pct": 41.52777777777778,
+    "macro_f1_pct": 28.54653665779897,
+    "dominant_fraction": 0.3252777777777778,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[360,0,0,0,0,0,0,0,0,0],[287,0,0,2,44,27,0,0,0,0],[197,0,0,156,0,3,2,0,2,0],[4,1,0,307,0,28,0,20,0,0],[0,0,0,0,352,8,0,0,0,0],[50,0,0,4,228,78,0,0,0,0],[167,0,0,10,1,0,5,100,77,0],[0,0,0,0,0,0,0,357,3,0],[51,0,0,7,0,0,1,265,36,0],[55,0,0,264,1,23,3,0,14,0]]"
+  },
+  "validation": {
+    "accuracy_pct": 42.25,
+    "macro_f1_pct": 29.4931588654141,
+    "dominant_fraction": 0.3175,
+    "minimum_class_recall": 0.0,
+    "confusion_json": "[[40,0,0,0,0,0,0,0,0,0],[32,0,0,0,2,6,0,0,0,0],[18,0,0,21,0,0,0,0,1,0],[0,0,0,37,0,3,0,0,0,0],[0,0,0,0,38,2,0,0,0,0],[5,0,0,0,29,6,0,0,0,0],[18,0,0,3,0,0,1,8,10,0],[0,0,0,0,0,0,0,39,1,0],[5,0,0,0,0,0,0,27,8,0],[9,0,0,26,0,2,0,0,3,0]]"
+  },
+  "stop_reason": "NATIVE_PATIENCE",
+  "G3_diagnostic_pass": true,
+  "stages": [
+    "classifier"
+  ],
+  "no_target_access": true,
+  "current_process_wall_seconds": 1008.0644687000004,
+  "sealed_sha256": {
+    "model.pt": "2ebc50cc6473e4680c33f547706cab0a9def6c0bd7db9f253b2d4bcef84ee20d",
+    "history.csv": "f7f771b155a3ffbccdfcc71a840d1eadcd58979d1e35f623725784d73b956bd9",
+    "config.json": "7bbab920acbc72a00a34e2c824411c70cc888e614853382d392669ca4346d0d6",
+    "source_predictions.npz": "788aa32abe5f94174d8e8511ae45c006698f7e86a1ebf2e0daed6464d22233f9",
+    "stage_classifier.pt": "83eace625650daad70e0bd48fc094a3becbfa85c6df334e9697cdbb0442c87f1"
+  }
+}

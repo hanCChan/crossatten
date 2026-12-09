@@ -1,0 +1,20 @@
+{
+  "job": {
+    "id": "ASKNet-LoRa-Paper_TIFS22_f0_s5102",
+    "method": "ASKNet-LoRa-Paper",
+    "dataset": "TIFS22",
+    "fold": 0,
+    "seed": 5102,
+    "cohort": "ASKNet-LoRa-Paper_TIFS22",
+    "batch": 128,
+    "epochs": 200,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.1
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "source_manifest_sha256": "4e39b9bfd305fc9fa323372e3136614cafe600bf36936a945c0b0cfdd9f99730",
+  "parameters": 23826322,
+  "source_only": true
+}

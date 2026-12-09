@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "Shen-TIFS22-Triplet-CIS_TMC_f1_s201",
+    "method": "Shen-TIFS22-Triplet-CIS",
+    "dataset": "TMC",
+    "fold": 1,
+    "seed": 201,
+    "cohort": "Shen-TIFS22-Triplet-CIS_TMC",
+    "batch": 32,
+    "epochs": 1000,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.2
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "epochs_completed": 110,
+  "selected_epoch": 90,
+  "selected_source_objective": 0.006833452194358313,
+  "actual_updates": 27500,
+  "parameters": 12458496,
+  "training": {
+    "accuracy_pct": 98.5375,
+    "macro_f1_pct": 98.53879205998194,
+    "dominant_fraction": 0.101125,
+    "minimum_class_recall": 0.96875,
+    "confusion_json": "[[783,15,1,0,1,0,0,0,0,0],[7,788,0,0,5,0,0,0,0,0],[0,0,775,25,0,0,0,0,0,0],[0,0,21,778,1,0,0,0,0,0],[0,6,0,4,790,0,0,0,0,0],[0,0,0,0,0,799,0,0,0,1],[0,0,0,0,0,1,788,11,0,0],[0,0,0,0,0,0,1,790,9,0],[0,0,0,0,0,0,0,7,793,0],[0,0,0,0,0,1,0,0,0,799]]"
+  },
+  "validation": {
+    "accuracy_pct": 95.8,
+    "macro_f1_pct": 95.77786194963615,
+    "dominant_fraction": 0.1075,
+    "minimum_class_recall": 0.87,
+    "confusion_json": "[[199,1,0,0,0,0,0,0,0,0],[16,174,1,1,8,0,0,0,0,0],[0,1,190,9,0,0,0,0,0,0],[0,0,17,178,5,0,0,0,0,0],[0,5,0,3,192,0,0,0,0,0],[0,0,0,0,0,197,0,0,0,3],[0,0,0,0,0,0,196,4,0,0],[0,0,0,0,0,0,1,198,1,0],[0,0,0,0,0,0,0,8,192,0],[0,0,0,0,0,0,0,0,0,200]]"
+  },
+  "G3_diagnostic_pass": true,
+  "G3_requires_curve_review": true,
+  "stop_reason": "NATIVE_PATIENCE",
+  "current_process_wall_seconds": 1350.6097820999994,
+  "no_target_access": true,
+  "sealed_sha256": {
+    "model.pt": "4c4d912ab767fe90d892ed58cfe56b6a5cd3936aaa96b240b44e5e1a9117331c",
+    "history.csv": "4898563553d839b86ee4c560922d0e57ce72c677a9795185f49dd79da77516e3",
+    "config.json": "f89555c58c18f2107400cad49feb881c1e3a16c909964f043571f3e3e2bad9e2",
+    "source_predictions.npz": "1bc81aa20a1f41897b825cb62158153f745a92a68898ad648ad185936594d3b3"
+  }
+}

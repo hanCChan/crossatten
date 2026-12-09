@@ -1,6 +1,6 @@
 {
   "status": "ACTUAL_FORWARD_COUNTS_COMPLETE_TIMING_PENDING",
-  "time": "2026-12-08T17:15:15+08:00",
+  "time": "2026-12-09T08:34:24+08:00",
   "layers": {
     "Shen-TIFS22-Triplet-CIS": [
       {
@@ -1874,6 +1874,454 @@
         "MACs": 256
       },
       {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 2048
+      },
+      {
         "type": "Conv1d",
         "input_shape": [
           1,
@@ -2490,6 +2938,566 @@
         "MACs": 256
       },
       {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          8
+        ],
+        "output_shape": [
+          1,
+          1,
+          16
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          8
+        ],
+        "output_shape": [
+          1,
+          1,
+          16
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          8
+        ],
+        "output_shape": [
+          1,
+          1,
+          16
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          8
+        ],
+        "output_shape": [
+          1,
+          1,
+          16
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          8
+        ],
+        "output_shape": [
+          1,
+          1,
+          16
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          8
+        ],
+        "output_shape": [
+          1,
+          1,
+          16
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          8
+        ],
+        "output_shape": [
+          1,
+          1,
+          16
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          8
+        ],
+        "output_shape": [
+          1,
+          1,
+          16
+        ],
+        "MACs": 256
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          16
+        ],
+        "output_shape": [
+          1,
+          1,
+          32
+        ],
+        "MACs": 512
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          32
+        ],
+        "output_shape": [
+          1,
+          1,
+          64
+        ],
+        "MACs": 1024
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          1,
+          128
+        ],
+        "MACs": 2048
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 4096
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 4096
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 4096
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 4096
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 4096
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 4096
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 4096
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 4096
+      },
+      {
         "type": "Conv1d",
         "input_shape": [
           1,
@@ -2542,6 +3550,1490 @@
           10
         ],
         "MACs": 1280
+      }
+    ],
+    "ASKNet-LoRa-Paper": [
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          1,
+          52,
+          126
+        ],
+        "output_shape": [
+          1,
+          32,
+          26,
+          63
+        ],
+        "MACs": 2568384
+      },
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          32,
+          26,
+          63
+        ],
+        "output_shape": [
+          1,
+          32,
+          26,
+          63
+        ],
+        "MACs": 15095808
+      },
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          32,
+          26,
+          63
+        ],
+        "output_shape": [
+          1,
+          32,
+          26,
+          63
+        ],
+        "MACs": 15095808
+      },
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          32,
+          26,
+          63
+        ],
+        "output_shape": [
+          1,
+          32,
+          26,
+          63
+        ],
+        "MACs": 15095808
+      },
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          32,
+          26,
+          63
+        ],
+        "output_shape": [
+          1,
+          32,
+          26,
+          63
+        ],
+        "MACs": 15095808
+      },
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          32,
+          26,
+          63
+        ],
+        "output_shape": [
+          1,
+          64,
+          26,
+          63
+        ],
+        "MACs": 30191616
+      },
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          64,
+          26,
+          63
+        ],
+        "output_shape": [
+          1,
+          64,
+          26,
+          63
+        ],
+        "MACs": 60383232
+      },
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          32,
+          26,
+          63
+        ],
+        "output_shape": [
+          1,
+          64,
+          26,
+          63
+        ],
+        "MACs": 3354624
+      },
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          64,
+          26,
+          63
+        ],
+        "output_shape": [
+          1,
+          64,
+          26,
+          63
+        ],
+        "MACs": 60383232
+      },
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          64,
+          26,
+          63
+        ],
+        "output_shape": [
+          1,
+          64,
+          26,
+          63
+        ],
+        "MACs": 60383232
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          13312
+        ],
+        "output_shape": [
+          1,
+          512
+        ],
+        "MACs": 6815744
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          128
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          10
+        ],
+        "MACs": 1280
+      }
+    ],
+    "WaveMLP-LoRa-Unified": [
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          8192
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          8192
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          8192
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          8192
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          8192
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          8192
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          8192
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          8192
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          256
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          256
+        ],
+        "output_shape": [
+          1,
+          1,
+          512
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          512
+        ],
+        "output_shape": [
+          1,
+          1,
+          1024
+        ],
+        "MACs": 16384
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          1024
+        ],
+        "output_shape": [
+          1,
+          1,
+          2048
+        ],
+        "MACs": 32768
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          2048
+        ],
+        "output_shape": [
+          1,
+          1,
+          4096
+        ],
+        "MACs": 65536
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          8192
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          8192
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          8192
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          8192
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          8192
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          8192
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          8192
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "ConvTranspose1d",
+        "input_shape": [
+          1,
+          1,
+          4096
+        ],
+        "output_shape": [
+          1,
+          1,
+          8192
+        ],
+        "MACs": 131072
+      },
+      {
+        "type": "Conv1d",
+        "input_shape": [
+          1,
+          2,
+          8192
+        ],
+        "output_shape": [
+          1,
+          128,
+          255
+        ],
+        "MACs": 4177920
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          255,
+          128
+        ],
+        "output_shape": [
+          1,
+          255,
+          256
+        ],
+        "MACs": 8355840
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          255,
+          256
+        ],
+        "output_shape": [
+          1,
+          255,
+          128
+        ],
+        "MACs": 8355840
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          10
+        ],
+        "MACs": 1280
+      }
+    ],
+    "Federated-Centralized-Contrastive": [
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          1,
+          26,
+          126
+        ],
+        "output_shape": [
+          1,
+          8,
+          26,
+          126
+        ],
+        "MACs": 235872
+      },
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          8,
+          13,
+          63
+        ],
+        "output_shape": [
+          1,
+          16,
+          13,
+          63
+        ],
+        "MACs": 943488
+      },
+      {
+        "type": "Conv2d",
+        "input_shape": [
+          1,
+          16,
+          6,
+          31
+        ],
+        "output_shape": [
+          1,
+          32,
+          6,
+          31
+        ],
+        "MACs": 857088
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          5952
+        ],
+        "output_shape": [
+          1,
+          128
+        ],
+        "MACs": 761856
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          64
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          128
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          128
+        ],
+        "output_shape": [
+          1,
+          64
+        ],
+        "MACs": 8192
+      },
+      {
+        "type": "Linear",
+        "input_shape": [
+          1,
+          64
+        ],
+        "output_shape": [
+          1,
+          10
+        ],
+        "MACs": 640
       }
     ]
   },

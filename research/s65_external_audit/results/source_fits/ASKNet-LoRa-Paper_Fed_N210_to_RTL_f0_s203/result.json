@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE",
+  "job": {
+    "id": "ASKNet-LoRa-Paper_Fed_N210_to_RTL_f0_s203",
+    "method": "ASKNet-LoRa-Paper",
+    "dataset": "Fed_N210_to_RTL",
+    "fold": 0,
+    "seed": 203,
+    "cohort": "ASKNet-LoRa-Paper_Federated",
+    "batch": 128,
+    "epochs": 200,
+    "patience": 20,
+    "lr": 0.001,
+    "lr_patience": 10,
+    "lr_factor": 0.1
+  },
+  "registration_sha256": "2b9481de632074135fb7972404cf4fbe8804d2fea78cfc268974c92863d77a24",
+  "epochs_completed": 123,
+  "selected_epoch": 103,
+  "selected_source_objective": 0.7574695563316345,
+  "parameters": 23826322,
+  "training": {
+    "accuracy_pct": 71.125,
+    "macro_f1_pct": 68.88897916928539,
+    "dominant_fraction": 0.15375,
+    "minimum_class_recall": 0.2,
+    "confusion_json": "[[57,23,38,4,37,0,0,0,1,0],[1,141,18,0,0,0,0,0,0,0],[5,0,151,3,0,1,0,0,0,0],[0,0,1,159,0,0,0,0,0,0],[33,0,8,0,119,0,0,0,0,0],[0,0,0,0,0,32,26,7,14,81],[0,0,0,0,0,11,146,2,1,0],[0,0,0,0,0,14,2,120,23,1],[0,0,0,0,0,9,12,46,71,22],[0,0,0,0,0,11,0,0,7,142]]"
+  },
+  "validation": {
+    "accuracy_pct": 69.75,
+    "macro_f1_pct": 66.44915171017892,
+    "dominant_fraction": 0.1425,
+    "minimum_class_recall": 0.1,
+    "confusion_json": "[[13,6,8,0,13,0,0,0,0,0],[0,36,4,0,0,0,0,0,0,0],[4,0,33,2,1,0,0,0,0,0],[0,0,1,39,0,0,0,0,0,0],[9,0,0,0,31,0,0,0,0,0],[0,0,0,0,0,4,7,2,6,21],[0,0,0,0,0,1,39,0,0,0],[0,0,0,0,0,2,0,35,3,0],[0,0,0,0,0,4,5,14,15,2],[0,0,0,0,0,1,1,0,4,34]]"
+  },
+  "stop_reason": "NATIVE_PATIENCE",
+  "G3_diagnostic_pass": true,
+  "stages": [
+    "classifier"
+  ],
+  "no_target_access": true,
+  "current_process_wall_seconds": 858.2554248000015,
+  "sealed_sha256": {
+    "model.pt": "b222b9767cb369e67f5c3d6a65340cd5f42148f5bc1e6fae3d03ec1ca846294f",
+    "history.csv": "cb5fc74fd72f0868e9f66877b58ffb7cc628a662a029aac7ea3572669c0ba5f1",
+    "config.json": "b08f90c3ffb7d6255a2ebb58cd5b2a6fb5ff6e81551ed407bbc4efa717a12b10",
+    "source_predictions.npz": "2080c9733bc71f77f573d040a94410872796fb81404803985a3646cb848bfb81",
+    "stage_classifier.pt": "dcfef7f729e9c1d87334a15774edcf13842edaadb8fd3d59dbd09b7e162ee2e7"
+  }
+}
