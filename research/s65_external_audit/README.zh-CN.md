@@ -34,6 +34,7 @@
 - `evidence/WIFI_OFFICIAL_IMPLEMENTATION_CHECK.json`：两篇全文哈希、ASKNet独立NumPy频谱/酉算子核验、WaveMLP独立复数卷积/转置卷积检查、核心梯度与实际参数量；`WAVEMLP_AUTHOR_SOURCE_VALIDATION.csv`为作者权重在许可源RX上的独立验证。
 - `IMPLEMENTATION_DIFF.md`：逐方法差异、适配和当前限制。
 - `results/SOURCE_TRAINING_QUALIFICATION.csv`、`FAMILY_COVERAGE.csv`、`FINAL_EXTERNAL_RESULTS.csv`及`EXTERNAL_COMPLETION_CHECK.json`：逐源fit、独立家族覆盖、完整指标与验收。
+- `FINAL_EXTERNAL_RESULTS_DETAILED.zh-CN.md`：逐条目/方法的 Accuracy、Macro-F1、跨种子标准差、最差RX及G1–G5详表，并解释当前家族缺口。
 - `results/MODEL_COST_ACCOUNTING.csv`：实际前向Conv/Linear MAC与参数量，不包含FFT、KNN和其他非MAC运算；空闲GPU的完整推理时间另存`INFERENCE_COSTS.csv`，不把并发训练时的时间作为推理结果。
 - `results/HISTORICAL_WIFI_ARTIFACT_AUDIT.csv`：96个历史WiSig fit的曲线、预测和本地权重位置核验；`HISTORICAL_WIFI_RECOMPUTED_METRICS.csv`从已有分数重算统一类别Macro-F1和混淆矩阵，不打开目标IQ。当前记录路径和本地对应目录未找到这96个历史权重，不能把历史分数当作完整权重归档。
 - `results/HISTORICAL_WIFI_ACCEPTANCE_v3.csv`及`evidence/HISTORICAL_WIFI_REUSE_REVIEW_v3.json`：96个完整历史fit均通过固定划分、公平支持和原有Git记录溯源；24个CSV只存在CRLF/LF差异，原始预测未改变。按新口径复用并披露权重缺失，不宣称重做目标推理。

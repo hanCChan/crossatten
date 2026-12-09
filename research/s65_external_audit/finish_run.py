@@ -182,7 +182,7 @@ def main():
             write(EXEC/'REPORTING_STATUS.json',dict(time=now(),phase='WAITING_FOR_REGISTERED_LOCAL_WORKERS',main_phase=main_state.get('phase'),ma_phase=ma_state.get('phase'),cai_phase=cai_state.get('phase'),source_probe_phase=probe_state.get('phase'),wifi_phase=wifi_state.get('phase'),lora_supplement_phase=supplement_state.get('phase'),lora_supplement_completed=supplement_count,lora_supplement_registered=len(supplement_jobs),automatic_scientific_completion_claim=False))
             time.sleep(30)
     failures=[]
-    for script in ('ma_evaluate.py','verify_frozen.py','review_cai_native.py','audit_historical_wifi.py','review_historical_wifi.py','review_historical_lora.py','profile_models.py','benchmark.py','export.py'):
+    for script in ('ma_evaluate.py','verify_frozen.py','review_cai_native.py','audit_historical_wifi.py','review_historical_wifi.py','review_historical_lora.py','profile_models.py','benchmark.py','export.py','write_detailed_report.py'):
         try:
             command(script)
         except Exception as error:
@@ -190,8 +190,12 @@ def main():
     write(EVIDENCE/'FINALIZATION_ERRORS.json',dict(time=now(),errors=failures))
     path=archive()
     push()
-    from upload_archive import upload
-    upload(path)
+    try:
+        from upload_archive import upload
+        upload(path)
+    except Exception as error:
+        write(EVIDENCE/'GITHUB_ARCHIVE_STATUS.json',dict(status='PENDING_UPLOAD_FAILED',time=now(),
+              error_type=type(error).__name__,error=str(error)[:500],archive_paths=[str(item) for item in path]))
     push()
     write(EXEC/'REPORTING_STATUS.json',dict(time=now(),phase='EXECUTION_EVIDENCE_ARCHIVED_ACCEPTANCE_SEPARATE',archive=str(path),errors=failures,scientific_acceptance=read(RESULTS/'EXTERNAL_COMPLETION_CHECK.json')['status']))
 

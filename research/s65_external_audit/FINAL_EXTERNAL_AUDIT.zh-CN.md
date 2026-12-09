@@ -1,5 +1,7 @@
 # S65+ 外部基线原生复现审计与补全
 
+逐评测条目、逐方法的 Accuracy、Macro-F1、种子标准差、最差 RX 及 G1–G5 详表见 [`FINAL_EXTERNAL_RESULTS_DETAILED.zh-CN.md`](FINAL_EXTERNAL_RESULTS_DETAILED.zh-CN.md)。机器可读指标、源码注册、训练量、逐 seed 资格和推理成本见同目录的结果 CSV。
+
 状态：**INCOMPLETE_EXTERNAL_QUALIFICATION**。本地固定队列已完成 42/42 个 fit。
 
 HStem、A2、FR、既有划分及历史结果冻结。采用最新用户规定的G1适用性、G2实现正确性、G3训练充分性、G4公平评价、G5可复现性。原论文分数及原协议重建均为辅助参考，不作硬性门槛；可信历史预测/配置/曲线可以在披露权重缺失后复用。
