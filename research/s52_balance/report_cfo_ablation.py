@@ -197,6 +197,7 @@ def main():
     write_csv(PUB / "OSU_CFO_ABLATION_TRAINING_SUMMARY.csv", training)
 
     recovery = read(EXEC / "RECOVERY_STATUS.json") if (EXEC / "RECOVERY_STATUS.json").exists() else {}
+    recovery_events = read(EXEC / "RECOVERY_EVENTS.json")["events"]
     evidence = dict(status="PASS", audited_at=datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds"),
         registration_sha256=sha(REG), fit_seal_sha256=sha(FIT), evaluation_seal_sha256=sha(EVAL),
         complete_fits=6, epochs=1200, optimizer_updates=75600, training_views=9600000,
@@ -204,7 +205,7 @@ def main():
         paired_packet_hashes_and_labels_verified=7200, source_checkpoint_selection_verified=True,
         frozen_main_artifacts_sha256=FROZEN_MAIN, target_arrays_opened_by_audit=False,
         main_table_modified=False, development_stage_mechanism_experiment=True,
-        recovery=dict(resumed_arm="CM-LP-FR-MHA", resumed_seed=5102, saved_epoch=11,
+        recovery=dict(resumed_arm="CM-LP-FR-MHA", resumed_seed=5102, resume_events=recovery_events,
                       completed_fits_reused=4, config_or_scientific_code_changed=False,
                       recovery_status=recovery.get("status", "UNAVAILABLE")))
     write_json(PUB / "OSU_CFO_ABLATION_VERIFICATION.json", evidence)
@@ -251,8 +252,9 @@ def main():
              "|---|---:|---:|---:|---:|"]
     for r in training:
         text.append(f"| {LABELS[r['arm']]} | {r['seed']} | 200 | {r['selected_epoch']} | {r['source_validation_ce']:.6f} |")
-    text += ["", "先前训练进程停止时已有四次完整结果，FR 5102 恢复检查点保存至第 11 轮；"
-        "本次复用四次已封存结果，恢复 FR 5102，并完成 FR 5103。恢复时核对配置、源数据、父权重与科学代码哈希；"
+    text += ["", "训练曾两次中断，FR 5102 分别从第 11 轮和第 137 轮检查点恢复；"
+        "2026-12-10 核查时机器已于当日 21:31 重启，旧训练和收尾进程均已退出。"
+        "本次复用四次已封存结果，继续 FR 5102，并完成 FR 5103。恢复时核对配置、源数据、父权重与科学代码哈希；"
         "未修改注册或训练实现。全部六次封存后才打开目标 IQ 进行统一评价。", "",
         "独立核验从 7,200 条逐包预测重算 18 个位置/种子单元的 Accuracy、Macro-F1、"
         "180 个设备召回率及总体均值/样本标准差；与原 A2 逐包匹配哈希和标签，"

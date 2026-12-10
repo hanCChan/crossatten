@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ctypes
+from ctypes import wintypes
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -21,6 +22,23 @@ BRANCH = "exp/s65-final-experiment-acceptance"
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def process_alive(pid):
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel.OpenProcess.restype = wintypes.HANDLE
+    kernel.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+    kernel.GetExitCodeProcess.restype = wintypes.BOOL
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    handle = kernel.OpenProcess(0x1000, False, pid)
+    if not handle:
+        return False
+    try:
+        exit_code = wintypes.DWORD()
+        return bool(kernel.GetExitCodeProcess(handle, ctypes.byref(exit_code)) and exit_code.value == 259)
+    finally:
+        kernel.CloseHandle(handle)
 
 
 def status(phase, **extra):
@@ -72,6 +90,8 @@ def main():
                 raise RuntimeError("Registered training failed; see RECOVERY_STATUS.json")
             if recovery["status"] == "COMPLETE":
                 break
+            if not process_alive(recovery["pid"]):
+                raise RuntimeError("Training process exited without completion; resume the saved source checkpoint")
             time.sleep(20)
         status("INDEPENDENTLY_VERIFYING_RESULTS")
         run(sys.executable, str(HERE / "report_cfo_ablation.py"))

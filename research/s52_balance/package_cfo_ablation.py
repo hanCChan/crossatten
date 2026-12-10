@@ -49,6 +49,10 @@ def main():
         add(Path("D:/crossatten/.execution-s50/frozen") / name, "parent/" + name)
     for name in ("recovery.stdout.log", "recovery.stderr.log", "RECOVERY_STATUS.json", "resume_registered.py"):
         add(EXEC / name, "recovery/" + name)
+    add(EXEC / "RECOVERY_EVENTS.json", "recovery/RECOVERY_EVENTS.json")
+    for path in sorted((EXEC / "recovery_sessions").rglob("*")):
+        if path.is_file():
+            add(path, "recovery/previous_sessions/" + path.relative_to(EXEC / "recovery_sessions").as_posix())
     inventory = {member: dict(bytes=path.stat().st_size, sha256=sha(path)) for member, path in sorted(files.items())}
     manifest = dict(status="PASS", no_cfo_fits=6, paired_A2_fits=6,
                     raw_IQ_included=False, optimizer_resume_states_included=False, files=inventory)
