@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "audited_at": "2026-12-10T22:26:17+08:00",
+  "registration_sha256": "3fefb73de8b7ec7f7ce306969c7d0bf76555dbb059d2530513f05b5ef3da8ae4",
+  "fit_seal_sha256": "60e4b372ed7fe47cf429aafc81164643c827ed92b4d6fc0e3b132a798e94acb0",
+  "evaluation_seal_sha256": "a107c10d338fc2a52b4a911b46d16e00ff8511e578df806b52b65b8ed992c7b8",
+  "complete_fits": 6,
+  "epochs": 1200,
+  "optimizer_updates": 75600,
+  "training_views": 9600000,
+  "prediction_rows": 7200,
+  "independently_recomputed_site_seed_cells": 18,
+  "device_recalls": 180,
+  "paired_packet_hashes_and_labels_verified": 7200,
+  "source_checkpoint_selection_verified": true,
+  "frozen_main_artifacts_sha256": {
+    "research/s65_external_audit/results/FINAL_EIGHT_TASK_SUMMARY.csv": "311f3e2c43ffa20a0bf09bd8ec0b59679ac7fd47a6c009a933589e964dbaa2f6",
+    "research/s61_convergence/evidence/FINAL_MODEL_CONFIG.json": "67fb587a5eae2a9dfc7d6f1b7656db69f414fbdbc2b2a0b1f336c8752f361277"
+  },
+  "target_arrays_opened_by_audit": false,
+  "main_table_modified": false,
+  "development_stage_mechanism_experiment": true,
+  "recovery": {
+    "resumed_arm": "CM-LP-FR-MHA",
+    "resumed_seed": 5102,
+    "resume_events": [
+      {
+        "resumed_at": "2026-12-09T16:15:40+08:00",
+        "arm": "CM-LP-FR-MHA",
+        "seed": 5102,
+        "saved_epoch": 11,
+        "completed_fits_reused": 4
+      },
+      {
+        "resumed_at": "2026-12-10T21:38:41+08:00",
+        "arm": "CM-LP-FR-MHA",
+        "seed": 5102,
+        "saved_epoch": 137,
+        "completed_fits_reused": 4,
+        "observed_machine_boot_time": "2026-12-10T21:31:19+08:00",
+        "previous_checkpoint_saved_at": "2026-12-09T16:38:54+08:00"
+      }
+    ],
+    "completed_fits_reused": 4,
+    "config_or_scientific_code_changed": false,
+    "recovery_status": "COMPLETE"
+  }
+}

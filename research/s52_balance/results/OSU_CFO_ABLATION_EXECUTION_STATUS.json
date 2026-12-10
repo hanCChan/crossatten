@@ -1,27 +1,34 @@
 {
-  "status": "SOURCE_TRAINING_IN_PROGRESS",
-  "checked_at": "2026-12-10T21:50:42+08:00",
-  "completed_fits": 5,
+  "status": "TRAINING_EVALUATION_AND_INDEPENDENT_AUDIT_COMPLETE",
+  "checked_at": "2026-12-10T22:26:17+08:00",
+  "completed_fits": 6,
   "expected_fits": 6,
-  "active_fit": "CM-LP-FR-MHA__A2-no-CFO__5103",
-  "target_evaluation_performed": false,
+  "target_evaluation_performed": true,
+  "independent_verification": "PASS",
   "main_table_modified": false,
-  "recovery_events": [
-    {
-      "resumed_at": "2026-12-09T16:15:40+08:00",
-      "arm": "CM-LP-FR-MHA",
-      "seed": 5102,
-      "saved_epoch": 11,
-      "completed_fits_reused": 4
-    },
-    {
-      "resumed_at": "2026-12-10T21:38:41+08:00",
-      "arm": "CM-LP-FR-MHA",
-      "seed": 5102,
-      "saved_epoch": 137,
-      "completed_fits_reused": 4,
-      "observed_machine_boot_time": "2026-12-10T21:31:19+08:00",
-      "previous_checkpoint_saved_at": "2026-12-09T16:38:54+08:00"
-    }
-  ]
+  "recovery": {
+    "resumed_arm": "CM-LP-FR-MHA",
+    "resumed_seed": 5102,
+    "resume_events": [
+      {
+        "resumed_at": "2026-12-09T16:15:40+08:00",
+        "arm": "CM-LP-FR-MHA",
+        "seed": 5102,
+        "saved_epoch": 11,
+        "completed_fits_reused": 4
+      },
+      {
+        "resumed_at": "2026-12-10T21:38:41+08:00",
+        "arm": "CM-LP-FR-MHA",
+        "seed": 5102,
+        "saved_epoch": 137,
+        "completed_fits_reused": 4,
+        "observed_machine_boot_time": "2026-12-10T21:31:19+08:00",
+        "previous_checkpoint_saved_at": "2026-12-09T16:38:54+08:00"
+      }
+    ],
+    "completed_fits_reused": 4,
+    "config_or_scientific_code_changed": false,
+    "recovery_status": "COMPLETE"
+  }
 }
