@@ -1,0 +1,7 @@
+﻿figure,data_sources,scope
+fig1_architecture,data/ACTUAL_HSTEM_LAYERS.csv; data/ACTUAL_PARAMETER_SHAPES.csv,Actual dimensions; schematic topology
+fig2_computation,data/ACTUAL_HSTEM_LAYERS.csv; data/HISTORICAL_METHOD_GEOMETRY.json; sources/publication/tifs_hstem/main.tex,Nominal support; tokenizer Conv MAC only
+fig3_main_results,data/EIGHT_TASK_COMPARISON.csv; FINAL_EXPERIMENT_RESULTS.csv,Eligible local methods; three-seed SD
+fig4_efficiency,data/OSU_COMPARISON.csv; data/CORE_EFFICIENCY.csv,Separate timing cohorts; no missing checkpoints imputed
+fig5_ablation,data/FINAL_ABLATIONS.csv,TMC development; no invented CI
+fig6_cfo_tradeoff,sources/research/s52_balance/results/OSU_CFO_ABLATION_SUMMARY.csv; sources/research/s52_balance/results/OSU_CFO_ABLATION_SITE_SUMMARY.csv; sources/research/s52_balance/results/OSU_CFO_ABLATION_OFFICE_TX1_TX7.csv,Post-hoc mechanism; means only

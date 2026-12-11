@@ -1,0 +1,15 @@
+dataset,task,method,accuracy_pct,macro_f1_pct,SD_pp,SD_scope,worst_unit_accuracy_pct,source_cohort_eligible,provenance
+Federated,CR,FR,78.41111111111111,77.73176830193371,1.8519009252757073,3 fixed seeds after fold/scenario averaging,77.67777777777778,True,frozen final model; aligned source splits
+Federated,CR,HStem,88.6111111111111,88.45538092726484,1.1441072858265846,3 fixed seeds after fold/scenario averaging,88.44444444444444,True,frozen final model; aligned source splits
+ManyRx,CR,FR,92.97129256566946,91.1956299302741,0.22505136737006592,3 fixed seeds after fold/scenario averaging,76.39999999999999,True,frozen final model; aligned source splits
+ManyRx,CR,HStem,92.91065203530475,91.13005309145512,0.1824217594234186,3 fixed seeds after fold/scenario averaging,76.51666666666667,True,frozen final model; aligned source splits
+ManyRx,CRD,FR,89.19947811924742,87.02683591562425,1.3926948668195291,3 fixed seeds after fold/scenario averaging,67.49559082892416,True,frozen final model; aligned source splits
+ManyRx,CRD,HStem,89.45293170602888,87.16010087358445,0.7495867266480272,3 fixed seeds after fold/scenario averaging,71.19929453262786,True,frozen final model; aligned source splits
+ManySig,CR,FR,95.59027777777777,95.40948592084045,0.8433712570158505,3 fixed seeds after fold/scenario averaging,91.6388888888889,True,frozen final model; aligned source splits
+ManySig,CR,HStem,95.7800925925926,95.62809532142997,1.4067657376176752,3 fixed seeds after fold/scenario averaging,91.69444444444441,True,frozen final model; aligned source splits
+ManySig,CRD,FR,95.0162037037037,94.77315184833934,0.58040490691161,3 fixed seeds after fold/scenario averaging,88.8888888888889,True,frozen final model; aligned source splits
+ManySig,CRD,HStem,94.34722222222223,94.00859176575975,1.7214239861589826,3 fixed seeds after fold/scenario averaging,84.19444444444444,True,frozen final model; aligned source splits
+TIFS22,Channel,FR,87.54666666666667,87.08893092833522,7.257927275285507,3 fixed seeds after fold/scenario averaging,84.48333333333333,True,frozen final model; aligned source splits
+TIFS22,Channel,HStem,92.10333333333334,92.00733369579287,8.55530585854962,3 fixed seeds after fold/scenario averaging,88.93333333333334,True,frozen final model; aligned source splits
+TMC,CR,FR,97.88833333333334,97.85844788668388,0.28072821969537226,3 fixed seeds after fold/scenario averaging,92.01666666666667,True,frozen final model; aligned source splits
+TMC,CR,HStem,98.62833333333334,98.62382047020903,0.09004628439493034,3 fixed seeds after fold/scenario averaging,96.05,True,frozen final model; aligned source splits

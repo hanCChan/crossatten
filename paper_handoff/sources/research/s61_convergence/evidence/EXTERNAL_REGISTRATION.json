@@ -1,0 +1,45 @@
+{
+  "status": "FROZEN_AUTHORIZED",
+  "jobs": [
+    {
+      "method": "Ma-Spec-Siamese",
+      "dataset": "TIFS22",
+      "fold": 0,
+      "seed_label": 5101,
+      "seed": 5101,
+      "batch": 32,
+      "patience": 30,
+      "minimum_epochs": 40,
+      "epochs": 160,
+      "id": "Xfinal_TIFS22_Ma-Spec-Siamese_s5101",
+      "lr": 0.0001
+    },
+    {
+      "method": "Ma-Spec-Siamese",
+      "dataset": "TIFS22",
+      "fold": 0,
+      "seed_label": 5102,
+      "seed": 5102,
+      "batch": 32,
+      "patience": 30,
+      "minimum_epochs": 40,
+      "epochs": 160,
+      "id": "Xfinal_TIFS22_Ma-Spec-Siamese_s5102",
+      "lr": 0.0001
+    },
+    {
+      "method": "Ma-Spec-Siamese",
+      "dataset": "TIFS22",
+      "fold": 0,
+      "seed_label": 5103,
+      "seed": 5103,
+      "batch": 32,
+      "patience": 30,
+      "minimum_epochs": 40,
+      "epochs": 160,
+      "id": "Xfinal_TIFS22_Ma-Spec-Siamese_s5103",
+      "lr": 0.0001
+    }
+  ],
+  "source_decision_sha256": "8ffb43207e21a4ea7878eb405b3d9301deb08530f7452eb2aedf1eda5590de61"
+}

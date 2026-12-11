@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "evaluated_at": "2026-12-09T13:39:16+08:00",
+  "registration_sha256": "32938114b11f1b1f4cebb675a6e2f38a2e9e5062fc0bfbf31ace8aa389eed9d9",
+  "all_fit_seal_sha256": "8100aaf1e41c53843d8cf649b5100bb3685e79cf9a0befc0bf197baef6e7f6b9",
+  "target_files": {
+    "location1": {
+      "array_sha256": "c92f861fc5c33ada2aac03e709b229f7d99b22a52033e8c39b2ff90dd19b4d1e",
+      "ledger_sha256": "478cc353b3c14af9c5c54744d6d90f467b431e4951b9426afa4a964e8385e192"
+    },
+    "location2": {
+      "array_sha256": "f44651973a3fa6a652c38b309d254b8afed8d6b976d1487a049f9ec848745b07",
+      "ledger_sha256": "18d3fe610a8cc81f922c91ebec9fd8f0e22c82a4b0a1776f80bee9e62fecc7ec"
+    },
+    "location3": {
+      "array_sha256": "e6300f0909c95f5b2dc02c4b1b7d84c061d6a0d3c6d067cf99e9ef0657266d6c",
+      "ledger_sha256": "97f8bbb623a2b77bbe85bd417567551ab5067186e2a1ccc90da981fc89310b26"
+    }
+  },
+  "target_hash_rule": "interleaved little-endian complex64 I/Q sample bytes, matching S50 packet ledger",
+  "prediction_rows": 21600,
+  "per_seed_location_cells": 54,
+  "historical_comparators_reused": true,
+  "no_retraining_or_target_tuning": true,
+  "raw_IQ_in_Git": false
+}

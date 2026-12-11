@@ -1,0 +1,308 @@
+\documentclass[10pt,journal,letterpaper]{IEEEtran}
+\usepackage[letterpaper,margin=1in,bottom=1.05in,includehead]{geometry}
+\usepackage{amsmath,amssymb,bm,booktabs,array,tabularx,multirow,graphicx,cite,url,xcolor}
+\usepackage{xurl}
+\usepackage{algorithm,algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hierarchical RF Tokenization for Parameter-Efficient Cross-Receiver LoRa Fingerprint Identification},pdfauthor={},pdfsubject={Parameter-efficient radio-frequency fingerprint identification},pdfkeywords={LoRa, RF fingerprinting, hierarchical tokenization}}
+\graphicspath{{figures/}}
+\setlength{\tabcolsep}{4pt}
+\begin{document}
+\title{Hierarchical RF Tokenization for Parameter-Efficient Cross-Receiver LoRa Fingerprint Identification}
+\InputIfFileExists{author_metadata.tex}{}{\author{}}
+\markboth{Hierarchical RF Tokenization for Cross-Receiver LoRa Identification}{Hierarchical RF Tokenization for Cross-Receiver LoRa Identification}
+\maketitle
+\begin{abstract}
+Radio-frequency fingerprint identification must preserve transmitter information despite receiver and channel changes under constrained inference resources. We propose HStem, a four-stage hierarchical RF tokenizer followed by a fixed attention backend. A full-resolution control (FR) matches tokenizer convolution multiply--accumulates and has a similar parameter count, separating computation placement from a larger arithmetic budget. In three LoRa evaluations, HStem attains 98.628\%, 92.103\%, and 88.611\% accuracy, exceeding FR by 0.740, 4.557, and 10.200 percentage points. On the development receivers, worst-receiver accuracy improves from 92.017\% to 96.050\%. Both LoRa and WiSig select the same two-view physical training recipe by predeclared rules. WiSig results retain competitive accuracy against the audited external references, while gains over FR are small and mixed. At batch 128 on one RTX 4060 Laptop GPU, HStem reduces median LoRa batch latency from 35.024 to 16.726 ms at the same counted 95.03M MACs, with 133,690 parameters. Depth and training controls support the four-stage design and distinguish physical augmentation from simply adding a second view. Frozen post-selection receiver confirmation, native baseline limitations, and protocol differences delimit the conclusions.
+\end{abstract}
+\begin{IEEEkeywords}
+Cross-receiver identification, LoRa, parameter efficiency, radio-frequency fingerprint identification, representation analysis, tokenization.
+\end{IEEEkeywords}
+
+
+\section{Introduction}
+\IEEEPARstart{R}{adio}-frequency (RF) fingerprint identification (RFFI) recognizes transmitters (TXs) through hardware signatures, supporting physical-layer identification \cite{zhang2025survey}. Heterogeneous receivers (RXs), propagation, filtering, and gain alter these observations. LoRa gateways therefore need discriminative representations that transfer across receiver hardware under limited training-packet budgets.
+
+Existing approaches improve signal representations or learning objectives. Channel-independent spectrograms (CIS) exploit repeated preamble structure \cite{shen2022scalable}. Cross-entropy (CE) classification and domain-adversarial neural network (DANN) training provide receiver-robust feature learning \cite{shen2024receiver,ganin2016domain}, while contrastive objectives pair signals across receivers and channel conditions \cite{ma2025robust}. We investigate how constructing local RF features before global attention affects cross-receiver identification.
+
+We propose a hierarchical RF tokenizer, HStem. A shared convolutional neural network (CNN) produces 8,192 positions with 32 channels. Four strided stages produce 32 tokens, each with 64 channels. The first three stages combine one-dimensional convolution (Conv1D), batch normalization (BN), and a Gaussian error linear unit (GELU); the fourth is affine. Two multi-head attention (MHA) blocks integrate the tokens.
+
+Our principal structural counterfactual is FR, which retains costly channel mixing at the full temporal resolution before projection. Its tokenizer convolution MACs and nominal span match HStem, with nearly equal LoRa parameters. We make three contributions.
+\begin{enumerate}
+\item We formulate hierarchical RF token construction through progressive local extraction, compression, and fusion before global attention, and compare four registered tokenizer depths.
+\item We test controlled computation allocation using matched arithmetic, shared inputs and backend, worst-receiver outcomes, and actual latency and memory measurements. The final LoRa model improves both mean and worst-receiver accuracy over FR under A2.
+\item We apply a unified physical augmentation principle across LoRa and Wi-Fi, evaluating four data families, five entries, and seven tasks. A2 is a supporting training mechanism; the cross-waveform study explicitly preserves tasks on which FR performs better.
+\end{enumerate}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{cross_receiver_system.pdf}
+\caption{Cross-receiver LoRa identification. Source receivers provide labeled training and validation data; dashed arrows transfer selected weights to the frozen classifier. The held-out receiver supplies inference packets from the same enrolled transmitters. IQ waveforms are schematic.}
+\label{fig:system}
+\end{figure}
+
+\section{Related Work}
+\subsection{Receiver-Robust RF Fingerprint Identification}
+Shen et al.\ study CIS-based metric learning \cite{shen2022scalable} and receiver-adversarial training \cite{shen2024receiver,ganin2016domain}. Ma et al.\ combine spectral representations with contrastive pairing \cite{chen2020simclr,ma2025wcnc,ma2025robust}. Other methods address transmitter-conditioned generation \cite{wang2026triad}, incomplete TX--RX coverage \cite{zhang2026rifle}, federated learning \cite{shen2024federated,wang2026fedalign,gul2026federated}, and information-bottleneck regularization \cite{wang2026ib}.
+
+\subsection{RF Representations and Attention}
+In-phase and quadrature (IQ), amplitude/phase, and spectra expose complementary structure \cite{shen2022scalable,ma2025robust}. DeepCRF augments channel-state information (CSI) \cite{kong2025deepcrf}; ASKNet learns spectral dynamics \cite{liu2026ask}. A fully convolutional residual encoder handles variable-length LoRa \cite{shen2023length}. Attention-based identification covers Gaussian frequency-shift keying (GFSK) \cite{herrera2026transformer}, and segmented Wi-Fi signals \cite{hui2025cross,yang2026sinformer}. We hold scaled dot-product attention \cite{vaswani2017attention} fixed across tokenizer controls.
+
+\subsection{Hierarchical Tokenization}
+The convolutional vision transformer (CvT) uses convolutional embeddings \cite{wu2021cvt}; the pyramid vision transformer (PVT) reduces spatial resolution \cite{wang2021pvt}, and Swin uses shifted windows \cite{liu2021swin}. Early convolutional stems improve vision-transformer optimization \cite{xiao2021early}; Tokens-to-Token ViT aggregates neighboring image tokens \cite{yuan2021t2t}. Our study applies progressive aggregation before a shared RF attention backend and tests its contribution to transmitter discrimination across heterogeneous receivers at fixed tokenizer MACs. BN, GELU, and layer normalization (LN) determine intermediate transformations \cite{ioffe2015batch,hendrycks2016gelu,ba2016layer}. Strided-network phase sensitivity motivates timing tests \cite{zhang2019shift}.
+
+\section{System Model and Research Motivation}
+\subsection{LoRa Signal and Receive Chain}
+LoRa uses chirp spread spectrum (CSS). With bandwidth \(B\) and spreading factor \(\mathrm{SF}\), its symbol interval is \(T_s=2^{\mathrm{SF}}/B\). The unshifted baseband upchirp is
+\begin{equation}
+ s_{\uparrow}(t)=\exp\!\left(\mathrm{j}2\pi
+ \left[-\frac{B}{2}t+\frac{B}{2T_s}t^2\right]\right),
+ \quad 0\leq t<T_s .
+ \label{eq:chirp}
+\end{equation}
+The instantaneous frequency increases from \(-B/2\) at rate \(B/T_s\); data symbols cyclically shift the chirp, and the preamble repeats unshifted upchirps \cite{shen2022scalable,ma2025robust}. For \(\mathrm{SF}=7\), \(B=125\) kHz, and sampling rate \(f_s=1\) MHz, each chirp spans 1,024 samples. The aligned observation contains \(N=8192\) samples, or eight chirp intervals.
+
+Let \(s(t)\) be the transmitted baseband waveform and \(y,r\) index TX and RX, with RF-chain operators \(\mathcal T_y,\mathcal R_r\). The index \(\eta\) specifies the propagation condition. For channel impulse response \(h_\eta\), aligned start \(t_0\), and additive noise \(e[n]\),
+\begin{align}
+ u_y(t)&=\mathcal T_y[s](t), \\
+ v_{yr}(t)&=\big(h_{\eta}*u_y\big)(t),\\
+ x_{yr}[n]&=\mathcal R_r[v_{yr}](t_0+n/f_s)+e[n],
+ \quad 0\le n<N .
+ \label{eq:receive}
+\end{align}
+Here, \(\mathrm j^2=-1\), \(*\) denotes convolution, and \(\mathbf x=[x_{yr}[0],\ldots,x_{yr}[N-1]]^\top\in\mathbb C^N\) is the received window. The hardware operators include gain, phase, and nonlinear distortion.
+
+
+\subsection{Identification Task}
+The enrolled class set is \(\mathcal Y=\{0,\ldots,9\}\), with disjoint source and held-out receiver sets \(\mathcal R_{\mathrm s},\mathcal R_{\mathrm h}\). The model \(f_\theta:\mathbb C^N\to\mathbb R^{10}\) maps an input window to TX logits; \(\theta\) contains its trainable parameters. Source validation selects \(\theta^*\), which remains fixed during inference: \(\hat y=\operatorname*{arg\,max}_{j\in\mathcal Y}[f_{\theta^*}(\mathbf x)]_j\). RX identities determine splits and validation weights (Fig.~\ref{fig:system}).
+
+\subsection{Why Token Formation Matters}
+Tokenization reduces attention scores per head from \(8192^2\) to \(32^2\). At the same final stride and width, direct affine mixing and staged nonlinear transformations can preserve different neighborhood responses.
+
+The tokenizer receives a fixed five-view representation of the in-band signal. Four views are sample-indexed and one is frequency-indexed. All tokenizer comparisons use this input pipeline and a common \(32\times64\) token interface.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{final_architecture.pdf}
+\caption{Final frozen hierarchy, re-exported from actual checkpoint hooks. Shared rules fix four stages, channels, three BN/GELU transitions, an affine final stage, 32 tokens, and two attention blocks. Kernels/strides and front-end are fixed waveform adaptations; weights are fitted separately for each dataset. WiSig's last stage preserves length 32.}\label{fig:architecture}
+\end{figure*}
+
+\section{Proposed Hierarchical RF Tokenization}
+\subsection{Fixed RF Representation}
+The pipeline in Fig.~\ref{fig:architecture} starts from an aligned, complex baseband window \(\mathbf x\). Root-mean-square (RMS) normalization precedes fixed in-band reconstruction (TrueIB). For \(N=8192\) and \(\epsilon=10^{-6}\), define
+\begin{align}
+ \tilde{x}[n]&=\frac{x[n]}{\sqrt{N^{-1}\sum_{m=0}^{N-1}|x[m]|^2+\epsilon}},\\
+ \mathbf x_{\mathrm{IB}}&=\mathcal F^{-1}\!\left(\mathbf M\odot\mathcal F(\tilde{\mathbf x})\right).
+ \label{eq:trueib}
+\end{align}
+Here, \(\mathcal F,\mathcal F^{-1}\) are the discrete Fourier transform (DFT) and its inverse, \(\odot\) is elementwise multiplication, and \(M[k]=\mathbf 1_{\{|f_k|\le B/2\}}\), with signed bin frequency \(f_k\) and indicator \(\mathbf 1\). Fast Fourier transform (FFT) and inverse fast Fourier transform (IFFT) implement these operators. The DFT bin spacing is \(f_s/N\approx122.07\) Hz; the mask retains bins \(-512\) through \(512\), including direct current (DC) and both edges.
+
+Let \(\mathbf I=\Re\mathbf x_{\mathrm{IB}}\) and \(\mathbf Q=\Im\mathbf x_{\mathrm{IB}}\). For \(i=0,\ldots,N-1\), let \(k^*(i)\) denote the DFT bin in \(\mathrm{fftshift}\) order. With natural logarithms, define
+\begin{align}
+ g[i]&=\log\!\left(1+\big|\mathcal F(\mathbf x_{\mathrm{IB}})[k^*(i)]\big|\right),\\
+ S[i]&=\frac{g[i]-\overline g}{\max(s_g,\epsilon)},\\
+ A[i]&=\log\!\left(1+\sqrt{I[i]^2+Q[i]^2+\epsilon}\right),\\
+ \phi[i]&=\operatorname{atan2}\!\left(Q[i],I[i]\right)/\pi .
+\end{align}
+Here, \(\bar g=N^{-1}\sum_{i=0}^{N-1}g[i]\), \(s_g=[(N-1)^{-1}\sum_{i=0}^{N-1}(g[i]-\bar g)^2]^{1/2}\), and \(\operatorname{atan2}\) is the four-quadrant arctangent. The \(i\)th row of \(\mathbf F\in\mathbb R^{8192\times5}\) is \([I[i],Q[i],S[i],A[i],\phi[i]]\). Only \(S\) is frequency-indexed; the other channels are sample-indexed. All controls share these transforms.
+
+
+\subsection{Shared Front-End and Hierarchical Stages}
+The shared CNN produces \(\mathbf H_0\in\mathbb R^{8192\times32}\) using stride-one kernels 7 and 5, padding 3 and 2, and 32 channels. Each convolution is followed by BN and a leaky rectified linear unit (ReLU).
+
+Let \(\mathcal K_l\) be the linear convolution map at stage \(l\), \(\mathbf b_l\) its channel bias broadcast over positions, and let \(\sigma\) denote GELU. The first three stages compute
+\begin{align}
+ \mathbf A_l&=\mathrm{BN}_l(\mathcal K_l(\mathbf H_{l-1})+\mathbf b_l),\\
+ \mathbf H_l&=\sigma(\mathbf A_l),\qquad l=1,2,3.
+ \label{eq:stem}
+\end{align}
+Their kernel, stride, and padding are 8, 4, and 2; the channel widths are 48, 64, and 64. The affine fourth stage uses kernel and stride 4, no padding, and 64 channels: \(\mathbf Z_{\mathrm H}=\mathbf H_4=\mathcal K_4(\mathbf H_3)+\mathbf b_4\in\mathbb R^{32\times64}\). Table~\ref{tab:arch} lists the dimensions and support.
+
+\subsection{Matched Convolution-Path Geometry}
+Let \(N_l\) and \(C_l\) denote sequence length and channel count after stage \(l\), respectively, and \(J_l,R_l,c_l\) its jump, nominal support, and first-center coordinate. With kernel \(k_l\), stride \(s_l\), dilation one, and symmetric padding \(p_l\),
+\begin{align}
+ N_l&=\left\lfloor\frac{N_{l-1}+2p_l-k_l}{s_l}\right\rfloor+1,\\
+ J_l&=s_lJ_{l-1},\qquad R_l=R_{l-1}+(k_l-1)J_{l-1},\label{eq:jump-support}\\
+ c_l&=c_{l-1}+\left(\frac{k_l-1}{2}-p_l\right)J_{l-1}.
+ \label{eq:center}
+\end{align}
+The shared CNN gives \(R_0=11\), \(J_0=1\), and \(c_0=0\). Each kernel tap advances by \(J_{l-1}\), yielding the support increment in \eqref{eq:jump-support}. HStem reaches support 350, jump 256, and center 127.5, reducing 262,144 scalar coordinates to 2,048 (Table~\ref{tab:arch}).
+
+\begin{table*}[!t]\centering
+\caption{HStem dimensions and nominal five-view support $R_l$, jump $J_l$, and first center $c_l$ with frozen BN}
+\label{tab:arch}
+\begin{tabular}{lrrrrrrrrr}\toprule
+Position & Kernel & Stride & Pad & Channels & Length & Coordinates & \(R_l\) & \(J_l\) & \(c_l\)\\\midrule
+Shared CNN output &--&--&--&32&8,192&262,144&11&1&0\\
+Stage 1&8&4&2&48&2,048&98,304&18&4&1.5\\
+Stage 2&8&4&2&64&512&32,768&46&16&7.5\\
+Stage 3&8&4&2&64&128&8,192&158&64&31.5\\
+Stage 4&4&4&0&64&32&2,048&350&256&127.5\\\bottomrule
+\end{tabular}
+\end{table*}
+
+Long-Patch uses kernel 340, stride 256, padding 42, eight groups, and a pointwise \(64\)-to-\(64\) layer. Equations~\eqref{eq:jump-support} and \eqref{eq:center} give \(R=350\), \(J=256\), and \(c=127.5\), matching HStem. Token \(j\) has inclusive nominal support \([256j-47,256j+302]\); adjacent tokens overlap by 94 positions, including indices 209--302 for the first pair. Out-of-range indices represent zero padding.
+
+Patch-Lite uses kernel and stride 256, no padding, eight groups, and an 80-to-64 projection. Its nominal support is 266 with the same center and output grid. CM-LP-FR instead applies \(32\to76\) pointwise convolution with BN and GELU and a \(76\to32\) affine projection at all 8,192 positions. After padding by 42 on each side, two eight-group length-160 convolutions sample offsets \([0,159]\) and \([180,339]\) in each stride-256 window. Their 64-channel outputs are summed with a single bias. The initialized composite grouped projection has row rank 64. The nominal span, jump, and first center match Long-Patch; an interior token's nonzero-gradient support under the registered engineering probe covers 340 of 350 five-view positions, compared with 350 for HStem and Long-Patch. These indices describe the convolution path with frozen BN. Global signal transforms and attention also affect a decision.
+
+
+
+\subsection{Affine Projection and Local Input Response}
+For token \(j=0,\ldots,31\), let \(\mathbf H_{0,g}[i]\in\mathbb R^4\) contain the four channels of group \(g=1,\ldots,8\) at position \(i\), with zero padding outside the window. Long-Patch computes group outputs \(\mathbf w_{j,g}\in\mathbb R^8\) and token columns \(\mathbf z_{\mathrm{LP},j}\in\mathbb R^{64}\):
+\begin{align}
+ \mathbf w_{j,g}&=\mathbf b_g+\sum_{d=0}^{339}V_{g,d}\mathbf H_{0,g}[256j-42+d],\\
+ \mathbf z_{\mathrm{LP},j}&=P\operatorname{concat}_{g=1}^{8}(\mathbf w_{j,g})+\mathbf b_P.
+\end{align}
+Here, \(d\) indexes kernel taps, \(V_{g,d}\in\mathbb R^{8\times4}\), \(\mathbf b_g\in\mathbb R^8\) is the group bias, and \(P\in\mathbb R^{64\times64},\mathbf b_P\in\mathbb R^{64}\) are the pointwise projection and bias. Mixing groups allows an output rank of up to 64.
+
+Let \(\operatorname{vec}\) stack positions in order, with channels contiguous, and define \(\mathbf u=\operatorname{vec}(\mathbf H_0)\in\mathbb R^{262144}\). Both outputs \(\mathbf Z_q\in\mathbb R^{32\times64}\) have vectors \(\mathbf z_q=\operatorname{vec}(\mathbf Z_q)\in\mathbb R^{2048}\), \(q\in\{\mathrm H,\mathrm{LP}\}\). Long-Patch is affine: \(\mathbf z_{\mathrm{LP}}(\mathbf u)=W_{\mathrm{LP}}\mathbf u+\mathbf b_{\mathrm{LP}}\). Let \(K_l\) represent \(\mathcal K_l\) on vectorized features, \(B_l\) be diagonal frozen-BN scales, and \(D_l=\operatorname{diag}(\sigma'(\operatorname{vec}(\mathbf A_l)))\), all evaluated at \(\mathbf u\). The Jacobian \(J_{\mathrm H}(\mathbf u)=\partial\mathbf z_{\mathrm H}/\partial\mathbf u\in\mathbb R^{2048\times262144}\) is
+\begin{equation}
+ J_{\mathrm H}(\mathbf u)=K_4D_3B_3K_3D_2B_2K_2D_1B_1K_1.
+ \label{eq:jac}
+\end{equation}
+For perturbation \(\delta\mathbf u\), define \(\Delta\mathbf z_q=\mathbf z_q(\mathbf u+\delta\mathbf u)-\mathbf z_q(\mathbf u)\). Then
+\begin{align}
+ \Delta\mathbf z_{\mathrm H}&=J_{\mathrm H}(\mathbf u)\delta\mathbf u+o(\|\delta\mathbf u\|),\\
+ \Delta\mathbf z_{\mathrm{LP}}&=W_{\mathrm{LP}}\delta\mathbf u.
+\end{align}
+The remainder divided by \(\|\delta\mathbf u\|\) tends to zero as \(\delta\mathbf u\to0\). GELU makes \eqref{eq:jac} input-dependent; removing intermediate BN and GELU gives an affine factorized tokenizer. Historical normalization/nonlinearity evidence is distinguished from the final-recipe controls in Section~\ref{sec:ablation}.
+
+\subsection{Attention, Objective, and Inference}
+Let \(\mathbf Z\in\mathbb R^{32\times64}\) be the tokenizer output. The input projection \(W_{\mathrm{in}}\in\mathbb R^{64\times64},\mathbf b_{\mathrm{in}}\in\mathbb R^{64}\) and learned positions \(\mathbf E\in\mathbb R^{32\times64}\) give \(\mathbf U_0=\operatorname{LN}_{\mathrm{in}}(\mathbf ZW_{\mathrm{in}}+\mathbf b_{\mathrm{in}}+\mathbf E)\). For block \(m\in\{1,2\}\) and head \(a\in\{1,\ldots,4\}\), \(\mathbf Q_{m,a}=\mathbf U_{m-1}W^Q_{m,a}+\mathbf b^Q_{m,a}\), with analogous \(\mathbf K_{m,a},\mathbf V_{m,a}\in\mathbb R^{32\times d_h}\) and head dimension \(d_h=64/4=16\); each head weight is \(64\times16\) with a 16-dimensional bias. With \(W_{o,m}\in\mathbb R^{64\times64},\mathbf b_{o,m}\in\mathbb R^{64}\), set \(\mathbf O_m=\operatorname{concat}_{a=1}^4(\mathbf H_{m,a})W_{o,m}+\mathbf b_{o,m}\), where
+\begin{align}
+ \mathbf H_{m,a}&=\operatorname{softmax}_{\mathrm{row}}\!\left(\frac{\mathbf Q_{m,a}\mathbf K_{m,a}^\top}{\sqrt{d_h}}\right)\mathbf V_{m,a},\\
+ \mathbf U_m&=\operatorname{LN}_m(\mathbf U_{m-1}+\mathbf O_m).
+\end{align}
+Input, block, and output LN operators have separate parameters; the two attention blocks also have independent projections. After \(\operatorname{LN}_{\mathrm{out}}\), averaging token rows gives a 64-dimensional embedding; a linear TX head produces \(f_\theta(\mathbf x)\). All tokenizer controls share this backend.
+
+For training set \(\mathcal D_{\mathrm{tr}}\), the TX objective is
+\begin{equation}
+ \mathcal L(\theta)=-\frac{1}{|\mathcal D_{\mathrm{tr}}|}
+ \sum_{(\mathbf x,y)\in\mathcal D_{\mathrm{tr}}}
+ \log[\operatorname{softmax}(f_\theta(\mathbf x))]_y.
+\end{equation}
+Source validation selects \(\theta^*\); inference freezes normalization statistics and returns the maximum-logit class. Algorithm~\ref{alg:hstem} summarizes training and inference.
+\input{algorithm_hstem.tex}
+
+\subsection{Parameter and Convolution Cost}
+A biased stage has \(k_lC_{l-1}C_l+C_l\) parameters, plus \(2C_l\) for BN in the first three stages. HStem's tokenizer, shared CNN, and remaining layers contain 86,608, 6,432, and 40,650 parameters, totaling 133,690. For grouped projection with \(g\) groups and intermediate width \(m\),
+\begin{equation}
+ P_{\rm patch}=47{,}082+32mk/g+m+64m+64.
+\end{equation}
+For Long-Patch, \(k=340,m=64,g=8\), giving 138,346 parameters. For Patch-Lite, \(k=256,m=80,g=8\), giving 134,266 parameters.
+
+Convolution MACs are \(\sum_lN_lk_lC_{l-1}C_l/g_l\), summed over the shared CNN or tokenizer convolution layers, with \(g_l\) groups (one for dense convolution). These counts exclude attention and other nonconvolution operations. The shared CNN costs 51.118M; HStem and CM-LP-FR each cost 42.467M and Long-Patch costs 2.916M per window . End-to-end timing additionally accounts for global transforms, nonlinear operations, and attention.
+
+\section{Experimental Setup}
+\subsection{Five Entries from Four Data Families}
+We evaluate Shen TMC, Shen TIFS22, the Federated corpus, and the overlapping WiSig ManyRx/ManySig subsets \cite{shen2024receiver,shen2022scalable,shen2024federated,hanna2022wisig}. These give five entries and seven task rows, rather than five independent data families. TMC is the repeatedly studied development corpus. TIFS22 measures generalization across ten channel scenarios with the same receiver. The Federated data are evaluated as two equal-weight single-source hardware-transfer directions, N210 to RTL and RTL to N210; this is not federated training. WiSig reports cross-receiver (CR) and cross-receiver/day (CRD) tasks, with four folds and three fixed seeds.
+
+TMC uses two fixed folds, each with five source and five development receivers. Per fold, 8,000 source packets train and 2,000 validate, balanced across ten TXs. TIFS22 uses devices 31--40, with 360 training and 40 source-validation packets per class and ten fixed 2,000-packet target scenarios. Each Federated direction has 1,600 source training, 400 source-validation and 3,000 target packets. WiSig uses 256-sample windows at 25 MHz. Its exact per-fold source packet indices are aligned to the historical 2023--2025 baseline seeds. The supplement records split manifests, packet identities, and historical exposure.
+
+\subsection{Training and Model Selection}
+HStem/FR use FP32 with both TF32 modes disabled, AdamW at initial learning rate $10^{-3}$, weight decay $5\times10^{-4}$, five-epoch warmup followed by cosine decay, and a fixed 200-epoch budget. A2 forms two independently augmented views from each of 64 unique packets, concatenating 128 views for one forward pass and mean TX cross-entropy. The earliest minimum clean source RX-equal cross-entropy selects a checkpoint; target statistics never calibrate BN or select an epoch. The same fixed backbone and training budget apply to paired structural controls.
+
+A2 first applies bounded CFO and global phase rotation, then selects the ordinary AWGN branch or the native channel branch with equal probability. LoRa uses additional CFO within $\pm150$ Hz at 1 MHz; WiSig scales it to $\pm3750$ Hz at 25 MHz. Phase is uniform in $[-\pi,\pi]$. The ordinary branch uses 0--50 dB AWGN; the channel branch includes its own 10--40 dB noise. WiSig uses a fixed three-tap physical adaptation, whereas LoRa retains the registered fractional-delay/Jakes channel. Thus the physical principle is shared, with explicit waveform-specific implementations.
+
+The four-depth search and component selection use TMC development outcomes only. Candidates within the predeclared 0.2 pp accuracy shortlist are compared by worst-RX performance and resource/depth criteria. Physical-recipe selection similarly uses the registered accuracy, Macro-F1, worst-RX and seed-stability tie rules, favoring the retained recipe on close outcomes. Two MHA blocks and 32 tokens are fixed retained settings; this work does not establish their global optimality. A separate source-only A2/W0 comparison on one fixed WiSig fold/seed per subset selects A2 before any new final WiSig target inference. Final decisions were frozen on 7 December 2026 before post-selection receiver confirmation.
+
+\subsection{Baselines and Fairness}
+FR is an internal matched-computation control and is excluded from external-method counts. Primary external configurations include Ma's spectral Siamese model, Shen CE/DANN, FAN/IB-RFF, and WiSig ASKNet/WaveMLP as applicable \cite{ma2025robust,shen2024receiver,wang2026ib,liu2026ask}. CE/DANN are variants from one work, and FAN/IB-RFF share a base network; configuration counts are not independent architecture counts. Native training, numerical precision and historical A100/RTX provenance are retained instead of silently retraining successful cohorts. Source learning is an eligibility check, not proof of optimal convergence.
+
+TIFS22 requires special care: the historical CE adapter comes from the TMC receiver-agnostic classification line, whereas the original TIFS22 method uses CIS, a normalized 512-dimensional metric embedding, triplet loss and nearest-neighbor enrollment \cite{shen2022scalable}. We audit that distinction and permit only a bounded native repair: one fixed RMSprop/triplet/15-NN recipe and three fixed seeds, with source-only qualification before target use. The matched local split and restricted training devices differ from the original open-set pretraining/enrollment protocol. The bounded native Shen repair is running; current TIFS22 coverage contains three primary local methods.
+
+Published values remain separate protocol context. Ma's Figure 9 yields a digitized ten-scenario mean of 95.411\% \cite{ma2025robust}, above the present 92.103\% HStem mean, but its training description uses 400 packets/device and differs from our 360/40 source split. It is not a paired local result or a fourth local method. ASKNet's LoRa release uses N210 Day 1 to RTL Days 2--4, which does not match TIFS22's same-receiver channel task. We do not substitute its published result for this gap or compare only favorable published scores.
+
+\subsection{Aggregation and Uncertainty}
+Accuracy and Macro-F1 are computed from saved predictions for each receiver/scenario. Receiver means are weighted equally; folds/scenarios are averaged within each seed before reporting the SD of three seed means. Federated directions are equally weighted. SD is not a confidence interval for a future receiver population. Paired plots retain all three seed differences, including unfavorable outcomes. Macro-F1 follows the original sklearn union of classes present in truth or prediction. One ManyRx slice lacks a class; both this convention and fixed-all-class recomputations are archived. No score is filled from a pending fit.
+
+\section{Final Model Performance}
+\subsection{Matched Structural Comparisons}
+Table~\ref{tab:final-main} reports the frozen HStem and FR models. HStem gains 0.740, 4.557 and 10.200 pp on the three LoRa entries. On TMC, worst-RX accuracy increases from 92.017\% to 96.050\%, a 4.033 pp improvement. All receiver weights and class maps are held fixed between the controls. TIFS22 nevertheless has substantial fit variability: HStem seed means are 82.230\%, 97.325\%, and 96.755\%; the 8.555 pp SD should not be hidden behind a high aggregate mean.
+
+\begin{table*}[!t]\centering\footnotesize
+\caption{Final frozen models. Accuracy and F1 are percentages; SD is across three seed means after the declared averaging. Positive $\Delta$ favors HStem over the internal FR control.}
+\label{tab:final-main}\input{final_convergence/tables/main.tex}
+\end{table*}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{final_paired.pdf}
+\caption{Paired seed accuracy differences after receiver/fold/scenario averaging. Filled points are the three fixed seeds, with small deterministic vertical offsets; open diamonds show their means. The common pp scale preserves the much larger LoRa effects and small, mixed WiSig effects.}\label{fig:paired}
+\end{figure}
+
+WiSig provides an extension test rather than uniform structural superiority. HStem gains 0.253 pp on ManyRx CRD and 0.190 pp on ManySig CR, but loses 0.061 pp on ManyRx CR and 0.669 pp on ManySig CRD. ManySig CRD also has higher HStem seed variability (1.721 pp versus 0.580 pp for FR). These results constrain the claimed scope to compact cross-receiver LoRa tokenization with cross-waveform applicability, rather than a universally superior tokenizer.
+
+\subsection{Audited External Comparisons}
+Table~\ref{tab:final-external} retains the primary local method configurations and their actual protocols. The present TMC comparison contains five eligible configurations; Federated, ManyRx and ManySig each contain four. The strongest retained TMC reference, Ma, reaches 95.890\%, compared with HStem's 98.628\%. On Federated, HStem reaches 88.611\% compared with 86.272\% for the common-band Shen-CE control. The much lower Ma/FAN/IB-RFF transfer results are preserved; source learning alone does not establish that these methods attain their best possible cross-domain performance. We therefore emphasize the Shen-CE and matched-FR contrasts, not the largest gaps against low-scoring adaptations.
+
+WiSig's strongest audited external reference is ASKNet, with 91.187/88.770\% on ManyRx CR/CRD and 94.428/93.484\% on ManySig. HStem reaches 92.911/89.453\% and 95.780/94.347\%, respectively. These are observed differences under aligned local evaluation and retained native training provenance. They are not a claim to exceed every published result or to establish significance from three seeds.
+
+\begin{table*}[!t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Primary local accuracy (\%) by applicable method configuration. MR/MS mean ManyRx/ManySig. A dash means no accepted configuration for that entry, not zero accuracy. FR is internal. Published Ma Figure 9 (95.411\% mean, different split) is discussed separately and not mixed into this table.}
+\label{tab:final-external}\input{final_convergence/tables/external.tex}
+\end{table*}
+
+\section{Controlled Architecture and Training Evidence}\label{sec:ablation}
+\subsection{Depth and Worst-Receiver Performance}
+The registered two-, three-, four-, and five-stage comparison is summarized in Table~\ref{tab:depth} and Fig.~\ref{fig:depth}. Four stages achieve the highest mean accuracy (98.628\%), lowest seed SD (0.090 pp), and highest worst-RX accuracy (96.050\%) in this search. Its mean advantage over three stages is only 0.178 pp, while worst-RX accuracy improves by 1.583 pp. Relative to two and five stages, worst-RX gains are 2.817 and 1.633 pp. These results support the selected depth within the registered budget and corpus, not unrestricted architecture optimality. No six-/seven-stage or per-dataset depth search follows this decision.
+\begin{table}[!t]\centering
+\caption{TMC development depth comparison under A2. All outputs retain 32 tokens.}\label{tab:depth}\input{final_convergence/tables/depth.tex}
+\end{table}
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{final_depth.pdf}
+\caption{Depth evidence. Panel (a) gives mean accuracy with three-seed SD; panel (b) gives worst-RX accuracy after seed averaging. Point plots use explicit nonzero accuracy ranges to resolve small differences, without encoding bar lengths from truncated baselines.}\label{fig:depth}
+\end{figure*}
+
+\subsection{Structure Versus Training Recipe}
+The factorial comparison separates structural and recipe effects (Table~\ref{tab:factorial}). Under A, HStem exceeds FR by 1.887 pp; under A2, the gain remains 0.740 pp. A2 improves HStem by 1.450 pp and FR by 2.597 pp. Their interaction is $1.450-2.597=-1.147$ pp, consistent with overlapping benefits and reduced headroom, rather than super-additive synergy. Because A2 changes view count and joint BN as well as physical transformations, the A/A2 contrast alone is not an isolated causal estimate of physical augmentation.
+\begin{table}[!t]\centering
+\caption{Structure and recipe factorial on the same development protocol.}\label{tab:factorial}\input{final_convergence/tables/factorial.tex}
+\end{table}
+
+\subsection{Physical Components and View Budget}
+Table~\ref{tab:physics} and Fig.~\ref{fig:training} report the four retained six-fit controls. Two-view AWGN reaches 96.688\%, 1.940 pp below full A2, so simply doubling input views does not explain the full result. Removing multipath lowers accuracy by 0.583 pp and worst-RX performance by 2.550 pp. CFO removal increases mean accuracy by 0.078 pp, while phase removal lowers it by only 0.055 pp. These small effects do not support three separate claims of individually proven component gains. Full A2 has lower seed SD and slightly higher worst-RX performance than the no-CFO option and is retained by the frozen composite tie rule.
+\begin{table}[!t]\centering
+\caption{Physical and view-budget controls; all means retain the fixed seed/fold cohort.}\label{tab:physics}\input{final_convergence/tables/physics.tex}
+\end{table}
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{final_training.pdf}
+\caption{Training evidence. Error bars are seed SD, not confidence intervals. (a) A2 helps both structures. (b) Physical controls retain favorable and unfavorable contrasts; the two-view AWGN control matches the number of views.}\label{fig:training}
+\end{figure*}
+
+\subsection{Mechanism Evidence and Its Boundaries}
+The Jacobian in \eqref{eq:jac} explains how intermediate nonlinear stages produce an input-dependent local mapping, unlike an affine long projection. Historical normalization/nonlinearity and source-feature studies support this mechanism at their original training settings. They are reported separately in the supplement because the older A/TF32 cohorts are not exact final-A2 component ablations. We neither relabel that evidence as new final-model training nor reopen BN/GELU, MHA-depth or token-count searches. The primary causal comparison is the paired structure/recipe design at shared inputs, token geometry and backend.
+
+\section{Resource Cost and Post-Selection Confirmation}
+\subsection{Actual Device Cost}
+HStem and FR have 133,690 and 134,190 LoRa parameters, with identical counted 95.028M MACs including supported Conv/Linear/MHA arithmetic. FFT, normalization, nonlinearities, pooling and memory movement are excluded from that operation count. The tokenizer convolution component is exactly matched; moving nonlinear channel mixing across resolutions changes activation sizes and kernel execution despite the same arithmetic count.
+
+On the same RTX 4060 Laptop, batch-128 p50 latency is 16.726 ms for HStem and 35.024 ms for FR (Table~\ref{tab:efficiency}), a 2.094-fold ratio. Peak allocated memory decreases from 868.55 to 388.60 MiB (55.26\%). Inputs reside on-device, preprocessing is included, both TF32 modes are off, and timing uses ten warmups and forty synchronized repeats. These results apply to that hardware, precision and batch. At batch one, p50 values are close (2.539 versus 2.624 ms) and HStem has a higher observed p95 (6.349 versus 5.846 ms); the batch advantage is not a universal latency claim. WiSig HStem has 86,586/86,326 parameters and about 5.268M counted MACs, with much smaller timing differences from FR.
+\begin{table}[!t]\centering\footnotesize
+\caption{LoRa inference on one device at batch 128. MAC counts omit unsupported/global operations; peak memory is allocated, not reserved GPU memory.}\label{tab:efficiency}\input{final_convergence/tables/efficiency.tex}
+\end{table}
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{final_efficiency.pdf}
+\caption{Batch-128 latency and peak allocated memory on the same GPU. Zero-based bars, actual measurements, and explicit batch/precision boundaries avoid equating equal counted MACs with equal execution cost.}\label{fig:efficiency}
+\end{figure}
+
+\subsection{Frozen Six-Receiver Confirmation}
+The final model and recipe are fixed before this evaluation. Six protected RXs are evaluated using the twelve already sealed TMC HStem/FR checkpoints (two folds, three seeds); no new optimizer step, BN calibration, seed selection or post-result retuning is permitted. The same 200 packets per class are used for each model on each RX. Confirmation access follows the source-only bounded baseline acceptance review, with any finite-repair fallback explicitly retained as a coverage limitation rather than changing the old completion record.
+
+Frozen confirmation is in progress. This working draft is not the final report of confirmation.
+\IfFileExists{final_convergence/tables/protected.tex}{\begin{table}[!t]\centering\footnotesize
+\caption{Post-selection confirmation. Seed SD averages folds and the six fixed RXs first; worst-RX is after seed/fold averaging.}\label{tab:protected}\input{final_convergence/tables/protected.tex}
+\end{table}}{}
+\IfFileExists{figures/final_protected.pdf}{\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{final_protected.pdf}
+\caption{Frozen per-RX confirmation with identical packets and no retuning. Each point averages six fitted checkpoints. Historical use of these RXs in an earlier paper is disclosed; they are protected from the present final-model selection.}\label{fig:protected}
+\end{figure*}}{}
+
+\section{Scope and Limitations}
+The evidence establishes a resource-efficient hierarchical LoRa tokenizer within the studied closed-set protocols. It does not establish invariance to every receiver, acquisition session, waveform or CFO range. TMC development results follow substantial historical exploration; the frozen confirmation addresses the current selection boundary, not global absence of earlier exposure. WiSig subsets overlap, and their FR contrasts are small and mixed. TIFS22 fit variance and incomplete/native baseline convergence limit broad state-of-the-art claims. Source learning checks establish eligibility only; low-performing or failed attempts remain visible. Published comparisons with different training/enrollment protocols cannot replace matched local baselines. Future sessions, open-set TXs, spoofing and pre-synchronization inference remain outside the present experiments.
+
+\section{Conclusion}
+HStem allocates local RF feature extraction across progressively reduced resolutions before a fixed attention backend. Four stages offer the best registered development trade-off in mean accuracy, worst-RX performance and seed stability. Matched structural controls and an explicit A/A2 factorial show contributions from both architecture and training; the two-view AWGN control supports an additional role for the physical recipe. Equal counted arithmetic yields substantially different batch latency and memory on the tested GPU. The final evaluation preserves large LoRa gains, mixed WiSig structural outcomes, baseline limitations and a frozen confirmation protocol, supporting a bounded cross-receiver contribution with cross-waveform applicability.
+
+\section*{Data and Code Availability}
+Frozen configurations, packet manifests, complete predictions, failed source diagnostics, metric conventions, actual-checkpoint metadata, vector-figure data, code and reporting corrections are available at \url{https://github.com/hanCChan/crossatten}, branch \texttt{writing/tifs-hstem-submission}. Public data sources and their original protocols are cited separately. The supplement and reproduction record distinguish historical evidence from final-A2 comparisons and document post-selection exposure.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

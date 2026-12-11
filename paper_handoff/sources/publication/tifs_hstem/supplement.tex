@@ -1,0 +1,61 @@
+\documentclass[10pt,journal,letterpaper]{IEEEtran}
+\usepackage[letterpaper,margin=1in,bottom=1.05in,includehead]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,cite,xurl}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\setlength{\tabcolsep}{4 pt}
+\begin{document}
+\title{Supplementary Evidence for Hierarchical RF Tokenization}
+\InputIfFileExists{author_metadata.tex}{}{\author{}}
+\maketitle
+\setcounter{figure}{8}\setcounter{table}{8}
+
+\section{Cohorts and Exposure Boundaries}
+The main result is the final A2 model, selected from registered TMC development comparisons and a source-only WiSig training-rule screen. Two TMC folds each contain 8,000 source-training and 2,000 source-validation packets across five source RXs and ten transmitters. Development inference covers ten historically studied RXs across the folds; it is not the post-selection confirmation set. The six confirmation RXs are B200-2, B200-mini-2, B210-2, N210-2, N210-3 and Pluto-2. Each supplies 200 fixed packets per TX and is evaluated with both folds and all three sealed seeds. Their historical use in an earlier paper is disclosed in the new scope record. No TX classification, source loss, BN statistics, seed or model parameter changes after confirmation.
+
+TIFS22 evaluates ten channel conditions on devices 31--40 with the same N210 receiver \cite{shen2022scalable}. The local source split has 360 training and 40 validation packets per class; target scenarios each contain 200 packets/class. The Federated corpus is used for two single-source receiver directions, with 1,600 training,400 validation and 3,000 target packets per direction. No federated aggregation is performed in this experiment. WiSig ManyRx and ManySig share a data family and overlap, and should not be counted as independent corpora \cite{hanna2022wisig}. Their four source/target folds and exact packet indices are inherited from the audited historical comparisons. Three seeds are aggregated after equal RX weighting and then fold/scenario averaging.
+
+The final core registration has 78 evaluation cells. Thirty-two point to equivalence-checked prior checkpoints and 46 require new training. The reused set comprises 30LoRa cells and two selected source-screen WiSig weights; a cell is not automatically a new fit. Ninety-six historical WiSig external-method training results are reused with original environment provenance. The final four-stage hierarchy and A2 recipe are frozen before confirmation; backend/token sensitivity and additional BN/GELU training remain deferred.
+
+\section{Complete Seed Variability}
+Table~\ref{tab:seed-values} exposes all fixed seed means. The seed label identifies paired model comparisons within an entry; raw numerical seeds can be derived hashes and differ across data families/directions. Averaging per RX/fold/scenario precedes the seed SD. We do not pool packet decisions as independent replicates or turn three seeds into a receiver-population confidence claim. In particular, TIFS22 HStem seed 5101 is much lower than 5102/5103, and ManySig CRD contains unfavorable HStem--FR differences.
+\begin{table*}[!t]\centering\footnotesize
+\caption{All final paired seed mean accuracies(\%). Positive differences favor HStem.}\label{tab:seed-values}\input{final_convergence/tables/seed_values.tex}
+\end{table*}
+
+\section{Actual Checkpoint Geometry}
+The frozen model JSON preserves its original scientific binding. Its WiSig kernel/stride entries were correct, but some derived lengths, parameter and MAC fields had been copied from LoRa. Table~\ref{tab:actual-stages} supersedes those derived metadata fields using CPU forward hooks on actual sealed checkpoints. Shapes, per-stage parameter totals and convolution geometry are independently checked; checkpoint state hashes are unchanged. The last WiSig stage is a length-preserving affine 64-to-64 projection, not a fourth downsampling operation. LoRa has 133,690 total parameters; ManyRx and ManySig have 86,586 and 86,326. Supported full-model counted MACs are 95,027,840,5,268,096 and 5,267,840, respectively.
+\begin{table*}[!t]\centering\footnotesize
+\caption{Actual tokenizer metadata. Stage parameters include BN affine parameters where present; convolution MACs exclude BN and all other operations.}\label{tab:actual-stages}\input{final_convergence/tables/actual_stages.tex}
+\end{table*}
+
+Nominal span is defined along the five-view convolution path with frozen BN; it is not the complete physical-time receptive field. One view is frequency-indexed, global transforms precede the CNN, and attention mixes all tokens. The LoRa HStem nominal span 350, jump 256 and first center 127.5 match the registered FR span geometry. Full-resolution FR uses two length 160 grouped spatial branches at offsets 0 and 180 after 76-channel full-resolution processing; the convolution budget equals HStem's 42.467M tokenizer MACs. Different kernel geometry, activation widths and execution behavior prevent treating equal counted arithmetic as equal latency.
+
+\section{Baseline Method Identity and Bounded Repair}
+The earlier Shen-CIS-CE configuration is a TMC2024 classification adaptation \cite{shen2024receiver}; it is not the native TIFS2022 metric method \cite{shen2022scalable}. Official TIFS2022 code uses a residual CIS encoder, a 512-dimensional L2 embedding, margin 0.1 squared-Euclidean triplet loss, RMSprop and 15-neighbor Euclidean classification. The source code and paper are pinned separately from the earlier adapter. Native source preprocessing uses one fixed 20--79 dBAWGN realization before CIS. The port matches residual blocks, Keras SAME stem padding, channels-last flattening, normalized output and the objective. CIS is numerically checked against the author's SciPy construction; this is not a claim of bitwise cross-framework validation.
+
+One recipe and three seeds (5101--5103) are permitted. Source roles have separate sampler state, avoiding the shared mutable data ownership in the official generator object. Fixed validation triplets support reproducible checkpoint comparison. Native enrollment uses clean source-training embeddings only. This local closed-set adaptation uses devices 31--40 rather than importing the original 1--30 pretraining data, so it remains different from the paper's open-set training/enrollment protocol. The first 40 source epochs check for learning, and an accepted new cohort requires at least 80\% clean source 15-NN accuracy for every fixed seed. This stricter new-repair quality check is distinct from the older source-learning-only eligibility flag and is never selected on target accuracy.
+
+The corrected port follows TensorFlow 2.6's zero-momentum RMSprop branch: epsilon is added outside the square root of the moving second moment. Preliminary implementation-debug prefixes used the other placement; their code, records and checkpoints are retained and excluded from accepted native results. Their conservative update bound is 4,928. Corrected runs are capped at 180 epochs per seed, with a 20-stale-epoch stopping rule after at least 40 epochs and a 0.2 learning-rate reduction after ten stale epochs. The total corrected cap 60,480 plus preliminary bound stays below the original 67,200 update budget. No learning-rate or architecture grid is opened. Table~\ref{tab:native-repair} records every completed corrected seed, including unsuccessful ones.
+\IfFileExists{final_convergence/tables/native_repair.tex}{\begin{table*}[!t]\centering\footnotesize
+\caption{Bounded native source-only repair. Acceptance is the predeclared 80\% source-quality threshold, not target performance.}\label{tab:native-repair}\input{final_convergence/tables/native_repair.tex}
+\end{table*}}{}
+
+If the finite repair does not satisfy the declared cohort criterion, the latest study scope permits retaining three TIFS22 primary local external methods, disclosing failure and separately presenting published protocol references. This is recorded as an explicit coverage exception, not an assertion that the original four-method target was met. Published Ma Figure 9 has a digitized ten-scenario mean 95.411\% \cite{ma2025robust}; the local Ma repair reaches 76.838\% and HStem 92.103\%. Training/enrollment and 360/40 split differences prevent treating the published value as a paired local result. Published references are not counted as extra local methods.
+
+FederatedMa/FAN/IB-RFFtarget means 36.544/23.856/23.889\% are retained despite passing source learning. They do not certify full convergence or the best original-method transfer performance. The principal Federated comparisons are the common-band Shen-CE reference and the internal FRcontrol. CE/DANN are one method family, and FAN/IB-RFF share a backbone; configuration counts are disclosed accordingly.
+
+\section{Metric and Confirmation Audits}
+The reporting recovery verifies 78 sealed final evaluation cells and recomputes 180 prediction files,660RXmetric rows and 1,199,058 packet decisions. The packet count is repeated model decisions, not independent samples. Confusion matrices, accuracy and the original sklearn Macro-F1 convention agree with raw predictions. One ManyRx CRDslice has nine classes present in both truth/prediction rather than all ten. The original export assertion used a ten-class mean while stored scores used the default union of present labels. Only the reporting expression is corrected; source code, weights, predictions and original sealed metrics remain unchanged. Table~\ref{tab:f1-convention} gives both aggregated conventions for the affected task.
+\begin{table}[!t]\centering
+\caption{ManyRx CRDMacro-F1 under two explicit conventions.}\label{tab:f1-convention}\input{final_convergence/tables/f1_conventions.tex}
+\end{table}
+
+Confirmation uses 12 fixed TMC checkpoints on six RXs, yielding 72RX-fit rows from 12,000 unique packets. A10,000-drawreceiver-block bootstrap(seed 65065) conditions on these six RXs and all fitted weights. The paired gain for an RX averages its six seed/fold pairs first. No target calibration, seed selection or learning follows confirmation. The frozen confirmation is pending in this working version.
+
+\section{Historical Mechanisms and Reproduction Scope}
+Historical normalization/nonlinearity, source-feature geometry and timing/CFO interventions remain available in their original registered cohorts. They were obtained under older A/TF32 and packet-budget settings and are not relabeled as final-A2 single-factor controls. They motivate local feature discrimination and input-dependent Jacobians, but the final causal evidence is the shared-input/shared-backendHStem--FR comparison, the depth study and the structure/recipe factorial. CFO and phase component differences are small; no blanket physical invariance or independent novelty for each augmentation component is claimed.
+
+Full raw/source packet hashes, original failed runs, reused-checkpoint origins, code hashes, source-only acceptance reviews and explicit exposure records accompany the public repository. Actual timing records specify device, batch, FP32/TF32, preprocessing boundary, warmups and synchronized repeats; A100 historical baselines are not ranked against new 4060 latency as if measured together. The model weights and full local archival packages have SHA-256 and archive-CRC verification. Authors should retain these records with the submitted code package.
+\bibliographystyle{IEEEtran}\bibliography{references}
+\end{document}

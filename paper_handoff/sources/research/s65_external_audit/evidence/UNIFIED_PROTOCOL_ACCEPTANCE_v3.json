@@ -1,0 +1,54 @@
+{
+  "version": 3,
+  "status": "AUTHORIZED_UNIFIED_PROTOCOL_ACCEPTANCE",
+  "time": "2026-12-08T17:21:59+08:00",
+  "authority_path": "C:\\Users\\HanChengcheng\\.codex\\attachments\\5a751285-0fa0-44b0-9adf-4417b192b87d\\已粘贴的文本.txt",
+  "authority_sha256": "8bc66475746ca10aef618177e96f081da02b9cf2cd7d2dc6520781efed3df572",
+  "supersedes": "Earlier G0-G4 qualification mapping and native-score/author-checkpoint requirements; original registrations/results/seals remain unchanged.",
+  "gates": {
+    "G1": "Applicability under the fixed source/target access restrictions",
+    "G2": "Correct core network, losses and signal processing; necessary adaptations disclosed",
+    "G3": "Reasonable optimization budget, source diagnostics and complete failure/seed retention; evident collapse cannot be described as a trained strong classifier",
+    "G4": "Same source train/validation packet split, target RX/test packets/classes and metric definitions",
+    "G5": "Archive code, configurations, logs, predictions and available weights; trusted historical results may be reused with missing weights explicitly disclosed"
+  },
+  "minimum_independent_external_families_per_entry": 5,
+  "internal_controls_excluded": true,
+  "merge_FAN_IBRFF": true,
+  "merge_Shen_CE_DANN": true,
+  "native_published_accuracy_is_acceptance_gate": false,
+  "native_reconstruction_is_auxiliary": true,
+  "published_reference_is_main_comparison_only_if_protocol_identical": true,
+  "universal_source_accuracy_thresholds_are_acceptance_gates": false,
+  "existing_80pct_validation_90pct_training_flags": "Retain as diagnostics; not sufficient or universally necessary proof of convergence.",
+  "historical_reuse": {
+    "required": [
+      "prediction evidence",
+      "configurations",
+      "training logs",
+      "traceable fixed split/protocol",
+      "recomputed fixed-class metrics"
+    ],
+    "missing_weights": "Disclose separately; no unconditional refits, no claim of repeated inference"
+  },
+  "repair_budget": {
+    "FCN_short_probes_completed": 6,
+    "FCN_further_learning_rate_grid_authorized_by_default": false,
+    "Ma_further_score_matching_grid_authorized_by_default": false,
+    "scope": "Only actual implementation, leakage, preprocessing, mathematical or evaluation errors justify affected-cohort repairs"
+  },
+  "Cai": {
+    "student_features": 512,
+    "teacher_features": 256,
+    "MSE_and_CORAL_required": true,
+    "registered_24_unified_protocol_fits_continue": true,
+    "unreleased_author_RX_and_packet_mapping_disclosed": true,
+    "native_81_19_vs_92_5_difference_blocks_main_experiment": false
+  },
+  "native_frontends": "Allow own FFT/CIS/spectrogram/equalization when computed only from permitted per-packet information; no extra target statistics.",
+  "HStem_A2_FR_and_completed_weights_frozen": true,
+  "protected_RX": "Verify and reuse existing confirmation; no new protected IQ access.",
+  "paper_writing": false,
+  "pdf_compilation": false,
+  "paper_artwork": false
+}

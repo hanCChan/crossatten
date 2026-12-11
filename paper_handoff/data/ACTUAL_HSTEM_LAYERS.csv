@@ -1,0 +1,13 @@
+﻿dataset,stage,input_length,padded_input_length,output_length,in_channels,out_channels,kernel,stride,groups,padding_left,padding_right,conv_parameters,stage_parameters,conv_MAC_per_packet,nominal_five_view_support,jump,activation,metadata_source
+TMC,1,8192,8196,2048,32,48,8,4,1,2,2,12336,12432,25165824,18,4,BN/GELU,research/s65_external_audit/evidence/FINAL_HSTEM_ACTUAL_MODEL_METADATA.json
+TMC,2,2048,2052,512,48,64,8,4,1,2,2,24640,24768,12582912,46,16,BN/GELU,research/s65_external_audit/evidence/FINAL_HSTEM_ACTUAL_MODEL_METADATA.json
+TMC,3,512,516,128,64,64,8,4,1,2,2,32832,32960,4194304,158,64,BN/GELU,research/s65_external_audit/evidence/FINAL_HSTEM_ACTUAL_MODEL_METADATA.json
+TMC,4,128,128,32,64,64,4,4,1,0,0,16448,16448,524288,350,256,affine,research/s65_external_audit/evidence/FINAL_HSTEM_ACTUAL_MODEL_METADATA.json
+ManyRx,1,256,258,128,32,48,4,2,1,1,1,6192,6288,786432,14,2,BN/GELU,research/s65_external_audit/evidence/FINAL_HSTEM_ACTUAL_MODEL_METADATA.json
+ManyRx,2,128,130,64,48,64,4,2,1,1,1,12352,12480,786432,20,4,BN/GELU,research/s65_external_audit/evidence/FINAL_HSTEM_ACTUAL_MODEL_METADATA.json
+ManyRx,3,64,66,32,64,64,4,2,1,1,1,16448,16576,524288,32,8,BN/GELU,research/s65_external_audit/evidence/FINAL_HSTEM_ACTUAL_MODEL_METADATA.json
+ManyRx,4,32,32,32,64,64,1,1,1,0,0,4160,4160,131072,32,8,affine,research/s65_external_audit/evidence/FINAL_HSTEM_ACTUAL_MODEL_METADATA.json
+ManySig,1,256,258,128,32,48,4,2,1,1,1,6192,6288,786432,14,2,BN/GELU,research/s65_external_audit/evidence/FINAL_HSTEM_ACTUAL_MODEL_METADATA.json
+ManySig,2,128,130,64,48,64,4,2,1,1,1,12352,12480,786432,20,4,BN/GELU,research/s65_external_audit/evidence/FINAL_HSTEM_ACTUAL_MODEL_METADATA.json
+ManySig,3,64,66,32,64,64,4,2,1,1,1,16448,16576,524288,32,8,BN/GELU,research/s65_external_audit/evidence/FINAL_HSTEM_ACTUAL_MODEL_METADATA.json
+ManySig,4,32,32,32,64,64,1,1,1,0,0,4160,4160,131072,32,8,affine,research/s65_external_audit/evidence/FINAL_HSTEM_ACTUAL_MODEL_METADATA.json

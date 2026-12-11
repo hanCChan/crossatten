@@ -1,0 +1,943 @@
+{
+  "status": "ALL_COMPLETE",
+  "registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+  "fits": [
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f0_s201_H_9beb973d84_no_CFO",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 201,
+        "seed": 2808879044,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_CFO"
+        },
+        "control": false,
+        "mode": "no_CFO",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_CFO"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 193,
+      "source_RX_equal_CE": 0.023491615429520607,
+      "source_accuracy_pct": 99.35000538825989,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "27ed9a22996df3c5a6a647b7312ba25061b5a37a11fd0f074528b645e7ef9099",
+        "history.csv": "074ff984678afa6f14149eb27a5c149d108b19907c76f01848af3776389fc298",
+        "model.pt": "83c569c05b3cc672233c667a3f605e4f888f63a8ea117c38b2e8177f57fb4383"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f0_s201_H_224735c159_no_phase",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 201,
+        "seed": 2808879044,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_phase"
+        },
+        "control": false,
+        "mode": "no_phase",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_phase"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 199,
+      "source_RX_equal_CE": 0.02155405655503273,
+      "source_accuracy_pct": 99.45000410079956,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "487a8dc98d7b2fa689171863618887589c5e04794a53a2a32d8fb68c8ba2b266",
+        "history.csv": "dec1b53d39feb48cd2543999d57b2a2d1ed15fddb39d3b77563d2461cf8ec105",
+        "model.pt": "dbd254816a3b23d3a81137ed021494d183c51aa13324c224e1194a03f84d91c3"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f0_s201_H_d55f09b49e_no_channel",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 201,
+        "seed": 2808879044,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_channel"
+        },
+        "control": false,
+        "mode": "no_channel",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_channel"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 199,
+      "source_RX_equal_CE": 0.04962486773729324,
+      "source_accuracy_pct": 98.95000457763672,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "5af676b8ac7781c19525fba36ba8982a8d4a132135796bae691b04dc7c8249ba",
+        "history.csv": "5af977e5e4d7664f38c0dd04b254376bc3d48b696550169891b337e23a53bb17",
+        "model.pt": "c270898baac88df6a20b2cbc5626da26dcbf97084d4b4826cccfcef3e05c82fe"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f0_s201_H_480bbfe2e1_two_view_AWGN",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 201,
+        "seed": 2808879044,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "two_view_AWGN"
+        },
+        "control": false,
+        "mode": "two_view_AWGN",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "two_view_AWGN"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 181,
+      "source_RX_equal_CE": 0.047698818147182465,
+      "source_accuracy_pct": 98.20000529289246,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "66bec9f385b6bcb387356ac9955513a311e114949cd5537298a6e7d2d847334f",
+        "history.csv": "bc987c50f4bc4e33fd48c30f8962273cfed74a5a974bb3f9547cf373ef03eb90",
+        "model.pt": "9044a3d2445e40d67410f4fc671f33a2e0d930532a2a703095f76e98d018eb43"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f0_s202_H_9beb973d84_no_CFO",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 202,
+        "seed": 2602222937,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_CFO"
+        },
+        "control": false,
+        "mode": "no_CFO",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_CFO"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 200,
+      "source_RX_equal_CE": 0.024729570373892784,
+      "source_accuracy_pct": 99.15000200271606,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "942d9dc14cf94557d3546a0d32a5a370fd29e7acbfc58f42dc9d915212692db6",
+        "history.csv": "bea5f7d0ad67ec361aab463eaf945e83dce7bd1180df022656c00a45a02ef61a",
+        "model.pt": "7a3adbdf748e9d5743ae6eb483b7d1eb696639322c4cc3536137cfe11d67dedb"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f0_s202_H_224735c159_no_phase",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 202,
+        "seed": 2602222937,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_phase"
+        },
+        "control": false,
+        "mode": "no_phase",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_phase"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 191,
+      "source_RX_equal_CE": 0.024290671572089195,
+      "source_accuracy_pct": 99.25000667572021,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "210462c765854852a1a7a0c15f43ed0b7f671f0907d3f5843f687bfe199da3a3",
+        "history.csv": "a1a4bd3ed4d298e8a64467a8b7bb4fb4ef8d3532b7cc47cafa6ee03e68d30512",
+        "model.pt": "e8a94d9bc040a061d4c503e62db0257ffc663f0a50cbc9491e8290f4c54d45ad"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f0_s202_H_d55f09b49e_no_channel",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 202,
+        "seed": 2602222937,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_channel"
+        },
+        "control": false,
+        "mode": "no_channel",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_channel"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 186,
+      "source_RX_equal_CE": 0.045632220804691315,
+      "source_accuracy_pct": 98.65000247955322,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "687c133e67f4fd4d89cbc700fe7b3e55be88f1b0c3747c0955f08b5f8408fca6",
+        "history.csv": "96f0ac853f721e9cd419f4f58dca4a096d5dd38f4eb0fdbcf8548813070b85e5",
+        "model.pt": "a670e2b7fafd7079dfe8e3aab97df7de7fd0ae28c3c09f4884d74a1de87b39c5"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f0_s202_H_480bbfe2e1_two_view_AWGN",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 202,
+        "seed": 2602222937,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "two_view_AWGN"
+        },
+        "control": false,
+        "mode": "two_view_AWGN",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "two_view_AWGN"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 158,
+      "source_RX_equal_CE": 0.06129419431090355,
+      "source_accuracy_pct": 98.20000529289246,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "f7cb1eaf18b46e569a6ee905247576d9bd311668666a42447c9d65b7a9ab81c8",
+        "history.csv": "52971d51d1211cff79f096cf1d20acdc11b5b0c72edd0a4aca13452abc5dadf9",
+        "model.pt": "a28f32943ca94079455858c5a4283bc6f5031fb8e65d45e3e9de9757ac0d258d"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f0_s203_H_9beb973d84_no_CFO",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 203,
+        "seed": 1569434962,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_CFO"
+        },
+        "control": false,
+        "mode": "no_CFO",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_CFO"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 192,
+      "source_RX_equal_CE": 0.023018214851617813,
+      "source_accuracy_pct": 99.40000176429749,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "2c3b065323e28310a30462dac1b65766ded2979bacafe3504337390232503cee",
+        "history.csv": "9e2a91b4123146c133d89132b7fb16ace3643937e3e6bd3d9e110b5ca0a9ede3",
+        "model.pt": "a9fdc0593e143c642eeac5e036fb28353d351d34ce125cf78eaa359877613abb"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f0_s203_H_224735c159_no_phase",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 203,
+        "seed": 1569434962,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_phase"
+        },
+        "control": false,
+        "mode": "no_phase",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_phase"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 171,
+      "source_RX_equal_CE": 0.028710542246699333,
+      "source_accuracy_pct": 99.35000538825989,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "0cb192f5076ef2e4942282175075aa2d9e520fc25bfbf4257ddacd548fecb5e5",
+        "history.csv": "2159263ba7dbd911f9389b197249ab1e2075fb19998576e71adfe97f70a0da96",
+        "model.pt": "c88d129b585adb6582c2b3dae87d0fa177e9e17a267e8aefae059e80597aa6b9"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f0_s203_H_d55f09b49e_no_channel",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 203,
+        "seed": 1569434962,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_channel"
+        },
+        "control": false,
+        "mode": "no_channel",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_channel"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 192,
+      "source_RX_equal_CE": 0.04557075724005699,
+      "source_accuracy_pct": 99.05000329017639,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "e4412c2b057d2ce85ef7561a302198a9dfbfd20728f47d3c67dc492e274686cb",
+        "history.csv": "74ee8febd776ba5db4bc5dc1f4fc5046cc3be145a8adb10da2ac163f45f942b4",
+        "model.pt": "7416201e558b9544fd9630916e32f3764e3441f49e7d0111d0a530bb4e0cba8e"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f0_s203_H_480bbfe2e1_two_view_AWGN",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 0,
+        "seed_label": 203,
+        "seed": 1569434962,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "two_view_AWGN"
+        },
+        "control": false,
+        "mode": "two_view_AWGN",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "two_view_AWGN"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 154,
+      "source_RX_equal_CE": 0.064834825694561,
+      "source_accuracy_pct": 98.20000529289246,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "a055f14f5466291286dd1dbea7e79b2a9a0c11b835780e7801ff6d8ee2b14091",
+        "history.csv": "578db5d04295efd396952b23a273940239a725d67058f21b15132d413230d242",
+        "model.pt": "abe5b56e41a4f1a4acedb09db649af72b0b61bebf643fe1829626796b8dea4bc"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f1_s201_H_9beb973d84_no_CFO",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 201,
+        "seed": 3016222868,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_CFO"
+        },
+        "control": false,
+        "mode": "no_CFO",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_CFO"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 194,
+      "source_RX_equal_CE": 0.02378522977232933,
+      "source_accuracy_pct": 99.30000305175781,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "333216ef9aa18eb908771fad68e6015510398637d716ea5d77bb217694bd7ab6",
+        "history.csv": "2fedf6319a1e60039512cdd78f1a334209b4ad766302c2925596c7efca4c031b",
+        "model.pt": "dd277f06e1779e3caf6e247391b5d091c45ba35ee278457e9e4019e4835d3e3f"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f1_s201_H_224735c159_no_phase",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 201,
+        "seed": 3016222868,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_phase"
+        },
+        "control": false,
+        "mode": "no_phase",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_phase"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 200,
+      "source_RX_equal_CE": 0.04727986082434654,
+      "source_accuracy_pct": 98.60000610351562,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "c6c6c5f047c198dbd060e889ad7f8f041f73c69b2d0aeae843a50d55c4f0d50e",
+        "history.csv": "e0759ad3806c62c1e04ed59217f87464cf2dc9554b28edc60d9a403a04387780",
+        "model.pt": "8946c3c70103ee4b038a6c210f1eda36c7fa4e737c338b2d79c792e1bd4ae698"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f1_s201_H_d55f09b49e_no_channel",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 201,
+        "seed": 3016222868,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_channel"
+        },
+        "control": false,
+        "mode": "no_channel",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_channel"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 163,
+      "source_RX_equal_CE": 0.06052255257964134,
+      "source_accuracy_pct": 97.80000448226929,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "97d20d5ad951535c7be98836915afa6538100f3c38ee16bd357a86da054c6587",
+        "history.csv": "899d9c7356231c3ca23e5ad3a5d721590ceba31a754d4ab5095560aa575e9726",
+        "model.pt": "59004bff846762a8a7e942bc0bba01f2016ce82924f8655214aa9be7f0daa1b9"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f1_s201_H_480bbfe2e1_two_view_AWGN",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 201,
+        "seed": 3016222868,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "two_view_AWGN"
+        },
+        "control": false,
+        "mode": "two_view_AWGN",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "two_view_AWGN"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 155,
+      "source_RX_equal_CE": 0.07432770729064941,
+      "source_accuracy_pct": 97.85000681877136,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "3641b000acf4af1d37aba008abd3f7af4bc34ea42df0d963c86e5aebfaa73abf",
+        "history.csv": "be94a513a390cfb67f1530608b66946cd84b01d03ded71e2def9105f8683b629",
+        "model.pt": "f16ae5c21cbe748e6e536f7773cfac343e9cbfd7d78276a5b0119b665aa632eb"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f1_s202_H_9beb973d84_no_CFO",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 202,
+        "seed": 3680940992,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_CFO"
+        },
+        "control": false,
+        "mode": "no_CFO",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_CFO"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 186,
+      "source_RX_equal_CE": 0.029973676428198814,
+      "source_accuracy_pct": 99.0000069141388,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "4e3b4e3f2d1411037044be21f4f2018989902cb17264ae5328060bb5c8dde394",
+        "history.csv": "a199587a121418689c62babd47c050d2132e9280ae94a109478f81fd7f2ff74f",
+        "model.pt": "5f11f4cf3b40e8643843c276fdff672a5c0524177ae03bd20974d7023893b9d9"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f1_s202_H_224735c159_no_phase",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 202,
+        "seed": 3680940992,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_phase"
+        },
+        "control": false,
+        "mode": "no_phase",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_phase"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 194,
+      "source_RX_equal_CE": 0.033586181700229645,
+      "source_accuracy_pct": 98.90000224113464,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "b6aa5f5282fe963cb2e102047f2b0740d90073cc538c0cc1e73bbcf157c61e30",
+        "history.csv": "927fc367f373008819a21c1b0c4a82c777ebe684532685ece08d71c0c441180b",
+        "model.pt": "040e56fa21f8b4cefbb3821ed9e56dcc41e0adc45b16a6856e563ad67a817892"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f1_s202_H_d55f09b49e_no_channel",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 202,
+        "seed": 3680940992,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_channel"
+        },
+        "control": false,
+        "mode": "no_channel",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_channel"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 197,
+      "source_RX_equal_CE": 0.06854873895645142,
+      "source_accuracy_pct": 98.30000400543213,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "7ce981744591425e8a39b3287fb85aa37f25790e419771374edef2145853d669",
+        "history.csv": "f6ae66f44f9f35e1176ae27f89f4c1cf70746d043cc4976d2faefa3a14040c5b",
+        "model.pt": "f1644601bb8fcca44d879629c524d3121c6a9babc56607b904dc8eb82277eb94"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f1_s202_H_480bbfe2e1_two_view_AWGN",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 202,
+        "seed": 3680940992,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "two_view_AWGN"
+        },
+        "control": false,
+        "mode": "two_view_AWGN",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "two_view_AWGN"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 143,
+      "source_RX_equal_CE": 0.0656767413020134,
+      "source_accuracy_pct": 98.25000762939453,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "f612b0b48aae169d9c425817497e600599ea95899edfa5c274627899fc5cab1f",
+        "history.csv": "9862cb671d8cd0a62b3b34fd576fb1cca5adcb75b952967babeaf9ce1baa7d95",
+        "model.pt": "5917e21bf78129d18b080b719ddc72dcb9bec8c848475c4a1428f0f2fe611531"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f1_s203_H_9beb973d84_no_CFO",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 203,
+        "seed": 1501995291,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_CFO"
+        },
+        "control": false,
+        "mode": "no_CFO",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_CFO"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 174,
+      "source_RX_equal_CE": 0.03000270202755928,
+      "source_accuracy_pct": 99.25000667572021,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "a6a7e10ee8de85f9572822ee074658cd07397d7d77d261df1c48b700c73c7c5b",
+        "history.csv": "69e60212d94b920e0934fd89c942d7b23f26ebd3dd6863c2d35af38b5a219b9b",
+        "model.pt": "ca618c18e16956fdb9ee2c32b01677cd816bfce5262f27963e904dc3ebc6c477"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f1_s203_H_224735c159_no_phase",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 203,
+        "seed": 1501995291,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_phase"
+        },
+        "control": false,
+        "mode": "no_phase",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_phase"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 180,
+      "source_RX_equal_CE": 0.03802436590194702,
+      "source_accuracy_pct": 98.65000247955322,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "d121cacbe8b3982a825662857ea7ad86c2bd9247234eaa4ddc398ac37f336e03",
+        "history.csv": "66cdc91155f3ff16d9926dbe618c289fd11a1f66e422536755fe4bf665946a1a",
+        "model.pt": "3292fe607df8da5fda5ec77359c899b2688c4ca04a31bf858692535c776e95da"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f1_s203_H_d55f09b49e_no_channel",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 203,
+        "seed": 1501995291,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "no_channel"
+        },
+        "control": false,
+        "mode": "no_channel",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "no_channel"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 182,
+      "source_RX_equal_CE": 0.028220487758517265,
+      "source_accuracy_pct": 99.25000667572021,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "4d64149cc099ee19da39cc00ed7ddbb8a266cc2ff98a0c4119ea5199346a8421",
+        "history.csv": "389a74d0af59c2bccbac7dbf013d8a9a3402646828822218b4edf513d14dddb2",
+        "model.pt": "742c230ddb8b56637d0bf3f1b6750f69c9d38977d9b5f52d905f959967c38c4a"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "job": {
+        "id": "ABLATION_TMC_f1_s203_H_480bbfe2e1_two_view_AWGN",
+        "phase": "ABLATION",
+        "dataset": "TMC",
+        "fold": 1,
+        "seed_label": 203,
+        "seed": 1501995291,
+        "config": {
+          "depth": 4,
+          "token_count": 32,
+          "backend_depth": 2,
+          "use_bn": true,
+          "use_gelu": true,
+          "augmentation": "two_view_AWGN"
+        },
+        "control": false,
+        "mode": "two_view_AWGN",
+        "epochs": 200,
+        "batch": 64,
+        "selection": "earliest minimum clean source RX-equal CE",
+        "precision": "FP32, both TF32 off",
+        "variant": "two_view_AWGN"
+      },
+      "epochs_completed": 200,
+      "phase_registration_sha256": "166b7a0cb3a05c4b8fc3549045670a2e4ab7494679d669cb5bb44a76ef086412",
+      "selected_epoch": 145,
+      "source_RX_equal_CE": 0.07588078081607819,
+      "source_accuracy_pct": 97.65000343322754,
+      "updates": 25000,
+      "original_packet_exposures": 1600000,
+      "network_input_views": 3200000,
+      "sealed_sha256": {
+        "config.json": "a8ca909acc7d866ec073cc3350db4ae16d98d5dd97ac103fab7ac0231a9327a0",
+        "history.csv": "5b06fedd77ce697c9005ce1bf0dc2b2aa584e5f798ce087ed113ccbe82c2219d",
+        "model.pt": "5c6d47f99f1f9028d2d91ed4f31fe69d7048867ed8780d640786036183a0d9cc"
+      }
+    }
+  ],
+  "time": "2026-12-07T17:48:01+08:00"
+}
