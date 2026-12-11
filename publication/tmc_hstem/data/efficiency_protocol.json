@@ -1,0 +1,8 @@
+{
+  "FP32_TF32_off": true,
+  "warmup": 10,
+  "repeats": 40,
+  "timing": "synchronized raw device-resident IQ to logits, includes preprocessing, excludes host transfer",
+  "MAC": "Conv/Linear/PlainMHA counted; excludes FFT, elementwise, normalization, pooling, memory movement",
+  "memory": "PyTorch peak allocated, not reserved or total GPU"
+}

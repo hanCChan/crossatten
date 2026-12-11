@@ -1,0 +1,192 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,graphicx,cite,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplementary Material: Hierarchical RF Tokenization},pdfauthor={}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{document}
+\title{Supplementary Material: Hierarchical RF Tokenization for Efficient Cross-Receiver Fingerprint Identification}
+\InputIfFileExists{author_metadata.tex}{}{\author{}}
+\markboth{IEEE Transactions on Mobile Computing---Supplementary Material}{Hierarchical RF Tokenization}
+\maketitle
+\raggedbottom
+
+\section{Model and Signal Processing Details}
+\subsection{Waveform-Specific Views}
+The main paper uses five fixed input channels for each waveform, followed by the same 32-channel feature-extraction interface. The meaning of those channels differs between LoRa and Wi-Fi. LoRa first applies packet RMS normalization with $\epsilon=10^{-6}$ and an FFT-domain occupied-band mask at $\pm62.5$~kHz. Its five channels contain the in-phase and quadrature signals, standardized log-FFT magnitude, log envelope, and phase divided by $\pi$. Global spectral operations mix information across the packet before learned convolution. Nominal convolution support is therefore expressed in five-view coordinates.
+
+For Wi-Fi, the implementation applies its retained RMS normalization twice, then a centered FFT. If $Z[k]$ is this FFT, let
+\begin{equation}
+ a=\sqrt{\max\left(N^{-1}\sum_k|Z[k]|^2,10^{-6}\right)}.
+\end{equation}
+The first two channels are $\Re Z/a$ and $\Im Z/a$. The third is $\log(1+|Z|)$, centered over frequency and divided by its sample standard deviation, clamped below at $10^{-6}$. Write $z=Z/a$ and $q=|z|$. The phase-difference channels use
+\begin{equation}
+ p[k]=\frac{z[k]\overline{z[k-1]}}{\max(q[k]q[k-1],10^{-6})}
+ \mathbf1_{\{q[k]\geq0.05,\ q[k-1]\geq0.05\}}.
+\end{equation}
+The real and imaginary parts of $p$ are zero-padded at the first bin. All five Wi-Fi channels are frequency-indexed. The source function is \texttt{phase\_features\_from\_base(...,'first')}; the LoRa occupied-band mask is absent from this frontend.
+
+\subsection{Exact Tokenizer and Backend}
+The shared CNN uses $5\rightarrow32\rightarrow32$ channels, kernels 7 and 5, stride one, and length-preserving padding. Each convolution is followed by BN and LeakyReLU. HStem's four LoRa convolutions use channels $32\rightarrow48\rightarrow64\rightarrow64\rightarrow64$, kernels $(8,8,8,4)$, strides $(4,4,4,4)$, and padding $(2,2,2,0)$. The Wi-Fi version uses the same channels, kernels $(4,4,4,1)$, strides $(2,2,2,1)$, and padding $(1,1,1,0)$. All four are ungrouped. BN and GELU follow only the first three tokenizer stages.
+
+Both versions return 32 tokens of width 64. The attention backend contains a learned projection, learned positional embedding, pre-normalization, two independently parameterized Plain MHA blocks, final normalization, mean pooling, and a linear transmitter classifier. Each attention block has four heads of width 16, Q/K/V projections, row-softmax scores, value aggregation, an output projection, a residual connection, and layer normalization. It contains no feed-forward sublayer. LoRa and ManyRx have ten output classes; ManySig has six. The final models have 133,690, 86,586, and 86,326 parameters, respectively. The token count and backend depth are fixed settings rather than selected values from a completed sensitivity study.
+
+\subsection{Matched Controls and Local Geometry}
+The LoRa Long-Patch control uses a grouped $32\rightarrow64$ convolution with kernel 340, stride 256, padding 42, and eight groups, followed by an affine $64\rightarrow64$ pointwise projection. It has 138,346 total parameters and 2,916,352 tokenizer convolution MACs. Its nominal convolution-path support is 350 positions after including the shared CNN.
+
+The LoRa full-resolution control, CM-LP-FR, has pointwise $32\rightarrow76\rightarrow32$ processing before compression. BN/GELU follows its first map. Its grouped projection sums two length-160 branches displaced by 180 positions within a stride-256 window. It has 134,190 total parameters and 42,467,328 tokenizer convolution MACs, exactly matching HStem's tokenizer arithmetic. Both controls share the final token count, width, backend, input views, token jump of 256, and first-token center of 127.5. FR's support probe contains 340 active positions within the nominal span of 350; it has a central gap. The shared nominal span does not imply identical dense sampling.
+
+The Wi-Fi FR construction adapts to its shorter input by arithmetic matching. It uses a pointwise $32\rightarrow32\rightarrow32$ sequence at all 256 positions, with BN/GELU after the first map. A kernel-22, stride-8, padding-7 ungrouped $32\rightarrow64$ projection is followed by BN/GELU, a $64\rightarrow64$ pointwise convolution with BN/GELU, and a final affine $64\rightarrow64$ map. The pointwise width and group count follow the fixed minimum-error arithmetic rule; they are not tuned on target accuracy. Its tokenizer arithmetic is 2,228,224 MACs, equal to the Wi-Fi HStem tokenizer. Total parameters are 102,954 for ManyRx and 102,694 for ManySig, so this pair is arithmetic-matched rather than parameter-matched.
+
+The local Jacobian in the main paper conditions on the shared feature tensor and frozen BN statistics. Derivative gates appear at three different intermediate resolutions in HStem. Long-Patch is affine in this feature tensor, while FR is nonlinear at full resolution. These statements describe the tokenizer maps; the shared CNN and fixed global signal transforms remain part of the complete classifier.
+
+\section{Training, Selection, and Evaluation}
+\subsection{Optimization and Physical Augmentation}
+The final HStem and FR fits use AdamW with learning rate $10^{-3}$, weight decay $5\times10^{-4}$, five warmup epochs, and cosine decay over a fixed 200-epoch budget. A batch contains 64 original packets, each contributing two independently augmented views. Cross-entropy is averaged over the 128 views. The objective has no additional consistency term. The retained checkpoints minimize clean, source-receiver-equal validation cross-entropy, with the earliest epoch used for ties.
+
+The A2 recipe adds uniform CFO bounded by $\pm150$~Hz for LoRa or $\pm3750$~Hz for Wi-Fi, and a uniform phase in $[-\pi,\pi]$. A 0.5-probability mixture selects ordinary 0--50~dB AWGN or the waveform's channel branch with its native 10--40~dB noise. LoRa retains the existing fractional-delay/Jakes implementation; Wi-Fi uses three taps at delays $(0,1,3)$. Branch noise is not stacked with a second ordinary AWGN draw. The code and registered channel implementation accompany the frozen experiment package. Recipe A uses one AWGN view, so the A/A2 comparison matches original packets and updates but changes the number of network views and training computation.
+
+\subsection{Partitions and Access Rules}
+Shen TMC is the development corpus. Its two fixed folds each use five source receivers and five development receivers, ten transmitter classes, and 8000/2000 source training/validation packets. A later six-receiver confirmation reuses fixed checkpoints and partitions. TIFS22 uses devices 31--40, 360/40 source packets per class, and ten 2000-packet channel scenarios at the same receiver. The Federated corpus uses 160/40 source packets per class and 3000 target packets in each direction between N210 and RTL. Each direction is a separate source-only fit. OSU uses ten devices, 4000/400 source training/validation packets, and 400 target packets at each of indoor, outdoor, and office locations, with a fixed B210 receiver.
+
+WiSig ManyRx and ManySig retain four historical folds and their CR/CRD packet partitions. The experiments contain ten and six classes, respectively, and 256-sample inputs at 25~MHz. Both subsets belong to one public dataset. The final core seeds are 201/202/203 for TMC and Federated, 2023/2024/2025 for WiSig, and 5101/5102/5103 for TIFS22 and the retained OSU physical cohort. Table~\ref{tab:seeds} gives the domain-averaged accuracy of every HStem/FR seed.
+
+Target packets do not select checkpoints, seeds, normalization statistics, or augmentation bounds. A later post hoc OSU intervention removes CFO augmentation to explain a specific observed failure; it does not replace the complete-A2 main comparison. The TMC protected-receiver history is discussed in Section~\ref{sec:assets}.
+
+\begin{table*}[t]
+\centering\small
+\caption{Core accuracy by seed (\%). Columns ``Seed 1--3'' follow the ascending seed identifiers shown in the Seeds column. Means and sample SDs are recomputed from archived scalar exports.}
+\label{tab:seeds}\input{tables/seeds.tex}
+\end{table*}
+
+\subsection{Averaging and Macro-F1}
+For each seed, we first average over the specified domains/folds. We then report the mean and sample SD of the three seed means. Federated transfer directions and OSU locations receive equal weight. Worst-domain accuracy is the minimum domain mean after averaging over seeds; its domain type is receiver, channel scenario, or location as appropriate. Packet decisions repeated across models are not independent physical samples.
+
+Macro-F1 uses the union of labels present in truth or predictions in each archived slice, matching the original prediction exports. One ManyRx CRD slice contains only nine of the ten declared classes in both truth and predictions. Table~\ref{tab:f1} makes the effect of an alternative ten-class mean explicit. Its present-label result is retained in the main table. Accuracy and predictions are identical under the two conventions. No confidence interval or significance claim is inferred from these seed SDs.
+
+\begin{table}[t]\centering
+\caption{ManyRx CRD Macro-F1 under two class conventions (\%). A declared class with no truth or predictions contributes zero to the fixed-class mean.}
+\label{tab:f1}\input{tables/f1_conventions.tex}
+\end{table}
+
+\section{Complete Method Comparisons}
+Tables~\ref{tab:alltmc}--\ref{tab:allmanysig} contain all 71 final result rows, including internal controls, accepted external configurations, and excluded or pending candidates. ``Accepted'' identifies a local comparison satisfying applicability, correct core method/adaptation, source-learning evidence, common packet/metric definitions, and archival requirements. ``Excluded'' candidates are retained for transparency but do not enter the strongest-external ranking. Qualification follows source learning and implementation evidence, not target accuracy or reproduction of a published score under a different protocol.
+
+Table~\ref{tab:counts} separates configurations from independent paper families. Shen CE and DANN share one family, as do FAN and IB-RFF. TMC, Federated, and OSU have four independent external paper families despite meeting the five-configuration threshold. Internal controls are excluded from both external counts.
+
+\begin{table}[t]\centering
+\caption{Qualified external coverage. ManyRx and ManySig each cover both CR and CRD.}
+\label{tab:counts}\input{tables/method_counts.tex}
+\end{table}
+
+\subsection{Method-Specific Adaptations}
+Shen CE/DANN retain transmitter classification and, where applicable, receiver-adversarial training~\cite{shen2024receiver}. The Federated common-band CE adaptation uses the fixed per-packet frequency band allowed to both receiver types. The Federated dataset is used for source-to-target hardware transfer, without an additional federated aggregation stage. Centralized contrastive learning is the corresponding single-training-site comparison~\cite{shen2024federated}.
+
+Triplet-CIS retains channel-independent spectrogram processing and triplet learning~\cite{shen2022scalable}, with classification through the retained source-reference nearest-neighbor stage. Its original cross-device metric pretraining and enrollment protocol differs from training on the local fixed source packets. Ma's spectral Siamese method retains its spectral processing and Siamese objective~\cite{ma2025robust}; the single-receiver Federated adaptation is labeled Ma-SingleRX. Native-validation and registered local variants remain distinct results.
+
+FAN and IB-RFF correspond to the feature-learning and information-bottleneck stages of one paper family~\cite{wang2026ib}. ASKNet and WaveMLP retain their own spectral/dynamical and complex-wavelet processing~\cite{liu2026ask,wavemlp2026}. WiSigCNN is a corpus-native classifier~\cite{hanna2022wisig}. Cai's local domain-invariant configuration uses its registered teacher/student feature dimensions and MSE/CORAL components, with the disclosed \texttt{w0} setting~\cite{cai2025receiver}. The original author receiver/packet mapping was unavailable; the local fixed packet protocol is used consistently. These are complete-method comparisons, with method-native frontends and optimization, rather than claims of an isolated backbone substitution.
+
+\subsection{Source-Learning Exclusions}
+The TMC ASKNet configuration failed source-learning qualification. The length-versatile CNN configurations on TMC, TIFS22, and Federated also failed that qualification, as did Ma-Siamese-NativeValidation on TIFS22. The LoRa paper-form ASKNet candidates remain pending source qualification on all three entries. Their target results remain in the complete tables. No seed is removed because of its transfer result. The archived source-learning review and fit logs record the per-fit diagnostics and stopping history; a universal source-accuracy threshold is not substituted for that review.
+
+\begin{table*}[t]\centering\small
+\caption{Complete Shen TMC cross-receiver results (\%). SD is the sample SD of three seed means.}
+\label{tab:alltmc}\input{tables/all_methods_TMC.tex}
+\end{table*}
+\begin{table*}[t]\centering\small
+\caption{Complete Shen TIFS22 channel-transfer results (\%).}
+\label{tab:alltifs}\input{tables/all_methods_TIFS22.tex}
+\end{table*}
+\begin{table*}[t]\centering\small
+\caption{Complete Federated single-source hardware-transfer results (\%).}
+\label{tab:allfed}\input{tables/all_methods_Federated.tex}
+\end{table*}
+\begin{table*}[t]\centering\small
+\caption{Complete OSU cross-location results (\%). All listed configurations satisfy their retained source-learning review.}
+\label{tab:allosu}\input{tables/all_methods_OSU.tex}
+\end{table*}
+\begin{table*}[t]\centering\small
+\caption{Complete WiSig ManyRx results (\%). A dagger marks an archival weight limitation; prediction exports and training records remain available.}
+\label{tab:allmanyrx}\input{tables/all_methods_ManyRx.tex}
+\end{table*}
+\begin{table*}[t]\centering\small
+\caption{Complete WiSig ManySig results (\%). The dagger has the same meaning as in Table~\ref{tab:allmanyrx}.}
+\label{tab:allmanysig}\input{tables/all_methods_ManySig.tex}
+\end{table*}
+
+\section{Execution Cost and Measurement Boundaries}
+Table~\ref{tab:corecost} reports the full core efficiency cohort. The device is an RTX 4060 Laptop GPU with FP32 and TF32 disabled. Ten warmup runs precede 40 measured repetitions. Timing is synchronized from device-resident raw I/Q to logits, including deterministic preprocessing and excluding host transfer. Latency describes the complete batch. Memory is PyTorch peak allocated memory, rather than reserved memory or total physical GPU use. The recorded p95 is a timing quantile, not an uncertainty interval for accuracy.
+
+The core counted MACs include convolution, linear projections, and Plain MHA matrix products. For LoRa, HStem and FR each use 95,027,840 counted full-model MACs per packet. The common frontends also contain FFTs, normalization, elementwise operations, pooling, and memory movement that are absent from this arithmetic count but present in measured inference. Architectural operator-output sizes in the main computation figure are calculated scalar-coordinate counts and are separate from measured memory.
+
+Table~\ref{tab:osucost} uses the separate OSU external-method cohort, which counts convolution and linear operations. Its LoRa HStem/FR count is 94,765,696 MACs, excluding the attention matrix products included above. Triplet-CIS also includes CPU source-neighbor prediction in its recorded execution boundary. The smaller Long-Patch model is an internal support control; the external centralized contrastive model offers higher OSU accuracy and faster batch-1 inference than HStem. These alternatives remain visible in the complete trade-off comparison. Whole-method overhead and platform implementation matter alongside the reported neural arithmetic.
+
+\begin{table*}[t]\centering\small
+\caption{Core measured costs. MAC M denotes millions of counted full-model MACs per packet. Memory is peak allocated MiB. The two Federated directions are measured separately.}
+\label{tab:corecost}\input{tables/core_costs.tex}
+\end{table*}
+\begin{table*}[t]\centering\small
+\caption{OSU accuracy--efficiency comparison. Conv/Linear M uses this cohort's arithmetic convention. Accuracy is the equal-location mean (\%). Timing and memory use the cohort's recorded complete-method boundaries.}
+\label{tab:osucost}\input{tables/osu_costs.tex}
+\end{table*}
+
+\section{Ablations and Physical Interpretation}
+\subsection{Completed Development Ablations}
+Table~\ref{tab:ablations} reports the completed depth, architecture/training, and augmentation-component experiments used in the main paper. H2--H5 in the depth cohort refer to two through five tokenizer stages. Candidate depths also change kernel, grouping, and channel allocation. Their comparison evaluates complete practical designs; the final HStem/FR pair provides the matched tokenizer-MAC comparison.
+
+The architecture/training comparison gives a mean structural gap of 1.887~pp under A and 0.740~pp under A2. The A2 gains are 1.450~pp for HStem and 2.597~pp for FR. The physical recipe benefits both and narrows their mean gap. Its gain is not a superadditive architecture/training interaction. The two-view AWGN control reaches 96.688\%, showing that the complete physical recipe does more than simply provide two noisy network views.
+
+\begin{table*}[t]\centering\small
+\caption{Completed TMC development ablations (\%). The depth, structure/training, and component groups correspond to the archived S60-B, S60-C, and S61-D cohorts. Repeated H4 + A2 rows are the same retained result.}
+\label{tab:ablations}\input{tables/ablations.tex}
+\end{table*}
+
+\subsection{OSU CFO Intervention}
+The completed intervention contains six fits: HStem and FR under A2 without CFO, each at seeds 5101/5102/5103. All other components retain their paired setup. Table~\ref{tab:cfosites} shows every location and both tokenizers, including the loss outdoors. Table~\ref{tab:recall} gives the office recalls highlighted in the main figure. FR's no-CFO TX1 recall has a sample SD of 57.735~pp, so its recovery is unstable across seeds. The HStem no-CFO recalls of TX1 and TX7 are both 100\% for all three seeds.
+
+HStem's equal-location accuracy changes from 93.028\% to 84.528\%, with no-CFO seed SD 1.435~pp. FR changes from 93.806\% to 82.472\%, with no-CFO seed SD 3.389~pp. These results identify a trade-off between location robustness and device discrimination. Because this is a post hoc mechanism intervention, complete A2 remains the main comparison for both methods.
+
+The CFO distributions use only existing estimates from 4000 source packets. The stored augmented histograms use 64 independent uniform-rotation draws per packet and 100 bins. Bin widths differ between raw and augmented histograms; the plotted density divides probability mass by the corresponding bin width in kHz. The source-only overlap coefficients are 0.4575/0.873046875 for TX1/TX3 and 0.055/0.7930078125 for TX6/TX7 before/after augmentation. Neither histogram fitting nor the present figure generation accesses new target I/Q.
+
+\begin{table*}[t]\centering\small
+\caption{Paired OSU location accuracy and seed SD (\%). $\Delta$ is no-CFO minus complete A2. Means use three seeds and each location has 400 target packets per seed.}
+\label{tab:cfosites}\input{tables/cfo_sites.tex}
+\end{table*}
+\begin{table*}[t]\centering\small
+\caption{OSU office device recall (\%). No-CFO SD is the sample SD over three seeds.}
+\label{tab:recall}\input{tables/office_recall.tex}
+\end{table*}
+
+\subsection{Historical Support and Normalization Controls}
+Table~\ref{tab:history} preserves the earlier support/normalization experiments under their original training recipe. H0 is the historical hierarchical reference; P0 is the original patch control. H1 expands the patch kernel's support by interpolation while preserving its learned parameter count. H2 removes the three tokenizer BN layers. S1 applies an expand-and-resample smoothing parameterization at the original patch support, and S2 replaces the three tokenizer BN layers by learned channelwise affine maps.
+
+H1 preserves learned parameter count but changes kernel parameterization together with support. S1 helps separate smoothing from an expanded span, while S2 retains affine parameters without BN's statistical normalization. These controls inform the interpretation of local construction, but their numbers belong to the earlier recipe rather than the final complete-A2 cohort. The planned H3/NoGELU arm was never executed. No completed GELU-only performance ablation or transferred feature-geometry claim is inferred from it. Likewise, the final token count and number of attention blocks have no completed full sensitivity sweep.
+
+\begin{table*}[t]\centering\small
+\caption{Historical support and normalization controls (\%). These original development/confirmation results use their historical recipe and are separate from the final A2 comparison.}
+\label{tab:history}\input{tables/historical_controls.tex}
+\end{table*}
+
+\section{Artifacts and Figure Reproduction}\label{sec:assets}
+\subsection{Experiment Records and Availability}
+The scientific source package is fixed at repository commit \texttt{e75993333b57d3e8ef3c01d5f2c8060028352c13}, based on the completed experiment state. It supplies configurations, method definitions, fit provenance, prediction references, and archived result exports. The manuscript tables and figures are newly generated from those fixed exports; the writing workflow performs no training or model inference.
+
+The provenance index has 582 rows, which include overlapping evidence records rather than 582 independent training runs. The prediction-file index has 705 rows. Ninety-six historical WiSig fits have missing checkpoints; these affect 16 final metric rows across four methods, two subsets, and two tasks. Training records and predictions support their metric recomputation, with the weight limitation retained in the complete tables. Available model archives and the earlier OSU archives have separately verified remote records. The absence of a checkpoint is not represented as successful repeated inference.
+
+The protected TMC receivers have historical research exposure. The later confirmation reuses fixed checkpoints and preserves 74 verified output hashes. It establishes consistency with the retained confirmation records, rather than an entirely new blind test of previously unseen receivers. Historical confusion matrices and feature analyses are interpreted within their own checkpoint/training cohorts.
+
+Repository: \url{https://github.com/hanCChan/crossatten}. The paper's reproducible input manifest identifies every copied scalar export, its source path, fixed source commit, and SHA-256. Build instructions and the final editable vector sources accompany the submission project.
+
+\subsection{Vector Graphics and Software}
+All seven main figures are native vector PDFs with editable SVG sources, generated using Matplotlib. Numerical plots read the fixed scalar CSV exports; diagrams use the verified model dimensions and actual operator definitions. Text, paths, markers, and hatching remain vector objects. Single-column and double-column widths follow the IEEE graphics guidance at approximately 3.5 and 7.16 inches. Error bars indicate seed SD where stated. Marker shapes, line styles, and hatching supplement color distinctions.
+
+The design process consulted the PaperBanana workflow~\cite{zhu2026paperbanana}: reference retrieval, content planning, styling, visualization, and critique. In this environment the workflow was applied locally and the drawings were implemented directly as vectors. Its provider-backed image-generation and automated visual-critic services were not executed. Scientific Agent Skills~\cite{kassis2026skills} informed the publication-figure checks and export review. The software documentation and review notes distinguish actual local execution from provider capabilities.
+
+\section*{AI Assistance Disclosure}
+OpenAI Codex assisted with drafting and revising the main text, supplementary text, captions, and vector-figure code. The method definitions, frozen measurements, and prior experimental records supplied the scientific content. The accompanying author notes identify the generated sections and provide this disclosure for confirmation before submission. Author names, affiliations, and biographies have not been inferred from account identifiers.
+
+\IEEEtriggeratref{6}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

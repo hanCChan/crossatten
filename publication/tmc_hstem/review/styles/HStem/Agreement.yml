@@ -1,0 +1,8 @@
+extends: existence
+message: "Check subject-verb agreement: '%s'."
+level: warning
+ignorecase: true
+scope: text
+tokens:
+  - '\b(results|measurements|experiments) (shows|demonstrates|indicates|is)\b'
+  - '\b(our method|the model|the tokenizer) (achieve|provide|use|have)\b'

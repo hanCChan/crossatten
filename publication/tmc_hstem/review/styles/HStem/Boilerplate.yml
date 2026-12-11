@@ -1,0 +1,11 @@
+extends: existence
+message: "Replace stock phrasing with the concrete finding: '%s'."
+level: suggestion
+ignorecase: true
+scope: text
+tokens:
+  - 'it is worth noting that'
+  - 'it should be emphasized that'
+  - 'we do not claim that'
+  - 'within the scope of the present study'
+  - '\b(remarkable|groundbreaking|revolutionary|unprecedented)\b'

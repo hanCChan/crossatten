@@ -1,0 +1,7 @@
+extends: repetition
+message: "Repeated word: '%s'."
+level: warning
+scope: text
+alpha: true
+tokens:
+  - '\b(\w+)\s+\1\b'

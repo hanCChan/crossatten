@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.zip binary
+data/* -text -whitespace
+figure_sources/*.svg -whitespace
+output/*.bbl -whitespace
+IEEEtran.cls -text -whitespace
+IEEEtran.bst -text -whitespace
